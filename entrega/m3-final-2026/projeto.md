@@ -1234,24 +1234,260 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 
 ## 14. Prototipagem
 
-**Pendente.**
+Este capítulo apresenta o protótipo a partir do **snapshot versionado** no repositório. Ao longo do texto, distinguem-se quatro naturezas de informação:
 
-- **Fontes previstas:**
-  - [FIGMA_REGISTRY.yaml](../../docs/05_FIGMA/FIGMA_REGISTRY.yaml);
-  - [SCREENS_CATALOG.md](../../docs/03_INFORMATION_ARCHITECTURE/SCREENS_CATALOG.md);
-  - o snapshot visual em [FIGMA_SNAPSHOT](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/README.md) (26 imagens, 2026-10-09);
-  - o Figma `Fluxo Final` (`5926:1014`).
-- **Decisão pendente:** se o snapshot basta ou se será necessária uma nova exportação depois das correções do PR #127, ainda não mesclado.
+- **Capturado:** existe como imagem PNG no snapshot de 2026-10-09.
+- **Documentado:** descrito como estrutura ou comportamento no catálogo, no Site Map ou no arquivo de integridade, sem captura própria no snapshot.
+- **TARGET:** arquitetura de navegação alvo declarada no Site Map.
+- **Pendente de validação:** depende de conferência no Figma atual, que **não** foi acessado nesta rodada.
+
+### 14.1 Arquivo e página do protótipo
+
+- **Arquivo Figma:** `tcyj2fkTXei2CJbqaRxqCp`.
+- **Página canônica:** `Fluxo Final` (`5926:1014`), [link de referência](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1014).
+- **Owner pages:** as páginas por integrante (`david`, `rhuan`, `henrique`, `kaua`) e os frames `LEGADO —` são histórico ou fonte de migração, e não base do protótipo ([catálogo](../../docs/03_INFORMATION_ARCHITECTURE/SCREENS_CATALOG.md)).
+- **Figma ao vivo:** o arquivo não foi acessado nesta rodada. As informações abaixo vêm de fontes versionadas.
+
+### 14.2 Snapshot versionado
+
+| Item | Valor ([README do snapshot](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/README.md) e [índice JSON](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/SCREENSHOTS_INDEX.json)) |
+|---|---|
+| Data da captura | 2026-10-09 |
+| Origem | Exportação direta dos frames canônicos da página `Fluxo Final` |
+| Conteúdo | 17 baselines (T01–T17) e 9 estados críticos, 26 PNGs |
+| Resolução de referência | 390×844 px |
+| Finalidade registrada | `frozen_canonical_reference_for_github_only_codex` |
+
+**Limitações declaradas pela própria fonte:**
+
+- O snapshot é **estático**. Não captura todas as variações de estado, as transições e interações, os assets vetoriais, as bibliotecas ou a árvore editável do Figma.
+- As imagens **não** autorizam funcionalidades nem medem propriedades exatas (radius, elevation, reações de navegação).
+- Os dois estados da Pessoa Idosa exemplificam o modo somente leitura, mas não representam as 13 telas read-only.
+
+**Limitações adicionais desta documentação:**
+
+- O snapshot é de 2026-10-09. Correções visuais posteriores, como as do PR #127 (**não mesclado**), não estão refletidas nele.
+- A conferência entre o snapshot e o Figma atual está **pendente**.
+
+### 14.3 Telas, estados, elementos e notificações
+
+Conforme as regras de leitura do [catálogo](../../docs/03_INFORMATION_ARCHITECTURE/SCREENS_CATALOG.md) e do [Site Map](../../docs/03_INFORMATION_ARCHITECTURE/SITEMAP.md):
+
+| Conceito | Identificação | Significado |
+|---|---|---|
+| Tela | `T##` | Tela principal do Site Map (T01–T17). |
+| Estado | `Txx / Estado` | Variação da mesma tela: `STATE = PAGE BASE + DELTA MÍNIMO`. Estado não é tela nova. |
+| Elemento | `E##` | Ação ou elemento transversal (por exemplo, E03–E07 de plantão e troca na T04). Não é tela nova. |
+| Notificação | `N##` | Evento de notificação (N01–N04), apresentado como feedback transitório global, sem Central de Notificações. |
+
+Os cadastros operacionais contextuais (T06, T08, T09, T10 e T11) usam **Bottom Sheet**, na estrutura `PAGE BASE + SCRIM + BOTTOM SHEET`. Os formulários antigos em página inteira estão marcados como legado e superados.
+
+### 14.4 Telas T01–T17
+
+Nome e finalidade conforme o catálogo. A coluna "Estados documentados" lista os estados do catálogo, que **não** foram todos capturados. A coluna "Capturado" indica o baseline e os estados críticos presentes no snapshot.
+
+| Tela | Nome | Finalidade (catálogo) | Node baseline | Estados documentados no catálogo | Capturado no snapshot |
+|---|---|---|---|---|---|
+| T01 | Login | Autentica uma conta válida, incluindo a Pessoa Idosa com conta própria (RF30/US-036). | `5926:1016` | Default, Credenciais inválidas, Loading | [baseline](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T01.png), [T01-CREDENCIAIS-INVALIDAS](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T01-CREDENCIAIS-INVALIDAS.png) |
+| T02 | Cadastro de Conta | Cria a conta de acesso. | `5926:1070` | Default, Validation Error, Loading | [baseline](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T02.png) |
+| T03 | Home / Visão Geral do Cuidado | Resumo operacional pós-autenticação. | `5926:1151` | Default, Loading, N02, N03, N04 | [baseline](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T03.png), [T03-PESSOA-IDOSA](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T03-PESSOA-IDOSA.png) |
+| T04 | Calendário de Cuidados | Organiza e consulta a escala de cuidado/plantões. | `5926:1261` | Semana, Dia | [baseline](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T04.png) |
+| T05 | Detalhamento do Dia | Consolida o planejado e o registrado em um dia. | `5926:1420` | Default, Empty, Loading, Atraso, Corrigido, Detalhe | [baseline](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T05.png) |
+| T06 | Diário de Cuidados | Linha cronológica de ocorrências/registros de cuidado. | `5926:1542` | Normal, Empty, Loading, Success; overlays de novo registro e de validação | [baseline](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T06.png), [T06-NOVO-REGISTRO](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T06-NOVO-REGISTRO.png) |
+| T07 | Histórico de Cuidados | Consulta o histórico preservado, abre detalhes, permite correção vinculada e exportação CSV contextual. | `5926:1712` | Default, Empty, Loading, Detalhe (E11), Correção (E12), Correção concluída, Exportando (E13), Exportação concluída | [baseline](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T07.png) |
+| T08 | Medicamentos | Consulta e cadastra medicamentos/rotina. | `5926:1801` | Lista, Empty, Cadastrado; overlays de cadastro e de validação | [baseline](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T08.png), [T08-CADASTRAR-MEDICAMENTO](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T08-CADASTRAR-MEDICAMENTO.png) |
+| T09 | Tarefas | Organiza tarefas de cuidado, criação/atribuição e conclusão. | `5926:1886` | Default, Empty, Loading, Tarefa criada, Tarefa concluída (E18); overlays de nova tarefa e de validação | [baseline](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T09.png), [T09-NOVA-TAREFA](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T09-NOVA-TAREFA.png) |
+| T10 | Consultas e Recomendações | Registra consultas realizadas, recomendações de saúde e anexos contextuais (E10). | `5926:1993` | Default, Empty, Loading, Success; overlays de novo registro, validação e anexo | [baseline](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T10.png), [T10-NOVO-REGISTRO](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T10-NOVO-REGISTRO.png) |
+| T11 | Compromissos | Consulta e registra compromissos planejados relacionados ao cuidado. | `5926:2060` | Default, Empty, Loading, Success; overlays de novo compromisso e de validação | [baseline](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T11.png), [T11-NOVO-COMPROMISSO](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T11-NOVO-COMPROMISSO.png) |
+| T12 | Perfil da Pessoa Idosa | Cadastra, visualiza e edita o perfil da pessoa idosa; é ponto de configuração do acesso próprio da Pessoa Idosa (RF30/US-036). | `5926:2126` | Visualização, Cadastro, Edição, Success, Validation Error; acesso da Pessoa Idosa: não configurado, convite, convite enviado, ativo | [baseline](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T12.png) |
+| T13 | Rede de Cuidado | Gerencia membros, papéis familiares acumuláveis e transferência do Familiar Principal. | `5926:2160` | Default, Loading, Vincular (E22), Validation Error, Vínculo concluído, Gerenciar papéis (E24), Papéis atualizados, Transferir Principal (E25), Transferência concluída, Desvincular (E23), Desvinculado | [baseline](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T13.png), [T13-PESSOA-IDOSA](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T13-PESSOA-IDOSA.png) |
+| T14 | Contatos Importantes | — (o catálogo não traz descrição textual; registra US-026/RF22 e os estados) | `5926:2229` | Default, Empty, Loading, Success, Adicionar, Validation Error, Editar, Alteração salva | [baseline](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T14.png) |
+| T15 | Informações de Emergência | Consulta rápida, não é área de edição livre. | `5926:2278` | Default, Loading, Empty | [baseline](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T15.png) |
+| T16 | Preferências de Notificações | Configura somente notificações opcionais; eventos obrigatórios não podem ser desligados. | `5926:2310` | Default, Alteração salva | [baseline](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T16.png) |
+| T17 | Auditoria | Exibe trilha de auditoria autorizada e representa bloqueio de acesso não autorizado. | `5926:2379` | Default, Loading, Empty, Detalhe, Forbidden (E27) | [baseline](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T17.png), [T17-ACESSO-NEGADO](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T17-ACESSO-NEGADO.png) |
+
+O índice JSON usa títulos ligeiramente diferentes em dois casos: T02 ("Cadastro de conta") e T03 ("Home"). O Site Map abrevia T07 ("Histórico") e T16 ("Preferências"). Adota-se o nome do catálogo.
+
+**Galeria dos baselines capturados (2026-10-09):**
+
+| | | |
+|---|---|---|
+| ![T01 — Login](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T01.png)<br>T01 — Login | ![T02 — Cadastro de Conta](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T02.png)<br>T02 — Cadastro de Conta | ![T03 — Home / Visão Geral do Cuidado](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T03.png)<br>T03 — Home / Visão Geral do Cuidado |
+| ![T04 — Calendário de Cuidados](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T04.png)<br>T04 — Calendário de Cuidados | ![T05 — Detalhamento do Dia](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T05.png)<br>T05 — Detalhamento do Dia | ![T06 — Diário de Cuidados](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T06.png)<br>T06 — Diário de Cuidados |
+| ![T07 — Histórico de Cuidados](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T07.png)<br>T07 — Histórico de Cuidados | ![T08 — Medicamentos](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T08.png)<br>T08 — Medicamentos | ![T09 — Tarefas](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T09.png)<br>T09 — Tarefas |
+| ![T10 — Consultas e Recomendações](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T10.png)<br>T10 — Consultas e Recomendações | ![T11 — Compromissos](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T11.png)<br>T11 — Compromissos | ![T12 — Perfil da Pessoa Idosa](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T12.png)<br>T12 — Perfil da Pessoa Idosa |
+| ![T13 — Rede de Cuidado](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T13.png)<br>T13 — Rede de Cuidado | ![T14 — Contatos Importantes](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T14.png)<br>T14 — Contatos Importantes | ![T15 — Informações de Emergência](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T15.png)<br>T15 — Informações de Emergência |
+| ![T16 — Preferências de Notificações](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T16.png)<br>T16 — Preferências de Notificações | ![T17 — Auditoria](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T17.png)<br>T17 — Auditoria |  |
+
+### 14.5 Estados críticos capturados
+
+Os 9 estados abaixo foram escolhidos e exportados no snapshot. Eles **não** cobrem todos os estados documentados no catálogo.
+
+| Estado | Tela | Título (índice JSON) | Node de origem | Imagem |
+|---|---|---|---|---|
+| `T06-NOVO-REGISTRO` | T06 | Novo registro em Bottom Sheet | `5977:7182` | [PNG](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T06-NOVO-REGISTRO.png) |
+| `T08-CADASTRAR-MEDICAMENTO` | T08 | Cadastrar medicamento em Bottom Sheet | `5967:6307` | [PNG](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T08-CADASTRAR-MEDICAMENTO.png) |
+| `T09-NOVA-TAREFA` | T09 | Nova tarefa em Bottom Sheet | `5974:6252` | [PNG](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T09-NOVA-TAREFA.png) |
+| `T10-NOVO-REGISTRO` | T10 | Nova consulta em Bottom Sheet | `5974:35902` | [PNG](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T10-NOVO-REGISTRO.png) |
+| `T11-NOVO-COMPROMISSO` | T11 | Novo compromisso em Bottom Sheet | `5974:36062` | [PNG](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T11-NOVO-COMPROMISSO.png) |
+| `T03-PESSOA-IDOSA` | T03 | Home da Pessoa Idosa (somente leitura) | `5948:5317` | [PNG](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T03-PESSOA-IDOSA.png) |
+| `T13-PESSOA-IDOSA` | T13 | Rede de Cuidado da Pessoa Idosa (somente leitura) | `5948:6516` | [PNG](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T13-PESSOA-IDOSA.png) |
+| `T01-CREDENCIAIS-INVALIDAS` | T01 | Credenciais inválidas | `5926:32076` | [PNG](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T01-CREDENCIAIS-INVALIDAS.png) |
+| `T17-ACESSO-NEGADO` | T17 | Acesso negado à auditoria | `5926:37017` | [PNG](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T17-ACESSO-NEGADO.png) |
+
+| | | |
+|---|---|---|
+| ![Novo registro em Bottom Sheet](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T06-NOVO-REGISTRO.png)<br>`T06-NOVO-REGISTRO` | ![Cadastrar medicamento em Bottom Sheet](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T08-CADASTRAR-MEDICAMENTO.png)<br>`T08-CADASTRAR-MEDICAMENTO` | ![Nova tarefa em Bottom Sheet](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T09-NOVA-TAREFA.png)<br>`T09-NOVA-TAREFA` |
+| ![Nova consulta em Bottom Sheet](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T10-NOVO-REGISTRO.png)<br>`T10-NOVO-REGISTRO` | ![Novo compromisso em Bottom Sheet](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T11-NOVO-COMPROMISSO.png)<br>`T11-NOVO-COMPROMISSO` | ![Home da Pessoa Idosa (somente leitura)](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T03-PESSOA-IDOSA.png)<br>`T03-PESSOA-IDOSA` |
+| ![Rede de Cuidado da Pessoa Idosa (somente leitura)](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T13-PESSOA-IDOSA.png)<br>`T13-PESSOA-IDOSA` | ![Credenciais inválidas](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T01-CREDENCIAIS-INVALIDAS.png)<br>`T01-CREDENCIAIS-INVALIDAS` | ![Acesso negado à auditoria](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T17-ACESSO-NEGADO.png)<br>`T17-ACESSO-NEGADO` |
+
+### 14.6 Notificações N01–N04 no protótipo
+
+Superfície e destino registrados no [arquivo de integridade](../../docs/05_FIGMA/PROTOTYPE_INTEGRITY.yaml) (`approved_notification_states`) e no catálogo (T03, decisão P04/#76):
+
+| Notificação | Tela de apresentação | Node | Destino (integridade) | Destino (catálogo) |
+|---|---|---|---|---|
+| N01 | — (não registrada) | — | T04 | T04 |
+| N02 | T03 | `5941:5280` | T05 | T05 |
+| N03 | T03 | `5941:5316` | T07 | T05/T07 |
+| N04 | T03 | `5941:5352` | T05, com reflexo operacional em T03 | T05, com resumo possível em T03 |
+
+Os estados N02–N04 da T03 estão **documentados** no catálogo e na integridade, mas **não** fazem parte dos 9 estados capturados no snapshot. O destino de N03 diverge entre as fontes: T07 na integridade e T05/T07 no catálogo. Ver a [seção 15.6](#156-limitações-e-divergências).
 
 ## 15. Fluxos do protótipo
 
-**Pendente.**
+Este capítulo descreve **apenas** o que as fontes versionadas comprovam: o [Site Map](../../docs/03_INFORMATION_ARCHITECTURE/SITEMAP.md), as linhas "Wiring" do [catálogo](../../docs/03_INFORMATION_ARCHITECTURE/SCREENS_CATALOG.md), o [arquivo de integridade](../../docs/05_FIGMA/PROTOTYPE_INTEGRITY.yaml) e as [regras de estados](../../docs/03_INFORMATION_ARCHITECTURE/SCREEN_STATES.md). O snapshot estático não registra transições. Quando a fonte não descreve o caminho completo, isso é indicado como limitação.
 
-- **Fontes previstas:**
-  - [SITEMAP.md](../../docs/03_INFORMATION_ARCHITECTURE/SITEMAP.md);
-  - [SCREEN_STATES.md](../../docs/03_INFORMATION_ARCHITECTURE/SCREEN_STATES.md);
-  - [PROTOTYPE_INTEGRITY.yaml](../../docs/05_FIGMA/PROTOTYPE_INTEGRITY.yaml).
-- **Material não mesclado:** os testes de navegação de encerramento da M2 estão no PR #137 e só podem ser citados como pendentes.
+### 15.1 Mapa das telas
+
+Árvore funcional conforme o [Site Map](../../docs/03_INFORMATION_ARCHITECTURE/SITEMAP.md):
+
+```text
+Pré-autenticação
+├── T01 Login
+└── T02 Cadastro de Conta
+
+Área autenticada — T03 Home
+├── Agenda e Plantões
+│   ├── T04 Calendário de Cuidados
+│   └── T05 Detalhamento do Dia
+├── Registros de Cuidado
+│   ├── T06 Diário de Cuidados
+│   └── T07 Histórico
+├── Rotina e Saúde
+│   ├── T08 Medicamentos
+│   ├── T09 Tarefas
+│   ├── T10 Consultas e Recomendações
+│   └── T11 Compromissos
+├── Rede e Apoio
+│   ├── T12 Perfil da Pessoa Idosa
+│   ├── T13 Rede de Cuidado
+│   ├── T14 Contatos Importantes
+│   └── T15 Informações de Emergência
+└── Controle e Privacidade
+    ├── T16 Preferências
+    └── T17 Auditoria
+```
+
+O Site Map organiza as telas por área funcional. A árvore **não** descreve, sozinha, os cliques ou as transições entre telas.
+
+### 15.2 Arquitetura de navegação TARGET
+
+O [Site Map](../../docs/03_INFORMATION_ARCHITECTURE/SITEMAP.md) declara uma seção "Arquitetura de navegação TARGET — revisão Material 3". Ela altera **como** as áreas são expostas na navegação, sem mudar a árvore funcional T01–T17:
+
+| Nível | TARGET declarado |
+|---|---|
+| Navegação primária mobile | `Home · Agenda · Diário · Saúde`. Home usa T03 como entrada; Agenda tem T04 como referência; Diário usa T06; Saúde tem T08/T10 como telas irmãs. `Mais` deixa de fazer parte da navegação primária. |
+| Navegação secundária | `AppHeader / Root → Configurações → Settings / Management Sheet`, com destinos T12–T17. |
+| Headers | `AppHeader / Root` (título, contexto da Pessoa Idosa e ação de Configurações) e `AppHeader / Back` (voltar e título explícito). |
+
+**Natureza:** o próprio Site Map registra que o mapeamento final do wiring "deve ser validado contra os frames atuais" e que a seção "define hierarquia visual/IA, não cria requisito funcional". O TARGET é, portanto, **planejado/documentado**; sua correspondência com o Figma atual está **pendente de validação**.
+
+**Observação de terminologia:** na fonte, "TARGET" está associado à "revisão Material 3" (sistema de design), e não à Milestone 3. Esta documentação reproduz o rótulo da fonte sem reinterpretá-lo.
+
+### 15.3 Fluxos documentados por área
+
+Os fluxos abaixo reproduzem as linhas "Wiring" e as descrições do catálogo. "Sem wiring documentado" significa que o catálogo lista telas ou estados, mas não as transições entre eles.
+
+**Entrada e autenticação**
+
+- T01: `Entrar → Loading → T03`; `Criar conta → T02`.
+- T02: ação primária → `Loading`; "Entrar" retorna à T01.
+- O estado de credenciais inválidas da T01 está **capturado** (`T01-CREDENCIAIS-INVALIDAS`).
+- A Pessoa Idosa usa a mesma autenticação (T01/T02).
+- **Limitação:** o destino após o cadastro concluído na T02 não está descrito no wiring do catálogo.
+
+**Navegação a partir da Home (T03)**
+
+- Wiring documentado: `Plantonista atual → T04`; `Tarefa pendente → T09`; `Próximo compromisso → T11`.
+- Notificações: ver a [seção 14.6](#146-notificações-n01n04-no-protótipo).
+- **TARGET (seção 15.2):** a barra `Home · Agenda · Diário · Saúde` dá acesso a T03, T04, T06 e à área de Saúde (T08/T10).
+
+**Agenda e plantões (T04, T05)**
+
+- T04: `Semana ↔ Dia`. As ações E03–E07 (plantão e troca) pertencem à T04 e não são telas novas.
+- O catálogo associa US-008, US-009, US-011, US-012, US-013 e US-014 à T04.
+- T05 consolida o planejado e o registrado em um dia. Os estados estão documentados (Atraso, Corrigido, Detalhe, entre outros), **sem wiring documentado** entre T04 e T05.
+
+**Registros de cuidado (T06, T07)**
+
+- T06: os CTAs canônicos (`5926:1549`, `5926:32943`, `5926:33516`) abrem o overlay de novo registro em Bottom Sheet (`5977:7182`), que está **capturado** (`T06-NOVO-REGISTRO`).
+- T07: estados de detalhe (E11), correção (E12) e exportação CSV (E13, Familiar Principal) estão documentados, **sem wiring documentado** entre eles.
+
+**Saúde e rotina (T08–T11)**
+
+- T08, T09, T10 e T11: os CTAs listados no catálogo abrem os overlays em Bottom Sheet.
+- Overlays de cadastro **capturados:** `T08-CADASTRAR-MEDICAMENTO`, `T09-NOVA-TAREFA`, `T10-NOVO-REGISTRO` e `T11-NOVO-COMPROMISSO`.
+- Overlays **documentados, mas não capturados:** os de validação e, na T10, o de anexo.
+- Defeitos históricos de navegação dessas telas (FI-001 a FI-004) estão registrados como superados no `Fluxo Final`.
+
+**Rede de cuidado (T12–T15)**
+
+- Wiring do Settings na T12: `Rede de Cuidado → T13`; `Contatos → T14`; `Emergência → T15`.
+- T13: ações E22 (vincular), E23 (desvincular), E24 (papéis) e E25 (transferir Principal), com estados documentados.
+- T12: estados do acesso próprio da Pessoa Idosa documentados (não configurado, convite, convite enviado, ativo).
+- O modo Pessoa Idosa da T13 está **capturado** (`T13-PESSOA-IDOSA`).
+
+**Configurações, preferências e auditoria (T16, T17)**
+
+- O acesso por `Settings / Management Sheet` substituiu a antiga área `Mais` (FI-006/FI-007, registrados como superados pela arquitetura de navegação).
+- T16: "Salvar preferências" permanece dentro da T16 (FI-005).
+- T17: o estado Forbidden (E27) está **capturado** (`T17-ACESSO-NEGADO`).
+- **Pessoa Idosa:** T03–T15 em modo somente leitura; T16 e T17 não são destinos disponíveis. A Home desse modo está **capturada** (`T03-PESSOA-IDOSA`).
+
+### 15.4 Estados e fluxo
+
+Pela [regra de estados](../../docs/03_INFORMATION_ARCHITECTURE/SCREEN_STATES.md), um estado é variante ou frame derivado da página base (`STATE = PAGE BASE + DELTA MÍNIMO`), e `Success` é sempre Toast, nunca tela. Portanto, as transições para Loading, Empty, Error e Success ocorrem **dentro** da mesma tela e não constituem navegação entre telas.
+
+### 15.5 Integridade de navegação registrada
+
+O [arquivo de integridade](../../docs/05_FIGMA/PROTOTYPE_INTEGRITY.yaml) (`last_verified: 2026-09-14`) registra uma auditoria do `Fluxo Final` com estes resultados:
+
+| Registro (`audit_2026_09_14`) | Valor |
+|---|---|
+| Ponto de partida | T01 (`5926:1016`) |
+| T01–T17 alcançáveis a partir de T01 | `true` |
+| Raízes alcançáveis antes das extensões aprovadas | 66 |
+| Destinos de node quebrados | 0 |
+| Navegações ou overlays nocivos entre páginas | 0 |
+
+**Natureza da evidência:**
+
+- É um **registro documental** de uma verificação do protótipo no Figma, feita em 2026-09-14. Ela **não** foi reexecutada nesta rodada.
+- Essa verificação é anterior ao snapshot (2026-10-09) e às correções posteriores.
+- Ela **não** é teste do aplicativo nem homologação.
+- Os testes de navegação de encerramento da M2 estão no PR #137 (**não mesclado**) e não são usados aqui como evidência.
+
+### 15.6 Limitações e divergências
+
+| # | Ponto | Fontes | Situação |
+|---|---|---|---|
+| 1 | Destino de N03 | Integridade: T07; catálogo: T05/T07 | Divergência registrada, não resolvida. |
+| 2 | Telas da US-012 e da US-013 | O catálogo associa as duas à T04 (E03–E07); o `USER_STORIES_INDEX.yaml` não registra tela para elas | Divergência entre fontes, registrada sem inferência. Relaciona-se à ressalva Q09 de [caracteristicas_requisitos.md](caracteristicas_requisitos.md#7-ressalvas-e-ambiguidades-identificadas). |
+| 3 | Tabela de aplicação de estados | O [SCREEN_STATES.md](../../docs/03_INFORMATION_ARCHITECTURE/SCREEN_STATES.md) ainda marca T16/T17 como "pendente P08/P01" e as demais telas como "pendente P09"; a integridade registra que nenhum gate P01–P09 permanece aberto, e o catálogo lista estados para todas as telas | A tabela de `SCREEN_STATES.md` parece desatualizada. Prevalecem o catálogo e a integridade para o inventário de estados. Atualizar a fonte fica para decisão da equipe. |
+| 4 | Transições completas | O snapshot é estático; o catálogo documenta wiring só para T01, T02, T03, T04, T12, T16 (permanência ao salvar) e para os CTAs de Bottom Sheet | As transições entre as demais telas e estados estão **pendentes de validação** no Figma atual. |
+| 5 | Figma atual | Não acessado nesta rodada | A correspondência entre snapshot, catálogo e Figma atual (inclusive após o PR #127, não mesclado) está **pendente de validação**. |
+| 6 | Rótulo "TARGET" | O Site Map associa TARGET à "revisão Material 3" | Reproduzido sem reinterpretação como meta da Milestone 3. |
 
 ## 16. Modelo lógico e físico do banco de dados
 

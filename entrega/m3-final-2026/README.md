@@ -77,8 +77,8 @@ Legenda:
 | 11 | [Requisitos funcionais](projeto.md#11-requisitos-funcionais) | Documentada (transcrição integral; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
 | 12 | [Requisitos não funcionais](projeto.md#12-requisitos-não-funcionais) | Documentada (transcrição integral; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
 | 13 | [User Stories](projeto.md#13-user-stories) | Documentada (transcrição integral de 36 US e 125 critérios aprovados; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
-| 14 | [Prototipagem](projeto.md#14-prototipagem) | Pendente |
-| 15 | [Fluxos do protótipo](projeto.md#15-fluxos-do-protótipo) | Pendente |
+| 14 | [Prototipagem](projeto.md#14-prototipagem) | Documentada (base: snapshot de 2026-10-09 com 17 telas e 9 estados; Figma atual não verificado) |
+| 15 | [Fluxos do protótipo](projeto.md#15-fluxos-do-protótipo) | Parcialmente documentada (wiring documentado em parte das telas; transições completas pendentes de validação no Figma atual) |
 | 16 | [Modelo lógico e físico do banco de dados](projeto.md#16-modelo-lógico-e-físico-do-banco-de-dados) | Parcialmente documentada (só o panorama) |
 | 17 | [Diagramas de atividades](projeto.md#17-diagramas-de-atividades) | Pendente |
 | 18 | [Diagramas de sequência](projeto.md#18-diagramas-de-sequência) | Pendente |
@@ -90,7 +90,7 @@ Legenda:
 | 24 | [Limitações e pendências](projeto.md#24-limitações-e-pendências) | Pendente |
 | 25 | [Referências](projeto.md#25-referências) | Pendente |
 
-Resumo: **8** documentadas, **3** parcialmente documentadas e **14** pendentes. Os capítulos 11–13 foram transcritos dos YAML canônicos na Rodada 3A e verificados automaticamente contra a fonte.
+Resumo: **9** documentadas, **4** parcialmente documentadas e **12** pendentes. Os capítulos 11–13 foram transcritos dos YAML canônicos na Rodada 3A e verificados automaticamente contra a fonte. Os capítulos 14–15 foram redigidos na Rodada 4A a partir do snapshot e da documentação versionada.
 
 ## Artefatos complementares
 
