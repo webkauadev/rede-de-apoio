@@ -1960,7 +1960,7 @@ Quatro diagramas de casos de uso: três por domínio e uma visão sistêmica. Es
 
 ## 21. Especificação dos casos de uso
 
-**Situação: parcialmente documentado.** A Rodada 4D.1 fez o **inventário e a rastreabilidade** dos casos de uso (seções 21.1–21.5). A Rodada 4D.2-A acrescentou a **especificação formal dos 11 casos do domínio A** ([seção 21.6](#216-especificação-formal--domínio-a-pessoas-identidade-e-rede)), a partir dos critérios de aceite aprovados (P01/#73) e das regras de negócio. Os domínios B e C continuam sem fluxos especificados.
+**Situação: parcialmente documentado.** A Rodada 4D.1 fez o **inventário e a rastreabilidade** dos casos de uso (seções 21.1–21.5). A Rodada 4D.2-A acrescentou a **especificação formal dos 11 casos do domínio A** ([seção 21.6](#216-especificação-formal--domínio-a-pessoas-identidade-e-rede)), a partir dos critérios de aceite aprovados (P01/#73) e das regras de negócio. A Rodada 4D.2-B acrescentou o domínio B ([seção 21.7](#217-especificação-formal--domínio-b-organização-dos-cuidados)). O domínio C continua sem fluxos especificados.
 
 ### 21.1 Método
 
@@ -2553,6 +2553,356 @@ O resultado de interface das exceções não é especificado.
 | U-09 | RF22 / US-026 | US-026 CA1–CA3 | Quem mantém contatos; exclusão; leitura da Pessoa Idosa sem associação |
 | U-10 | RF24 / US-028, US-036 | US-028 CA1–CA3; US-036 CA2 | Edição da T15 sem caso de uso; Q06 |
 | U-11 | RF30 / US-036 | US-036 CA1–CA5 | — |
+
+### 21.7 Especificação formal — domínio B: Organização dos Cuidados
+
+Especificação dos 9 casos do UC-02 (Rodada 4D.2-B). **Não existe U-18** na fonte ([seção 21.2](#212-inventário-dos-casos-identificados)). O domínio C continua pendente.
+
+Valem as convenções e a natureza do texto da [seção 21.6](#216-especificação-formal--domínio-a-pessoas-identidade-e-rede). Marcações adicionais deste domínio:
+
+| Marcação | Fonte |
+|---|---|
+| `[UC-02]` | [Contrato UC-02](../../docs/uml/especificacao-para-figma/dominio-B-organizacao/UC-02.md) |
+| `[DB-005]`, `[DB-006]`, `[DB-007]`, `[DB-022]`, `[DB-032]` | Decisões em [DECISOES_V1_HOMOLOGADAS.md](../../docs/10_IMPLEMENTACAO/DECISOES_V1_HOMOLOGADAS.md) |
+| `[N01]` | [NOTIFICATIONS_RULES.md](../../docs/02_BUSINESS_RULES/NOTIFICATIONS_RULES.md), seção N01 |
+
+**Regras transversais do domínio B:**
+
+- **Plantões (RN-003, DB-005):** plantões de registros diferentes podem coincidir, e cada registro de plantão tem um responsável `[DB-005]` `[V1]`. A sobreposição **não** é tratada como conflito. A condição de Plantonista Atual é temporária e decorre do intervalo ativo; não é perfil nem papel `[RN-003]`. Pode haver de 0 a N Plantonistas Atuais na rede no mesmo instante `[DB-005]`.
+- **N01:** evento automático em atribuição, alteração, cancelamento ou troca de plantão, com o usuário afetado e o Familiar Principal como destinatários obrigatórios `[N01]` `[US-014 CA1]` `[US-014 CA2]`. A superfície é o feedback transitório global, e a navegação, quando existir, abre a T04 `[US-014 CA3]` `[US-014 CA4]`. O UC-02 o registra como **nota de sistema NT-01**, não como caso de uso: receber N01 não é ação iniciada pelo destinatário `[UC-02]`.
+- **Permissões:** os rótulos de ator do UC-02 ("Usuário Autorizado", "Usuário Vinculado", "Usuário Envolvido", "Usuário Responsável") **não** concedem autorização por si. A matriz de permissões não define explicitamente quem gerencia plantões, atribui responsáveis, registra compromissos ou cria tarefas; isso fica como pendência comum do domínio. A Pessoa Idosa não administra plantões nem tarefas `[RN-009]` e, em T04, T05, T09 e T11, tem apenas leitura `[MP]`.
+
+#### U-12 — Gerenciar plantões
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Criar, alterar ou cancelar plantão; escala reflete operação. `[UC-02]` |
+| Ator principal | Usuário Autorizado (conexão UC02-C01) `[UC-02]` |
+| Atores secundários | Nenhum documentado. |
+| Pré-condições | O ator está autenticado (U-02) e autorizado para a operação na rede. `[US-008 CA1]` A regra de autorização específica não está definida (pendência comum). |
+| Evento de início | O ator inicia a criação, alteração ou cancelamento de um plantão em T04. `[US-008 CA1]` `[US-008 CA2]` `[US-008 CA3]` |
+| RF/US | RF06 / US-008 |
+| Critérios utilizados | US-008 CA1, CA2, CA3, CA4; referência à N01: US-014 CA1 |
+
+**Fluxo principal (criação):**
+
+1. O ator cria um plantão em T04. `[US-008 CA1]` `[RF06]`
+2. O plantão pode coincidir com outros plantões da rede, sem conflito automático. `[DB-005]` `[V1]`
+3. A escala consultada passa a refletir a operação. `[US-008 CA4]`
+
+**Fluxos alternativos:**
+
+- **A1 — Alterar plantão existente:** o ator altera um plantão em T04, e a escala reflete a alteração `[US-008 CA2]` `[US-008 CA4]`. A alteração dispara N01 `[N01]` `[US-014 CA1]`.
+- **A2 — Cancelar plantão:** o ator cancela um plantão em T04, e a escala reflete o cancelamento `[US-008 CA3]` `[US-008 CA4]`. O cancelamento dispara N01 `[N01]` `[US-014 CA1]`.
+
+**Exceções:**
+
+- **X1 — Ator sem autorização:** o acesso negado é bloqueado e auditado. `[MP]` `[RNF01]`
+- **X2 — Pessoa Idosa:** não cria nem administra plantão. `[RN-009]` `[MP]` `[EA]`
+
+**Pós-condições:**
+
+- A escala reflete a criação, a alteração ou o cancelamento. `[US-008 CA4]`
+- As alterações efetivas de plantão são registradas em histórico próprio, append-only, separado da auditoria. `[DB-022]`
+
+**Fontes e pendências:**
+
+- Quem pode gerenciar plantões não está definido na matriz (pendência comum).
+- A criação de plantão não consta entre os gatilhos de N01, salvo quando envolve atribuição (U-15).
+- Campos do plantão e validações do intervalo não estão especificados.
+
+#### U-13 — Consultar escala de cuidados
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Ver responsáveis por período autorizado. `[UC-02]` |
+| Ator principal | Usuário Autorizado (conexão UC02-C02) `[UC-02]` |
+| Atores secundários | Nenhum documentado. |
+| Pré-condições | O ator tem acesso aos dados de cuidado da rede. `[US-009 CA3]` |
+| Evento de início | O ator abre a escala em visualização de calendário. `[US-009 CA1]` |
+| RF/US | RF07 / US-009 |
+| Critérios utilizados | US-009 CA1, CA2, CA3 |
+
+**Fluxo principal:**
+
+1. O ator consulta a escala em visualização de calendário. `[US-009 CA1]` `[RF07]`
+2. A consulta permite identificar os responsáveis pelos períodos apresentados. `[US-009 CA2]`
+3. A visualização respeita somente os dados de cuidado aos quais o ator tem acesso. `[US-009 CA3]`
+
+**Fluxos alternativos:** nenhum documentado.
+
+**Exceções:**
+
+- **X1 — Dados fora do acesso do ator:** não são apresentados `[US-009 CA3]`; uma tentativa de acesso negado é bloqueada e auditada `[MP]`.
+
+**Pós-condições:** nenhuma alteração de dados; a consulta é de leitura. `[US-009 CA1]`
+
+**Fontes e pendências:**
+
+- As telas registradas são T04 e T03 (capítulo 13), mas o critério não nomeia a tela da visualização de calendário.
+- A Pessoa Idosa tem leitura da T04 `[MP]` `[EA]`, mas o UC-02 não a associa à U-13.
+
+#### U-14 — Consultar detalhamento do dia
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Ver plantões, cuidados planejados e execuções autorizadas. `[UC-02]` |
+| Ator principal | Usuário Autorizado (conexão UC02-C03) `[UC-02]` |
+| Atores secundários | Nenhum documentado. |
+| Pré-condições | O ator tem autorização para os dados do dia consultado. `[US-010 CA2]` |
+| Evento de início | O ator abre o detalhamento de um dia em T05. `[US-010 CA1]` |
+| RF/US | RF07 / US-010 |
+| Critérios utilizados | US-010 CA1, CA2, CA3 |
+
+**Fluxo principal:**
+
+1. O ator abre o detalhamento de um dia em T05. `[US-010 CA1]` `[RF07]`
+2. O dia apresenta os plantões, cuidados planejados e execuções autorizados ao ator. `[US-010 CA2]`
+3. A consulta não concede permissão de escrita além da definida pelas regras de negócio. `[US-010 CA3]`
+
+**Fluxos alternativos:** nenhum documentado.
+
+**Exceções:**
+
+- **X1 — Conteúdo não autorizado:** não é apresentado `[US-010 CA2]`; uma tentativa de acesso negado é bloqueada e auditada `[MP]`.
+
+**Pós-condições:** nenhuma alteração de dados nem ampliação de permissão de escrita. `[US-010 CA3]`
+
+**Fontes e pendências:** a Pessoa Idosa tem leitura da T05, sem ação de escrita `[MP]` `[EA]`, mas o UC-02 não a associa à U-14.
+
+#### U-15 — Atribuir responsável ao plantão
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Associar responsável ao intervalo; condição Plantonista Atual existe só enquanto ativo. `[UC-02]` |
+| Ator principal | Usuário Autorizado (conexão UC02-C04) `[UC-02]` |
+| Atores secundários | Nenhum documentado. O responsável atribuído não é registrado como ator. |
+| Pré-condições | (1) O plantão existe (U-12). (2) O ator está autorizado a atribuir; a regra específica não está definida (pendência comum). `[US-011 CA1]` |
+| Evento de início | O ator inicia a atribuição de um responsável a um plantão. `[US-011 CA1]` |
+| RF/US | RF08 / US-011 |
+| Critérios utilizados | US-011 CA1, CA2, CA3, CA4; referência à N01: US-014 CA1, CA2 |
+
+**Fluxo principal:**
+
+1. O ator atribui um responsável a um plantão. `[US-011 CA1]` `[RF08]`
+2. A atribuição fica associada ao intervalo do plantão. `[US-011 CA2]`
+3. Cada registro de plantão tem um responsável. `[DB-005]` `[V1]`
+4. A atribuição dispara N01 para o usuário afetado e o Familiar Principal. `[N01]` `[US-014 CA1]` `[US-014 CA2]`
+5. Enquanto o intervalo estiver ativo, o responsável elegível ocupa temporariamente a condição de Plantonista Atual, que termina com o intervalo. `[US-011 CA3]` `[RN-003]`
+
+**Fluxos alternativos:**
+
+- **A1 — Profissional da Saúde como responsável:** o Profissional permanece categoria independente dos papéis familiares, mesmo ocupando a condição de Plantonista Atual. `[US-011 CA4]` `[RN-004]`
+
+**Exceções:**
+
+- **X1 — Ator sem autorização:** o acesso negado é bloqueado e auditado. `[MP]` `[RNF01]`
+- **X2 — Pessoa Idosa:** não pode ser responsável nem Plantonista Atual. `[RN-009]` `[UR]`
+
+**Pós-condições:**
+
+- O plantão tem responsável associado ao intervalo. `[US-011 CA2]`
+- A condição de Plantonista Atual existe só durante o intervalo ativo. `[US-011 CA3]`
+- A alteração efetiva fica no histórico do plantão. `[DB-022]`
+
+**Fontes e pendências:**
+
+- Os critérios de "responsável elegível" além da categoria (US-011 CA3) não estão definidos nas fontes consultadas.
+- A tela da atribuição não é nomeada no critério; as telas registradas são T04 e T13 (capítulo 13).
+
+#### U-16 — Solicitar troca de plantão
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Solicitar reorganização de responsabilidade vinculada ao plantão. `[UC-02]` |
+| Ator principal | Usuário Vinculado (conexão UC02-C05) `[UC-02]` |
+| Atores secundários | Nenhum documentado. |
+| Pré-condições | (1) O ator é usuário vinculado à rede. `[US-012 CA1]` (2) Existe a responsabilidade de plantão a reorganizar. `[US-012 CA2]` |
+| Evento de início | O ator solicita troca de uma responsabilidade de plantão. `[US-012 CA1]` |
+| RF/US | RF09 / US-012 |
+| Critérios utilizados | US-012 CA1, CA2, CA3; referência cruzada: US-013 CA3 |
+
+**Fluxo principal:**
+
+1. O ator solicita a troca de uma responsabilidade de plantão. `[US-012 CA1]` `[RF09]`
+2. A solicitação permanece vinculada ao plantão ou à responsabilidade a reorganizar. `[US-012 CA2]`
+3. Na V1, a troca é de **responsável de um plantão**: não há permuta bilateral entre plantões nem troca cruzada automática. `[DB-006]` `[V1]`
+4. A solicitação fica disponível para resposta pela U-17. `[US-012 CA3]`
+
+**Fluxos alternativos:** nenhum documentado.
+
+**Exceções:**
+
+- **X1 — Ator não vinculado ou sem autorização:** o acesso negado é bloqueado e auditado. `[MP]` `[RNF01]`
+- **X2 — Pessoa Idosa:** não troca nem administra plantão. `[MP]` `[EA]`
+
+**Pós-condições:**
+
+- Existe uma solicitação pendente vinculada ao plantão. `[US-012 CA2]` `[US-012 CA3]`
+- A organização do plantão **não** muda até a resposta (U-17). `[US-013 CA3]`
+
+**Fontes e pendências:**
+
+- **Elegibilidade (Q02, em aberto):** quem pode solicitar a troca e quem pode ser o novo responsável não está definido. DB-006 decide a natureza e o controle de versão, não a elegibilidade.
+- A US-012 não tem tela registrada no índice de US (divergência registrada na [seção 15.6](#156-limitações-e-divergências)).
+
+#### U-17 — Responder troca de plantão
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Aceitar ou recusar solicitação; só aceite aplica troca. `[UC-02]` |
+| Ator principal | Usuário Envolvido (conexão UC02-C06) `[UC-02]` |
+| Atores secundários | Nenhum documentado. |
+| Pré-condições | Existe uma solicitação de troca pendente (U-16). `[US-012 CA3]` |
+| Evento de início | O ator escolhe aceitar ou recusar a solicitação. `[US-013 CA1]` `[US-013 CA2]` |
+| RF/US | RF09 / US-013 |
+| Critérios utilizados | US-013 CA1, CA2, CA3; referência cruzada: US-012 CA3; referência à N01: US-014 CA1, CA2 |
+
+**Fluxo principal (aceite):**
+
+1. O ator aceita a solicitação de troca. `[US-013 CA1]` `[RF09]`
+2. O aceite é feito com a versão esperada da solicitação ou do plantão. `[DB-006]` `[V1]`
+3. A organização do plantão passa a refletir a troca, com substituição do responsável do plantão. `[US-013 CA3]` `[DB-006]`
+4. A troca dispara N01 para o usuário afetado e o Familiar Principal. `[N01]` `[US-014 CA1]` `[US-014 CA2]`
+
+**Fluxos alternativos:**
+
+- **A1 — Recusa:** o ator recusa a solicitação `[US-013 CA2]`, com a versão esperada `[DB-006]`, e a troca solicitada não é aplicada `[US-013 CA3]`.
+
+**Exceções:**
+
+- **X1 — Versão desatualizada:** uma resposta com versão desatualizada resulta em conflito 409, e a troca não é aplicada. `[DB-006]`
+- **X2 — Ator sem autorização:** o acesso negado é bloqueado e auditado. `[MP]` `[RNF01]`
+
+**Pós-condições:**
+
+- No aceite, o plantão tem o novo responsável, e a alteração efetiva fica no histórico do plantão. `[US-013 CA3]` `[DB-022]`
+- Na recusa ou no conflito, a organização do plantão não muda. `[US-013 CA3]` `[DB-006]`
+
+**Fontes e pendências:**
+
+- **Elegibilidade (Q02, em aberto):** quem é "usuário envolvido" apto a responder não está definido.
+- Se a recusa dispara N01 não está documentado; N01 cita "troca" sem distinguir aceite de recusa.
+- A US-013 não tem tela registrada no índice de US.
+
+#### U-19 — Registrar compromisso
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Registrar compromisso planejado do cuidado. `[UC-02]` |
+| Ator principal | Usuário Autorizado (conexão UC02-C09) `[UC-02]` |
+| Atores secundários | Nenhum documentado. |
+| Pré-condições | O ator está autorizado para o contexto do cuidado; a regra específica não está definida (pendência comum). `[US-023 CA3]` |
+| Evento de início | O ator inicia o registro de um compromisso. `[US-023 CA1]` |
+| RF/US | RF20 / US-023 |
+| Critérios utilizados | US-023 CA1, CA2, CA3 |
+
+**Fluxo principal:**
+
+1. O ator registra um compromisso. `[US-023 CA1]` `[RF20]`
+2. O compromisso passa a ficar visível na rotina autorizada em T11 e nos contextos de dia aplicáveis. `[US-023 CA2]`
+3. A operação não concede ao ator permissões além das previstas para seu contexto. `[US-023 CA3]`
+
+**Fluxos alternativos:** nenhum documentado.
+
+**Exceções:**
+
+- **X1 — Ator sem autorização:** o acesso negado é bloqueado e auditado. `[MP]` `[RNF01]`
+- **X2 — Pessoa Idosa:** a T11 é só leitura, sem criar nem editar. `[MP]` `[EA]`
+
+**Pós-condições:** o compromisso fica visível na T11 e nos contextos de dia aplicáveis. `[US-023 CA2]`
+
+**Fontes e pendências:**
+
+- Quem pode registrar compromissos não está definido; não está documentado se o compromisso é "registro" para fins da RN-010.
+- Edição de compromisso não está documentada nesta US.
+- O cadastro em T11 usa Bottom Sheet (capítulo 14), mas o critério não nomeia a tela de entrada.
+
+#### U-20 — Criar e atribuir tarefa
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Criar tarefa e atribuir responsável elegível. `[UC-02]` |
+| Ator principal | Usuário Autorizado (conexão UC02-C10) `[UC-02]` |
+| Atores secundários | Nenhum documentado. |
+| Pré-condições | O ator está autorizado a criar tarefas na rede; a regra específica não está definida (pendência comum). `[US-024 CA1]` |
+| Evento de início | O ator inicia a criação de uma tarefa em T09. `[US-024 CA1]` |
+| RF/US | RF21 / US-024 |
+| Critérios utilizados | US-024 CA1, CA2, CA3, CA4 |
+
+**Fluxo principal:**
+
+1. O ator cria uma tarefa em T09. `[US-024 CA1]` `[RF21]`
+2. O ator atribui a tarefa a um responsável elegível. `[US-024 CA2]`
+3. A tarefa passa a ficar visível na organização de cuidados, com o responsável atribuído. `[US-024 CA3]`
+
+**Fluxos alternativos:**
+
+- **A1 — Tarefa ainda sem responsável:** na V1, a tarefa pode ter responsável opcional antes da atribuição `[DB-007]`. A atribuição posterior segue o passo 2 `[US-024 CA2]`.
+
+**Exceções:**
+
+- **X1 — Ator sem autorização:** o acesso negado é bloqueado e auditado. `[MP]` `[RNF01]`
+- **X2 — Pessoa Idosa:** não cria nem atribui tarefa. `[MP]` `[EA]` `[RN-009]`
+
+**Pós-condições:**
+
+- A tarefa existe e, quando atribuída, está associada a um responsável. `[US-024 CA3]` `[DB-007]`
+- A conclusão é tratada separadamente pela U-21. `[US-024 CA4]`
+
+**Fontes e pendências:** os critérios de "responsável elegível" e os campos da tarefa não estão definidos.
+
+#### U-21 — Concluir tarefa
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Responsável registra conclusão. `[UC-02]` |
+| Ator principal | Usuário Responsável (conexão UC02-C11) `[UC-02]` |
+| Atores secundários | Nenhum documentado. |
+| Pré-condições | (1) A tarefa existe e tem o ator como responsável. `[US-025 CA1]` (2) A tarefa ainda não foi concluída, porque há uma única conclusão por tarefa. `[DB-007]` |
+| Evento de início | O responsável registra a tarefa como concluída. `[US-025 CA1]` |
+| RF/US | RF21 / US-025 |
+| Critérios utilizados | US-025 CA1, CA2, CA3 |
+
+**Fluxo principal:**
+
+1. O usuário responsável registra a tarefa como concluída. `[US-025 CA1]` `[RF21]`
+2. O sistema aceita um único commit de conclusão para a tarefa e o ciclo. `[DB-032]` `[DB-007]`
+3. O estado da tarefa passa a refletir que ela foi concluída. `[US-025 CA2]`
+4. A conclusão passa a compor o histórico ou contexto de cuidado correspondente. `[US-025 CA3]`
+
+**Fluxos alternativos:**
+
+- **A1 — Repetição idêntica (replay):** o reenvio do mesmo comando (mesmo ator, chave e payload) retorna o resultado já registrado, sem duplicar a conclusão. `[DB-032]` `[V1]`
+
+**Exceções:**
+
+- **X1 — Tentativa conflitante:** um segundo comando conflitante para a mesma tarefa resulta em 409, e a conclusão já registrada permanece única. `[DB-032]`
+- **X2 — Reabertura:** não existe na V1; a tarefa concluída não reabre, e uma futura reabertura exige nova decisão. `[DB-007]` `[V1]`
+- **X3 — Ator sem autorização ou Pessoa Idosa:** o acesso negado é bloqueado e auditado `[MP]`; a Pessoa Idosa não conclui tarefa `[RN-009]` `[EA]`.
+
+**Pós-condições:**
+
+- A tarefa fica concluída, com uma única conclusão. `[US-025 CA2]` `[DB-007]`
+- A conclusão integra o histórico de cuidado. `[US-025 CA3]`
+
+**Fontes e pendências:** o executor da conclusão é um papel próprio na modelagem (CL-G R18, [seção 19.4](#194-cl-g--núcleo-conceitual-integrado-de-classes)). Se outra pessoa além do responsável pode concluir não está documentado.
+
+#### Síntese — domínio B
+
+| Caso | RF/US | Critérios usados | Decisões aplicadas | Pendências principais |
+|---|---|---|---|---|
+| U-12 | RF06 / US-008 | US-008 CA1–CA4 | DB-005, DB-022, N01 | Quem gerencia plantões; criação fora dos gatilhos de N01; campos |
+| U-13 | RF07 / US-009 | US-009 CA1–CA3 | — | Tela não nomeada no critério; leitura da Pessoa Idosa sem associação |
+| U-14 | RF07 / US-010 | US-010 CA1–CA3 | — | Leitura da Pessoa Idosa sem associação |
+| U-15 | RF08 / US-011 | US-011 CA1–CA4 | DB-005, DB-022, N01 | Elegibilidade do responsável; tela não nomeada |
+| U-16 | RF09 / US-012 | US-012 CA1–CA3 | DB-006 | Q02 (elegibilidade); sem tela no índice |
+| U-17 | RF09 / US-013 | US-013 CA1–CA3 | DB-006, DB-022, N01 | Q02; N01 na recusa; sem tela no índice |
+| U-19 | RF20 / US-023 | US-023 CA1–CA3 | — | Quem registra; edição; tela de entrada |
+| U-20 | RF21 / US-024 | US-024 CA1–CA4 | DB-007 | Elegibilidade do responsável; campos |
+| U-21 | RF21 / US-025 | US-025 CA1–CA3 | DB-007, DB-032 | Quem além do responsável pode concluir |
+
+**Pendência comum do domínio B:** a [matriz de permissões](../../docs/02_BUSINESS_RULES/PERMISSIONS_MATRIX.md) não atribui explicitamente as operações de gerenciar plantões, atribuir responsável, registrar compromisso e criar tarefa a categorias ou papéis. Os atores do UC-02 são rótulos e **não** foram convertidos em autorização universal.
 
 ## 22. Matrizes de rastreabilidade
 
