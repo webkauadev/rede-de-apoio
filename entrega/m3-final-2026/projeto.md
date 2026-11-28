@@ -3809,6 +3809,19 @@ Multiplicidades na ordem Classe 1 / Classe 2; em R14–R18, reproduzidas como na
 
 **Relação derivada, fora das 18:** `Tarefa — OcorrenciaProgramada` é suportada pelo SQL (`fk_ocorrencia_tarefa`, colunas `rede_id, tarefa_id`, com XOR de origem), mas "não é relação CL03-R03 e deve ser modelada conceitualmente como relação derivada" (matriz de 27/10). Não foi acrescentada ao CL-G; depende da decisão DB-029.
 
+**Nota — as seis evidências físicas são FKs compostas.** A coluna citada na fonte serviu apenas para identificar a constraint. Nenhuma das seis é FK simples. Listas completas, conferidas no SQL:
+
+| Relação | Constraint | Tabela filha (colunas) | Tabela pai (colunas referenciadas) |
+|---|---|---|---|
+| R14 | `fk_membro_usuario_tipo` | `membro_rede` (`usuario_id`, `tipo_usuario_exigido`) | `usuario` (`usuario_id`, `tipo_acesso`) |
+| R15 | `fk_troca_solicitante` | `solicitacao_troca_plantao` (`rede_id`, `solicitante_membro_id`) | `membro_rede` (`rede_id`, `membro_id`) |
+| R16 | `fk_troca_destinatario` | `solicitacao_troca_plantao` (`rede_id`, `destinatario_membro_id`) | `membro_rede` (`rede_id`, `membro_id`) |
+| R17 | `fk_troca_respondente` | `solicitacao_troca_plantao` (`rede_id`, `respondido_por_membro_id`) | `membro_rede` (`rede_id`, `membro_id`) |
+| R18 | `fk_conclusao_executor` | `conclusao_tarefa` (`rede_id`, `executor_membro_id`) | `membro_rede` (`rede_id`, `membro_id`) |
+| Tarefa–Ocorrência (derivada) | `fk_ocorrencia_tarefa` | `ocorrencia_programada` (`rede_id`, `tarefa_id`) | `tarefa` (`rede_id`, `tarefa_id`) |
+
+As tabelas e relações das seções 22.7.2 e 22.8 não foram alteradas, e nenhuma relação conceitual foi criada.
+
 **Classes deliberadamente excluídas do CL-G** (matriz de 27/10): `ContatoImportante`, `InformacaoEmergencia`, `Compromisso`, `Consulta`, `Recomendacao`, `Anexo`, `Auditoria`. Suas relações não são representadas como se os nós estivessem presentes.
 
 **22.7.3 Conceitos e dados candidatos por US** (CANDIDATO, não promovidos)
@@ -3960,22 +3973,217 @@ Totais conferidos: 34 tabelas (34 blocos `CREATE TABLE` no SQL = 34 do manifesto
 
 ## 24. Limitações e pendências
 
-**Pendente de consolidação.**
+Este capítulo consolida as limitações e pendências **já registradas** nos capítulos anteriores e no README da entrega. Nenhuma pendência é dada como resolvida sem evidência, e não foram atribuídos responsáveis nem prazos, porque as fontes não os registram.
 
-- **Fontes previstas:**
-  - [decisões e bloqueios do PR #139](https://github.com/webkauadev/rede-de-apoio/blob/2936b8b347e3aa99403e2e6181840d9692e4eed1/docs/08_MILESTONE/M3_2026/DECISOES_E_BLOQUEIOS.md) (não mesclado);
-  - [STATUS-CORRECOES-M2.md](../../docs/uml/auditoria-final/STATUS-CORRECOES-M2.md);
-  - [PENDENCIAS_DOCUMENTAIS.md](../../docs/01_REQUIREMENTS/PENDENCIAS_DOCUMENTAIS.md).
-- **Limitações já conhecidas:**
-  - não há homologação acadêmica;
-  - a avaliação da cliente não foi realizada;
-  - a fonte da cliente (RFP) não está versionada;
-  - os dados do GitLab estão pendentes de auditoria;
-  - a issue #135 (vulnerabilidades na CI do aplicativo) está aberta, fora do escopo documental.
+Colunas das tabelas:
+
+- **Fonte:** a seção deste documento onde a pendência está registrada.
+- **Impacto:** o critério de avaliação da M3 afetado, cuja pontuação ainda deve ser confirmada no AVA.
+- **Condição de resolução:** a evidência objetiva que encerra a pendência.
+
+### 24.1 Fontes acadêmicas
+
+| ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
+|---|---|---|---|---|
+| L01 | Os critérios e a pontuação da M3 foram informados pela equipe e não foram conferidos no AVA. | [README](README.md#objetivo-da-entrega-m3) | Todos os critérios | Transcrição ou registro das exigências oficiais do AVA, versionado ou anexado ao PR |
+| L02 | As datas de monitoria (01/12/2026) e de entrega (08/12/2026) não estão confirmadas. | [README](README.md#situação-acadêmica) | Todos os critérios | Confirmação das datas no AVA |
+| L03 | Nenhuma homologação acadêmica foi obtida. Documentação redigida, aceite documental do solicitante (27/10/2026) e encerramento operacional da M2 (PR #137, não mesclado) **não** equivalem a parecer ou nota do professor. | [Seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720); [README](README.md#situação-acadêmica) | Documentação, UML, Banco | Parecer ou nota do professor registrado |
+| L04 | O material de apresentação existente (índice e frames da M2) pertence à **M2**, e não à apresentação final da M3. | [Seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720); [capítulos 18–20](#18-diagramas-de-sequência) | Apresentação | Ver L29 |
+| L05 | As diretrizes UML deste documento derivam de um PDF de aula (`diagramas/Aula_UML_60_Slides_Integral.pdf`) e de sua transcrição (`Aula_UML_Transcricao.md`), que **não estão versionados** no repositório; usa-se o resumo [`diretrizes-professor.md`](../../docs/uml/diretrizes-professor.md). | [Capítulo 25](#25-referências) | UML | PDF original disponível ou resumo validado pela equipe |
+
+### 24.2 Cliente e stakeholders
+
+| ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
+|---|---|---|---|---|
+| L06 | A cliente **Giulia** foi identificada na RFP anteriormente fornecida pela equipe, mas a RFP **não está versionada** no repositório consultado. | [Capítulo 6](#6-usuários-papéis-e-stakeholders) | Documentação, Cliente | RFP (ou trecho autorizado) versionada |
+| L07 | Os dados completos da cliente e os demais stakeholders não estão documentados. Nenhum sobrenome, contato, nota ou assinatura foi registrado ou inventado. | [Capítulo 6](#6-usuários-papéis-e-stakeholders) | Documentação | Dados fornecidos e validados pela equipe a partir da RFP |
+| L08 | A avaliação da cliente não foi realizada nem registrada. | [README](README.md#situação-acadêmica) | Cliente | Avaliação real, com data e autoria |
+
+### 24.3 Requisitos e casos de uso
+
+| ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
+|---|---|---|---|---|
+| L09 | Ressalvas documentais **em aberto:** Q01, Q02 (elegibilidade da troca), Q03, Q04, Q06, Q07, Q08 e Q09. A Q05 e a natureza da troca (Q02-N) já foram esclarecidas por DB-030 e DB-006. | [caracteristicas_requisitos.md, seção 7](caracteristicas_requisitos.md#7-ressalvas-e-ambiguidades-identificadas) | Documentação | Decisão registrada no GitHub para cada ressalva, mantendo ou alterando o texto aprovado por PR próprio |
+| L10 | Prioridade e estabilidade não estão atribuídas (D8). Nenhuma classificação foi criada. | [caracteristicas_requisitos.md, seção 8](caracteristicas_requisitos.md#8-pendências-de-priorização-e-estabilidade) | Documentação | Decisão expressa de Kauã registrada no GitHub |
+| L11 | A **correção** dos requisitos (aderência à necessidade da cliente) não pode ser comprovada documentalmente. | [caracteristicas_requisitos.md, seção 5](caracteristicas_requisitos.md#5-matriz-de-qualidade-dos-30-rf-e-3-rnf) | Documentação, Cliente | Validação dos requisitos com a cliente, registrada |
+| L12 | Restam 8 lacunas do inventário de casos de uso e as pendências registradas em cada especificação. Entre elas: IDs ausentes (U-18, U-27, U-31, U-32), colisão de `NT-01`, RF não identificado da U-08, cinco US só em notas, RF13 e RNF03 sem linha própria, códigos de ator e fluxos sem resultado de interface. | [Seção 21.5](#215-lacunas-a-esclarecer-antes-da-especificação-completa); [seções 21.6–21.9](#216-especificação-formal--domínio-a-pessoas-identidade-e-rede) | Documentação, UML | Decisão da equipe sobre cada lacuna; as que exigirem mudança de fonte, por PR próprio |
+| L13 | A matriz de permissões não atribui explicitamente as operações de plantões, tarefas, compromissos, medicamentos, consultas e preferências (T16) a categorias ou papéis. | [Seção 21.7](#217-especificação-formal--domínio-b-organização-dos-cuidados); [seções 21.8–21.9](#218-especificação-formal--domínio-c-parte-1-diário-histórico-e-medicamentos) | Documentação | Regra de permissão registrada no GitHub |
+| L14 | Há duas inconsistências de redação na seção 21.6: a U-02 cita `US-036 CA2` e a U-08 cita `US-007 CA1` sem declará-los no campo "Critérios utilizados". | Relatório da Rodada 4D.2-C2 (PR #140) | Documentação | Correção pontual autorizada da seção 21.6 |
+| L15 | Os capítulos de abrangência e sistemas similares, de estudo de viabilidade e as suposições de negócio não têm fonte. | [Capítulo 7](#7-abrangência-e-sistemas-similares); [capítulo 8](#8-suposições-e-dependências); [capítulo 9](#9-estudo-de-viabilidade) | Documentação | Pesquisa ou elaboração da equipe, com referências citáveis |
+
+### 24.4 Protótipo e UML
+
+| ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
+|---|---|---|---|---|
+| L16 | O Figma atual **não** foi verificado. O snapshot de 09/10/2026 é estático, e as correções do PR #127 (não mesclado) não estão refletidas. | [Seção 14.2](#142-snapshot-versionado); [seção 15.6](#156-limitações-e-divergências) | Documentação, Apresentação | Conferência registrada entre o snapshot, o catálogo e o Figma atual |
+| L17 | Divergências do protótipo: destino de N03; telas de US-012/US-013; tabela desatualizada em `SCREEN_STATES.md`; transições não comprovadas; rótulo "TARGET". | [Seção 15.6](#156-limitações-e-divergências) | Documentação | Decisão e correção das fontes por PR próprio |
+| L18 | As capturas UML de 16/10/2026 são **históricas** e podem não refletir as correções AUD-M2 posteriores. Não comprovam automaticamente o estado atual. | [Seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720); [seção 16.4](#164-evidências-históricas-da-m2-dbeer) | UML, Banco | Nova captura ou exportação do estado atual, com data |
+| L19 | Não há máquina de estados. A decisão D2 (escopo de atividades e estados) está pendente. | [Seção 17.3](#173-outros-diagramas-de-atividades-e-máquinas-de-estados) | UML | Decisão registrada, confrontada com o AVA |
+| L20 | Pendências declaradas pelas fontes UML: leitura em projetor; cobertura RF/US do UC-G; cenários 409 e de idempotência no SQ-G; classes omitidas do CL-G; fluxos navegáveis de troca e administração (AUD-M2-013). | [Capítulos 17–20](#17-diagramas-de-atividades) | UML, Apresentação | Revisão independente e validação da equipe ou do professor |
+
+### 24.5 Banco de dados
+
+| ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
+|---|---|---|---|---|
+| L21 | Existem o SQL consolidado (34 tabelas, 79 FKs) e o modelo Workbench (6 diagramas). A integridade estrutural, porém, **não** comprova regras de negócio, autorização, segurança nem comportamento da aplicação. | [Seção 16.1](#161-modelo-físico); [seção 16.2](#162-modelo-eer-editável) | Banco | Fora do escopo documental; exige testes de aplicação |
+| L22 | O dicionário de dados é proposta e não foi conferido contra o SQL. O vínculo RN/RF/US ↔ tabelas está no PR #126 (Draft, não mesclado). | [Seção 16.3](#163-modelo-lógico); [seção 16.5](#165-limitações-e-pendências) | Banco | Conferência registrada e decisão sobre o PR #126 |
+| L23 | Revalidação independente das cardinalidades e leitura dos diagramas em projetor não foram feitas, e não há homologação acadêmica do modelo de dados. | [Seção 16.5](#165-limitações-e-pendências) | Banco | Revisão independente ou parecer docente |
+| L24 | Não há vínculos aprovados ou documentados caso → classe, classe → tabela (16 classes) e US → tabela, nem cadeia requisito → classe → tabela comprovada. Os componentes não foram rastreados. | [Seção 22.9](#229-cobertura-e-lacunas-ponta-a-ponta); [seção 22.6](#226-lacunas-e-cobertura) | Documentação, UML, Banco | Matriz aprovada de classes, tabelas e componentes |
+
+### 24.6 Processos e métricas
+
+| ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
+|---|---|---|---|---|
+| L25 | A equipe relata 24 issues da M3 cadastradas no GitLab (#255–#278, seis por integrante). Atribuições, movimentações e conclusões **não** foram auditadas nesta documentação. | [Capítulo 10](#10-metodologia-kanban) | Processos | Auditoria do GitLab com data de coleta |
+| L26 | Nenhuma métrica (Throughput, Lead Time, Cycle Time, WIP) foi coletada, e nenhum valor foi inventado. O `METRICS_SNAPSHOT.md` é uma fotografia do GitHub de 16/09/2026. | [Capítulo 23](#23-processos-e-métricas) | Processos | Métricas extraídas do GitLab, com fonte, data e método |
+
+### 24.7 Entregáveis finais
+
+| ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
+|---|---|---|---|---|
+| L27 | Os capítulos 7, 9, 10 e 23 estão pendentes; os capítulos 6, 8, 15–20, 22 e 25 estão parciais. | [README](README.md#índice-e-situação-das-seções) | Documentação, Processos | Fontes indicadas em cada capítulo |
+| L28 | As matrizes de rastreabilidade (capítulo 22) são parciais. | [Capítulo 22](#22-matrizes-de-rastreabilidade) | Documentação | Ver L24 |
+| L29 | **Apresentação final da M3:** não existe material. | [README](README.md#itens-fora-do-projetomd-pendentes) | Apresentação | Material produzido no formato exigido pelo AVA |
+| L30 | **Autoavaliações:** não existem, e o formato não está definido (D9). Nenhum texto foi redigido em nome dos integrantes. | [README](README.md#itens-fora-do-projetomd-pendentes) | Autoavaliação | Texto de cada integrante, no formato do AVA |
+| L31 | **Avaliação da cliente:** ver L08. | [README](README.md#situação-acadêmica) | Cliente | Ver L08 |
+| L32 | **Materiais editáveis e imagens:** os diretórios `img/` e `arquivos/` não foram criados. As pranchas UML gerais não têm exportação versionada, e o único formato editável é o Figma (D6). | [README](README.md#itens-fora-do-projetomd-pendentes); [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720) | UML, Apresentação | Decisão sobre o formato e exportação versionada |
+| L33 | **Licença:** indefinida. Não há `LICENSE`, e a licença MIT do modelo DoaÍ **não** se aplica a este projeto (D10). | [README](README.md#itens-fora-do-projetomd-pendentes) | Documentação | Decisão da equipe registrada |
+| L34 | **Issue #135** (vulnerabilidades na CI do aplicativo) está aberta. É limitação fora do escopo documental. | Issue #135 no GitHub | — | Fora do escopo desta entrega |
+
+### 24.8 Síntese
+
+| Grupo | Pendências |
+|---|---:|
+| Fontes acadêmicas | 5 |
+| Cliente e stakeholders | 3 |
+| Requisitos e casos de uso | 7 |
+| Protótipo e UML | 5 |
+| Banco de dados | 4 |
+| Processos e métricas | 2 |
+| Entregáveis finais | 8 |
+| **Total** | **34** |
+
+Nenhuma pendência foi marcada como resolvida. As decisões D1–D10 do planejamento estão no [PR #139](https://github.com/webkauadev/rede-de-apoio/blob/2936b8b347e3aa99403e2e6181840d9692e4eed1/docs/08_MILESTONE/M3_2026/DECISOES_E_BLOQUEIOS.md), ainda não mesclado.
 
 ## 25. Referências
 
-**Pendente.**
+**Situação: parcialmente documentado.** São listadas **somente** as fontes efetivamente usadas nesta documentação, sem duplicatas. A lista foi gerada a partir dos links dos documentos da entrega (`projeto.md`, `README.md`, `caracteristicas_requisitos.md`), e cada caminho foi conferido no repositório. Os títulos são os do próprio arquivo (primeiro cabeçalho ou nome do arquivo); não se acrescentaram autores, datas, versões nem páginas que as fontes não registram.
 
-- **Fonte prevista:** [diretrizes do professor sobre UML](../../docs/uml/diretrizes-professor.md) e as normas e materiais que a equipe efetivamente citar.
-- **Regra:** nenhuma referência é listada antes de ser confirmada.
+Os caminhos referem-se ao repositório [webkauadev/rede-de-apoio](https://github.com/webkauadev/rede-de-apoio), na `main` @ `51bb001`, base desta documentação. A formatação **não** declara conformidade com norma bibliográfica específica.
+
+### 25.1 Governança
+
+| Ref. | Título (do próprio arquivo) | Caminho | Natureza / situação | Usado em |
+|---|---|---|---|---|
+| R01 | AGENTS.md — Contrato de execução para agentes | [`AGENTS.md`](../../AGENTS.md) | Contrato operacional do repositório | cap. 4, cap. 5, cap. 8, cap. 16 |
+| R02 | CLAUDE.md — Rede de Apoio | [`CLAUDE.md`](../../CLAUDE.md) | Contrato operacional do repositório | cap. 5 |
+| R03 | Rede de Apoio — Context Pack | [`README.md`](../../README.md) | README do repositório | cap. 5 |
+| R04 | Rede de Apoio — Contexto do Projeto | [`docs/00_PROJECT_CONTEXT.md`](../../docs/00_PROJECT_CONTEXT.md) | Contexto do projeto | cap. 1, cap. 2 |
+
+### 25.2 Requisitos
+
+| Ref. | Título (do próprio arquivo) | Caminho | Natureza / situação | Usado em |
+|---|---|---|---|---|
+| R05 | ACCEPTANCE_CRITERIA.yaml | [`docs/01_REQUIREMENTS/ACCEPTANCE_CRITERIA.yaml`](../../docs/01_REQUIREMENTS/ACCEPTANCE_CRITERIA.yaml) | Canônico: registro da aprovação P01/#73 | cap. 13, cap. 21, caracteristicas_requisitos.md |
+| R06 | ACCEPTANCE_CRITERIA_DRAFT.yaml | [`docs/01_REQUIREMENTS/ACCEPTANCE_CRITERIA_DRAFT.yaml`](../../docs/01_REQUIREMENTS/ACCEPTANCE_CRITERIA_DRAFT.yaml) | Snapshot histórico do conjunto aprovado em P01/#73 | cap. 13, caracteristicas_requisitos.md |
+| R07 | REQUIREMENTS_INDEX.yaml | [`docs/01_REQUIREMENTS/REQUIREMENTS_INDEX.yaml`](../../docs/01_REQUIREMENTS/REQUIREMENTS_INDEX.yaml) | Canônico | cap. 11, cap. 12, cap. 21, cap. 22, caracteristicas_requisitos.md |
+| R08 | RNF02 — Imutabilidade e correção versionada | [`docs/01_REQUIREMENTS/RNF02_IMUTABILIDADE_E_CORRECAO.md`](../../docs/01_REQUIREMENTS/RNF02_IMUTABILIDADE_E_CORRECAO.md) | Canônico | cap. 12 |
+| R09 | USER_STORIES_INDEX.yaml | [`docs/01_REQUIREMENTS/USER_STORIES_INDEX.yaml`](../../docs/01_REQUIREMENTS/USER_STORIES_INDEX.yaml) | Canônico | cap. 13, cap. 21, cap. 22, caracteristicas_requisitos.md |
+
+### 25.3 Regras de negócio e permissões
+
+| Ref. | Título (do próprio arquivo) | Caminho | Natureza / situação | Usado em |
+|---|---|---|---|---|
+| R10 | Business Rules — Rede de Apoio | [`docs/02_BUSINESS_RULES/BUSINESS_RULES.md`](../../docs/02_BUSINESS_RULES/BUSINESS_RULES.md) | Canônico (inclui adendo de ratificação V1) | cap. 4, cap. 8, cap. 21, caracteristicas_requisitos.md |
+| R11 | Acesso da Pessoa Idosa — Modo Somente Leitura | [`docs/02_BUSINESS_RULES/ELDERLY_READ_ONLY_ACCESS.md`](../../docs/02_BUSINESS_RULES/ELDERLY_READ_ONLY_ACCESS.md) | Canônico (inclui adendo de ratificação V1) | cap. 21 |
+| R12 | Notification Rules | [`docs/02_BUSINESS_RULES/NOTIFICATIONS_RULES.md`](../../docs/02_BUSINESS_RULES/NOTIFICATIONS_RULES.md) | Canônico (inclui adendo de ratificação V1) | cap. 21, caracteristicas_requisitos.md |
+| R13 | Matriz de Permissões | [`docs/02_BUSINESS_RULES/PERMISSIONS_MATRIX.md`](../../docs/02_BUSINESS_RULES/PERMISSIONS_MATRIX.md) | Canônico (inclui adendo de ratificação V1) | cap. 21 |
+| R14 | Users and Roles | [`docs/02_BUSINESS_RULES/USERS_AND_ROLES.md`](../../docs/02_BUSINESS_RULES/USERS_AND_ROLES.md) | Canônico (inclui adendo de ratificação V1) | cap. 6, cap. 21 |
+
+### 25.4 Arquitetura de informação e protótipo
+
+| Ref. | Título (do próprio arquivo) | Caminho | Natureza / situação | Usado em |
+|---|---|---|---|---|
+| R15 | Catálogo de Telas T01–T17 — Estado Atual | [`docs/03_INFORMATION_ARCHITECTURE/SCREENS_CATALOG.md`](../../docs/03_INFORMATION_ARCHITECTURE/SCREENS_CATALOG.md) | Canônico | cap. 14, cap. 15 |
+| R16 | Estados por Tela | [`docs/03_INFORMATION_ARCHITECTURE/SCREEN_STATES.md`](../../docs/03_INFORMATION_ARCHITECTURE/SCREEN_STATES.md) | Canônico; tabela de aplicação desatualizada (seção 15.6) | cap. 15 |
+| R17 | Site Map Consolidado | [`docs/03_INFORMATION_ARCHITECTURE/SITEMAP.md`](../../docs/03_INFORMATION_ARCHITECTURE/SITEMAP.md) | Canônico | cap. 14, cap. 15 |
+| R18 | Matriz de Rastreabilidade | [`docs/03_INFORMATION_ARCHITECTURE/TRACEABILITY_MATRIX.md`](../../docs/03_INFORMATION_ARCHITECTURE/TRACEABILITY_MATRIX.md) | Canônico | cap. 22 |
+| R19 | PROTOTYPE_INTEGRITY.yaml | [`docs/05_FIGMA/PROTOTYPE_INTEGRITY.yaml`](../../docs/05_FIGMA/PROTOTYPE_INTEGRITY.yaml) | Registry do protótipo (verificação de 2026-09-14) | cap. 14, cap. 15 |
+| R20 | SCREEN_REGISTRY.yaml | [`docs/07_AI_CONTEXT/SCREEN_REGISTRY.yaml`](../../docs/07_AI_CONTEXT/SCREEN_REGISTRY.yaml) | Registry canônico de telas | cap. 5 |
+| R21 | Capturas canônicas do Figma no GitHub — base de implementação | [`docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/README.md`](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/README.md) | Snapshot histórico de 2026-10-09 | cap. 14 |
+| R22 | SCREENSHOTS_INDEX.json | [`docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/SCREENSHOTS_INDEX.json`](../../docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/SCREENSHOTS_INDEX.json) | Snapshot histórico de 2026-10-09 | cap. 14 |
+
+### 25.5 Decisões V1
+
+| Ref. | Título (do próprio arquivo) | Caminho | Natureza / situação | Usado em |
+|---|---|---|---|---|
+| R23 | Ratificação V1 de arquitetura, SQL e autonomia do Codex | [`docs/10_IMPLEMENTACAO/DECISOES_V1_HOMOLOGADAS.md`](../../docs/10_IMPLEMENTACAO/DECISOES_V1_HOMOLOGADAS.md) | Ratificação interna do solicitante (2026-10-09); não é homologação acadêmica | cap. 21, caracteristicas_requisitos.md |
+
+### 25.6 UML e modelagem
+
+| Ref. | Título (do próprio arquivo) | Caminho | Natureza / situação | Usado em |
+|---|---|---|---|---|
+| R24 | Execução dos achados AUD-M2 — Milestone 2 | [`docs/uml/auditoria-final/STATUS-CORRECOES-M2.md`](../../docs/uml/auditoria-final/STATUS-CORRECOES-M2.md) | Registro histórico da auditoria da M2 (2026-10-16) | cap. 17, cap. 18, cap. 19, cap. 20 |
+| R25 | MANIFESTO.json | [`docs/uml/auditoria-final/evidencias/MANIFESTO.json`](../../docs/uml/auditoria-final/evidencias/MANIFESTO.json) | Registro histórico da auditoria da M2 (2026-10-16) | cap. 16, cap. 17 |
+| R26 | Evidências de auditoria | [`docs/uml/auditoria-final/evidencias/README.md`](../../docs/uml/auditoria-final/evidencias/README.md) | Registro histórico da auditoria da M2 (2026-10-16) | cap. 17 |
+| R27 | UC-01 — Casos de Uso: Pessoas, Identidade e Rede | [`docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md`](../../docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md) | Contratos de domínio, "PRONTA PARA VALIDAÇÃO" (não homologados) | cap. 21 |
+| R28 | UC-02 — Casos de Uso: Organização dos Cuidados | [`docs/uml/especificacao-para-figma/dominio-B-organizacao/UC-02.md`](../../docs/uml/especificacao-para-figma/dominio-B-organizacao/UC-02.md) | Contratos de domínio, "PRONTA PARA VALIDAÇÃO" (não homologados) | cap. 21 |
+| R29 | UC-03 — Casos de Uso: Registros, Acompanhamento e Governança | [`docs/uml/especificacao-para-figma/dominio-C-registros/UC-03.md`](../../docs/uml/especificacao-para-figma/dominio-C-registros/UC-03.md) | Contratos de domínio, "PRONTA PARA VALIDAÇÃO" (não homologados) | cap. 21 |
+| R30 | Índice de montagem da apresentação — Milestone 2 | [`docs/uml/implementacao-figma/INDICE-APRESENTACAO-MILESTONE-2.md`](../../docs/uml/implementacao-figma/INDICE-APRESENTACAO-MILESTONE-2.md) | Registro histórico da M2 | cap. 17 |
+| R31 | Matriz inicial de rastreabilidade UML | [`docs/uml/matriz-rastreabilidade.md`](../../docs/uml/matriz-rastreabilidade.md) | CANDIDATO: proposta de cobertura a validar | cap. 22 |
+| R32 | AT-G — Atividades gerais do cuidado colaborativo | [`docs/uml/modelagem-geral/AT-G.md`](../../docs/uml/modelagem-geral/AT-G.md) | Aceite documental do solicitante com ressalvas (2026-10-27); não é homologação acadêmica | cap. 17 |
+| R33 | CL-G — Núcleo conceitual integrado de classes | [`docs/uml/modelagem-geral/CL-G.md`](../../docs/uml/modelagem-geral/CL-G.md) | Aceite documental do solicitante com ressalvas (2026-10-27); não é homologação acadêmica | cap. 19, cap. 22 |
+| R34 | DB-G — Recorte seletivo de persistência | [`docs/uml/modelagem-geral/DB-G.md`](../../docs/uml/modelagem-geral/DB-G.md) | Aceite documental do solicitante com ressalvas (2026-10-27); não é homologação acadêmica | cap. 16, cap. 22 |
+| R35 | EER-G — Modelo nativo integral | [`docs/uml/modelagem-geral/EER-G.md`](../../docs/uml/modelagem-geral/EER-G.md) | Aceite documental do solicitante com ressalvas (2026-10-27); não é homologação acadêmica | cap. 16 |
+| R36 | Termo de homologação documental — Modelagem Geral Integrada | [`docs/uml/modelagem-geral/HOMOLOGACAO-DOCUMENTAL-2026-10-27.md`](../../docs/uml/modelagem-geral/HOMOLOGACAO-DOCUMENTAL-2026-10-27.md) | Aceite documental do solicitante com ressalvas (2026-10-27); não é homologação acadêmica | cap. 17 |
+| R37 | MANIFESTO-FIGMA.json | [`docs/uml/modelagem-geral/MANIFESTO-FIGMA.json`](../../docs/uml/modelagem-geral/MANIFESTO-FIGMA.json) | Aceite documental do solicitante com ressalvas (2026-10-27); não é homologação acadêmica | cap. 17 |
+| R38 | Matriz de rastreabilidade verificável — diagramas gerais | [`docs/uml/modelagem-geral/MATRIZ-RASTREABILIDADE-2026-10-27.md`](../../docs/uml/modelagem-geral/MATRIZ-RASTREABILIDADE-2026-10-27.md) | Aceite documental do solicitante com ressalvas (2026-10-27); não é homologação acadêmica | cap. 21, cap. 22 |
+| R39 | SQ-G — Sequência integrada do registro do cuidado | [`docs/uml/modelagem-geral/SQ-G.md`](../../docs/uml/modelagem-geral/SQ-G.md) | Aceite documental do solicitante com ressalvas (2026-10-27); não é homologação acadêmica | cap. 18 |
+| R40 | UC-G — Visão sistêmica de casos de uso essenciais | [`docs/uml/modelagem-geral/UC-G.md`](../../docs/uml/modelagem-geral/UC-G.md) | Aceite documental do solicitante com ressalvas (2026-10-27); não é homologação acadêmica | cap. 20, cap. 21 |
+
+### 25.7 Banco de dados
+
+| Ref. | Título (do próprio arquivo) | Caminho | Natureza / situação | Usado em |
+|---|---|---|---|---|
+| R41 | 03 — Dicionário preliminar de dados | [`docs/09_BANCO_DE_DADOS/03_DICIONARIO_DE_DADOS.md`](../../docs/09_BANCO_DE_DADOS/03_DICIONARIO_DE_DADOS.md) | Proposta; não é a DDL | cap. 16 |
+| R42 | 01_schema_completo_v1.sql | [`entrega/sql-eer/01_schema_completo_v1.sql`](../../entrega/sql-eer/01_schema_completo_v1.sql) | Artefatos SQL/EER V1 (evidências de 2026-10-13 e 2026-10-16); não executados em produção | cap. 16, cap. 22 |
+| R43 | 02_manifest_estrutura.json | [`entrega/sql-eer/02_manifest_estrutura.json`](../../entrega/sql-eer/02_manifest_estrutura.json) | Artefatos SQL/EER V1 (evidências de 2026-10-13 e 2026-10-16); não executados em produção | cap. 16, cap. 22 |
+| R44 | Entrega SQL + EER — Issue #124 / PR #125 | [`entrega/sql-eer/RELATORIO_FINAL.md`](../../entrega/sql-eer/RELATORIO_FINAL.md) | Artefatos SQL/EER V1 (evidências de 2026-10-13 e 2026-10-16); não executados em produção | cap. 8, cap. 16 |
+| R45 | AUD-M2-003 — abertura e reexportação nativas (2026-10-16) | [`entrega/sql-eer/RELATORIO_WORKBENCH_NATIVO.md`](../../entrega/sql-eer/RELATORIO_WORKBENCH_NATIVO.md) | Artefatos SQL/EER V1 (evidências de 2026-10-13 e 2026-10-16); não executados em produção | cap. 16 |
+| R46 | estrutura_fisica.json | [`entrega/sql-eer/estrutura_fisica.json`](../../entrega/sql-eer/estrutura_fisica.json) | Artefatos SQL/EER V1 (evidências de 2026-10-13 e 2026-10-16); não executados em produção | cap. 16 |
+| R47 | evidencias_integridade.json | [`entrega/sql-eer/evidencias_integridade.json`](../../entrega/sql-eer/evidencias_integridade.json) | Artefatos SQL/EER V1 (evidências de 2026-10-13 e 2026-10-16); não executados em produção | cap. 16 |
+| R48 | rede_de_apoio_v1.mwb | [`entrega/sql-eer/rede_de_apoio_v1.mwb`](../../entrega/sql-eer/rede_de_apoio_v1.mwb) | Artefatos SQL/EER V1 (evidências de 2026-10-13 e 2026-10-16); não executados em produção | cap. 16 |
+| R49 | testes_estruturais.json | [`entrega/sql-eer/testes_estruturais.json`](../../entrega/sql-eer/testes_estruturais.json) | Artefatos SQL/EER V1 (evidências de 2026-10-13 e 2026-10-16); não executados em produção | cap. 16 |
+| R50 | validacao_sql_real.json | [`entrega/sql-eer/validacao_sql_real.json`](../../entrega/sql-eer/validacao_sql_real.json) | Artefatos SQL/EER V1 (evidências de 2026-10-13 e 2026-10-16); não executados em produção | cap. 16 |
+| R51 | workbench_vistas.json | [`entrega/sql-eer/workbench_vistas.json`](../../entrega/sql-eer/workbench_vistas.json) | Artefatos SQL/EER V1 (evidências de 2026-10-13 e 2026-10-16); não executados em produção | cap. 16 |
+
+### 25.8 Processo e milestones
+
+| Ref. | Título (do próprio arquivo) | Caminho | Natureza / situação | Usado em |
+|---|---|---|---|---|
+| R52 | Métricas da Milestone — Snapshot com Fonte | [`docs/08_MILESTONE/METRICS_SNAPSHOT.md`](../../docs/08_MILESTONE/METRICS_SNAPSHOT.md) | Snapshot histórico (2026-09) | cap. 23 |
+
+### 25.9 Fontes acadêmicas
+
+| Ref. | Título (do próprio arquivo) | Caminho | Natureza / situação | Usado em |
+|---|---|---|---|---|
+| R53 | Diretrizes do professor — Unidade 4 UML | [`docs/uml/diretrizes-professor.md`](../../docs/uml/diretrizes-professor.md) | Resumo das aulas de UML; PDF original não versionado | cap. 24 |
+
+### 25.10 Fontes externas ao repositório e itens não versionados
+
+| Ref. | Fonte | Localização | Natureza / situação |
+|---|---|---|---|
+| R54 | Repositório GitHub canônico | [github.com/webkauadev/rede-de-apoio](https://github.com/webkauadev/rede-de-apoio) | Fonte canônica de requisitos e artefatos técnicos |
+| R55 | Arquivo Figma do projeto, página `Fluxo Final` (`5926:1014`) | [Figma `tcyj2fkTXei2CJbqaRxqCp`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1014) | Fonte visual; **não acessada** nesta documentação, que usa o snapshot de 2026-10-09 (capítulo 14) |
+| R56 | Planejamento da M3 (PR #139) | [ARQUITETURA_DA_DOCUMENTACAO_FINAL.md](https://github.com/webkauadev/rede-de-apoio/blob/2936b8b347e3aa99403e2e6181840d9692e4eed1/docs/08_MILESTONE/M3_2026/ARQUITETURA_DA_DOCUMENTACAO_FINAL.md) e [DECISOES_E_BLOQUEIOS.md](https://github.com/webkauadev/rede-de-apoio/blob/2936b8b347e3aa99403e2e6181840d9692e4eed1/docs/08_MILESTONE/M3_2026/DECISOES_E_BLOQUEIOS.md), revisão `2936b8b` | **PR não mesclado** (Draft) |
+| R57 | PRs citados como pendentes | [#126](https://github.com/webkauadev/rede-de-apoio/pull/126), [#127](https://github.com/webkauadev/rede-de-apoio/pull/127), [#137](https://github.com/webkauadev/rede-de-apoio/pull/137) | **Não mesclados**; não usados como evidência canônica |
+| R58 | Issue de segurança da CI | [#135](https://github.com/webkauadev/rede-de-apoio/issues/135) | Aberta; fora do escopo documental |
+| R59 | GitLab institucional | `fabrica-de-software-i-2026/projeto6` | Evidência de processo; **não consultado** (capítulos 10 e 23) |
+| R60 | RFP da cliente | Não versionada | Fonte da identificação da cliente Giulia; **não disponível** no repositório |
+| R61 | Aula de UML (PDF e transcrição) | `diagramas/Aula_UML_60_Slides_Integral.pdf`; `Aula_UML_Transcricao.md` | Citados em `diretrizes-professor.md`; **não versionados** e não consultados diretamente |
+| R62 | Modelo de documentação acadêmica (DoaÍ) | Fornecido pela equipe; não versionado | Usado **apenas como estrutura**; seus dados e sua licença MIT **não** se aplicam a este projeto |
+| R63 | AVA da disciplina | — | Exigências e datas **não consultadas** (L01, L02) |
+
+**Referências não listadas:** normas e padrões apenas mencionados pelo modelo ou pelos registries (por exemplo, IEEE 830-1998 e Material Design 3) **não** foram consultados diretamente nesta documentação e, por isso, não aparecem como fontes utilizadas.
+
+**Pendente para concluir o capítulo:** confirmar com a equipe as fontes acadêmicas exigidas pelo AVA, versionar a RFP e o material de aula, se necessário, e definir o padrão bibliográfico a adotar.
