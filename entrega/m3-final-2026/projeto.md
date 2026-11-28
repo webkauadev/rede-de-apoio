@@ -190,7 +190,7 @@ Fontes previstas: a RFP e informações da equipe. Nenhum dado além do nome da 
 
 ## 7. Abrangência e sistemas similares
 
-**Situação: parcialmente documentado** (Rodada 4G). A abrangência vem do escopo canônico já registrado. A comparação cobre dois dos três sistemas indicados, porque a página do terceiro não pôde ser lida.
+**Situação: parcialmente documentado** (Rodadas 4G e 4G.1). A abrangência vem do escopo canônico já registrado. A comparação cobre os três sistemas indicados, cada um com referência oficial, e ainda aguarda validação da equipe (L15-A).
 
 ### 7.1 Abrangência do sistema
 
@@ -218,7 +218,7 @@ A implementação do aplicativo não faz parte desta entrega.
 
 ### 7.2 Método da comparação
 
-- **Fontes:** somente as páginas oficiais indicadas pela equipe, consultadas em 2026-11-28.
+- **Fontes:** somente páginas oficiais, consultadas em 2026-11-28.
 - **O que se registra de cada sistema:** apenas o que **a página consultada declara**. Que uma página não mencione uma funcionalidade **não** significa que o produto não a tenha; por isso, as diferenças são escritas como "não descrito na página consultada".
 - **O que se registra da Rede de Apoio:** apenas os requisitos documentados, e não funcionalidades presumidas.
 - **Limites:** não se avalia superioridade, eficácia nem vantagem competitiva, e nenhum texto publicitário foi copiado.
@@ -227,26 +227,27 @@ A implementação do aplicativo não faz parte desta entrega.
 |---|---|---|
 | Lotsa Helping Hands | `caregiver.lotsahelpinghands.com/how/` | Lida normalmente ("Lotsa Helping Hands - How It Works") |
 | Caring Village | `caringvillage.com/app/` | Lida normalmente ("Caregiver App for Families \| Caring Village Tools & Features") |
-| CaringBridge | `caringbridge.org/resources/ways-to-support-someone-during-health-journey` | **Sem texto legível:** a página respondeu (HTTP 200), mas sem conteúdo visível nem título. Nenhuma funcionalidade foi inferida. |
+| CaringBridge | `support.caringbridge.org/` | Lida normalmente ("Free Online Tool for Sharing Health Updates"). É fonte oficial alternativa, localizada e conferida pelo ChatGPT, e lida também nesta rodada. |
+| CaringBridge (página indicada inicialmente) | `caringbridge.org/resources/ways-to-support-someone-during-health-journey` | **Sem texto legível** (HTTP 200, sem conteúdo visível nem título); não usada |
 
 ### 7.3 Comparação
 
-| Aspecto | Lotsa Helping Hands | Caring Village |
-|---|---|---|
-| **Público-alvo declarado** | Famílias e pessoas em situação de crise (doença, recuperação pós-cirúrgica, cuidado de longo prazo); "Coordenadores", em geral amigos ou familiares próximos; voluntários convidados por um membro | Cuidadores familiares; cuidadores profissionais e equipes de cuidado convidados; familiares que apenas leem as atualizações |
-| **Funcionalidades descritas na página** | Comunidade privada na web; calendário de atividades com voluntários; inscrição em tarefas (refeições, transporte, compras); coordenador cancela ou reatribui tarefas; lembretes por e-mail; mural de mensagens, galeria de fotos e seção de recursos; gestão de membros pelo coordenador; privacidade dos nomes dos voluntários | Diário com registro de humor e sintomas; planos de cuidado diários ou semanais; calendário compartilhado com pedido de voluntários; acompanhamento de medicamentos com lembrete de dose e marcação de dose tomada; armazenamento de documentos em pastas; mensagens criptografadas; lista de tarefas com responsável; assistente de IA; acesso de profissionais convidados; aplicativos iOS, Android e web; login e papel por pessoa |
-| **Semelhanças com a Rede de Apoio** (pelos requisitos) | Calendário compartilhado (RF07); tarefas atribuídas a responsáveis (RF21); gestão de membros (RF04); lembretes (RF17, com natureza distinta: na Rede de Apoio é lembrete obrigatório ao responsável designado) | Diário e sintomas (RF11, RF18); medicamentos, posologia e administração (RF14–RF16); lembretes (RF17, RF26); tarefas com responsável (RF21); calendário (RF07); participação de profissionais (categoria Profissional da Saúde, RN-004); papéis por pessoa (RF05) |
-| **Diferenças fundamentadas** (requisitos da Rede de Apoio não descritos na página consultada) | Plantões com responsável, troca e condição temporária de Plantonista Atual (RF06–RF10, RN-003); registros de cuidado e saúde (RF11, RF14–RF19); imutabilidade e correção versionada (RNF02); trilha de auditoria (RF29, RNF03); acesso próprio somente leitura da Pessoa Idosa (RF30); papéis familiares acumuláveis com um único Principal (RF05, RN-001) | Plantões e Plantonista Atual (RF06–RF10, RN-003); imutabilidade e correção versionada (RNF02); trilha de auditoria consultável (RF29); exportação CSV exclusiva do Principal (RF28); acesso próprio da Pessoa Idosa (RF30) |
-| **Itens da página sem requisito correspondente na Rede de Apoio** | Mural, fotos e mensagens entre membros | Mensagens, assistente de IA e área de documentos. O RF23 prevê anexos **contextuais**, sem área principal "Documentos". |
-| **Referência** | [R64](#25-referências) | [R65](#25-referências) |
+| Aspecto | Lotsa Helping Hands | Caring Village | CaringBridge |
+|---|---|---|---|
+| **Público-alvo declarado** | Famílias e pessoas em situação de crise (doença, recuperação pós-cirúrgica, cuidado de longo prazo); "Coordenadores", em geral amigos ou familiares próximos; voluntários convidados por um membro | Cuidadores familiares; cuidadores profissionais e equipes de cuidado convidados; familiares que apenas leem as atualizações | Cuidadores familiares e pessoas cuidadas; a página cita "pacientes, cuidadores, família e amigos" |
+| **Funcionalidades descritas na página** | Comunidade privada na web; calendário de atividades com voluntários; inscrição em tarefas (refeições, transporte, compras); coordenador cancela ou reatribui tarefas; lembretes por e-mail; mural de mensagens, galeria de fotos e seção de recursos; gestão de membros pelo coordenador; privacidade dos nomes dos voluntários | Diário com registro de humor e sintomas; planos de cuidado diários ou semanais; calendário compartilhado com pedido de voluntários; acompanhamento de medicamentos com lembrete de dose e marcação de dose tomada; armazenamento de documentos em pastas; mensagens criptografadas; lista de tarefas com responsável; assistente de IA; acesso de profissionais convidados; aplicativos iOS, Android e web; login e papel por pessoa | Página privada e gratuita para compartilhar atualizações de saúde com todos ao mesmo tempo; configuração de privacidade; publicação de atualizações; organização e mobilização da comunidade de apoio; recursos de apoio para necessidades cotidianas (por exemplo, ajuda com tarefas diárias e serviços externos como Meal Train e GoFundMe); acesso por celular, tablet ou computador |
+| **Semelhanças com a Rede de Apoio** (pelos requisitos) | Calendário compartilhado (RF07); tarefas atribuídas a responsáveis (RF21); gestão de membros (RF04); lembretes (RF17, com natureza distinta: na Rede de Apoio é lembrete obrigatório ao responsável designado) | Diário e sintomas (RF11, RF18); medicamentos, posologia e administração (RF14–RF16); lembretes (RF17, RF26); tarefas com responsável (RF21); calendário (RF07); participação de profissionais (categoria Profissional da Saúde, RN-004); papéis por pessoa (RF05) | Compartilhar informações com a rede de cuidado (RF11; a US-015 fala em "compartilhar informação relevante com a rede"); organização da rede de apoio (RF04); controle de acesso aos dados (RNF01, com natureza distinta: na Rede de Apoio é controle por categoria, papel e contexto) |
+| **Diferenças fundamentadas** (requisitos da Rede de Apoio não descritos na página consultada) | Plantões com responsável, troca e condição temporária de Plantonista Atual (RF06–RF10, RN-003); registros de cuidado e saúde (RF11, RF14–RF19); imutabilidade e correção versionada (RNF02); trilha de auditoria (RF29, RNF03); acesso próprio somente leitura da Pessoa Idosa (RF30); papéis familiares acumuláveis com um único Principal (RF05, RN-001) | Plantões e Plantonista Atual (RF06–RF10, RN-003); imutabilidade e correção versionada (RNF02); trilha de auditoria consultável (RF29); exportação CSV exclusiva do Principal (RF28); acesso próprio da Pessoa Idosa (RF30) | Plantões e Plantonista Atual (RF06–RF10, RN-003); medicamentos, posologia e administração (RF14–RF16); tarefas atribuídas a responsáveis (RF21); imutabilidade e correção versionada (RNF02); trilha de auditoria (RF29, RNF03); permissões por categoria e papéis acumuláveis (RF05, RN-001, RN-002); acesso próprio somente leitura da Pessoa Idosa (RF30); exportação CSV (RF28) |
+| **Itens da página sem requisito correspondente na Rede de Apoio** | Mural, fotos e mensagens entre membros | Mensagens, assistente de IA e área de documentos. O RF23 prevê anexos **contextuais**, sem área principal "Documentos". | Integração com serviços externos de apoio (arrecadação, refeições, vales-presente) |
+| **Referência** | [R64](#25-referências) | [R65](#25-referências) | [R66](#25-referências) |
 
 > 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L15 (subitem L15-A)**
 >
-> **Insumo necessário:** conteúdo legível do CaringBridge (ou outra fonte oficial do sistema) e validação da comparação pela equipe.
+> **Insumo necessário:** validação, pela equipe, da comparação com os três sistemas.
 >
-> **Providência:** a equipe fornece uma fonte oficial legível do CaringBridge, ou decide substituí-lo, e revisa a comparação. A pesquisa ficou limitada às três páginas indicadas.
+> **Providência:** a equipe revisa a tabela e registra a validação ou os ajustes. Nenhuma funcionalidade foi inferida além do que as páginas oficiais declaram.
 >
-> **Critério de conclusão:** os três sistemas comparados com fontes oficiais legíveis e a comparação validada pela equipe.
+> **Critério de conclusão:** comparação validada pela equipe e registrada.
 >
 > **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
 
@@ -356,7 +357,7 @@ Abaixo estão apenas as suposições, limites e dependências já registrados na
 
 ### 9.6 Conclusão condicional
 
-As evidências documentais mostram que o projeto tem **base de especificação e modelagem** consistente: requisitos e critérios canônicos, protótipo, modelo físico validado estruturalmente e UML documentada. A viabilidade técnica de **implementação e operação** e as viabilidades econômica e legal **não podem ser afirmadas** com as fontes disponíveis. Elas dependem das pendências da seção 9.5. Esta conclusão é provisória e deve ser revista quando essas pendências forem encerradas.
+As evidências documentais mostram que o projeto tem uma **base documental estruturada**: requisitos e critérios canônicos, protótipo, modelo físico validado estruturalmente e UML documentada. A **consistência integral** dessa base e a **rastreabilidade ponta a ponta** ainda dependem das verificações e decisões pendentes (por exemplo, as ressalvas de requisitos, as lacunas dos casos de uso e os vínculos classe ↔ tabela ausentes; L09, L12 e L24). A viabilidade técnica de **implementação e operação** e as viabilidades econômica e legal **não podem ser afirmadas** com as fontes disponíveis. Elas dependem das pendências da seção 9.5. Esta conclusão é provisória e deve ser revista quando essas pendências forem encerradas.
 
 > 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L15 (subitem L15-B)**
 >
@@ -4277,7 +4278,7 @@ Colunas das tabelas:
 | L12 | Restam 8 lacunas do inventário de casos de uso e as pendências registradas em cada especificação. Entre elas: IDs ausentes (U-18, U-27, U-31, U-32), colisão de `NT-01`, RF não identificado da U-08, cinco US só em notas, RF13 e RNF03 sem linha própria, códigos de ator e fluxos sem resultado de interface. | [Seção 21.5](#215-lacunas-a-esclarecer-antes-da-especificação-completa); [seções 21.6–21.9](#216-especificação-formal--domínio-a-pessoas-identidade-e-rede) | Documentação, UML | Decisão da equipe sobre cada lacuna; as que exigirem mudança de fonte, por PR próprio |
 | L13 | A matriz de permissões não atribui explicitamente as operações de plantões, tarefas, compromissos, medicamentos, consultas e preferências (T16) a categorias ou papéis. | [Seção 21.7](#217-especificação-formal--domínio-b-organização-dos-cuidados); [seções 21.8–21.9](#218-especificação-formal--domínio-c-parte-1-diário-histórico-e-medicamentos) | Documentação | Regra de permissão registrada no GitHub |
 | L14 | **RESOLVIDA COM EVIDÊNCIA (Rodada 4F.2).** A U-02 e a U-08 citavam `US-036 CA2` e `US-007 CA1` sem declará-los no campo "Critérios utilizados"; os dois campos da [seção 21.6](#216-especificação-formal--domínio-a-pessoas-identidade-e-rede) passaram a declará-los, sem alterar critérios nem fluxos. | Relatório da Rodada 4D.2-C2 (PR #140) | Documentação | Verificação automática: todos os critérios citados nos 32 casos estão declarados |
-| L15 | Sistemas similares, viabilidade e suposições de negócio, em três subitens. **L15-A (sistemas similares):** parcial; a comparação cobre Lotsa Helping Hands e Caring Village, e a página do CaringBridge não pôde ser lida. **L15-B (viabilidade):** parcial; partes técnica, operacional e legal documentadas, econômica sem dados. **L15-C (suposições de negócio):** aberta. | [Capítulo 7](#7-abrangência-e-sistemas-similares); [capítulo 8](#8-suposições-e-dependências); [capítulo 9](#9-estudo-de-viabilidade) | Documentação | Os três subitens encerrados com fontes e validação da equipe |
+| L15 | Sistemas similares, viabilidade e suposições de negócio, em três subitens. **L15-A (sistemas similares):** três sistemas comparados com fontes oficiais (Lotsa Helping Hands, Caring Village e CaringBridge), aguardando validação da equipe. **L15-B (viabilidade):** parcial; partes técnica, operacional e legal documentadas, econômica sem dados. **L15-C (suposições de negócio):** aberta. | [Capítulo 7](#7-abrangência-e-sistemas-similares); [capítulo 8](#8-suposições-e-dependências); [capítulo 9](#9-estudo-de-viabilidade) | Documentação | Os três subitens encerrados com fontes e validação da equipe |
 
 ### 24.4 Protótipo e UML
 
@@ -4458,8 +4459,9 @@ Os caminhos referem-se ao repositório [webkauadev/rede-de-apoio](https://github
 |---|---|---|---|
 | R64 | Lotsa Helping Hands — How It Works | [caregiver.lotsahelpinghands.com/how/](https://caregiver.lotsahelpinghands.com/how/) | Página oficial; lida e usada no capítulo 7 |
 | R65 | Caring Village — Caregiver App for Families | [caringvillage.com/app/](https://caringvillage.com/app/) | Página oficial; lida e usada no capítulo 7 |
+| R66 | CaringBridge — Free Online Tool for Sharing Health Updates | [support.caringbridge.org](https://support.caringbridge.org/) | Página oficial; fonte alternativa localizada e conferida pelo ChatGPT, lida e usada no capítulo 7 |
 
-**Fonte tentada e não usada:** a página indicada do CaringBridge (`caringbridge.org/resources/ways-to-support-someone-during-health-journey`) foi acessada em 2026-11-28, mas não forneceu texto legível. Por isso **não** consta como referência utilizada (L15-A).
+**Fonte tentada e não usada:** a página indicada inicialmente do CaringBridge (`caringbridge.org/resources/ways-to-support-someone-during-health-journey`) foi acessada em 2026-11-28, mas não forneceu texto legível e foi substituída pela fonte oficial R66.
 
 **Referências não listadas:** normas e padrões apenas mencionados pelo modelo ou pelos registries (por exemplo, IEEE 830-1998 e Material Design 3) **não** foram consultados diretamente nesta documentação e, por isso, não aparecem como fontes utilizadas.
 
