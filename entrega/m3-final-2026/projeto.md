@@ -2,7 +2,7 @@
 
 **Disciplina:** Fábrica de Software I — IFRO · **Entrega:** Milestone 3 (Final), 2026
 **Equipe:** David, Ruan, Henrique e Kauã Fernandes
-**Cliente:** Giulia — identificada na RFP anteriormente fornecida pela equipe; fonte ainda não versionada neste repositório
+**Cliente:** Giulia — identificada na RFP (cópia arquivada do AVA; ver [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md))
 **Versão:** em elaboração, 2026-11-28 · base `main` @ `51bb001`
 
 > Documento **em construção**. Nas fontes consultadas, não foi localizada comprovação de homologação acadêmica nem evidência verificável da avaliação da cliente. Requisitos, critérios e regras citados aqui são apresentados a partir das fontes canônicas do repositório. Em caso de divergência, **prevalece a fonte canônica**. A situação de cada capítulo está no [README](README.md#índice-e-situação-das-seções).
@@ -167,12 +167,12 @@ Fonte: [USERS_AND_ROLES.md](../../docs/02_BUSINESS_RULES/USERS_AND_ROLES.md).
 
 **Stakeholders:**
 
-- **Cliente:** Giulia, identificada na RFP anteriormente fornecida pela equipe. Essa fonte ainda não está versionada neste repositório.
+- **Cliente:** Giulia, identificada na RFP da disciplina (cópia arquivada do AVA, R69; ver [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md)). A RFP não traz sobrenome nem contato e é ponto de partida da elicitação, não aprovação das regras de negócio.
 - **Equipe de desenvolvimento:** David, Ruan, Henrique e Kauã Fernandes.
 
 **Pendente:**
 
-- versionar a RFP (ou um trecho autorizado);
+- decidir se uma cópia da RFP será versionada no repositório (a RFP já foi localizada);
 - validar os dados da cliente;
 - identificar os demais stakeholders.
 
@@ -180,9 +180,9 @@ Fontes previstas: a RFP e informações da equipe. Nenhum dado além do nome da 
 
 > 🚧 **EM CONSTRUÇÃO — PENDÊNCIAS L06, L07**
 >
-> **Insumo necessário:** RFP versionada (ou trecho autorizado), dados autorizados da cliente e lista dos demais stakeholders.
+> **Insumo necessário:** dados autorizados da cliente e lista dos demais stakeholders. A RFP, já localizada, identifica apenas a cliente e o contexto dos cuidadores.
 >
-> **Providência:** versionar a RFP e fornecer os dados validados; nada deve ser presumido.
+> **Providência:** fornecer os dados validados e decidir sobre o versionamento de uma cópia da RFP; nada deve ser presumido.
 >
 > **Critério de conclusão:** dados inseridos neste capítulo, com a RFP como fonte.
 >
@@ -4247,15 +4247,15 @@ Este capítulo é um **registro de acompanhamento** das limitações e pendênci
 Colunas das tabelas:
 
 - **Fonte:** a seção deste documento onde a pendência está registrada.
-- **Impacto:** o critério de avaliação da M3 afetado, cuja pontuação ainda deve ser confirmada no AVA.
+- **Impacto:** o critério de avaliação da M3 afetado, conforme a pontuação conferida em [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md).
 - **Condição de resolução:** a evidência objetiva que encerra a pendência.
 
 ### 24.1 Fontes acadêmicas
 
 | ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
 |---|---|---|---|---|
-| L01 | Os critérios e a pontuação da M3 foram informados pela equipe e não foram conferidos no AVA. | [README](README.md#objetivo-da-entrega-m3) | Todos os critérios | Transcrição ou registro das exigências oficiais do AVA, versionado ou anexado ao PR |
-| L02 | As datas de monitoria (01/12/2026) e de entrega (08/12/2026) não estão confirmadas. | [README](README.md#situação-acadêmica) | Todos os critérios | Confirmação das datas no AVA |
+| L01 | **RESOLVIDA COM EVIDÊNCIA (Rodada 4H.1).** Critérios e pontuação da M3 conferidos nas Diretrizes GERAIS §9.1 (R67, cópia arquivada do AVA): Documentação do Projeto 40, Diagramas UML 20, Modelagem do Banco de Dados 10, Processos 5, Apresentação 15, Auto-avaliação 5, Nota do Cliente 5, total 100. Ressalva: a cópia arquivada pode não refletir alterações posteriores no AVA. | [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md); [README](README.md#objetivo-da-entrega-m3) | Todos os critérios | Conferência registrada em [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md) |
+| L02 | Datas conferidas no cronograma (R68): Monitoria 3 em 01/12/2026, Milestone 3 (Final) em 08/12/2026 e Avaliação da Fábrica em 15/12/2026. A própria fonte declara o calendário **não definitivo** ("Aguardando calendário definitivo"). | [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md); [README](README.md#situação-acadêmica) | Todos os critérios | Confirmação do calendário definitivo |
 | L03 | Não foi localizada, nas fontes consultadas, comprovação de homologação acadêmica. Documentação redigida, aceite documental do solicitante (27/10/2026) e encerramento operacional da M2 (PR #137, não mesclado) **não** equivalem a parecer ou nota do professor. | [Seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720); [README](README.md#situação-acadêmica) | Documentação, UML, Banco | Parecer ou nota do professor registrado |
 | L04 | O material de apresentação existente (índice e frames da M2) pertence à **M2**, e não à apresentação final da M3. | [Seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720); [capítulos 18–20](#18-diagramas-de-sequência) | Apresentação | Ver L29 |
 | L05 | As diretrizes UML deste documento derivam de um PDF de aula (`diagramas/Aula_UML_60_Slides_Integral.pdf`) e de sua transcrição (`Aula_UML_Transcricao.md`), que **não estão versionados** no repositório; usa-se o resumo [`diretrizes-professor.md`](../../docs/uml/diretrizes-professor.md). | [Capítulo 25](#25-referências) | UML | PDF original disponível ou resumo validado pela equipe |
@@ -4264,8 +4264,8 @@ Colunas das tabelas:
 
 | ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
 |---|---|---|---|---|
-| L06 | A cliente **Giulia** foi identificada na RFP anteriormente fornecida pela equipe, mas a RFP **não está versionada** no repositório consultado. | [Capítulo 6](#6-usuários-papéis-e-stakeholders) | Documentação, Cliente | RFP (ou trecho autorizado) versionada |
-| L07 | Os dados completos da cliente e os demais stakeholders não estão documentados. Nenhum sobrenome, contato, nota ou assinatura foi registrado ou inventado. | [Capítulo 6](#6-usuários-papéis-e-stakeholders) | Documentação | Dados fornecidos e validados pela equipe a partir da RFP |
+| L06 | A RFP foi **localizada** (cópia arquivada do AVA, R69) e registrada em [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md). Falta decidir se uma cópia será versionada no repositório e confirmar que corresponde à versão vigente no AVA. | [Capítulo 6](#6-usuários-papéis-e-stakeholders); [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md) | Documentação, Cliente | Decisão registrada e correspondência com o AVA confirmada |
+| L07 | A RFP identifica a cliente (**Giulia**, sem sobrenome ou contato) e o contexto dos cuidadores (filhos, cônjuges, cuidadores contratados), mas não lista os demais stakeholders. Dados completos da cliente e stakeholders continuam pendentes. Nenhum sobrenome, contato, nota ou assinatura foi registrado ou inventado. | [Capítulo 6](#6-usuários-papéis-e-stakeholders) | Documentação | Dados fornecidos e validados pela equipe com a cliente |
 | L08 | 🚧 EM CONSTRUÇÃO — Não foi localizada evidência verificável da avaliação da cliente nas fontes consultadas. A equipe deve informar se a avaliação já ocorreu e apresentar o registro, ou providenciar sua realização. | [README](README.md#situação-acadêmica) | Cliente | Avaliação real, com data e autoria |
 
 ### 24.3 Requisitos e casos de uso
@@ -4303,7 +4303,7 @@ Colunas das tabelas:
 
 | ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
 |---|---|---|---|---|
-| L25 | A equipe relata 24 issues da M3 cadastradas no GitLab (#255–#278, seis por integrante). Atribuições, movimentações e conclusões **não** foram auditadas nesta documentação. | [Capítulo 10](#10-metodologia-kanban) | Processos | Auditoria do GitLab com data de coleta |
+| L25 | A equipe relata 24 issues da M3 cadastradas no GitLab (#255–#278, seis por integrante). Atribuições, movimentações e conclusões **não** foram auditadas nesta documentação. **Risco de conformidade a verificar:** as issues teriam sido cadastradas inicialmente pela conta de Kauã, enquanto as fontes determinam que "cada integrante cria e movimenta suas próprias issues" (RFP §7) e exigem evidência de contribuição individual (Diretrizes §5, §7 e §9). Não se presume infração nem se altera autoria. | [Capítulo 10](#10-metodologia-kanban); [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md) | Processos | Auditoria das contribuições reais no GitLab e, se necessário, esclarecimento do professor |
 | L26 | Nenhuma métrica (Throughput, Lead Time, Cycle Time, WIP) foi coletada nesta documentação, e nenhum valor foi inventado. O `METRICS_SNAPSHOT.md` é uma fotografia do GitHub de 16/09/2026. | [Capítulo 23](#23-processos-e-métricas) | Processos | Métricas extraídas do GitLab, com fonte, data e método |
 
 ### 24.7 Entregáveis finais
@@ -4312,8 +4312,8 @@ Colunas das tabelas:
 |---|---|---|---|---|
 | L27 | Os capítulos 7, 9, 10 e 23 estão pendentes; os capítulos 6, 8, 15–20, 22 e 25 estão parciais. | [README](README.md#índice-e-situação-das-seções) | Documentação, Processos | Fontes indicadas em cada capítulo |
 | L28 | As matrizes de rastreabilidade (capítulo 22) são parciais. | [Capítulo 22](#22-matrizes-de-rastreabilidade) | Documentação | Ver L24 |
-| L29 | **Apresentação final da M3:** material não localizado entre os arquivos versionados e consultados. A equipe deve informar se ele já existe e incluí-lo, ou produzi-lo. | [README](README.md#itens-fora-do-projetomd-pendentes) | Apresentação | Material produzido no formato exigido pelo AVA |
-| L30 | **Autoavaliações (quatro entregáveis individuais):** não localizadas nem comprovadas nas fontes consultadas, e o formato não está definido (D9). Nenhum texto foi redigido em nome dos integrantes. | [README](README.md#itens-fora-do-projetomd-pendentes) | Autoavaliação | Texto de cada integrante, no formato do AVA |
+| L29 | **Apresentação final da M3:** material não localizado entre os arquivos versionados e consultados. A exigência é a modelagem do banco de dados em 10 a 15 minutos, com descrição do produto, equipe, métricas, dificuldades e aprendizagem (R67 §8 e §8.3). Há um roteiro preliminar em [APRESENTACAO_FINAL_M3_ROTEIRO.md](APRESENTACAO_FINAL_M3_ROTEIRO.md). | [README](README.md#itens-fora-do-projetomd-pendentes) | Apresentação | Slides definitivos produzidos a partir do roteiro e vinculados |
+| L30 | **Autoavaliação:** a exigência é uma autoavaliação/avaliação 360° **coletiva** por milestone, refletindo aprendizagem, dificuldades e participação de cada membro (R67 §9). Não foi localizada nas fontes consultadas. Nenhum texto foi redigido em nome da equipe. | [README](README.md#itens-fora-do-projetomd-pendentes) | Autoavaliação | Avaliação 360° coletiva preenchida pela equipe e vinculada |
 | L31 | **Avaliação da cliente:** ver L08. | [README](README.md#situação-acadêmica) | Cliente | Ver L08 |
 | L32 | **Materiais editáveis e imagens:** os diretórios `img/` e `arquivos/` não foram criados. As pranchas UML gerais não têm exportação versionada, e o único formato editável é o Figma (D6). | [README](README.md#itens-fora-do-projetomd-pendentes); [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720) | UML, Apresentação | Decisão sobre o formato e exportação versionada |
 | L33 | **Licença:** indefinida. Não há `LICENSE`, e a licença MIT do modelo DoaÍ **não** se aplica a este projeto (D10). | [README](README.md#itens-fora-do-projetomd-pendentes) | Documentação | Decisão da equipe registrada |
@@ -4323,16 +4323,16 @@ Colunas das tabelas:
 
 | Grupo | IDs rastreados | Abertos | Resolvidos com evidência |
 |---|---:|---:|---:|
-| Fontes acadêmicas | 5 | 5 | 0 |
+| Fontes acadêmicas | 5 | 4 | 1 (L01) |
 | Cliente e stakeholders | 3 | 3 | 0 |
 | Requisitos e casos de uso | 7 | 6 | 1 (L14) |
 | Protótipo e UML | 5 | 5 | 0 |
 | Banco de dados | 4 | 4 | 0 |
 | Processos e métricas | 2 | 2 | 0 |
 | Entregáveis finais | 8 | 8 | 0 |
-| **Total** | **34** | **33** | **1** |
+| **Total** | **34** | **32** | **2** |
 
-Os IDs são estáveis: a L14 continua registrada com a situação "resolvida com evidência". L21 e L34 estão abertas como acompanhamento, fora do escopo documental. O controle de cada pendência está em [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md). As decisões D1–D10 do planejamento estão no [PR #139](https://github.com/webkauadev/rede-de-apoio/blob/2936b8b347e3aa99403e2e6181840d9692e4eed1/docs/08_MILESTONE/M3_2026/DECISOES_E_BLOQUEIOS.md), ainda não mesclado.
+Os IDs são estáveis: L01 e L14 continuam registradas com a situação "resolvida com evidência". L21 e L34 estão abertas como acompanhamento, fora do escopo documental. O controle de cada pendência está em [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md). As decisões D1–D10 do planejamento estão no [PR #139](https://github.com/webkauadev/rede-de-apoio/blob/2936b8b347e3aa99403e2e6181840d9692e4eed1/docs/08_MILESTONE/M3_2026/DECISOES_E_BLOQUEIOS.md), ainda não mesclado.
 
 ## 25. Referências
 
@@ -4448,10 +4448,10 @@ Os caminhos referem-se ao repositório [webkauadev/rede-de-apoio](https://github
 | R57 | PRs citados como pendentes | [#126](https://github.com/webkauadev/rede-de-apoio/pull/126), [#127](https://github.com/webkauadev/rede-de-apoio/pull/127), [#137](https://github.com/webkauadev/rede-de-apoio/pull/137) | **Não mesclados**; não usados como evidência canônica |
 | R58 | Issue de segurança da CI | [#135](https://github.com/webkauadev/rede-de-apoio/issues/135) | Aberta; fora do escopo documental |
 | R59 | GitLab institucional | `fabrica-de-software-i-2026/projeto6` | Evidência de processo; **não consultado** (capítulos 10 e 23) |
-| R60 | RFP da cliente | Não versionada | Fonte da identificação da cliente Giulia; **não disponível** no repositório |
+| R60 | RFP da cliente | Ver R69 | Localizada na cópia arquivada do AVA (R69); não versionada neste repositório (L06) |
 | R61 | Aula de UML (PDF e transcrição) | `diagramas/Aula_UML_60_Slides_Integral.pdf`; `Aula_UML_Transcricao.md` | Citados em `diretrizes-professor.md`; **não versionados** e não consultados diretamente |
 | R62 | Modelo de documentação acadêmica (DoaÍ) | Fornecido pela equipe; não versionado | Usado **apenas como estrutura**; seus dados e sua licença MIT **não** se aplicam a este projeto |
-| R63 | AVA da disciplina | — | Exigências e datas **não consultadas** (L01, L02) |
+| R63 | AVA da disciplina | Ver R67 e R68 | Exigências e datas conferidas na cópia arquivada (R67, R68); o ambiente oficial do AVA não foi acessado |
 
 ### 25.11 Sistemas similares (páginas oficiais consultadas em 2026-11-28)
 
@@ -4461,17 +4461,25 @@ Os caminhos referem-se ao repositório [webkauadev/rede-de-apoio](https://github
 | R65 | Caring Village — Caregiver App for Families | [caringvillage.com/app/](https://caringvillage.com/app/) | Página oficial; lida e usada no capítulo 7 |
 | R66 | CaringBridge — Free Online Tool for Sharing Health Updates | [support.caringbridge.org](https://support.caringbridge.org/) | Página oficial; fonte alternativa localizada e conferida pelo ChatGPT, lida e usada no capítulo 7 |
 
+### 25.12 Fontes acadêmicas do AVA (cópia arquivada consultada em 2026-11-28)
+
+| Ref. | Fonte | Localização | Natureza / situação |
+|---|---|---|---|
+| R67 | Diretrizes GERAIS de Trabalho em Equipe – Fábrica de Software | [`VitorBlan/AVA_offine` @ `de34036`, arquivo 150](https://github.com/VitorBlan/AVA_offine/blob/de340366f21ee1c3b7701f20b4fb71bd5012db01/FabricaDeSoftwareI_offline/arquivos/150_Diretrizes%20GERAIS%20de%20Trabalho%20em%20Equipe%20_%20Fa_brica%20de%20Software.html) | Cópia arquivada do AVA fornecida pela equipe; critérios, pontuação, apresentação, 360° e GitLab ([FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md)) |
+| R68 | Cronograma de Atividades — Fábrica de Software I · 2026/2 | [`VitorBlan/AVA_offine` @ `de34036`, arquivo 151](https://github.com/VitorBlan/AVA_offine/blob/de340366f21ee1c3b7701f20b4fb71bd5012db01/FabricaDeSoftwareI_offline/arquivos/151_Cronograma%20de%20Atividades%20_%20Fa_brica%20de%20Software%20I%20_2026-2_.html) | Cópia arquivada; calendário declarado não definitivo pela própria fonte |
+| R69 | RFP — Rede de Apoio a Cuidadores de Idosos · Fábrica de Software I | [`VitorBlan/AVA_offine` @ `de34036`, arquivo 155](https://github.com/VitorBlan/AVA_offine/blob/de340366f21ee1c3b7701f20b4fb71bd5012db01/FabricaDeSoftwareI_offline/arquivos/155_6%20RFP%20_%20Rede%20de%20Apoio%20a%20Cuidadores%20de%20Idosos.html) | Cópia arquivada; ponto de partida da elicitação, não define regras de negócio |
+
 **Fonte tentada e não usada:** a página indicada inicialmente do CaringBridge (`caringbridge.org/resources/ways-to-support-someone-during-health-journey`) foi acessada em 2026-11-28, mas não forneceu texto legível e foi substituída pela fonte oficial R66.
 
 **Referências não listadas:** normas e padrões apenas mencionados pelo modelo ou pelos registries (por exemplo, IEEE 830-1998 e Material Design 3) **não** foram consultados diretamente nesta documentação e, por isso, não aparecem como fontes utilizadas.
 
-**Pendente para concluir o capítulo:** confirmar com a equipe as fontes acadêmicas exigidas pelo AVA, versionar a RFP e o material de aula, se necessário, e definir o padrão bibliográfico a adotar.
+**Pendente para concluir o capítulo:** confirmar o material de aula (L05) e definir o padrão bibliográfico a adotar. As fontes do AVA e a RFP foram incorporadas como cópias arquivadas (R67–R69).
 
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIAS L05, L01**
+> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L05**
 >
-> **Insumo necessário:** fontes acadêmicas exigidas pelo AVA, PDF e transcrição da aula de UML e definição do padrão bibliográfico.
+> **Insumo necessário:** PDF e transcrição da aula de UML e definição do padrão bibliográfico.
 >
-> **Providência:** fornecer o material e confirmar as exigências no AVA.
+> **Providência:** fornecer o material e decidir o padrão.
 >
 > **Critério de conclusão:** referências confirmadas e localizáveis.
 >

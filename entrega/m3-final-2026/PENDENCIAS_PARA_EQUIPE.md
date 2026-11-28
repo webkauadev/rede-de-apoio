@@ -2,7 +2,7 @@
 
 **Projeto:** Rede de Apoio a Cuidadores de Idosos · **Entrega:** Milestone 3 (Final), 2026
 **Equipe:** David, Ruan, Henrique e Kauã Fernandes
-**Atualizado em:** 2026-11-28 (Rodadas 4F.2, 4G e 4G.1)
+**Atualizado em:** 2026-11-28 (Rodadas 4F.2, 4G, 4G.1 e 4H.1)
 
 > 🚧 **A documentação final da M3 permanece EM CONSTRUÇÃO** enquanto houver entregável obrigatório incompleto. Este arquivo é o controle central das pendências, e o [capítulo 24 do `projeto.md`](projeto.md#24-limitações-e-pendências) o resume. Os placeholders `🚧 EM CONSTRUÇÃO` no [`projeto.md`](projeto.md) e no [`README.md`](README.md) indicam onde cada informação deve ser inserida.
 
@@ -18,7 +18,7 @@
 
 ## B. Registro L01–L34
 
-**34 IDs rastreados:** 33 abertos e 1 resolvido com evidência (L14).
+**34 IDs rastreados:** 32 abertos e 2 resolvidos com evidência (L01 e L14).
 
 A existência de um ID não significa que a atividade não aconteceu: muitas pendências dependem apenas de a equipe **apresentar evidência** de algo que pode já existir fora do repositório.
 
@@ -26,13 +26,13 @@ Tipos usados: EQUIPE, CLIENTE, PROFESSOR/AVA, PESQUISA, REVISÃO TÉCNICA e ACOM
 
 | ID | Item pendente | O que precisa ser feito ou fornecido | Tipo | Evidência necessária | Onde inserir | Situação | Critério de conclusão |
 |---|---|---|---|---|---|---|---|
-| L01 | Critérios e pontuação oficiais da M3 | Fornecer a rubrica oficial publicada no AVA | PROFESSOR/AVA | Print ou transcrição da rubrica, com data | README, "Objetivo da entrega M3" | ABERTA | Rubrica versionada ou anexada e conferida com o documento |
-| L02 | Datas de monitoria e de entrega | Confirmar as datas informadas (01/12/2026 e 08/12/2026) | PROFESSOR/AVA | Print ou link da agenda do AVA | README, "Situação acadêmica" | ABERTA | Datas confirmadas pela fonte oficial |
+| L01 | Critérios e pontuação oficiais da M3 | Conferir a rubrica oficial | PROFESSOR/AVA | Diretrizes GERAIS §9.1, cópia arquivada (R67) | README, "Objetivo da entrega M3"; [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md) | **RESOLVIDA COM EVIDÊNCIA** (Rodada 4H.1), com a ressalva de que a cópia arquivada pode não refletir alterações posteriores no AVA | Pontuação conferida e registrada com procedência |
+| L02 | Datas de monitoria, entrega e avaliação | Confirmar o calendário definitivo | PROFESSOR/AVA | Cronograma (R68): 01/12/2026, 08/12/2026 e 15/12/2026, declarado "não definitivo" | README, "Situação acadêmica"; [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md) | ABERTA — datas conferidas na cópia arquivada; calendário definitivo pendente | Calendário definitivo confirmado no AVA |
 | L03 | Homologação acadêmica | Informar se já houve parecer ou nota do professor e apresentar o registro | PROFESSOR/AVA | Parecer, nota ou registro oficial | README, "Situação acadêmica"; [seção 17.1](projeto.md#171-como-ler-as-evidências-uml-capítulos-1720) | ABERTA — comprovação não localizada nas fontes consultadas | Registro oficial vinculado |
 | L04 | Material de apresentação existente pertence à M2 | Ver L29 | EQUIPE | Ver L29 | Ver L29 | ABERTA | Encerrada junto com a L29 |
 | L05 | PDF e transcrição da aula de UML não versionados | Fornecer o PDF e a transcrição, ou validar o resumo `diretrizes-professor.md` | EQUIPE | Arquivos versionados ou validação registrada | [Capítulo 25](projeto.md#25-referências) | ABERTA | Fonte disponível ou validação registrada |
-| L06 | RFP da cliente não versionada | Versionar a RFP ou um trecho autorizado | EQUIPE | Arquivo da RFP no repositório | [Capítulo 6](projeto.md#6-usuários-papéis-e-stakeholders) | ABERTA | RFP versionada e citada |
-| L07 | Dados da cliente e demais stakeholders | Fornecer, a partir da RFP, os dados autorizados da cliente e a lista de stakeholders | CLIENTE | RFP ou informação validada pela cliente | [Capítulo 6](projeto.md#6-usuários-papéis-e-stakeholders) | ABERTA | Dados inseridos com fonte; nada presumido |
+| L06 | RFP da cliente | Decidir se uma cópia da RFP será versionada no repositório e confirmar a correspondência com o AVA vigente | EQUIPE | RFP localizada na cópia arquivada (R69) | [Capítulo 6](projeto.md#6-usuários-papéis-e-stakeholders); [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md) | ABERTA — RFP **localizada** e registrada; versionamento e confirmação pendentes | Decisão registrada e correspondência confirmada |
+| L07 | Dados da cliente e demais stakeholders | Fornecer os dados autorizados da cliente e a lista de stakeholders. A RFP identifica apenas Giulia e o contexto dos cuidadores | CLIENTE | Informação validada com a cliente | [Capítulo 6](projeto.md#6-usuários-papéis-e-stakeholders) | ABERTA | Dados inseridos com fonte; nada presumido |
 | L08 | Avaliação da cliente | Informar se a avaliação já ocorreu e apresentar o registro, ou providenciar sua realização | CLIENTE | Registro da avaliação, com data e autoria | README, "Itens fora do `projeto.md`" e "Situação acadêmica" | ABERTA — evidência não localizada nas fontes consultadas | Registro real vinculado |
 | L09 | Ressalvas Q01, Q02, Q03, Q04, Q06, Q07, Q08 e Q09 | Decidir cada ressalva, mantendo ou alterando o texto aprovado | EQUIPE | Decisão registrada no GitHub | [Capítulo 11](projeto.md#11-requisitos-funcionais); `caracteristicas_requisitos.md`, seção 7 | ABERTA | Decisão registrada para cada ressalva |
 | L10 | Prioridade e estabilidade dos requisitos (D8) | Decidir se haverá classificação e qual critério usar | EQUIPE | Decisão expressa de Kauã registrada no GitHub | [Capítulo 11](projeto.md#11-requisitos-funcionais); `caracteristicas_requisitos.md`, seção 8 | ABERTA | Decisão registrada; classificação só depois dela |
@@ -50,12 +50,12 @@ Tipos usados: EQUIPE, CLIENTE, PROFESSOR/AVA, PESQUISA, REVISÃO TÉCNICA e ACOM
 | L22 | Dicionário de dados e PR #126 | Conferir o dicionário contra o SQL; decidir sobre o PR #126 | REVISÃO TÉCNICA | Conferência e decisão registradas | [Seção 16.5](projeto.md#165-limitações-e-pendências) | ABERTA | Conferência e decisão registradas |
 | L23 | Revalidação das cardinalidades e projetor | Revisar as cardinalidades e a leitura dos diagramas | REVISÃO TÉCNICA | Revisão independente ou parecer docente | [Seção 16.5](projeto.md#165-limitações-e-pendências) | ABERTA | Revisão registrada |
 | L24 | Rastreabilidade classe, tabela e componente | Produzir ou aprovar vínculos caso → classe, classe → tabela, US → tabela e componentes | REVISÃO TÉCNICA | Matriz aprovada com fontes | [Seção 22.9](projeto.md#229-cobertura-e-lacunas-ponta-a-ponta) | ABERTA | Vínculos com fonte explícita |
-| L25 | Estado das 24 issues no GitLab | Fornecer a exportação ou os prints das issues #255–#278 (assignee, labels, movimentações, conclusões) | EQUIPE | Dados do GitLab com data de coleta | [Capítulo 10](projeto.md#10-metodologia-kanban) | ABERTA — evidência não auditada | Dados inseridos com fonte e data |
+| L25 | Estado das 24 issues no GitLab e contribuição individual | Fornecer a exportação ou os prints das issues #255–#278 (autor, assignee, labels, movimentações, conclusões). **Risco de conformidade a verificar:** as issues teriam sido cadastradas inicialmente pela conta de Kauã, mas as fontes exigem que cada integrante crie e movimente suas próprias issues (RFP §7; Diretrizes §5, §7 e §9). Auditar as contribuições reais e, se necessário, pedir esclarecimento ao professor. Não alterar autoria nem inventar movimentações | EQUIPE / PROFESSOR/AVA | Dados do GitLab com data de coleta; esclarecimento do professor, se necessário | [Capítulo 10](projeto.md#10-metodologia-kanban) | ABERTA — evidência não auditada; risco de conformidade registrado | Contribuições auditadas e registradas; risco esclarecido |
 | L26 | Métricas do processo | Fornecer os dados para Throughput, Lead Time, Cycle Time e WIP | EQUIPE | Dados do GitLab com fonte, data e método | [Capítulo 23](projeto.md#23-processos-e-métricas) | ABERTA | Métricas calculadas a partir dos dados reais |
 | L27 | Capítulos pendentes ou parciais | Encerrar as pendências de origem (L06, L07, L15, L24, L25, L26 e as do capítulo 25) | ACOMPANHAMENTO | Ver as pendências de origem | [README](README.md#índice-e-situação-das-seções) | ABERTA | Capítulos atualizados com fontes |
 | L28 | Matrizes de rastreabilidade parciais | Ver L24 | ACOMPANHAMENTO | Ver L24 | [Capítulo 22](projeto.md#22-matrizes-de-rastreabilidade) | ABERTA | Encerrada junto com a L24 |
-| L29 | Apresentação final da M3 | Informar se o material já existe e incluí-lo, ou produzi-lo no formato exigido | EQUIPE | Arquivo ou link da apresentação | README, "Itens fora do `projeto.md`" | ABERTA — material não localizado nos arquivos versionados e consultados | Material vinculado |
-| L30 | Autoavaliações (quatro entregáveis individuais) | Cada integrante (David, Ruan, Henrique e Kauã) informa se já produziu e apresenta sua autoavaliação, ou a produz | EQUIPE | Quatro textos individuais, no formato do AVA | README, "Itens fora do `projeto.md`" | ABERTA — não localizadas nas fontes consultadas | Quatro autoavaliações vinculadas |
+| L29 | Apresentação final da M3 | Produzir os slides definitivos a partir do roteiro, no formato exigido: modelagem do banco de dados, 10 a 15 minutos, com descrição do produto, equipe, métricas, dificuldades e aprendizagem (R67 §8 e §8.3) | EQUIPE | Arquivo ou link da apresentação | README, "Itens fora do `projeto.md`"; [APRESENTACAO_FINAL_M3_ROTEIRO.md](APRESENTACAO_FINAL_M3_ROTEIRO.md) | ABERTA — roteiro preliminar criado; slides não localizados | Slides definitivos vinculados |
+| L30 | Autoavaliação/avaliação 360° coletiva | A equipe preenche a autoavaliação/avaliação 360° **coletiva** da M3, refletindo aprendizagem, dificuldades e participação de cada membro (R67 §9) | EQUIPE | Avaliação 360° coletiva preenchida | README, "Itens fora do `projeto.md`" | ABERTA — não localizada nas fontes consultadas | Avaliação 360° coletiva vinculada |
 | L31 | Avaliação da cliente (entregável) | Ver L08 | CLIENTE | Ver L08 | Ver L08 | ABERTA | Encerrada junto com a L08 |
 | L32 | Materiais editáveis e imagens | Decidir o formato de entrega (D6) e exportar as pranchas UML e as imagens exigidas | EQUIPE | Exportações versionadas | README, "Itens fora do `projeto.md`"; [seção 17.1](projeto.md#171-como-ler-as-evidências-uml-capítulos-1720) | ABERTA | Arquivos versionados no formato decidido |
 | L33 | Licença do projeto (D10) | Decidir a licença, os titulares e o ano, ou registrar que não haverá licença aberta | EQUIPE | Decisão registrada | README, "Itens fora do `projeto.md`" | ABERTA | Decisão registrada; `LICENSE` só depois dela |
@@ -63,15 +63,16 @@ Tipos usados: EQUIPE, CLIENTE, PROFESSOR/AVA, PESQUISA, REVISÃO TÉCNICA e ACOM
 
 ## C. Lista prática para a equipe
 
-A ordem segue o impacto nos entregáveis obrigatórios informados (critérios ainda a confirmar no AVA, L01), sem inventar critérios.
+A ordem segue o impacto nos entregáveis obrigatórios, conforme a pontuação conferida nas Diretrizes GERAIS (R67, [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md)), sem inventar critérios.
 
 ### P0 — Bloqueadores de entregáveis obrigatórios
 
-1. **L01, L02 — AVA:** rubrica oficial e datas de monitoria e entrega.
+1. **L02 — Calendário:** confirmar o calendário definitivo (a cópia arquivada o declara não definitivo). A L01 foi resolvida.
 2. **L08 / L31 — Avaliação da cliente:** registro, se já ocorreu, ou sua realização.
 3. **L29 / L04 — Apresentação final da M3:** material existente ou a produzir.
-4. **L30 — Autoavaliações:** os quatro textos individuais.
-5. **L06, L07 — Cliente e RFP:** RFP versionada, dados autorizados da cliente e stakeholders.
+4. **L30 — Autoavaliação:** avaliação 360° coletiva da M3.
+5. **L06, L07 — Cliente e RFP:** decisão sobre o versionamento da RFP, já localizada, e dados autorizados da cliente e stakeholders.
+6. **L25 — GitLab:** auditar a contribuição individual nas issues da M3 (risco de conformidade).
 
 ### P1 — Insumos e decisões necessários
 
@@ -79,7 +80,7 @@ A ordem segue o impacto nos entregáveis obrigatórios informados (critérios ai
 2. **L09, L11 — Requisitos:** decisões das ressalvas e validação com a cliente.
 3. **L12, L13 — Casos de uso e permissões:** decisões das lacunas e das regras de permissão.
 4. **L15 — Capítulos 7, 8 e 9:** validação da comparação com os três sistemas (L15-A); dados econômicos e revisão de LGPD (L15-B); suposições de negócio (L15-C).
-5. **L25, L26 — GitLab:** evidências das 24 issues e dados das métricas.
+5. **L26 — GitLab:** dados das métricas. As evidências das issues (L25) estão em P0.
 6. **L16, L17 — Protótipo:** conferência do Figma e decisões das divergências.
 7. **L18, L19, L20, L32 — UML:** capturas atuais, decisão sobre máquina de estados, revisões e arquivos editáveis.
 8. **L22, L24, L28 — Banco e rastreabilidade:** conferência do dicionário, PR #126 e vínculos classe/tabela.
@@ -99,7 +100,7 @@ Os checkboxes começam desmarcados e só são marcados com comprovação real. "
 
 | ID | Informação recebida | Fonte verificada | Documento atualizado | Evidência vinculada | Validação necessária realizada | ChatGPT informado para auditoria |
 |---|---|---|---|---|---|---|
-| L01 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L01 | [x] (cópia arquivada do AVA) | [x] | [x] | [x] (R67, `FONTES_ACADEMICAS_AVA_M3.md`) | [ ] (aguarda auditoria) | [ ] |
 | L02 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | L03 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | L04 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |

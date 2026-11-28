@@ -11,7 +11,7 @@
 | Entrega | Milestone 3 (Final), 2026 |
 | Repositório canônico | [webkauadev/rede-de-apoio](https://github.com/webkauadev/rede-de-apoio) |
 | Processo acadêmico (Kanban) | GitLab institucional `fabrica-de-software-i-2026/projeto6` |
-| Cliente | Giulia — identificada na RFP anteriormente fornecida pela equipe; essa fonte ainda não está versionada neste repositório |
+| Cliente | Giulia — identificada na RFP da disciplina (cópia arquivada do AVA; ver [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md)) |
 | Base documental desta versão | `main` @ `51bb001d925aa1962a56772caf6618a6a05d48f1` |
 | Data desta versão | 2026-11-28 |
 
@@ -37,21 +37,13 @@ Consolidar em um documento acadêmico único a análise, os requisitos, a protot
 | Modelagem do Banco de Dados | 10 |
 | Processos | 5 |
 | Apresentação | 15 |
-| Autoavaliação | 5 |
-| Avaliação do Cliente | 5 |
+| Auto-avaliação | 5 |
+| Nota do Cliente | 5 |
 | **Total** | **100** |
 
 A Fábrica de Software I prioriza análise, documentação, requisitos, modelagem e processo. A implementação do aplicativo não faz parte desta entrega.
 
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L01**
->
-> **Insumo necessário:** rubrica oficial da M3 publicada no AVA (critérios e pontuação).
->
-> **Providência:** fornecer print ou transcrição da rubrica, com data.
->
-> **Critério de conclusão:** tabela acima conferida com a rubrica oficial.
->
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+**Fonte:** Diretrizes GERAIS §9.1 (R67), cópia arquivada do AVA conferida em 2026-11-28 ([FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md)). A cópia pode não refletir alterações posteriores no AVA. **L01 resolvida com evidência.**
 
 
 ## Relação com as fontes canônicas
@@ -98,30 +90,33 @@ Legenda:
 | 21 | [Especificação dos casos de uso](projeto.md#21-especificação-dos-casos-de-uso) | Documentada (inventário e matriz preliminar; **32 de 32 casos formalmente especificados**: domínio A 11, B 9, C 12; lacunas da seção 21.5 e pendências por caso em aberto) |
 | 22 | [Matrizes de rastreabilidade](projeto.md#22-matrizes-de-rastreabilidade) | Parcialmente documentada (requisito ↔ US ↔ tela/estado ↔ caso/nota; classes CL-G e banco documentados em 22.7–22.9; vínculos diretos classe ↔ US/tabela, componentes e homologação pendentes) |
 | 23 | [Processos e métricas](projeto.md#23-processos-e-métricas) | Pendente (auditoria do GitLab) |
-| 24 | [Limitações e pendências](projeto.md#24-limitações-e-pendências) | Documentada (registro de acompanhamento: 34 IDs L01–L34, 33 abertos e 1 resolvido com evidência, L14; não substitui os capítulos incompletos) |
-| 25 | [Referências](projeto.md#25-referências) | Parcialmente documentada (66 referências: 53 do repositório, conferidas, e 13 externas ou não versionadas, incluindo 3 páginas oficiais de sistemas similares; fontes acadêmicas do AVA, RFP e material de aula pendentes) |
+| 24 | [Limitações e pendências](projeto.md#24-limitações-e-pendências) | Documentada (registro de acompanhamento: 34 IDs L01–L34, 32 abertos e 2 resolvidos com evidência, L01 e L14; não substitui os capítulos incompletos) |
+| 25 | [Referências](projeto.md#25-referências) | Parcialmente documentada (69 referências: 53 do repositório, conferidas, e 16 externas ou não versionadas, incluindo 3 páginas de sistemas similares e 3 documentos do AVA em cópia arquivada; material de aula e padrão bibliográfico pendentes) |
 
-Resumo: **11** documentadas, **12** parcialmente documentadas e **2** pendentes. Os capítulos 11–13 foram transcritos dos YAML canônicos na Rodada 3A e verificados automaticamente contra a fonte. Os capítulos 14–15 foram redigidos na Rodada 4A a partir do snapshot e da documentação versionada. Os capítulos 17–20 foram redigidos na Rodada 4B a partir dos manifestos e das especificações UML; nenhum diagrama foi criado ou redesenhado. O capítulo 16 foi completado na Rodada 4C a partir dos artefatos SQL/EER versionados, sem alterar SQL nem `.mwb`. O capítulo 21 recebeu, na Rodada 4D.1, o inventário e a rastreabilidade dos casos de uso e, nas Rodadas 4D.2-A a 4D.2-C2, a especificação formal dos 32 casos (32 de 32), com as lacunas e pendências preservadas. O capítulo 22 recebeu, nas Rodadas 4E.1 e 4E.2, a matriz de rastreabilidade bidirecional e a rastreabilidade de classes e banco, com os vínculos ainda sem comprovação direta explicitados. Os capítulos 24 e 25 foram redigidos na Rodada 4F.1. Os capítulos 7 e 9 foram parcialmente redigidos nas Rodadas 4G e 4G.1.
+Resumo: **11** documentadas, **12** parcialmente documentadas e **2** pendentes. Os capítulos 11–13 foram transcritos dos YAML canônicos na Rodada 3A e verificados automaticamente contra a fonte. Os capítulos 14–15 foram redigidos na Rodada 4A a partir do snapshot e da documentação versionada. Os capítulos 17–20 foram redigidos na Rodada 4B a partir dos manifestos e das especificações UML; nenhum diagrama foi criado ou redesenhado. O capítulo 16 foi completado na Rodada 4C a partir dos artefatos SQL/EER versionados, sem alterar SQL nem `.mwb`. O capítulo 21 recebeu, na Rodada 4D.1, o inventário e a rastreabilidade dos casos de uso e, nas Rodadas 4D.2-A a 4D.2-C2, a especificação formal dos 32 casos (32 de 32), com as lacunas e pendências preservadas. O capítulo 22 recebeu, nas Rodadas 4E.1 e 4E.2, a matriz de rastreabilidade bidirecional e a rastreabilidade de classes e banco, com os vínculos ainda sem comprovação direta explicitados. Os capítulos 24 e 25 foram redigidos na Rodada 4F.1. Os capítulos 7 e 9 foram parcialmente redigidos nas Rodadas 4G e 4G.1. A Rodada 4H.1 incorporou as fontes do AVA e criou o roteiro da apresentação.
 
 ## Artefatos complementares
 
 | Artefato | Conteúdo | Situação |
 |---|---|---|
 | [caracteristicas_requisitos.md](caracteristicas_requisitos.md) | Análise documental da qualidade dos 30 RF, 3 RNF e 36 US segundo as oito características; ressalvas Q01–Q09; pendência D8 (priorização e estabilidade) | Documentada (Rodada 3B); análise documental, não homologação |
+| [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md) | Procedência e trechos relevantes das Diretrizes GERAIS, do Cronograma e da RFP (cópias arquivadas do AVA) | Documentada (Rodada 4H.1); cópia arquivada pode não refletir o AVA atual |
+| [APRESENTACAO_FINAL_M3_ROTEIRO.md](APRESENTACAO_FINAL_M3_ROTEIRO.md) | Roteiro preliminar da apresentação final (12 slides, cerca de 13 minutos, foco no banco de dados) | 🚧 EM CONSTRUÇÃO (L29): slides definitivos não produzidos |
 
 ## Controle de pendências e prontidão para entrega
 
 > 🚧 **A documentação final da M3 permanece EM CONSTRUÇÃO** enquanto houver entregáveis obrigatórios incompletos.
 
-- **Controle central:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md) registra os 34 IDs L01–L34 (33 abertos e 1 resolvido com evidência), com ações, tipos, evidências necessárias, prioridades P0/P1/P2 e checklist de fechamento.
+- **Controle central:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md) registra os 34 IDs L01–L34 (32 abertos e 2 resolvidos com evidência, L01 e L14), com ações, tipos, evidências necessárias, prioridades P0/P1/P2 e checklist de fechamento.
 - **"Documentada" ≠ pronta:** no índice acima, "documentada" significa conteúdo redigido a partir de fontes. **Não** significa pronto, homologado ou aprovado.
 - **Nenhuma tarefa é dada como concluída sem comprovação.** Informação não encontrada no repositório é tratada como evidência não localizada, não como atividade comprovadamente não realizada.
 - **Bloqueadores de entregáveis obrigatórios (P0):**
-  - rubrica e datas no AVA (L01, L02);
+  - calendário definitivo (L02); a rubrica foi conferida (L01 resolvida);
   - avaliação da cliente (L08, L31);
   - apresentação final (L29);
-  - autoavaliações (L30);
-  - RFP e dados da cliente (L06, L07).
+  - autoavaliação/avaliação 360° coletiva (L30);
+  - versionamento da RFP, já localizada, e dados da cliente (L06, L07);
+  - auditoria da contribuição individual no GitLab (L25, risco de conformidade).
 - **Outros bloqueios relevantes:** evidências e métricas do GitLab (L25, L26); priorização e estabilidade dos requisitos (L10); conferência do Figma (L16).
 - **Placeholders:** os pontos onde falta informação estão marcados com `🚧 EM CONSTRUÇÃO — PENDÊNCIA LXX`, neste README, no início do [`projeto.md`](projeto.md) e nos capítulos 6–11, 14–17, 21–23 e 25.
 
@@ -141,22 +136,15 @@ Entregáveis obrigatórios **não localizados** entre os arquivos versionados e 
 >
 > **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
 
-**Autoavaliações (quatro entregáveis individuais)**
-
-| Integrante | Autoavaliação |
-|---|---|
-| David | 🚧 EM CONSTRUÇÃO — não localizada |
-| Ruan | 🚧 EM CONSTRUÇÃO — não localizada |
-| Henrique | 🚧 EM CONSTRUÇÃO — não localizada |
-| Kauã Fernandes | 🚧 EM CONSTRUÇÃO — não localizada |
+**Autoavaliação/avaliação 360° coletiva**
 
 > 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L30**
 >
-> **Insumo necessário:** autoavaliação individual de cada integrante, no formato do AVA (D9).
+> **Insumo necessário:** autoavaliação/avaliação 360° **coletiva** da M3, refletindo aprendizagem com o processo, dificuldades encontradas e participação de cada membro (Diretrizes GERAIS §9, R67).
 >
-> **Providência:** cada integrante informa se já a produziu e apresenta o texto, ou a produz. Nenhum texto é redigido em nome dos integrantes.
+> **Providência:** a equipe preenche e vincula a avaliação. Nenhum texto é redigido em nome da equipe.
 >
-> **Critério de conclusão:** quatro autoavaliações vinculadas.
+> **Critério de conclusão:** avaliação 360° coletiva vinculada.
 >
 > **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
 
@@ -201,14 +189,14 @@ Entregáveis obrigatórios **não localizados** entre os arquivos versionados e 
 - Não foi localizada, nas fontes consultadas, comprovação de homologação acadêmica, e ela não é presumida (L03).
 - O "aceite documental do solicitante" de 27/10/2026 e o encerramento operacional da M2 de 09/11/2026 (PR #137, não mesclado) são registros internos da equipe, **não** nota nem parecer do professor.
 - Não foi localizada evidência verificável da avaliação da cliente (L08).
-- As datas de monitoria (01/12/2026) e de entrega (08/12/2026) foram informadas pela equipe e ainda precisam ser confirmadas no AVA.
+- Datas conferidas no cronograma (R68, [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md)): Monitoria 3 em 01/12/2026, Milestone 3 (Final) em 08/12/2026 e Avaliação da Fábrica em 15/12/2026. A própria fonte declara o calendário **não definitivo** (L02).
 
 > 🚧 **EM CONSTRUÇÃO — PENDÊNCIAS L02, L03**
 >
-> **Insumo necessário:** confirmação das datas no AVA e, quando existir, registro oficial de parecer ou nota do professor.
+> **Insumo necessário:** confirmação do calendário definitivo e, quando existir, registro oficial de parecer ou nota do professor.
 >
-> **Providência:** fornecer print ou link da agenda do AVA e vincular o registro oficial.
+> **Providência:** confirmar o calendário no AVA e vincular o registro oficial.
 >
-> **Critério de conclusão:** datas confirmadas pela fonte oficial; registro vinculado.
+> **Critério de conclusão:** calendário definitivo confirmado; registro vinculado.
 >
 > **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
