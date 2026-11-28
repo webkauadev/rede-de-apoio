@@ -1543,29 +1543,306 @@ O [dicionário de dados](../../docs/09_BANCO_DE_DADOS/03_DICIONARIO_DE_DADOS.md)
 
 ## 17. Diagramas de atividades
 
-**Pendente.**
+### 17.1 Como ler as evidências UML (capítulos 17–20)
 
-- **Fonte prevista:** [AT-G.md](../../docs/uml/modelagem-geral/AT-G.md) e a prancha correspondente no Figma.
-- **Decisão pendente:** escopo de diagramas de atividades e de máquina de estados para a M3.
+Os capítulos 17 a 20 apresentam **diagramas que já existem** no Figma do projeto. Nenhum diagrama foi criado, redesenhado ou exportado nesta documentação. Para cada um, distinguem-se estas naturezas de evidência:
+
+| Natureza | O que significa | Fonte |
+|---|---|---|
+| Existência no Figma | O frame existe e tem Node ID registrado. | [Índice da M2](../../docs/uml/implementacao-figma/INDICE-APRESENTACAO-MILESTONE-2.md) (19/19 artefatos, sequência 13–31) e [manifesto da Modelagem Geral](../../docs/uml/modelagem-geral/MANIFESTO-FIGMA.json) |
+| Captura histórica (16/10/2026) | PNG do frame no momento da auditoria da M2. | [Manifesto da auditoria](../../docs/uml/auditoria-final/evidencias/MANIFESTO.json) e [README das evidências](../../docs/uml/auditoria-final/evidencias/README.md) |
+| Correção técnica (16/10/2026) | Ajuste aplicado no Figma **depois** da auditoria. O registro diz que "as capturas originais da auditoria foram preservadas"; portanto, os PNGs **podem não refletir** essas correções. | [STATUS-CORRECOES-M2.md](../../docs/uml/auditoria-final/STATUS-CORRECOES-M2.md) |
+| Revisão da Modelagem Geral (27/10/2026) | Rodadas de auditoria interna e correções em AT-G, UC-G, SQ-G e CL-G; status `revisado_sem_homologacao` no manifesto. | [Manifesto da Modelagem Geral](../../docs/uml/modelagem-geral/MANIFESTO-FIGMA.json) |
+| Aceite documental do solicitante (27/10/2026) | Homologação **documental e de versionamento, com ressalvas**, dos arquivos de `docs/uml/modelagem-geral/`. Não abrange os 19 artefatos anteriores. | [Termo de homologação documental](../../docs/uml/modelagem-geral/HOMOLOGACAO-DOCUMENTAL-2026-10-27.md) |
+| Encerramento operacional da M2 (09/11/2026) | Registrado no PR #137, **não mesclado**; não é usado como evidência aqui. | PR #137 |
+| Homologação acadêmica | **Não há.** Nenhuma fonte registra parecer ou nota dos professores sobre os diagramas. | — |
+
+O termo de 27/10/2026 declara expressamente que o aceite "não equivale a nota, avaliação ou parecer dos professores".
+
+**Formato editável:** o único formato editável dos diagramas UML é o Figma. Não há exportação versionada das pranchas da Modelagem Geral no repositório. Os PNGs dos 9 diagramas por domínio são evidências de auditoria, não exportações finais.
+
+### 17.2 AT-G — Atividades gerais do cuidado colaborativo
+
+- **Modelo editável:** Figma, frame [`6431:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6431-3326), 3800×3920 px, página Modelagem Geral (`6430:3326`).
+- **Especificação:** [AT-G.md](../../docs/uml/modelagem-geral/AT-G.md).
+- **Situação no manifesto:** `revisado_sem_homologacao`.
+
+**Objetivo e processo representado:** o fluxo vai da criação pendente do perfil até o acompanhamento e a eventual correção versionada de uma execução de cuidado. A especificação define o diagrama como "um recorte de processo" que "não equivale a todas as telas nem a ciclo de estados de um objeto".
+
+**Partições:** Familiar Iniciador / Principal; Sistema / Serviços; Responsável Autorizado. O nome da primeira partição indica que o cadastro inicial (bootstrap) antecede a concessão persistida do papel Principal.
+
+**Principais ações, decisões e caminhos** (3 partições, 10 ações principais, 3 decisões e 2 saídas alternativas, conforme a especificação):
+
+| Etapa | Conteúdo |
+|---|---|
+| A01 | Cadastrar perfil pendente. |
+| D01 | Mínimos de constituição? **Sim:** A02, constituir a rede operacional de forma atômica, com exatamente um Familiar Principal vigente e ao menos um Profissional. **Não:** E01, manter o perfil pendente e sem acesso ao cuidado (fim alternativo). |
+| A03–A04 | Organizar plantões, tarefas e regime; gerar a programação validando horário e responsável. |
+| A05 | Solicitar acesso ao detalhamento e à operação de registro; nenhum dado protegido é exibido antes da autorização. |
+| D02 | Autorização e contexto válidos? **Sim:** A06, consultar o dia e informar a execução realizada. **Não:** E02, bloquear, negar e auditar, sem criar fato clínico (fim alternativo). |
+| A07 | Revalidar o contexto de escrita no commit e persistir o original imutável, com autoria e tempo. |
+| A08 | Acompanhar o histórico autorizado. |
+| D03 | Correção necessária? **Não:** fim. **Sim:** A09, solicitar correção justificada com permissão efetiva atual para o mesmo tipo; A10, revalidar a escrita, persistir nova versão preservando o original e auditar. |
+
+**Limitações da evidência:**
+
+- Não há PNG versionado do AT-G; a evidência é a especificação e o frame no Figma.
+- A especificação registra que o diagrama representa o fluxo principal "sem prometer" que todos os caminhos estão navegáveis no protótipo (AUD-M2-013).
+- A trilha cobre a solicitação de **escrita**, não a consulta isolada da Pessoa Idosa.
+- **Pendente,** segundo a própria fonte: validar com a equipe e o professor a semântica das raias, a distinção entre realização do cuidado e registro do fato, e a visibilidade em projetor.
+
+### 17.3 Outros diagramas de atividades e máquinas de estados
+
+- **Atividades:** o AT-G é o único diagrama de atividades do acervo. Entre os 19 artefatos da M2 não há diagrama de atividades, e o [índice da M2](../../docs/uml/implementacao-figma/INDICE-APRESENTACAO-MILESTONE-2.md) registra que "nenhum novo diagrama de atividades ou máquinas de estados está previsto".
+- **Máquinas de estados:** nenhuma existe. O AT-G **não** é uma máquina de estados, e nenhuma foi criada nesta documentação.
+- **Decisão pendente:** se a M3 exigirá máquina de estados ou se o item será registrado como não aplicável com justificativa (decisão D2 do planejamento no PR #139, não mesclado).
 
 ## 18. Diagramas de sequência
 
-**Pendente.**
+Quatro diagramas de sequência: três por domínio, da M2, e um geral, da Modelagem Geral. Para a natureza das evidências, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).
 
-- **Fontes previstas:** [SQ-G.md](../../docs/uml/modelagem-geral/SQ-G.md) e SQ-01/02/03 ([especificações por domínio](../../docs/uml/especificacao-para-figma/README.md)).
-- **Situação a reavaliar:** a matriz de 16/10/2026 é uma fotografia histórica, anterior às correções posteriores da M2. A situação atual não foi reavaliada.
+| ID | Domínio | Interação | Frame Figma | Evidência visual |
+|---|---|---|---|---|
+| SQ-01 | A — Pessoas, Identidade e Rede | Sequência — Autenticação e autorização | [`6257:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6257-3484) | [captura de 16/10/2026](../../docs/uml/auditoria-final/evidencias/6257-3484.png) |
+| SQ-02 | B — Organização dos Cuidados | Sequência — Troca de plantão | [`6265:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6265-3484) | [captura de 16/10/2026](../../docs/uml/auditoria-final/evidencias/6265-3484.png) |
+| SQ-03 | C — Registros e Acompanhamento | Sequência — Administração de medicamento | [`6273:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6273-3484) | [captura de 16/10/2026](../../docs/uml/auditoria-final/evidencias/6273-3484.png) |
+| SQ-G | Geral (todos os domínios) | Sequência integrada do registro do cuidado | [`6433:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6433-3326) | Sem PNG versionado; especificação em [SQ-G.md](../../docs/uml/modelagem-geral/SQ-G.md) |
+
+### 18.1 SQ-01 — Autenticação e autorização
+
+- **Domínio:** A — Pessoas, Identidade e Rede.
+- **Título no índice da M2:** Sequência — Autenticação e autorização.
+- **Modelo editável:** Figma, frame [`6257:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6257-3484), página da apresentação da M2 (`6103:3636`).
+- **Evidência visual:** [`6257-3484.png`](../../docs/uml/auditoria-final/evidencias/6257-3484.png), captura histórica de 2026-10-16.
+- **Objetivo:** representar a interação de autenticação e autorização do domínio A.
+- **Correções registradas depois da captura** ([STATUS](../../docs/uml/auditoria-final/STATUS-CORRECOES-M2.md)):
+  - AUD-M2-004: pontas de chamada fechadas e preenchidas.
+  - AUD-M2-005: a autenticação permanece no serviço representado no SQ-01, e a operação `Usuario.autenticar()` foi removida do CL-01.
+  - AUD-M2-010: a assinatura `Auditoria.registrarEvento(resultado, contextoSanitizado)` foi reconciliada com o SQ-01 no CL-03.
+- **Situação:** correções técnicas registradas; homologação acadêmica não comprovada.
+
+![SQ-01 — captura histórica de 16/10/2026](../../docs/uml/auditoria-final/evidencias/6257-3484.png)
+
+*SQ-01 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
+
+### 18.2 SQ-02 — Troca de plantão
+
+- **Domínio:** B — Organização dos Cuidados.
+- **Título no índice da M2:** Sequência — Troca de plantão.
+- **Modelo editável:** Figma, frame [`6265:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6265-3484), página da apresentação da M2 (`6103:3636`).
+- **Evidência visual:** [`6265-3484.png`](../../docs/uml/auditoria-final/evidencias/6265-3484.png), captura histórica de 2026-10-16.
+- **Objetivo:** representar a troca de plantão, coerente com a decisão V1 de troca de responsável de um plantão (DB-006, ver [capítulo 4](#4-concepção-do-sistema)).
+- **Correções registradas depois da captura** ([STATUS](../../docs/uml/auditoria-final/STATUS-CORRECOES-M2.md)):
+  - AUD-M2-004: pontas de chamada.
+  - AUD-M2-006: revalidação de versão e contexto na resposta, e novo operando `alt` de conflito 409. Mantêm-se seis lifelines e a versão esperada.
+- **Limitação declarada:** "validação ainda é de modelagem, não prova de concorrência de backend". A auditoria também não demonstrou um fluxo navegável de solicitar e responder troca no protótipo (AUD-M2-013).
+
+![SQ-02 — captura histórica de 16/10/2026](../../docs/uml/auditoria-final/evidencias/6265-3484.png)
+
+*SQ-02 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
+
+### 18.3 SQ-03 — Administração de medicamento
+
+- **Domínio:** C — Registros e Acompanhamento.
+- **Título no índice da M2:** Sequência — Administração de medicamento.
+- **Modelo editável:** Figma, frame [`6273:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6273-3484), página da apresentação da M2 (`6103:3636`).
+- **Evidência visual:** [`6273-3484.png`](../../docs/uml/auditoria-final/evidencias/6273-3484.png), captura histórica de 2026-10-16.
+- **Objetivo:** representar o registro de administração de medicamento no domínio C.
+- **Correções registradas depois da captura** ([STATUS](../../docs/uml/auditoria-final/STATUS-CORRECOES-M2.md)):
+  - AUD-M2-004: pontas de chamada.
+  - AUD-M2-010: a assinatura `AdministracaoMedicamento.registrar(realizadaEm, autor)` foi reconciliada entre o CL-03 e o SQ-03.
+- **Limitação:** a auditoria não demonstrou um fluxo navegável de registrar administração no protótipo (AUD-M2-013).
+
+![SQ-03 — captura histórica de 16/10/2026](../../docs/uml/auditoria-final/evidencias/6273-3484.png)
+
+*SQ-03 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
+
+### 18.4 SQ-G — Sequência integrada do registro do cuidado
+
+- **Modelo editável:** Figma, frame [`6433:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6433-3326), 4850×3600 px.
+- **Especificação:** [SQ-G.md](../../docs/uml/modelagem-geral/SQ-G.md). **Situação no manifesto:** `revisado_sem_homologacao`.
+- **Cenário:** rede operacional e leitura do detalhamento do dia autorizada. É uma interação focal que atravessa agenda, autorização, administração de medicação e governança; não cobre a criação da rede nem todo o uso do sistema.
+- **Estrutura:** 7 participantes, 15 mensagens (M01–M15) mais o retorno M09R, um fragmento `alt` (nova execução válida × acesso negado ou contexto inválido) e 9 barras de ativação.
+- **Participantes:** Responsável autorizado (actor); Interface de Cuidados (boundary); Serviço de Agenda, Autorização Contextual, Serviço de Administração e Serviço de Auditoria (control, marcados como inferência); AdministraçãoMedicamento (entity).
+- **Regras representadas:** o ramo negado não cria administração nem dispara N03; a negação é auditada mesmo se a transação de domínio for revertida (DB-038).
+
+**Limitações da evidência:**
+
+- Os serviços de controle são **inferência arquitetural**; não comprovam código implementado. Agenda, Autorização e Auditoria não constam como lifelines do SQ-03.
+- **Pendente,** segundo a fonte: revisão independente de guardas, retornos e critérios Gherkin. Leitura negada, replay idempotente, 409 e indisponibilidade de auditoria são cenários não desenhados.
+- A leitura em projetor não foi testada.
+- Não há PNG versionado.
 
 ## 19. Diagramas de classes
 
-**Pendente.**
+Quatro diagramas de classes: três por domínio e um núcleo integrado. Nenhuma classe, associação ou multiplicidade foi acrescentada aqui. Os elementos citados são os confirmados nas fontes consultadas; o conteúdo integral de cada diagrama está no Figma e nas especificações por domínio, não reproduzidas nesta rodada.
 
-- **Fontes previstas:** [CL-G.md](../../docs/uml/modelagem-geral/CL-G.md) e CL-01/02/03 ([especificações por domínio](../../docs/uml/especificacao-para-figma/README.md)).
+| ID | Domínio | Perspectiva | Frame Figma | Evidência visual |
+|---|---|---|---|---|
+| CL-01 | A — Pessoas, Identidade e Rede | Classes — Pessoas, Identidade e Rede | [`6255:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6255-3484) | [captura de 16/10/2026](../../docs/uml/auditoria-final/evidencias/6255-3484.png) |
+| CL-02 | B — Organização dos Cuidados | Classes — Organização dos Cuidados | [`6263:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6263-3484) | [captura de 16/10/2026](../../docs/uml/auditoria-final/evidencias/6263-3484.png) |
+| CL-03 | C — Registros e Acompanhamento | Classes — Registros, Saúde e Rastreabilidade | [`6272:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6272-3484) | [captura de 16/10/2026](../../docs/uml/auditoria-final/evidencias/6272-3484.png) |
+| CL-G | Geral (todos os domínios) | Núcleo conceitual integrado de classes | [`6434:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6434-3326) | Sem PNG versionado; especificação em [CL-G.md](../../docs/uml/modelagem-geral/CL-G.md) |
+
+### 19.1 CL-01 — Pessoas, Identidade e Rede
+
+- **Domínio:** A — Pessoas, Identidade e Rede.
+- **Título no índice da M2:** Classes — Pessoas, Identidade e Rede.
+- **Modelo editável:** Figma, frame [`6255:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6255-3484), página da apresentação da M2 (`6103:3636`).
+- **Evidência visual:** [`6255-3484.png`](../../docs/uml/auditoria-final/evidencias/6255-3484.png), captura histórica de 2026-10-16.
+- **Propósito:** modelo conceitual do domínio A.
+- **Classes citadas nas fontes consultadas** (lista não exaustiva): `Usuario`, `PessoaIdosa`, `RedeCuidado`, `MembroRede` e `AtribuicaoPapelFamiliar`, pela coluna de origem CL01-R01 a CL01-R05 do CL-G; `ContatoImportante`, pelo AUD-M2-007.
+- **Correções registradas depois da captura** ([STATUS](../../docs/uml/auditoria-final/STATUS-CORRECOES-M2.md)):
+  - AUD-M2-005: removida a operação inferida `Usuario.autenticar()`.
+  - AUD-M2-007: `ContatoImportante.telefone: String` obrigatório.
+  - AUD-M2-008: ajustes de rótulos.
+
+![CL-01 — captura histórica de 16/10/2026](../../docs/uml/auditoria-final/evidencias/6255-3484.png)
+
+*CL-01 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
+
+### 19.2 CL-02 — Organização dos Cuidados
+
+- **Domínio:** B — Organização dos Cuidados.
+- **Título no índice da M2:** Classes — Organização dos Cuidados.
+- **Modelo editável:** Figma, frame [`6263:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6263-3484), página da apresentação da M2 (`6103:3636`).
+- **Evidência visual:** [`6263-3484.png`](../../docs/uml/auditoria-final/evidencias/6263-3484.png), captura histórica de 2026-10-16.
+- **Propósito:** modelo conceitual do domínio B.
+- **Classes citadas nas fontes consultadas** (lista não exaustiva): `MembroRede`, `Plantao`, `SolicitacaoTrocaPlantao`, `Tarefa` e `ConclusaoTarefa`, pela coluna de origem CL02-R01 a CL02-R06 do CL-G.
+- **Correção AUD-M2-001** ([STATUS](../../docs/uml/auditoria-final/STATUS-CORRECOES-M2.md)): multiplicidades da troca. Solicitante e destinatário: `1` junto a MembroRede e `0..*` junto à Solicitação. Respondente: `0..1` junto a MembroRede e `0..*` junto à Solicitação. Houve também ajustes visuais (AUD-M2-008).
+
+![CL-02 — captura histórica de 16/10/2026](../../docs/uml/auditoria-final/evidencias/6263-3484.png)
+
+*CL-02 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
+
+### 19.3 CL-03 — Registros, Saúde e Rastreabilidade
+
+- **Domínio:** C — Registros e Acompanhamento.
+- **Título no índice da M2:** Classes — Registros, Saúde e Rastreabilidade.
+- **Modelo editável:** Figma, frame [`6272:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6272-3484), página da apresentação da M2 (`6103:3636`).
+- **Evidência visual:** [`6272-3484.png`](../../docs/uml/auditoria-final/evidencias/6272-3484.png), captura histórica de 2026-10-16.
+- **Propósito:** modelo conceitual do domínio C.
+- **Classes citadas nas fontes consultadas** (lista não exaustiva): `Medicamento`, `RegimeMedicamento`, `HorarioRegime`, `OcorrenciaProgramada`, `AdministracaoMedicamento`, `RegistroCuidado` e `CorrecaoRegistro`, pela coluna de origem CL03-R01 a CL03-R05 do CL-G; `Auditoria`, pelo AUD-M2-010.
+- **Correções registradas depois da captura** ([STATUS](../../docs/uml/auditoria-final/STATUS-CORRECOES-M2.md)):
+  - AUD-M2-010: assinaturas reconciliadas com SQ-01 e SQ-03.
+  - AUD-M2-008: desalinhamentos residuais do CL-03 "ainda sujeitos a conferência".
+
+![CL-03 — captura histórica de 16/10/2026](../../docs/uml/auditoria-final/evidencias/6272-3484.png)
+
+*CL-03 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
+
+### 19.4 CL-G — Núcleo conceitual integrado de classes
+
+- **Modelo editável:** Figma, frame [`6434:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6434-3326), 4930×3780 px.
+- **Especificação:** [CL-G.md](../../docs/uml/modelagem-geral/CL-G.md). **Situação no manifesto:** `revisado_sem_homologacao`.
+- **Estrutura:** 16 classes, 18 associações e 36 valores de multiplicidade (13 relações preexistentes e 5 incluídas na quarta rodada de auditoria, em 27/10/2026).
+- **Classes:** `Usuario`, `PessoaIdosa`, `RedeCuidado`, `MembroRede`, `AtribuicaoPapelFamiliar`, `Plantao`, `SolicitacaoTrocaPlantao`, `Tarefa`, `ConclusaoTarefa`, `Medicamento`, `RegimeMedicamento`, `HorarioRegime`, `OcorrenciaProgramada`, `AdministracaoMedicamento`, `RegistroCuidado` e `CorrecaoRegistro`.
+
+**Associações registradas na especificação** (multiplicidades na ordem Classe 1 / Classe 2):
+
+| ID | Associação | Multiplicidades | Origem |
+|---|---|---|---|
+| R01 | Usuario — PessoaIdosa | 0..1 / 0..1 | CL01-R01 |
+| R02 | PessoaIdosa — RedeCuidado | 1 / 0..1 | CL01-R02 |
+| R03 | RedeCuidado — MembroRede | 1 / 1..* (operacional) | CL01-R03 |
+| R04 | MembroRede — AtribuicaoPapelFamiliar | 1 / 0..* | CL01-R05 |
+| R05 | MembroRede — Plantao | 1 / 0..* | CL02-R01 |
+| R06 | MembroRede — Tarefa | 0..1 / 0..* | CL02-R04 |
+| R07 | Plantao — SolicitacaoTrocaPlantao | 1 / 0..* | CL02-R02 |
+| R08 | Tarefa — ConclusaoTarefa | 1 / 0..1 | CL02-R05 |
+| R09 | Medicamento — RegimeMedicamento | 1 / 0..* | CL03-R01 |
+| R10 | RegimeMedicamento — HorarioRegime | 1 / 0..* | CL03-R02 |
+| R11 | HorarioRegime — OcorrenciaProgramada | 0..1 / 0..* | CL03-R03 |
+| R12 | OcorrenciaProgramada — AdministracaoMedicamento | 0..1 / 0..1 | CL03-R04 |
+| R13 | RegistroCuidado — CorrecaoRegistro | 1 / 0..* | CL03-R05 |
+| R14 | Usuario — MembroRede | 1 / 0..* | CL01-R04 |
+| R15 | SolicitacaoTrocaPlantao — MembroRede (solicitante) | 0..* / 1 | CL02-R03a |
+| R16 | SolicitacaoTrocaPlantao — MembroRede (destinatário) | 0..* / 1 | CL02-R03b |
+| R17 | SolicitacaoTrocaPlantao — MembroRede (respondente) | 0..* / 0..1 | CL02-R03c |
+| R18 | MembroRede — ConclusaoTarefa (executor) | 1 / 0..* | CL02-R06 |
+
+**Limitações da evidência:**
+
+- O modelo é **seletivo**: `ContatoImportante`, `Compromisso`, `Consulta`, `Anexo` e outras classes do catálogo original não foram incorporadas, e seus vínculos não são representados.
+- A relação `Tarefa–OcorrenciaProgramada` depende de decisão de derivação conceitual (DB-029) e não foi desenhada.
+- O diagrama de classes não é o DER; associações não foram criadas por coincidência de chave estrangeira.
+- **Pendente,** segundo o termo e o README da Modelagem Geral: revisão acadêmica externa da semântica das multiplicidades e das classes omitidas do recorte.
+- Não há PNG versionado.
 
 ## 20. Diagramas de casos de uso
 
-**Pendente.**
+Quatro diagramas de casos de uso: três por domínio e uma visão sistêmica. Este capítulo trata dos **diagramas**. A especificação textual dos casos de uso (fluxos, pré e pós-condições) é assunto do [capítulo 21](#21-especificação-dos-casos-de-uso), ainda pendente. Para a natureza das evidências, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).
 
-- **Fontes previstas:** [UC-G.md](../../docs/uml/modelagem-geral/UC-G.md) e UC-01/02/03 ([especificações por domínio](../../docs/uml/especificacao-para-figma/README.md)).
+| ID | Domínio | Finalidade | Frame Figma | Evidência visual |
+|---|---|---|---|---|
+| UC-01 | A — Pessoas, Identidade e Rede | Casos de Uso — Pessoas, Identidade e Rede | [`6250:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6250-3484) | [captura de 16/10/2026](../../docs/uml/auditoria-final/evidencias/6250-3484.png) |
+| UC-02 | B — Organização dos Cuidados | Casos de Uso — Organização dos Cuidados | [`6262:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6262-3484) | [captura de 16/10/2026](../../docs/uml/auditoria-final/evidencias/6262-3484.png) |
+| UC-03 | C — Registros e Acompanhamento | Casos de Uso — Registros e Acompanhamento | [`6270:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6270-3484) | [captura de 16/10/2026](../../docs/uml/auditoria-final/evidencias/6270-3484.png) |
+| UC-G | Geral (todos os domínios) | Visão sistêmica de casos de uso essenciais | [`6432:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6432-3326) | Sem PNG versionado; especificação em [UC-G.md](../../docs/uml/modelagem-geral/UC-G.md) |
+
+### 20.1 UC-01 — Pessoas, Identidade e Rede
+
+- **Domínio:** A — Pessoas, Identidade e Rede.
+- **Título no índice da M2:** Casos de Uso — Pessoas, Identidade e Rede.
+- **Modelo editável:** Figma, frame [`6250:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6250-3484), página da apresentação da M2 (`6103:3636`).
+- **Evidência visual:** [`6250-3484.png`](../../docs/uml/auditoria-final/evidencias/6250-3484.png), captura histórica de 2026-10-16.
+- **Finalidade:** casos de uso do domínio A.
+- **Origem documental:** contrato UC-01 em `docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/` (não reproduzido nesta rodada).
+- **Correções registradas depois da captura:** nenhuma específica do UC-01 no STATUS.
+
+![UC-01 — captura histórica de 16/10/2026](../../docs/uml/auditoria-final/evidencias/6250-3484.png)
+
+*UC-01 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
+
+### 20.2 UC-02 — Organização dos Cuidados
+
+- **Domínio:** B — Organização dos Cuidados.
+- **Título no índice da M2:** Casos de Uso — Organização dos Cuidados.
+- **Modelo editável:** Figma, frame [`6262:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6262-3484), página da apresentação da M2 (`6103:3636`).
+- **Evidência visual:** [`6262-3484.png`](../../docs/uml/auditoria-final/evidencias/6262-3484.png), captura histórica de 2026-10-16.
+- **Finalidade:** casos de uso do domínio B.
+- **Origem documental:** contrato UC-02 em `docs/uml/especificacao-para-figma/dominio-B-organizacao/`.
+- **Correção registrada depois da captura:** AUD-M2-008, correção visual dos desvios de UC02-C10 ([STATUS](../../docs/uml/auditoria-final/STATUS-CORRECOES-M2.md)).
+- **Uso posterior:** o UC-G usa o UC-02 como base para o caso *Solicitar troca de plantão*.
+
+![UC-02 — captura histórica de 16/10/2026](../../docs/uml/auditoria-final/evidencias/6262-3484.png)
+
+*UC-02 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
+
+### 20.3 UC-03 — Registros e Acompanhamento
+
+- **Domínio:** C — Registros e Acompanhamento.
+- **Título no índice da M2:** Casos de Uso — Registros e Acompanhamento.
+- **Modelo editável:** Figma, frame [`6270:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6270-3484), página da apresentação da M2 (`6103:3636`).
+- **Evidência visual:** [`6270-3484.png`](../../docs/uml/auditoria-final/evidencias/6270-3484.png), captura histórica de 2026-10-16.
+- **Finalidade:** casos de uso do domínio C.
+- **Origem documental:** contrato UC-03 em `docs/uml/especificacao-para-figma/dominio-C-registros/`.
+- **Correção registrada depois da captura:** AUD-M2-008, correção visual de quatro relações ([STATUS](../../docs/uml/auditoria-final/STATUS-CORRECOES-M2.md)).
+
+![UC-03 — captura histórica de 16/10/2026](../../docs/uml/auditoria-final/evidencias/6270-3484.png)
+
+*UC-03 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
+
+### 20.4 UC-G — Visão sistêmica de casos de uso essenciais
+
+- **Modelo editável:** Figma, frame [`6432:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6432-3326), 5000×3540 px.
+- **Especificação:** [UC-G.md](../../docs/uml/modelagem-geral/UC-G.md). **Situação no manifesto:** `revisado_sem_homologacao`.
+- **Estrutura:** 4 atores selecionados e 16 casos de uso com 16 associações representativas.
+- **Notação:** sem `include`, `extend` ou generalização; Plantonista Atual não é ator; N01–N04 são consequências, não casos de uso.
+
+| Ator | Casos exemplificados (UC-G.md) |
+|---|---|
+| Familiar Principal | Cadastrar/manter perfil; constituir e gerir rede; gerenciar plantões; exportar histórico CSV |
+| Familiar de Apoio / Emergência (com vínculo vigente e permissões contextuais) | Consultar calendário; solicitar troca de plantão conforme vínculo; registrar cuidado e corrigir registro somente quando a permissão efetiva para o tipo e a ação estiver satisfeita |
+| Profissional da Saúde | Cadastrar medicamento; registrar administração; registrar consulta; anexar documento, sempre no domínio permitido |
+| Pessoa Idosa | Consultar próprio perfil; consultar próprio cuidado; consultar histórico; consultar emergência — exclusivamente leitura |
+
+**Limitações da evidência:**
+
+- O posicionamento por linha não significa exclusividade.
+- A prancha **não** substitui UC-01 a UC-03 e **não** cobre as 36 US: o termo de 27/10/2026 a descreve como "16 casos de uso executivos, não cobertura integral de 36 US".
+- **Pendente,** segundo a fonte: validação completa das 16 associações e de sua cobertura RF/US.
+- Não há PNG versionado.
 
 ## 21. Especificação dos casos de uso
 
