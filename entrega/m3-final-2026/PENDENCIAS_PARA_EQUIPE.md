@@ -1,0 +1,135 @@
+# Controle de pendências — Documentação Final M3
+
+**Projeto:** Rede de Apoio a Cuidadores de Idosos · **Entrega:** Milestone 3 (Final), 2026
+**Equipe:** David, Ruan, Henrique e Kauã Fernandes
+**Atualizado em:** 2026-11-28 (Rodada 4F.2)
+
+> 🚧 **A documentação final da M3 permanece EM CONSTRUÇÃO** enquanto houver entregável obrigatório incompleto. Este arquivo é o controle central das pendências, e o [capítulo 24 do `projeto.md`](projeto.md#24-limitações-e-pendências) o resume. Os placeholders `🚧 EM CONSTRUÇÃO` no [`projeto.md`](projeto.md) e no [`README.md`](README.md) indicam onde cada informação deve ser inserida.
+
+## A. Protocolo permanente
+
+1. Informação **comprovada** pode ser documentada, sempre com sua fonte.
+2. Informação **obrigatória ainda ausente** recebe o placeholder `🚧 EM CONSTRUÇÃO`, no ponto do documento onde ela deve ficar.
+3. Informação não encontrada no repositório é classificada como **evidência não localizada**. Nunca é tratada como atividade comprovadamente não realizada.
+4. Não se inventa cliente, assinatura, nota, reunião, avaliação, orçamento, métrica, data ou decisão.
+5. Um entregável obrigatório não é substituído por um parágrafo explicando que ele está ausente.
+6. Uma pendência só é encerrada com **evidência verificável**. Os IDs são estáveis: uma pendência encerrada mantém o ID, com a situação `RESOLVIDA COM EVIDÊNCIA`.
+7. A cada rodada, novas pendências ou bloqueios são relatados ao ChatGPT, que alerta a equipe.
+
+## B. Registro L01–L34
+
+**34 IDs rastreados:** 33 abertos e 1 resolvido com evidência (L14).
+
+A existência de um ID não significa que a atividade não aconteceu: muitas pendências dependem apenas de a equipe **apresentar evidência** de algo que pode já existir fora do repositório.
+
+Tipos usados: EQUIPE, CLIENTE, PROFESSOR/AVA, PESQUISA, REVISÃO TÉCNICA e ACOMPANHAMENTO. Não há responsáveis nem prazos atribuídos, porque as fontes não os registram.
+
+| ID | Item pendente | O que precisa ser feito ou fornecido | Tipo | Evidência necessária | Onde inserir | Situação | Critério de conclusão |
+|---|---|---|---|---|---|---|---|
+| L01 | Critérios e pontuação oficiais da M3 | Fornecer a rubrica oficial publicada no AVA | PROFESSOR/AVA | Print ou transcrição da rubrica, com data | README, "Objetivo da entrega M3" | ABERTA | Rubrica versionada ou anexada e conferida com o documento |
+| L02 | Datas de monitoria e de entrega | Confirmar as datas informadas (01/12/2026 e 08/12/2026) | PROFESSOR/AVA | Print ou link da agenda do AVA | README, "Situação acadêmica" | ABERTA | Datas confirmadas pela fonte oficial |
+| L03 | Homologação acadêmica | Informar se já houve parecer ou nota do professor e apresentar o registro | PROFESSOR/AVA | Parecer, nota ou registro oficial | README, "Situação acadêmica"; [seção 17.1](projeto.md#171-como-ler-as-evidências-uml-capítulos-1720) | ABERTA — comprovação não localizada nas fontes consultadas | Registro oficial vinculado |
+| L04 | Material de apresentação existente pertence à M2 | Ver L29 | EQUIPE | Ver L29 | Ver L29 | ABERTA | Encerrada junto com a L29 |
+| L05 | PDF e transcrição da aula de UML não versionados | Fornecer o PDF e a transcrição, ou validar o resumo `diretrizes-professor.md` | EQUIPE | Arquivos versionados ou validação registrada | [Capítulo 25](projeto.md#25-referências) | ABERTA | Fonte disponível ou validação registrada |
+| L06 | RFP da cliente não versionada | Versionar a RFP ou um trecho autorizado | EQUIPE | Arquivo da RFP no repositório | [Capítulo 6](projeto.md#6-usuários-papéis-e-stakeholders) | ABERTA | RFP versionada e citada |
+| L07 | Dados da cliente e demais stakeholders | Fornecer, a partir da RFP, os dados autorizados da cliente e a lista de stakeholders | CLIENTE | RFP ou informação validada pela cliente | [Capítulo 6](projeto.md#6-usuários-papéis-e-stakeholders) | ABERTA | Dados inseridos com fonte; nada presumido |
+| L08 | Avaliação da cliente | Informar se a avaliação já ocorreu e apresentar o registro, ou providenciar sua realização | CLIENTE | Registro da avaliação, com data e autoria | README, "Itens fora do `projeto.md`" e "Situação acadêmica" | ABERTA — evidência não localizada nas fontes consultadas | Registro real vinculado |
+| L09 | Ressalvas Q01, Q02, Q03, Q04, Q06, Q07, Q08 e Q09 | Decidir cada ressalva, mantendo ou alterando o texto aprovado | EQUIPE | Decisão registrada no GitHub | [Capítulo 11](projeto.md#11-requisitos-funcionais); `caracteristicas_requisitos.md`, seção 7 | ABERTA | Decisão registrada para cada ressalva |
+| L10 | Prioridade e estabilidade dos requisitos (D8) | Decidir se haverá classificação e qual critério usar | EQUIPE | Decisão expressa de Kauã registrada no GitHub | [Capítulo 11](projeto.md#11-requisitos-funcionais); `caracteristicas_requisitos.md`, seção 8 | ABERTA | Decisão registrada; classificação só depois dela |
+| L11 | Correção dos requisitos (aderência à necessidade da cliente) | Validar o conjunto RF/RNF com a cliente | CLIENTE | Registro da validação, com data | [Capítulo 11](projeto.md#11-requisitos-funcionais) | ABERTA | Validação registrada |
+| L12 | Lacunas do inventário e pendências dos casos de uso | Decidir cada lacuna da seção 21.5 e as pendências por caso | EQUIPE | Decisões registradas | [Seção 21.5](projeto.md#215-lacunas-a-esclarecer-antes-da-especificação-completa) | ABERTA | Lacunas decididas; mudanças de fonte por PR próprio |
+| L13 | Permissões de operações não explícitas na matriz | Definir quem pode operar plantões, tarefas, compromissos, medicamentos, consultas e T16 | EQUIPE | Regra registrada no GitHub | [Seção 21.7](projeto.md#217-especificação-formal--domínio-b-organização-dos-cuidados) | ABERTA | Regra de permissão registrada |
+| L14 | Critérios não declarados na U-02 e na U-08 | Declarar `US-036 CA2` (U-02) e `US-007 CA1` (U-08) no campo "Critérios utilizados" | REVISÃO TÉCNICA | Alteração da seção 21.6 na Rodada 4F.2 (PR #140) | [Seção 21.6](projeto.md#216-especificação-formal--domínio-a-pessoas-identidade-e-rede) | **RESOLVIDA COM EVIDÊNCIA** | Os dois campos declaram todos os critérios citados (verificação automática) |
+| L15 | Sistemas similares, viabilidade e suposições de negócio | Pesquisar sistemas similares; elaborar o estudo de viabilidade; fornecer as suposições de negócio | PESQUISA | Pesquisa com referências citáveis; texto da equipe | [Capítulos 7](projeto.md#7-abrangência-e-sistemas-similares), [8](projeto.md#8-suposições-e-dependências) e [9](projeto.md#9-estudo-de-viabilidade) | ABERTA | Capítulos redigidos com fontes |
+| L16 | Conferência do Figma atual | Conferir o snapshot de 09/10/2026 contra o Figma atual, inclusive após o PR #127 | REVISÃO TÉCNICA | Registro da conferência ou nova exportação datada | [Seção 14.2](projeto.md#142-snapshot-versionado) | ABERTA | Conferência registrada |
+| L17 | Divergências do protótipo | Decidir N03, telas de US-012/US-013, `SCREEN_STATES.md`, transições e "TARGET" | REVISÃO TÉCNICA | Decisões registradas | [Seção 15.6](projeto.md#156-limitações-e-divergências) | ABERTA | Divergências decididas |
+| L18 | Capturas UML históricas | Gerar capturas ou exportações do estado atual dos diagramas | REVISÃO TÉCNICA | Imagens datadas do estado atual | [Seção 17.1](projeto.md#171-como-ler-as-evidências-uml-capítulos-1720) | ABERTA | Evidência atual vinculada |
+| L19 | Máquina de estados (D2) | Decidir se será criada ou registrada como não aplicável | EQUIPE | Decisão registrada, confrontada com o AVA | [Seção 17.3](projeto.md#173-outros-diagramas-de-atividades-e-máquinas-de-estados) | ABERTA | Decisão registrada |
+| L20 | Pendências declaradas pelas fontes UML | Revisar projetor, cobertura do UC-G, 409/idempotência, classes omitidas e AUD-M2-013 | REVISÃO TÉCNICA | Revisão registrada | [Seção 17.1](projeto.md#171-como-ler-as-evidências-uml-capítulos-1720) | ABERTA | Revisão registrada |
+| L21 | Integridade estrutural não comprova comportamento | Registrar apenas; exige testes de aplicação, fora do escopo documental | ACOMPANHAMENTO | — | [Seção 16.1](projeto.md#161-modelo-físico) | ABERTA (acompanhamento) | Fora do escopo desta entrega |
+| L22 | Dicionário de dados e PR #126 | Conferir o dicionário contra o SQL; decidir sobre o PR #126 | REVISÃO TÉCNICA | Conferência e decisão registradas | [Seção 16.5](projeto.md#165-limitações-e-pendências) | ABERTA | Conferência e decisão registradas |
+| L23 | Revalidação das cardinalidades e projetor | Revisar as cardinalidades e a leitura dos diagramas | REVISÃO TÉCNICA | Revisão independente ou parecer docente | [Seção 16.5](projeto.md#165-limitações-e-pendências) | ABERTA | Revisão registrada |
+| L24 | Rastreabilidade classe, tabela e componente | Produzir ou aprovar vínculos caso → classe, classe → tabela, US → tabela e componentes | REVISÃO TÉCNICA | Matriz aprovada com fontes | [Seção 22.9](projeto.md#229-cobertura-e-lacunas-ponta-a-ponta) | ABERTA | Vínculos com fonte explícita |
+| L25 | Estado das 24 issues no GitLab | Fornecer a exportação ou os prints das issues #255–#278 (assignee, labels, movimentações, conclusões) | EQUIPE | Dados do GitLab com data de coleta | [Capítulo 10](projeto.md#10-metodologia-kanban) | ABERTA — evidência não auditada | Dados inseridos com fonte e data |
+| L26 | Métricas do processo | Fornecer os dados para Throughput, Lead Time, Cycle Time e WIP | EQUIPE | Dados do GitLab com fonte, data e método | [Capítulo 23](projeto.md#23-processos-e-métricas) | ABERTA | Métricas calculadas a partir dos dados reais |
+| L27 | Capítulos pendentes ou parciais | Encerrar as pendências de origem (L06, L07, L15, L24, L25, L26 e as do capítulo 25) | ACOMPANHAMENTO | Ver as pendências de origem | [README](README.md#índice-e-situação-das-seções) | ABERTA | Capítulos atualizados com fontes |
+| L28 | Matrizes de rastreabilidade parciais | Ver L24 | ACOMPANHAMENTO | Ver L24 | [Capítulo 22](projeto.md#22-matrizes-de-rastreabilidade) | ABERTA | Encerrada junto com a L24 |
+| L29 | Apresentação final da M3 | Informar se o material já existe e incluí-lo, ou produzi-lo no formato exigido | EQUIPE | Arquivo ou link da apresentação | README, "Itens fora do `projeto.md`" | ABERTA — material não localizado nos arquivos versionados e consultados | Material vinculado |
+| L30 | Autoavaliações (quatro entregáveis individuais) | Cada integrante (David, Ruan, Henrique e Kauã) informa se já produziu e apresenta sua autoavaliação, ou a produz | EQUIPE | Quatro textos individuais, no formato do AVA | README, "Itens fora do `projeto.md`" | ABERTA — não localizadas nas fontes consultadas | Quatro autoavaliações vinculadas |
+| L31 | Avaliação da cliente (entregável) | Ver L08 | CLIENTE | Ver L08 | Ver L08 | ABERTA | Encerrada junto com a L08 |
+| L32 | Materiais editáveis e imagens | Decidir o formato de entrega (D6) e exportar as pranchas UML e as imagens exigidas | EQUIPE | Exportações versionadas | README, "Itens fora do `projeto.md`"; [seção 17.1](projeto.md#171-como-ler-as-evidências-uml-capítulos-1720) | ABERTA | Arquivos versionados no formato decidido |
+| L33 | Licença do projeto (D10) | Decidir a licença, os titulares e o ano, ou registrar que não haverá licença aberta | EQUIPE | Decisão registrada | README, "Itens fora do `projeto.md`" | ABERTA | Decisão registrada; `LICENSE` só depois dela |
+| L34 | Issue #135 (vulnerabilidades na CI) | Acompanhar; fora do escopo documental | ACOMPANHAMENTO | — | — | ABERTA (acompanhamento) | Fora do escopo desta entrega |
+
+## C. Lista prática para a equipe
+
+A ordem segue o impacto nos entregáveis obrigatórios informados (critérios ainda a confirmar no AVA, L01), sem inventar critérios.
+
+### P0 — Bloqueadores de entregáveis obrigatórios
+
+1. **L01, L02 — AVA:** rubrica oficial e datas de monitoria e entrega.
+2. **L08 / L31 — Avaliação da cliente:** registro, se já ocorreu, ou sua realização.
+3. **L29 / L04 — Apresentação final da M3:** material existente ou a produzir.
+4. **L30 — Autoavaliações:** os quatro textos individuais.
+5. **L06, L07 — Cliente e RFP:** RFP versionada, dados autorizados da cliente e stakeholders.
+
+### P1 — Insumos e decisões necessários
+
+1. **L10 — Priorização e estabilidade (D8):** decisão de Kauã.
+2. **L09, L11 — Requisitos:** decisões das ressalvas e validação com a cliente.
+3. **L12, L13 — Casos de uso e permissões:** decisões das lacunas e das regras de permissão.
+4. **L15 — Capítulos 7, 8 e 9:** pesquisa e elaboração.
+5. **L25, L26 — GitLab:** evidências das 24 issues e dados das métricas.
+6. **L16, L17 — Protótipo:** conferência do Figma e decisões das divergências.
+7. **L18, L19, L20, L32 — UML:** capturas atuais, decisão sobre máquina de estados, revisões e arquivos editáveis.
+8. **L22, L24, L28 — Banco e rastreabilidade:** conferência do dicionário, PR #126 e vínculos classe/tabela.
+9. **L27 — Capítulos pendentes:** consequência das pendências acima.
+
+### P2 — Complementos e acompanhamento
+
+1. **L05 — Referências:** material de aula e padrão bibliográfico.
+2. **L23 — Revisão de cardinalidades e leitura em projetor.**
+3. **L03 — Homologação acadêmica:** acompanhar e vincular o registro oficial, quando existir.
+4. **L33 — Licença.**
+5. **L21, L34 — Fora do escopo documental:** testes de aplicação e issue #135.
+
+## D. Checklist de fechamento
+
+Os checkboxes começam desmarcados e só são marcados com comprovação real. "Validação" inclui a auditoria do ChatGPT.
+
+| ID | Informação recebida | Fonte verificada | Documento atualizado | Evidência vinculada | Validação necessária realizada | ChatGPT informado para auditoria |
+|---|---|---|---|---|---|---|
+| L01 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L02 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L03 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L04 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L05 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L06 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L07 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L08 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L09 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L10 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L11 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L12 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L13 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L14 | — (correção interna) | [x] | [x] | [x] (seção 21.6, Rodada 4F.2) | [ ] (aguarda auditoria) | [ ] |
+| L15 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L16 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L17 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L18 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L19 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L20 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L21 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L22 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L23 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L24 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L25 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L26 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L27 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L28 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L29 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L30 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L31 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L32 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L33 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L34 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |

@@ -1,6 +1,6 @@
 # Rede de Apoio a Cuidadores de Idosos — Documentação Final (M3)
 
-> **Material em elaboração.** Este diretório reúne a documentação acadêmica da Milestone 3. Ele **não** foi homologado pelo professor nem avaliado pela cliente. Nenhuma seção deve ser lida como aprovada sem a evidência indicada nela.
+> 🚧 **Material EM CONSTRUÇÃO.** Este diretório reúne a documentação acadêmica da Milestone 3. Nas fontes consultadas, **não foi localizada** comprovação de homologação pelo professor nem evidência verificável da avaliação pela cliente. Nenhuma seção deve ser lida como pronta ou aprovada sem a evidência indicada nela. Ver [Controle de pendências e prontidão para entrega](#controle-de-pendências-e-prontidão-para-entrega).
 
 ## Identificação
 
@@ -43,6 +43,17 @@ Consolidar em um documento acadêmico único a análise, os requisitos, a protot
 
 A Fábrica de Software I prioriza análise, documentação, requisitos, modelagem e processo. A implementação do aplicativo não faz parte desta entrega.
 
+> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L01**
+>
+> **Insumo necessário:** rubrica oficial da M3 publicada no AVA (critérios e pontuação).
+>
+> **Providência:** fornecer print ou transcrição da rubrica, com data.
+>
+> **Critério de conclusão:** tabela acima conferida com a rubrica oficial.
+>
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+
+
 ## Relação com as fontes canônicas
 
 - **Este documento não é fonte de requisitos.** RF, RNF, User Stories, critérios de aceite e regras de negócio continuam canônicos em `docs/` na `main`. O `projeto.md` os apresenta e referencia, sem criá-los, alterá-los, reclassificá-los ou renumerá-los.
@@ -56,11 +67,11 @@ A Fábrica de Software I prioriza análise, documentação, requisitos, modelage
 
 Legenda:
 
-- **Documentada:** redigida a partir de fontes versionadas.
+- **Documentada:** conteúdo redigido a partir de fontes versionadas. **Não significa** pronto para entrega, homologado ou aprovado.
 - **Parcialmente documentada:** há texto sustentado por fontes, mas falta parte do conteúdo previsto.
 - **Pendente:** apenas a pendência e as fontes previstas estão identificadas.
 
-"Documentada" não significa aprovada.
+"Documentada" não significa aprovada nem pronta. Uma seção pode estar documentada e ainda ter pendências registradas em [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md).
 
 | # | Capítulo | Situação |
 |---|---|---|
@@ -87,7 +98,7 @@ Legenda:
 | 21 | [Especificação dos casos de uso](projeto.md#21-especificação-dos-casos-de-uso) | Documentada (inventário e matriz preliminar; **32 de 32 casos formalmente especificados**: domínio A 11, B 9, C 12; lacunas da seção 21.5 e pendências por caso em aberto) |
 | 22 | [Matrizes de rastreabilidade](projeto.md#22-matrizes-de-rastreabilidade) | Parcialmente documentada (requisito ↔ US ↔ tela/estado ↔ caso/nota; classes CL-G e banco documentados em 22.7–22.9; vínculos diretos classe ↔ US/tabela, componentes e homologação pendentes) |
 | 23 | [Processos e métricas](projeto.md#23-processos-e-métricas) | Pendente (auditoria do GitLab) |
-| 24 | [Limitações e pendências](projeto.md#24-limitações-e-pendências) | Documentada (inventário de 34 pendências L01–L34 com fonte, impacto e condição de resolução; nenhuma resolvida) |
+| 24 | [Limitações e pendências](projeto.md#24-limitações-e-pendências) | Documentada (registro de acompanhamento: 34 IDs L01–L34, 33 abertos e 1 resolvido com evidência, L14; não substitui os capítulos incompletos) |
 | 25 | [Referências](projeto.md#25-referências) | Parcialmente documentada (63 referências: 53 do repositório, conferidas, e 10 externas ou não versionadas; fontes acadêmicas do AVA, RFP e material de aula pendentes) |
 
 Resumo: **11** documentadas, **10** parcialmente documentadas e **4** pendentes. Os capítulos 11–13 foram transcritos dos YAML canônicos na Rodada 3A e verificados automaticamente contra a fonte. Os capítulos 14–15 foram redigidos na Rodada 4A a partir do snapshot e da documentação versionada. Os capítulos 17–20 foram redigidos na Rodada 4B a partir dos manifestos e das especificações UML; nenhum diagrama foi criado ou redesenhado. O capítulo 16 foi completado na Rodada 4C a partir dos artefatos SQL/EER versionados, sem alterar SQL nem `.mwb`. O capítulo 21 recebeu, na Rodada 4D.1, o inventário e a rastreabilidade dos casos de uso e, nas Rodadas 4D.2-A a 4D.2-C2, a especificação formal dos 32 casos (32 de 32), com as lacunas e pendências preservadas. O capítulo 22 recebeu, nas Rodadas 4E.1 e 4E.2, a matriz de rastreabilidade bidirecional e a rastreabilidade de classes e banco, com os vínculos ainda sem comprovação direta explicitados. Os capítulos 24 e 25 foram redigidos na Rodada 4F.1.
@@ -98,15 +109,106 @@ Resumo: **11** documentadas, **10** parcialmente documentadas e **4** pendentes.
 |---|---|---|
 | [caracteristicas_requisitos.md](caracteristicas_requisitos.md) | Análise documental da qualidade dos 30 RF, 3 RNF e 36 US segundo as oito características; ressalvas Q01–Q09; pendência D8 (priorização e estabilidade) | Documentada (Rodada 3B); análise documental, não homologação |
 
+## Controle de pendências e prontidão para entrega
+
+> 🚧 **A documentação final da M3 permanece EM CONSTRUÇÃO** enquanto houver entregáveis obrigatórios incompletos.
+
+- **Controle central:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md) registra os 34 IDs L01–L34 (33 abertos e 1 resolvido com evidência), com ações, tipos, evidências necessárias, prioridades P0/P1/P2 e checklist de fechamento.
+- **"Documentada" ≠ pronta:** no índice acima, "documentada" significa conteúdo redigido a partir de fontes. **Não** significa pronto, homologado ou aprovado.
+- **Nenhuma tarefa é dada como concluída sem comprovação.** Informação não encontrada no repositório é tratada como evidência não localizada, não como atividade comprovadamente não realizada.
+- **Bloqueadores de entregáveis obrigatórios (P0):**
+  - rubrica e datas no AVA (L01, L02);
+  - avaliação da cliente (L08, L31);
+  - apresentação final (L29);
+  - autoavaliações (L30);
+  - RFP e dados da cliente (L06, L07).
+- **Outros bloqueios relevantes:** evidências e métricas do GitLab (L25, L26); priorização e estabilidade dos requisitos (L10); conferência do Figma (L16).
+- **Placeholders:** os pontos onde falta informação estão marcados com `🚧 EM CONSTRUÇÃO — PENDÊNCIA LXX`, neste README, no início do [`projeto.md`](projeto.md) e nos capítulos 6–11, 14–17, 21–23 e 25.
+
 ## Itens fora do `projeto.md` (pendentes)
 
-- Apresentação, autoavaliações e avaliação da cliente: formato a confirmar no AVA. Nenhum desses materiais existe ainda.
-- Diretórios `img/` e `arquivos/` previstos na arquitetura: **não criados** nesta rodada.
-- Licença: **indefinida**. Não há `LICENSE` no repositório, e a licença do modelo de documentação usado como referência não se aplica a este projeto.
+Entregáveis obrigatórios **não localizados** entre os arquivos versionados e consultados. Isso não comprova que não existam fora do repositório; a equipe deve apresentar a evidência ou providenciá-los.
+
+**Apresentação final da M3**
+
+> 🚧 **EM CONSTRUÇÃO — PENDÊNCIAS L29, L04**
+>
+> **Insumo necessário:** material da apresentação final da M3. O material existente pertence à M2.
+>
+> **Providência:** informar se a apresentação já existe e incluí-la, ou produzi-la no formato exigido pelo AVA.
+>
+> **Critério de conclusão:** arquivo ou link da apresentação vinculado.
+>
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+
+**Autoavaliações (quatro entregáveis individuais)**
+
+| Integrante | Autoavaliação |
+|---|---|
+| David | 🚧 EM CONSTRUÇÃO — não localizada |
+| Ruan | 🚧 EM CONSTRUÇÃO — não localizada |
+| Henrique | 🚧 EM CONSTRUÇÃO — não localizada |
+| Kauã Fernandes | 🚧 EM CONSTRUÇÃO — não localizada |
+
+> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L30**
+>
+> **Insumo necessário:** autoavaliação individual de cada integrante, no formato do AVA (D9).
+>
+> **Providência:** cada integrante informa se já a produziu e apresenta o texto, ou a produz. Nenhum texto é redigido em nome dos integrantes.
+>
+> **Critério de conclusão:** quatro autoavaliações vinculadas.
+>
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+
+**Avaliação da cliente**
+
+> 🚧 **EM CONSTRUÇÃO — PENDÊNCIAS L08, L31**
+>
+> **Insumo necessário:** registro da avaliação da cliente Giulia.
+>
+> **Providência:** não foi localizada evidência verificável da avaliação da cliente nas fontes consultadas. A equipe deve informar se a avaliação já ocorreu e apresentar o registro, ou providenciar sua realização.
+>
+> **Critério de conclusão:** registro real, com data e autoria, vinculado.
+>
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+
+**Materiais editáveis e imagens**
+
+> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L32**
+>
+> **Insumo necessário:** decisão sobre o formato de entrega (D6) e exportação das pranchas UML e imagens exigidas. Os diretórios `img/` e `arquivos/` não foram criados.
+>
+> **Providência:** decidir o formato e versionar as exportações.
+>
+> **Critério de conclusão:** arquivos versionados no formato decidido.
+>
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+
+**Licença**
+
+> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L33**
+>
+> **Insumo necessário:** decisão da equipe sobre a licença, os titulares e o ano. Não há `LICENSE`, e a licença MIT do modelo DoaÍ não se aplica a este projeto (D10).
+>
+> **Providência:** registrar a decisão.
+>
+> **Critério de conclusão:** decisão registrada; `LICENSE` criado só depois dela, se for o caso.
+>
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
 
 ## Situação acadêmica
 
-- Nenhuma homologação acadêmica foi obtida ou presumida.
+- Não foi localizada, nas fontes consultadas, comprovação de homologação acadêmica, e ela não é presumida (L03).
 - O "aceite documental do solicitante" de 27/10/2026 e o encerramento operacional da M2 de 09/11/2026 (PR #137, não mesclado) são registros internos da equipe, **não** nota nem parecer do professor.
-- A avaliação da cliente ainda não foi realizada nem registrada.
+- Não foi localizada evidência verificável da avaliação da cliente (L08).
 - As datas de monitoria (01/12/2026) e de entrega (08/12/2026) foram informadas pela equipe e ainda precisam ser confirmadas no AVA.
+
+> 🚧 **EM CONSTRUÇÃO — PENDÊNCIAS L02, L03**
+>
+> **Insumo necessário:** confirmação das datas no AVA e, quando existir, registro oficial de parecer ou nota do professor.
+>
+> **Providência:** fornecer print ou link da agenda do AVA e vincular o registro oficial.
+>
+> **Critério de conclusão:** datas confirmadas pela fonte oficial; registro vinculado.
+>
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
