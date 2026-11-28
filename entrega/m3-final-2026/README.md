@@ -102,6 +102,7 @@ Resumo: **11** documentadas, **12** parcialmente documentadas e **2** pendentes.
 | [caracteristicas_requisitos.md](caracteristicas_requisitos.md) | Análise documental da qualidade dos 30 RF, 3 RNF e 36 US segundo as oito características; ressalvas Q01–Q09; pendência D8 (priorização e estabilidade) | Documentada (Rodada 3B); análise documental, não homologação |
 | [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md) | Procedência e trechos relevantes das Diretrizes GERAIS, do Cronograma e da RFP (cópias arquivadas do AVA) | Documentada (Rodada 4H.1); cópia arquivada pode não refletir o AVA atual |
 | [APRESENTACAO_FINAL_M3_ROTEIRO.md](APRESENTACAO_FINAL_M3_ROTEIRO.md) | Roteiro preliminar da apresentação final (12 slides, cerca de 13 minutos, foco no banco de dados) | 🚧 EM CONSTRUÇÃO (L29): slides definitivos não produzidos |
+| [APRESENTACAO_FINAL_M3.html](APRESENTACAO_FINAL_M3.html) | Primeira versão visual da apresentação final (12 slides, 16:9, navegação por teclado e botões, tela cheia, notas do apresentador, impressão em PDF) | 🚧 EM CONSTRUÇÃO (L29): revisão visual, slides 10–11 sem evidências, ensaio e aprovação pendentes |
 
 ## Controle de pendências e prontidão para entrega
 
