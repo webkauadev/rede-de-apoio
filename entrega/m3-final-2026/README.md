@@ -84,13 +84,13 @@ Legenda:
 | 18 | [Diagramas de sequência](projeto.md#18-diagramas-de-sequência) | Parcialmente documentada (SQ-01/02/03 com capturas históricas de 16/10/2026; SQ-G sem PNG; validação pendente) |
 | 19 | [Diagramas de classes](projeto.md#19-diagramas-de-classes) | Parcialmente documentada (CL-01/02/03 com capturas históricas de 16/10/2026; CL-G sem PNG; validação pendente) |
 | 20 | [Diagramas de casos de uso](projeto.md#20-diagramas-de-casos-de-uso) | Parcialmente documentada (UC-01/02/03 com capturas históricas de 16/10/2026; UC-G sem PNG; validação pendente) |
-| 21 | [Especificação dos casos de uso](projeto.md#21-especificação-dos-casos-de-uso) | Pendente |
+| 21 | [Especificação dos casos de uso](projeto.md#21-especificação-dos-casos-de-uso) | Parcialmente documentada (inventário de 32 casos e matriz preliminar de rastreabilidade; fluxos, alternativas, exceções e pós-condições pendentes) |
 | 22 | [Matrizes de rastreabilidade](projeto.md#22-matrizes-de-rastreabilidade) | Pendente |
 | 23 | [Processos e métricas](projeto.md#23-processos-e-métricas) | Pendente (auditoria do GitLab) |
 | 24 | [Limitações e pendências](projeto.md#24-limitações-e-pendências) | Pendente |
 | 25 | [Referências](projeto.md#25-referências) | Pendente |
 
-Resumo: **9** documentadas, **8** parcialmente documentadas e **8** pendentes. Os capítulos 11–13 foram transcritos dos YAML canônicos na Rodada 3A e verificados automaticamente contra a fonte. Os capítulos 14–15 foram redigidos na Rodada 4A a partir do snapshot e da documentação versionada. Os capítulos 17–20 foram redigidos na Rodada 4B a partir dos manifestos e das especificações UML; nenhum diagrama foi criado ou redesenhado. O capítulo 16 foi completado na Rodada 4C a partir dos artefatos SQL/EER versionados, sem alterar SQL nem `.mwb`.
+Resumo: **9** documentadas, **9** parcialmente documentadas e **7** pendentes. Os capítulos 11–13 foram transcritos dos YAML canônicos na Rodada 3A e verificados automaticamente contra a fonte. Os capítulos 14–15 foram redigidos na Rodada 4A a partir do snapshot e da documentação versionada. Os capítulos 17–20 foram redigidos na Rodada 4B a partir dos manifestos e das especificações UML; nenhum diagrama foi criado ou redesenhado. O capítulo 16 foi completado na Rodada 4C a partir dos artefatos SQL/EER versionados, sem alterar SQL nem `.mwb`. O capítulo 21 recebeu, na Rodada 4D.1, o inventário e a rastreabilidade dos casos de uso, sem fluxos inferidos.
 
 ## Artefatos complementares
 

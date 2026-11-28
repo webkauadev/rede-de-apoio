@@ -1960,9 +1960,174 @@ Quatro diagramas de casos de uso: três por domínio e uma visão sistêmica. Es
 
 ## 21. Especificação dos casos de uso
 
-**Pendente.** Não há especificação formal no repositório (fluxo principal e alternativos, pré e pós-condições).
+**Situação: parcialmente documentado.** Esta etapa (Rodada 4D.1) faz o **inventário e a rastreabilidade** dos casos de uso. Os fluxos principais, alternativos, exceções e pós-condições **não** foram redigidos aqui e serão elaborados na etapa seguinte a partir dos critérios de aceite aprovados (P01/#73).
 
-- **Fonte prevista:** derivação das US, dos critérios aprovados e dos diagramas de sequência, sem criar comportamento novo.
+### 21.1 Método
+
+1. **Fontes:** os contratos dos diagramas de casos de uso por domínio, a visão sistêmica UC-G e os índices canônicos de RF/RNF/US. Todos os textos de identificação e objetivo foram copiados das fontes.
+2. **Extração:** cada linha `U-XX` e cada nota `NT-XX` foi lida das tabelas dos três documentos de domínio. Os vínculos RF/US vêm **somente** da coluna de requisitos de cada linha. Os atores vêm das conexões explícitas ator → caso do próprio documento.
+3. **Conferência automática:**
+   - todo RF/RNF e toda US citados existem nos índices canônicos;
+   - o RF citado é a origem canônica de ao menos uma US da mesma linha;
+   - cada número `CA #` citado corresponde ao comentário de promoção da mesma US em `ACCEPTANCE_CRITERIA.yaml`.
+4. **Sem inferência:** vínculos ausentes são registrados como "Não identificado na fonte". Os IDs `U-XX` não são sequenciais nem correspondem aos IDs `US-XXX`.
+
+**Fontes:**
+
+- UC-01: [UC-01.md](../../docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md).
+- UC-02: [UC-02.md](../../docs/uml/especificacao-para-figma/dominio-B-organizacao/UC-02.md).
+- UC-03: [UC-03.md](../../docs/uml/especificacao-para-figma/dominio-C-registros/UC-03.md).
+- UC-G: [UC-G.md](../../docs/uml/modelagem-geral/UC-G.md).
+- Índices: [REQUIREMENTS_INDEX.yaml](../../docs/01_REQUIREMENTS/REQUIREMENTS_INDEX.yaml), [USER_STORIES_INDEX.yaml](../../docs/01_REQUIREMENTS/USER_STORIES_INDEX.yaml) e [ACCEPTANCE_CRITERIA.yaml](../../docs/01_REQUIREMENTS/ACCEPTANCE_CRITERIA.yaml) (apenas o registro de promoção).
+
+### 21.2 Inventário dos casos identificados
+
+**32 casos de uso** catalogados: UC-01 11, UC-02 9 e UC-03 12. Não há IDs `U-XX` duplicados.
+
+**IDs ausentes na numeração:** U-18, U-27, U-31, U-32. Os documentos não registram casos com esses identificadores, nem explicam a ausência. Nos catálogos de conexões, UC02-C07/C08 e UC03-C07/C11–C14 aparecem como "retiradas" porque a recepção de notificação é evento automático. A relação dessas retiradas com os IDs ausentes **não** está documentada.
+
+| ID | Caso de uso | Domínio (diagrama) | Atores (conexões explícitas) | Objetivo e regras (texto da fonte) |
+|---|---|---|---|---|
+| U-01 | Cadastrar conta | UC-01 | Pessoa Elegível ao Cadastro (UC01-C01) | Criar conta para uso posterior; não concede papel/permissão por si. |
+| U-02 | Autenticar-se | UC-01 | Usuário Cadastrado (UC01-C02); Pessoa Idosa (UC01-C03) | Validar identidade; acesso posterior continua limitado a categoria, vínculo, papel e contexto. |
+| U-03 | Cadastrar perfil da Pessoa Idosa | UC-01 | Familiar Principal (UC01-C04) | Criar perfil/contexto; bootstrap segue decisão V1 B3, sem criar Principal antes da constituição válida. |
+| U-04 | Atualizar perfil da Pessoa Idosa | UC-01 | Familiar Principal (UC01-C05) | Manter dados atuais autorizados. |
+| U-05 | Vincular membro à rede | UC-01 | Familiar Principal (UC01-C06) | Criar vínculo sem violar Principal único ou misturar categoria Profissional e papéis familiares. |
+| U-06 | Desvincular membro da rede | UC-01 | Familiar Principal (UC01-C07) | Revogar acesso futuro preservando histórico. |
+| U-07 | Gerenciar papéis familiares | UC-01 | Familiar Principal (UC01-C08) | Atribuir/revogar papéis acumuláveis; preservar restrições e Principal único. |
+| U-08 | Transferir Familiar Principal | UC-01 | Familiar Principal (UC01-C13) | Transferir a responsabilidade de Principal de forma atômica, mantendo exatamente um Principal ativo. É objetivo próprio de gestão, sem ponto de extensão documentado em U-07. |
+| U-09 | Manter contato importante | UC-01 | Usuário Autorizado (UC01-C09) | Consultar e incluir/alterar contato segundo contexto autorizado. |
+| U-10 | Consultar informações de emergência | UC-01 | Usuário Autorizado (UC01-C10); Pessoa Idosa (UC01-C11) | Consultar informação autorizada; não amplia edição/administração. |
+| U-11 | Consultar o próprio cuidado | UC-01 | Pessoa Idosa (UC01-C12) | Consultar somente recursos autorizados do próprio perfil, sem escrita, administração ou CSV. |
+| U-12 | Gerenciar plantões | UC-02 | Usuário Autorizado (UC02-C01) | Criar, alterar ou cancelar plantão; escala reflete operação. |
+| U-13 | Consultar escala de cuidados | UC-02 | Usuário Autorizado (UC02-C02) | Ver responsáveis por período autorizado. |
+| U-14 | Consultar detalhamento do dia | UC-02 | Usuário Autorizado (UC02-C03) | Ver plantões, cuidados planejados e execuções autorizadas. |
+| U-15 | Atribuir responsável ao plantão | UC-02 | Usuário Autorizado (UC02-C04) | Associar responsável ao intervalo; condição Plantonista Atual existe só enquanto ativo. |
+| U-16 | Solicitar troca de plantão | UC-02 | Usuário Vinculado (UC02-C05) | Solicitar reorganização de responsabilidade vinculada ao plantão. |
+| U-17 | Responder troca de plantão | UC-02 | Usuário Envolvido (UC02-C06) | Aceitar ou recusar solicitação; só aceite aplica troca. |
+| U-19 | Registrar compromisso | UC-02 | Usuário Autorizado (UC02-C09) | Registrar compromisso planejado do cuidado. |
+| U-20 | Criar e atribuir tarefa | UC-02 | Usuário Autorizado (UC02-C10) | Criar tarefa e atribuir responsável elegível. |
+| U-21 | Concluir tarefa | UC-02 | Usuário Responsável (UC02-C11) | Responsável registra conclusão. |
+| U-22 | Registrar ocorrência no diário | UC-03 | Usuário com Permissão Efetiva (UC03-C01) | Registrar autoria/data-hora; original imutável. |
+| U-23 | Consultar histórico de cuidados | UC-03 | Usuário Autorizado (UC03-C02); Pessoa Idosa (UC03-C03) | Consultar registros autorizados sem alterá-los. |
+| U-24 | Cadastrar medicamento | UC-03 | Usuário com Permissão Efetiva (UC03-C04) | Incluir medicamento no cuidado autorizado. |
+| U-25 | Registrar posologia e horários | UC-03 | Usuário com Permissão Efetiva (UC03-C05) | Associar posologia/horários a medicamento. |
+| U-26 | Registrar administração de medicamento | UC-03 | Usuário com Permissão Efetiva (UC03-C06) | Registrar fato realizado com autoria/data-hora e imutabilidade. |
+| U-28 | Registrar sintoma ou intercorrência | UC-03 | Usuário com Permissão Efetiva (UC03-C08) | Registrar fato espontâneo sem classificá-lo como atraso. |
+| U-29 | Registrar consulta ou recomendação | UC-03 | Usuário com Permissão Efetiva (UC03-C09) | Registrar informação de saúde preservada. |
+| U-30 | Anexar documento ou imagem | UC-03 | Usuário com Permissão Efetiva (UC03-C10) | Anexar a registro compatível com mesma autorização. |
+| U-33 | Configurar notificações opcionais | UC-03 | Usuário Autorizado (UC03-C15) | Não desliga eventos obrigatórios. |
+| U-34 | Exportar histórico em CSV | UC-03 | Familiar Principal (UC03-C16) | Exportar contexto autorizado, com auditoria. |
+| U-35 | Consultar auditoria | UC-03 | Familiar Principal Autorizado (UC03-C17) | Consultar trilha no escopo permitido. |
+| U-36 | Corrigir registro | UC-03 | Usuário com Permissão Efetiva (UC03-C18) | Criar nova versão vinculada, nunca sobrescrever. |
+
+**Notas de sistema e de restrição (não são casos de uso):** os documentos registram eventos automáticos e obrigações transversais como notas UML. Eles **não** são objetivos escolhidos por um ator.
+
+| Nota | Diagrama | Conteúdo (fonte) | RF/RNF | US |
+|---|---|---|---|---|
+| NT-01 | UC-02 | Nota de sistema: N01: Evento automático após atribuição, alteração, cancelamento ou troca, conforme destinatários obrigatórios; não é objetivo selecionado pelo destinatário. | RF10 | US-014 |
+| NT-01 | UC-03 | Nota de sistema: N02: Evento automático no horário previsto ao responsável designado/elegível; não é objetivo escolhido pelo destinatário nem caso de uso. | RF17 | US-020 |
+| NT-02 | UC-03 | Nota de sistema: N03: Evento automático após registro de cuidado realizado; Principal recebe obrigatoriamente e demais destinatários elegíveis seguem preferência. Não é caso de uso do destinatário. | RF25 | US-029 |
+| NT-03 | UC-03 | Nota de sistema: N04: Evento automático após H+15 sem execução registrada confirmada; não prova omissão clínica. Não é caso de uso do destinatário. | RF26 | US-030 |
+| NT-04 | UC-03 | Nota de restrição: bloquear e registrar acesso não autorizado: Antes de expor qualquer recurso protegido, bloquear contexto negado e auditar a negação. É obrigação interna transversal, não ator nem caso de uso. | RNF01 | US-035 |
+
+**Colisão de identificador:** `NT-01` é usado em UC-02 e UC-03 para notas diferentes. Nesta documentação, as notas são sempre citadas com o diagrama de origem.
+
+### 21.3 Relação com os diagramas UC-01, UC-02, UC-03 e UC-G
+
+| Diagrama | Casos | Notas | Frame Figma | Capítulo |
+|---|---|---|---|---|
+| UC-01 | 11 (U-01–U-11) | — | `6250:3484` | [20.1](#201-uc-01--pessoas-identidade-e-rede) |
+| UC-02 | 9 (U-12–U-17, U-19–U-21) | NT-01 | `6262:3484` | [20.2](#202-uc-02--organização-dos-cuidados) |
+| UC-03 | 12 (U-22–U-26, U-28–U-30, U-33–U-36) | NT-01–NT-04 | `6270:3484` | [20.3](#203-uc-03--registros-e-acompanhamento) |
+| UC-G | 16 objetivos executivos | — | `6432:3326` | [20.4](#204-uc-g--visão-sistêmica-de-casos-de-uso-essenciais) |
+
+O título do contrato do UC-03 é "Registros, Acompanhamento e Governança"; o índice da M2 usa "Registros e Acompanhamento" ([capítulo 20](#20-diagramas-de-casos-de-uso)).
+
+**UC-G — cobertura executiva, não integral.** O UC-G seleciona 16 objetivos para leitura executiva. A própria fonte declara que ele "não substitui UC-01–03", que o posicionamento "não significa exclusividade" e que a validação da cobertura RF/US está pendente. **Nenhum ID `U-XX` é atribuído a esses objetivos**, porque a fonte não registra a correspondência. A única referência documentada é que *Solicitar troca de plantão* foi "baseado em UC-02", sem indicar o ID do caso.
+
+| Ator (UC-G) | Objetivos selecionados (texto da fonte) |
+|---|---|
+| Familiar Principal | Cadastrar/manter perfil; constituir e gerir rede; gerenciar plantões; exportar histórico CSV |
+| Familiar de Apoio / Emergência (com vínculo vigente e permissões contextuais) | Consultar calendário; solicitar troca de plantão conforme vínculo; registrar cuidado e corrigir registro somente quando a permissão efetiva para o tipo e a ação estiver satisfeita |
+| Profissional da Saúde | Cadastrar medicamento; registrar administração; registrar consulta; anexar documento, sempre no domínio permitido |
+| Pessoa Idosa | Consultar próprio perfil; consultar próprio cuidado; consultar histórico; consultar emergência — exclusivamente leitura |
+
+### 21.4 Matriz preliminar de rastreabilidade
+
+`Caso de uso → Domínio → Atores → RF → US → Fonte`. Só aparecem vínculos expressamente documentados. As regras de negócio (RN) e as referências `CA #` citadas na fonte aparecem à parte.
+
+| Caso | Domínio | Atores | RF/RNF | US | RN citadas | Fonte |
+|---|---|---|---|---|---|---|
+| U-01 Cadastrar conta | A — Pessoas, Identidade e Rede | Pessoa Elegível ao Cadastro | RF01 | US-001 | — | [UC-01](../../docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md) |
+| U-02 Autenticar-se | A — Pessoas, Identidade e Rede | Usuário Cadastrado; Pessoa Idosa | RF02 | US-002, US-036 | — | [UC-01](../../docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md) |
+| U-03 Cadastrar perfil da Pessoa Idosa | A — Pessoas, Identidade e Rede | Familiar Principal | RF03 | US-003 | RN-001, RN-004 | [UC-01](../../docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md) |
+| U-04 Atualizar perfil da Pessoa Idosa | A — Pessoas, Identidade e Rede | Familiar Principal | RF03 | US-004 | — | [UC-01](../../docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md) |
+| U-05 Vincular membro à rede | A — Pessoas, Identidade e Rede | Familiar Principal | RF04 | US-005 | — | [UC-01](../../docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md) |
+| U-06 Desvincular membro da rede | A — Pessoas, Identidade e Rede | Familiar Principal | RF04 | US-006 | — | [UC-01](../../docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md) |
+| U-07 Gerenciar papéis familiares | A — Pessoas, Identidade e Rede | Familiar Principal | RF05 | US-007 | — | [UC-01](../../docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md) |
+| U-08 Transferir Familiar Principal | A — Pessoas, Identidade e Rede | Familiar Principal | Não identificado na fonte | US-007 | RN-001 | [UC-01](../../docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md) |
+| U-09 Manter contato importante | A — Pessoas, Identidade e Rede | Usuário Autorizado | RF22 | US-026 | — | [UC-01](../../docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md) |
+| U-10 Consultar informações de emergência | A — Pessoas, Identidade e Rede | Usuário Autorizado; Pessoa Idosa | RF24 | US-028, US-036 | — | [UC-01](../../docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md) |
+| U-11 Consultar o próprio cuidado | A — Pessoas, Identidade e Rede | Pessoa Idosa | RF30 | US-036 | — | [UC-01](../../docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md) |
+| U-12 Gerenciar plantões | B — Organização dos Cuidados | Usuário Autorizado | RF06 | US-008 | — | [UC-02](../../docs/uml/especificacao-para-figma/dominio-B-organizacao/UC-02.md) |
+| U-13 Consultar escala de cuidados | B — Organização dos Cuidados | Usuário Autorizado | RF07 | US-009 | — | [UC-02](../../docs/uml/especificacao-para-figma/dominio-B-organizacao/UC-02.md) |
+| U-14 Consultar detalhamento do dia | B — Organização dos Cuidados | Usuário Autorizado | RF07 | US-010 | — | [UC-02](../../docs/uml/especificacao-para-figma/dominio-B-organizacao/UC-02.md) |
+| U-15 Atribuir responsável ao plantão | B — Organização dos Cuidados | Usuário Autorizado | RF08 | US-011 | RN-003 | [UC-02](../../docs/uml/especificacao-para-figma/dominio-B-organizacao/UC-02.md) |
+| U-16 Solicitar troca de plantão | B — Organização dos Cuidados | Usuário Vinculado | RF09 | US-012 | — | [UC-02](../../docs/uml/especificacao-para-figma/dominio-B-organizacao/UC-02.md) |
+| U-17 Responder troca de plantão | B — Organização dos Cuidados | Usuário Envolvido | RF09 | US-013 | — | [UC-02](../../docs/uml/especificacao-para-figma/dominio-B-organizacao/UC-02.md) |
+| U-19 Registrar compromisso | B — Organização dos Cuidados | Usuário Autorizado | RF20 | US-023 | — | [UC-02](../../docs/uml/especificacao-para-figma/dominio-B-organizacao/UC-02.md) |
+| U-20 Criar e atribuir tarefa | B — Organização dos Cuidados | Usuário Autorizado | RF21 | US-024 | — | [UC-02](../../docs/uml/especificacao-para-figma/dominio-B-organizacao/UC-02.md) |
+| U-21 Concluir tarefa | B — Organização dos Cuidados | Usuário Responsável | RF21 | US-025 | — | [UC-02](../../docs/uml/especificacao-para-figma/dominio-B-organizacao/UC-02.md) |
+| U-22 Registrar ocorrência no diário | C — Registros, Acompanhamento e Governança | Usuário com Permissão Efetiva | RF11 | US-015 | — | [UC-03](../../docs/uml/especificacao-para-figma/dominio-C-registros/UC-03.md) |
+| U-23 Consultar histórico de cuidados | C — Registros, Acompanhamento e Governança | Usuário Autorizado; Pessoa Idosa | RF12 | US-016, US-036 | — | [UC-03](../../docs/uml/especificacao-para-figma/dominio-C-registros/UC-03.md) |
+| U-24 Cadastrar medicamento | C — Registros, Acompanhamento e Governança | Usuário com Permissão Efetiva | RF14 | US-017 | — | [UC-03](../../docs/uml/especificacao-para-figma/dominio-C-registros/UC-03.md) |
+| U-25 Registrar posologia e horários | C — Registros, Acompanhamento e Governança | Usuário com Permissão Efetiva | RF15 | US-018 | — | [UC-03](../../docs/uml/especificacao-para-figma/dominio-C-registros/UC-03.md) |
+| U-26 Registrar administração de medicamento | C — Registros, Acompanhamento e Governança | Usuário com Permissão Efetiva | RF16 | US-019 | — | [UC-03](../../docs/uml/especificacao-para-figma/dominio-C-registros/UC-03.md) |
+| U-28 Registrar sintoma ou intercorrência | C — Registros, Acompanhamento e Governança | Usuário com Permissão Efetiva | RF18 | US-021 | — | [UC-03](../../docs/uml/especificacao-para-figma/dominio-C-registros/UC-03.md) |
+| U-29 Registrar consulta ou recomendação | C — Registros, Acompanhamento e Governança | Usuário com Permissão Efetiva | RF19 | US-022 | — | [UC-03](../../docs/uml/especificacao-para-figma/dominio-C-registros/UC-03.md) |
+| U-30 Anexar documento ou imagem | C — Registros, Acompanhamento e Governança | Usuário com Permissão Efetiva | RF23 | US-027 | — | [UC-03](../../docs/uml/especificacao-para-figma/dominio-C-registros/UC-03.md) |
+| U-33 Configurar notificações opcionais | C — Registros, Acompanhamento e Governança | Usuário Autorizado | RF27 | US-031 | — | [UC-03](../../docs/uml/especificacao-para-figma/dominio-C-registros/UC-03.md) |
+| U-34 Exportar histórico em CSV | C — Registros, Acompanhamento e Governança | Familiar Principal | RF28 | US-032 | — | [UC-03](../../docs/uml/especificacao-para-figma/dominio-C-registros/UC-03.md) |
+| U-35 Consultar auditoria | C — Registros, Acompanhamento e Governança | Familiar Principal Autorizado | RF29 | US-033 | — | [UC-03](../../docs/uml/especificacao-para-figma/dominio-C-registros/UC-03.md) |
+| U-36 Corrigir registro | C — Registros, Acompanhamento e Governança | Usuário com Permissão Efetiva | RNF02 | US-034 | — | [UC-03](../../docs/uml/especificacao-para-figma/dominio-C-registros/UC-03.md) |
+
+**Conferência automática:**
+
+- Todos os RF/RNF e US citados existem nos índices.
+- Cada RF citado é a origem canônica de ao menos uma US da mesma linha.
+- Os 20 números `CA #` citados nos casos correspondem ao comentário de promoção da respectiva US.
+
+**Cobertura das User Stories:**
+
+| Situação | US | Quantidade |
+|---|---|---|
+| Vinculadas a casos de uso | US-001, US-002, US-003, US-004, US-005, US-006, US-007, US-008, US-009, US-010, US-011, US-012, US-013, US-015, US-016, US-017, US-018, US-019, US-021, US-022, US-023, US-024, US-025, US-026, US-027, US-028, US-031, US-032, US-033, US-034, US-036 | 31 |
+| Vinculadas apenas a notas de sistema/restrição | US-014 (NT-01 (UC-02)), US-020 (NT-01 (UC-03)), US-029 (NT-02 (UC-03)), US-030 (NT-03 (UC-03)), US-035 (NT-04 (UC-03)) | 5 |
+| Sem correspondência explícita | — | 0 |
+
+**US em mais de um caso:** US-036 → U-02, U-10, U-11, U-23; US-007 → U-07, U-08.
+
+**Cobertura dos requisitos:**
+
+| Situação | Requisitos | Quantidade |
+|---|---|---|
+| Citados em casos de uso | RF01, RF02, RF03, RF04, RF05, RF06, RF07, RF08, RF09, RF11, RF12, RF14, RF15, RF16, RF18, RF19, RF20, RF21, RF22, RF23, RF24, RF27, RF28, RF29, RF30, RNF02 | 26 |
+| Citados apenas em notas | RF10, RF17, RF25, RF26, RNF01 | 5 |
+| Não citados em nenhuma linha | RF13, RNF03 | 2 |
+
+### 21.5 Lacunas a esclarecer antes da especificação completa
+
+| # | Lacuna | Evidência | O que esclarecer |
+|---|---|---|---|
+| 1 | IDs ausentes U-18, U-27, U-31, U-32 | Numeração dos três contratos | Confirmar se foram retirados, como as conexões "retiradas", ou reservados. |
+| 2 | Colisão do ID de nota `NT-01` | UC-02 (N01) e UC-03 (N02) | Definir uma convenção única antes de citar notas na especificação. |
+| 3 | Caso sem RF explícito: U-08 (Transferir Familiar Principal) | A linha cita apenas US-007 e RN-001. No índice, US-007 tem origem RF05, já vinculada à U-07. | Confirmar se U-08 deve ser rastreado a RF05 ou se permanece como objetivo de gestão apenas via US-007. |
+| 4 | US sem caso de uso próprio: US-014, US-020, US-029, US-030, US-035 | Vinculadas apenas a notas de sistema/restrição | Decidir se a especificação as tratará como notas (consequências e restrições) ou exigirá outro artefato. Nenhum caso foi criado. |
+| 5 | Requisitos transversais não citados: RF13, RNF03 | Aparecem só no cabeçalho de fontes do UC-03, em nenhuma linha | Manter como transversais, sem caso próprio, conforme o índice canônico. |
+| 6 | Atores sem identificador em UC-02/UC-03 e ausência de A-05 no UC-01 | O UC-01 usa A-01–A-04 e A-06; UC-02/UC-03 nomeiam atores sem código | Definir se a especificação usará códigos de ator padronizados. |
+| 7 | Correspondência UC-G ↔ U-XX | UC-G.md não registra IDs | Estabelecer a correspondência explicitamente, se for exigida. |
+| 8 | Fluxos, alternativas, exceções e pós-condições | Os contratos trazem objetivo e regras, não fluxos completos | Elaborar na etapa seguinte a partir dos critérios aprovados, sem acrescentar comportamento. |
 
 ## 22. Matrizes de rastreabilidade
 
