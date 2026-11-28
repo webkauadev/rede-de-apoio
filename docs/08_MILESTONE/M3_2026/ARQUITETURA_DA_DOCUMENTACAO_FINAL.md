@@ -30,11 +30,11 @@ Não haverá `LICENSE` nessa pasta até a decisão [D10](DECISOES_E_BLOQUEIOS.md
 | 3 | Propósito do documento | Este planejamento + exigências do AVA | Documentação |
 | 4 | Concepção do sistema | [00_PROJECT_CONTEXT.md](../../00_PROJECT_CONTEXT.md), [BUSINESS_RULES.md](../../02_BUSINESS_RULES/BUSINESS_RULES.md) | Documentação |
 | 5 | Descrição geral | [SITEMAP.md](../../03_INFORMATION_ARCHITECTURE/SITEMAP.md), [SCREENS_CATALOG.md](../../03_INFORMATION_ARCHITECTURE/SCREENS_CATALOG.md) | Documentação |
-| 6 | Usuários e stakeholders | [USERS_AND_ROLES.md](../../02_BUSINESS_RULES/USERS_AND_ROLES.md), [PERMISSIONS_MATRIX.md](../../02_BUSINESS_RULES/PERMISSIONS_MATRIX.md); stakeholders **ausentes** | Documentação |
+| 6 | Usuários e stakeholders | [USERS_AND_ROLES.md](../../02_BUSINESS_RULES/USERS_AND_ROLES.md), [PERMISSIONS_MATRIX.md](../../02_BUSINESS_RULES/PERMISSIONS_MATRIX.md); cliente Giulia (RFP anteriormente fornecida; fonte ainda não versionada); demais stakeholders **ausentes** | Documentação |
 | 7 | Abrangência e sistemas similares | **Ausente** — pesquisa da equipe | Documentação |
 | 8 | Suposições e dependências | [DECISOES_E_LIMITES.md](../../../database/mysql/DECISOES_E_LIMITES.md), [GATES_DE_IMPLANTACAO_V1.md](../../10_IMPLEMENTACAO/GATES_DE_IMPLANTACAO_V1.md) | Documentação |
 | 9 | Estudo de viabilidade | **Ausente** — elaboração da equipe | Documentação |
-| 10 | Metodologia Kanban | GitLab institucional (**PENDENTE DE AUDITORIA**), [WORKFLOW.md](../../06_GITHUB/WORKFLOW.md) | Processos |
+| 10 | Metodologia Kanban | GitLab institucional, obrigatório para comprovação do processo (dados **PENDENTE DE AUDITORIA**), [WORKFLOW.md](../../06_GITHUB/WORKFLOW.md) | Processos |
 | 11 | Requisitos funcionais | [REQUIREMENTS_INDEX.yaml](../../01_REQUIREMENTS/REQUIREMENTS_INDEX.yaml) | Documentação |
 | 12 | Requisitos não funcionais | idem, [RNF02_IMUTABILIDADE_E_CORRECAO.md](../../01_REQUIREMENTS/RNF02_IMUTABILIDADE_E_CORRECAO.md) | Documentação |
 | 13 | User Stories | [USER_STORIES_INDEX.yaml](../../01_REQUIREMENTS/USER_STORIES_INDEX.yaml), [ACCEPTANCE_CRITERIA.yaml](../../01_REQUIREMENTS/ACCEPTANCE_CRITERIA.yaml) | Documentação |
@@ -100,7 +100,7 @@ Critérios específicos:
 | Requisitos (11–13) | Transcrição fiel e completa (30 RF, 3 RNF, 36 US, critérios), com origem única por US e checklist de qualidade preenchido. |
 | Prototipagem (14–15) | 17 telas com imagem, node-id e US; fluxo principal navegável descrito. |
 | Banco (16) | Lógico e físico apresentados; contagens conferidas; limites das evidências declarados. |
-| UML (17–21) | Cada diagrama com imagem, fonte editável, rastreabilidade e ressalvas; especificações de UC derivadas apenas de fontes aprovadas. |
+| UML (17–21) | Cada diagrama com imagem, fonte editável, rastreabilidade e ressalvas, distinguindo achados históricos (matriz de 16/10/2026), correções posteriores e homologação acadêmica (não comprovada); especificações de UC derivadas apenas de fontes aprovadas. |
 | Rastreabilidade (22) | Matriz bidirecional sem órfãos não justificados. |
 | Processos (10, 23) | Board e métricas com dados reais, fonte, data e comando/consulta. |
 | Autoavaliação / cliente | Documentos reais assinados/identificados pelos autores; nenhum texto gerado em nome de terceiros. |

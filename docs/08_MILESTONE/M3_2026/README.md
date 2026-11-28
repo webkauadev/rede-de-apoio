@@ -36,11 +36,13 @@ Datas informadas (a confirmar no AVA): monitoria em 01/12/2026; entrega/apresent
 | Critérios de aceite aprovados | 36 US cobertas; aprovação de 2026-09-15 (P01/#73) | [ACCEPTANCE_CRITERIA.yaml](../../01_REQUIREMENTS/ACCEPTANCE_CRITERIA.yaml) |
 | Telas | 17 (T01–T17) | [SCREEN_REGISTRY.yaml](../../07_AI_CONTEXT/SCREEN_REGISTRY.yaml), [SCREENS_CATALOG.md](../../03_INFORMATION_ARCHITECTURE/SCREENS_CATALOG.md) |
 | Snapshot visual versionado | 26 PNGs (17 baselines + 9 estados) | [FIGMA_SNAPSHOT](../../10_IMPLEMENTACAO/FIGMA_SNAPSHOT/README.md) |
-| Artefatos UML detalhados da M2 | 19 (UC/CL/SQ/DB/EER por domínio) | [MATRIZ-VALIDACAO-19-ARTEFATOS.md](../../uml/auditoria-final/MATRIZ-VALIDACAO-19-ARTEFATOS.md) |
+| Artefatos UML detalhados da M2 | 19 (UC/CL/SQ/DB/EER por domínio); a matriz de 16/10/2026 (1 PASS, 18 FAIL) é fotografia histórica anterior às correções da M2 | [MATRIZ-VALIDACAO-19-ARTEFATOS.md](../../uml/auditoria-final/MATRIZ-VALIDACAO-19-ARTEFATOS.md) |
 | Perspectivas gerais | 6: AT-G, UC-G, CL-G, SQ-G, DB-G (novas) + EER-G (indexadora de modelo preexistente) | [modelagem-geral/README.md](../../uml/modelagem-geral/README.md) |
 | Tabelas / FKs no SQL consolidado | 34 `CREATE TABLE` / 79 `FOREIGN KEY` (contagem direta no arquivo) | [01_schema_completo_v1.sql](../../../entrega/sql-eer/01_schema_completo_v1.sql), [02_manifest_estrutura.json](../../../entrega/sql-eer/02_manifest_estrutura.json) |
 | "Seis vistas" | São **6 diagramas do `.mwb`** (geral + 5 temáticos), **não** `CREATE VIEW` em SQL (0 ocorrências) | [RELATORIO_FINAL.md](../../../entrega/sql-eer/RELATORIO_FINAL.md), [RELATORIO_WORKBENCH_NATIVO.md](../../../entrega/sql-eer/RELATORIO_WORKBENCH_NATIVO.md) |
 | Modelo editável | `rede_de_apoio_v1.mwb` | [rede_de_apoio_v1.mwb](../../../entrega/sql-eer/rede_de_apoio_v1.mwb) |
+| Tarefas da M3 | 24 aprovadas pela equipe (6 por integrante), issues #255–#278 informadas como cadastradas em 12/11/2026; estado atual **PENDENTE DE AUDITORIA** | GitLab institucional (não consultado) |
+| Cliente | Giulia — identificada na RFP anteriormente fornecida; fonte ainda não versionada neste repositório | — |
 | LICENSE do projeto | **Inexistente** na raiz | — |
 
 Estado dos PRs relevantes, consultado em 2026-11-28 via `gh pr view`:
@@ -48,8 +50,8 @@ Estado dos PRs relevantes, consultado em 2026-11-28 via `gh pr view`:
 | PR | Estado | Observação |
 |---|---|---|
 | #136 | CLOSED, não mesclado | **Excluído** como fonte desta M3 |
-| #137 | OPEN (não Draft) | Encerramento operacional da M2; não mesclado |
-| #138 | OPEN, Draft | Preparação da M3; não mesclado |
+| #137 | OPEN (não Draft) | Encerramento operacional da M2 (09/11/2026); aceite operacional da equipe, não homologação do professor; não mesclado |
+| #138 | OPEN, Draft | Preparação da M3; seu planejamento preliminar de 16 tarefas foi substituído pelas 24 tarefas aprovadas; não mesclado |
 
 O conteúdo de #137 e #138 **não está na `main`** e, portanto, não foi tratado como base canônica neste lote.
 
@@ -57,7 +59,7 @@ O conteúdo de #137 e #138 **não está na `main`** e, portanto, não foi tratad
 
 - **GitHub `webkauadev/rede-de-apoio` (`main`)**: requisitos, US, critérios, regras, rastreabilidade, UML documental, SQL e Workbench ([AGENTS.md](../../../AGENTS.md) §1).
 - **Figma `tcyj2fkTXei2CJbqaRxqCp`**: design visual/prototípico (`Fluxo Final`, `5926:1014`) e pranchas UML (página Modelagem Geral, `6430:3326`).
-- **GitLab institucional** (`fabrica-de-software-i-2026/projeto6`): comprovação acadêmica do processo (issues, board, métricas). **Não consultado nesta rodada; todo dado dele está PENDENTE DE AUDITORIA.** Ver o conflito de política em [DECISOES_E_BLOQUEIOS.md](DECISOES_E_BLOQUEIOS.md#c1--papel-do-gitlab).
+- **GitLab institucional** (`fabrica-de-software-i-2026/projeto6`): uso **obrigatório**, por decisão da equipe, para a comprovação acadêmica dos processos da FS I (issues, board, métricas). Não substitui o GitHub como fonte de requisitos. **Não consultado nesta rodada**: o estado das 24 issues e as métricas reais estão PENDENTE DE AUDITORIA ([D5](DECISOES_E_BLOQUEIOS.md#d5--estado-atual-das-24-issues-e-métricas-do-kanban)).
 - **AVA**: diretrizes, prazos e formato oficiais — **não consultado**.
 
 ## 4. Documentos deste lote
@@ -73,11 +75,11 @@ O conteúdo de #137 e #138 **não está na `main`** e, portanto, não foi tratad
 - Não alterar SQL, `.mwb`, Figma, GitLab ou código da aplicação.
 - Não inventar métricas, testes, homologação ou evidência retroativa.
 - Não criar `LICENSE` sem decisão da equipe; não copiar dados, autores ou licença do modelo DoaÍ.
-- Nos novos documentos usa-se **Ruan**; históricos e identificadores com "Rhuan" (inclusive o validador) permanecem inalterados.
+- Grafia confirmada pela equipe: **Ruan**, usada nos novos documentos. Registros históricos com "Rhuan" (registries, validador) são preservados.
 
 ## 6. Próximos passos (somente após revisão deste PR)
 
 1. Revisão do PR pelo ChatGPT (auditoria) e aprovação de Kauã.
-2. Resolução das decisões D1–D10 em [DECISOES_E_BLOQUEIOS.md](DECISOES_E_BLOQUEIOS.md).
+2. Resolução das decisões pendentes (D1–D10, exceto as já registradas como resolvidas) em [DECISOES_E_BLOQUEIOS.md](DECISOES_E_BLOQUEIOS.md).
 3. Auditoria do GitLab (issues #255–#278, board, labels) por quem tem acesso.
 4. Somente então: criação de `entrega/m3-final-2026/` e redação dos capítulos.
