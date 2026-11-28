@@ -232,7 +232,7 @@ A equipe aprovou 24 tarefas, seis por integrante. O cadastro dessas issues foi i
 Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDEX.yaml](../../docs/01_REQUIREMENTS/REQUIREMENTS_INDEX.yaml), na ordem e com os identificadores originais. Títulos e descrições foram copiados literalmente da fonte, de forma automatizada.
 
 - **Prioridade e estabilidade:** a fonte não registra esses atributos, e nenhum valor é atribuído aqui.
-- **Análise de qualidade:** a análise individual de qualidade fica para uma rodada específica.
+- **Análise de qualidade:** a análise documental das oito características (correção, precisão, completude, consistência, priorização, verificabilidade, modificabilidade e rastreabilidade) está em [caracteristicas_requisitos.md](caracteristicas_requisitos.md). Ela cobre RF, RNF e US e não é homologação.
 - **Responsável:** a fonte grafa "Rhuan"; aqui se exibe a grafia correta, Ruan, com a forma original indicada.
 - **Status `canonical_transversal`:** o requisito não tem User Story própria e não pode ser usado como segunda origem de uma US.
 

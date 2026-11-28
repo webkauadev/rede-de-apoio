@@ -74,9 +74,9 @@ Legenda:
 | 8 | [Suposições e dependências](projeto.md#8-suposições-e-dependências) | Parcialmente documentada (faltam as suposições de negócio) |
 | 9 | [Estudo de viabilidade](projeto.md#9-estudo-de-viabilidade) | Pendente |
 | 10 | [Metodologia Kanban](projeto.md#10-metodologia-kanban) | Pendente (auditoria do GitLab) |
-| 11 | [Requisitos funcionais](projeto.md#11-requisitos-funcionais) | Documentada (transcrição integral; análise de qualidade pendente) |
-| 12 | [Requisitos não funcionais](projeto.md#12-requisitos-não-funcionais) | Documentada (transcrição integral; análise de qualidade pendente) |
-| 13 | [User Stories](projeto.md#13-user-stories) | Documentada (transcrição integral de 36 US e 125 critérios aprovados; análise de qualidade pendente) |
+| 11 | [Requisitos funcionais](projeto.md#11-requisitos-funcionais) | Documentada (transcrição integral; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
+| 12 | [Requisitos não funcionais](projeto.md#12-requisitos-não-funcionais) | Documentada (transcrição integral; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
+| 13 | [User Stories](projeto.md#13-user-stories) | Documentada (transcrição integral de 36 US e 125 critérios aprovados; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
 | 14 | [Prototipagem](projeto.md#14-prototipagem) | Pendente |
 | 15 | [Fluxos do protótipo](projeto.md#15-fluxos-do-protótipo) | Pendente |
 | 16 | [Modelo lógico e físico do banco de dados](projeto.md#16-modelo-lógico-e-físico-do-banco-de-dados) | Parcialmente documentada (só o panorama) |
@@ -91,6 +91,12 @@ Legenda:
 | 25 | [Referências](projeto.md#25-referências) | Pendente |
 
 Resumo: **8** documentadas, **3** parcialmente documentadas e **14** pendentes. Os capítulos 11–13 foram transcritos dos YAML canônicos na Rodada 3A e verificados automaticamente contra a fonte.
+
+## Artefatos complementares
+
+| Artefato | Conteúdo | Situação |
+|---|---|---|
+| [caracteristicas_requisitos.md](caracteristicas_requisitos.md) | Análise documental da qualidade dos 30 RF, 3 RNF e 36 US segundo as oito características; ressalvas Q01–Q09; pendência D8 (priorização e estabilidade) | Documentada (Rodada 3B); análise documental, não homologação |
 
 ## Itens fora do `projeto.md` (pendentes)
 
