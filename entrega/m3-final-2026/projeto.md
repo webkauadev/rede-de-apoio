@@ -2044,7 +2044,7 @@ Quatro diagramas de casos de uso: três por domínio e uma visão sistêmica. Es
 
 O título do contrato do UC-03 é "Registros, Acompanhamento e Governança"; o índice da M2 usa "Registros e Acompanhamento" ([capítulo 20](#20-diagramas-de-casos-de-uso)).
 
-**UC-G — cobertura executiva, não integral.** O UC-G seleciona 16 objetivos para leitura executiva. A própria fonte declara que ele "não substitui UC-01–03", que o posicionamento "não significa exclusividade" e que a validação da cobertura RF/US está pendente. **Nenhum ID `U-XX` é atribuído a esses objetivos**, porque a fonte não registra a correspondência. A única referência documentada é que *Solicitar troca de plantão* foi "baseado em UC-02", sem indicar o ID do caso.
+**UC-G — cobertura executiva, não integral.** O UC-G seleciona 16 objetivos para leitura executiva. A própria fonte declara que ele "não substitui UC-01–03", que o posicionamento "não significa exclusividade" e que a validação da cobertura RF/US está pendente. O próprio `UC-G.md` **não identifica os casos por `U-XX`**; sua única referência é que *Solicitar troca de plantão* foi "baseado em UC-02". Uma fonte complementar, a [MATRIZ-RASTREABILIDADE-2026-10-27.md](../../docs/uml/modelagem-geral/MATRIZ-RASTREABILIDADE-2026-10-27.md), **documenta a correspondência** entre os 16 objetivos e casos dos domínios ([seção 22.4](#224-casos-de-uso-e-notas)). Essa correspondência é DOCUMENTADA: não prova homologação acadêmica nem cobertura integral, e o posicionamento dos objetivos não implica herança, exclusividade de ator ou autorização automática. Nenhum caso foi acrescentado ao UC-G.
 
 | Ator (UC-G) | Objetivos selecionados (texto da fonte) |
 |---|---|
@@ -2126,7 +2126,7 @@ O título do contrato do UC-03 é "Registros, Acompanhamento e Governança"; o �
 | 4 | US sem caso de uso próprio: US-014, US-020, US-029, US-030, US-035 | Vinculadas apenas a notas de sistema/restrição | Decidir se a especificação as tratará como notas (consequências e restrições) ou exigirá outro artefato. Nenhum caso foi criado. |
 | 5 | Requisitos transversais não citados: RF13, RNF03 | Aparecem só no cabeçalho de fontes do UC-03, em nenhuma linha | Manter como transversais, sem caso próprio, conforme o índice canônico. |
 | 6 | Atores sem identificador em UC-02/UC-03 e ausência de A-05 no UC-01 | O UC-01 usa A-01–A-04 e A-06; UC-02/UC-03 nomeiam atores sem código | Definir se a especificação usará códigos de ator padronizados. |
-| 7 | Correspondência UC-G ↔ U-XX | UC-G.md não registra IDs | Estabelecer a correspondência explicitamente, se for exigida. |
+| 7 | Correspondência UC-G ↔ U-XX | O `UC-G.md` não registra IDs. A matriz de 27/10 documenta a correspondência dos 16 objetivos ([seção 22.4](#224-casos-de-uso-e-notas)), com ressalvas: não prova cobertura integral nem homologação, e suas "lacunas conscientes" não coincidem com os casos sem objetivo pelo próprio mapeamento (divergência 7 da [seção 22.6](#226-lacunas-e-cobertura)). | Validar a correspondência documentada e a lista de lacunas conscientes, sem adicionar casos ao UC-G. |
 | 8 | Fluxos, alternativas, exceções e pós-condições | Os contratos trazem objetivo e regras, não fluxos completos | Elaborar na etapa seguinte a partir dos critérios aprovados, sem acrescentar comportamento. |
 
 ### 21.6 Especificação formal — domínio A (Pessoas, Identidade e Rede)
@@ -3453,7 +3453,7 @@ A especificação formal cobre os 32 casos inventariados. As **lacunas da [seç�
 
 ## 22. Matrizes de rastreabilidade
 
-**Situação: parcialmente documentado.** Esta primeira parte (Rodada 4E.1) cobre a cadeia `Requisito ↔ User Story ↔ Tela/Estado ↔ Caso de Uso/Nota`. Os vínculos com classes, componentes e tabelas do banco **não** foram consolidados.
+**Situação: parcialmente documentado.** A Rodada 4E.1 (seções 22.1–22.6) cobre a cadeia `Requisito ↔ User Story ↔ Tela/Estado ↔ Caso de Uso/Nota`. A Rodada 4E.2 (seções 22.7–22.9) acrescenta classes e banco, distinguindo vínculos documentados, candidatos e ausentes. Os vínculos diretos classe ↔ US/tabela e os componentes continuam sem comprovação.
 
 ### 22.1 Método e fontes
 
@@ -3735,7 +3735,7 @@ Os estados de configuração do acesso da Pessoa Idosa (não configurado, convit
 
 | # | Divergência | Fontes | Tratamento |
 |---|---|---|---|
-| 1 | **Correspondência UC-G ↔ U-XX existe na fonte.** A seção 21.3 e a lacuna 7 da 21.5 dizem que o UC-G não registra correspondência, com base só no `UC-G.md`. A matriz de 27/10 a registra para os 16 objetivos. | `UC-G.md` × MATRIZ-RASTREABILIDADE-2026-10-27 | Adotada a matriz de 27/10 (DOCUMENTADO). O capítulo 21 não foi reescrito; correção textual a decidir. |
+| 1 | **Correspondência UC-G ↔ U-XX existe na fonte.** A seção 21.3 e a lacuna 7 da 21.5 dizem que o UC-G não registra correspondência, com base só no `UC-G.md`. A matriz de 27/10 a registra para os 16 objetivos. | `UC-G.md` × MATRIZ-RASTREABILIDADE-2026-10-27 | Adotada a matriz de 27/10 (DOCUMENTADO). Texto das seções 21.3 e 21.5 corrigido na Rodada 4E.2. |
 | 2 | **US-012 e US-013 sem tela no índice**, mas o TM as associa à T04 (Tela → US) e às ações E06/E07. | Índice de US × TM | Mantidas como AUSENTE no índice e APROVADO no TM; sem inferência. |
 | 3 | **Tela → US difere entre o índice e o TM** em 4 telas: T04: só TM US-012/US-013; T05: só TM US-020/US-034; T06: só índice US-034; T09: só índice US-020/US-030. | Índice de US × TM | Registrado. O TM inclui contextos ("suporte", "contexto") que o índice não lista, e vice-versa. |
 | 4 | **RF05 ↔ transferência de Principal.** O TM associa RF05 a T13/E24/**E25 (Transferir Principal)**, enquanto o contrato UC-01 não cita RF para a U-08. | TM × UC-01 | Evidência **indireta** para resolver a lacuna 3 da 21.5. RF05 **não** foi atribuído à U-08 sem decisão. |
@@ -3754,6 +3754,202 @@ Os estados de configuração do acesso da Pessoa Idosa (não configurado, convit
 - **Tabelas:** não há matriz aprovada US ou RN → tabela. O vínculo RN/RF/US ↔ tabelas está no PR #126 (Draft, não mesclado), e o DB-G é um recorte de 17 tabelas (capítulo 16).
 - **Componentes:** a cadeia oficial do TM termina em "Componente", mas o mapeamento de componentes não foi consultado nesta rodada.
 - **Conclusão:** a matriz **não é ponta a ponta**. Cobre requisito, US, tela/estado e caso/nota; classes, componentes e tabelas continuam pendentes.
+
+### 22.7 Matriz de classes e conceitos
+
+Fontes: [CL-G.md](../../docs/uml/modelagem-geral/CL-G.md) (DOCUMENTADO, 27/10/2026, aceite documental com ressalvas), [MATRIZ-RASTREABILIDADE-2026-10-27.md](../../docs/uml/modelagem-geral/MATRIZ-RASTREABILIDADE-2026-10-27.md) (DOCUMENTADO) e [matriz-rastreabilidade.md](../../docs/uml/matriz-rastreabilidade.md) (CANDIDATO).
+
+O CL-G é um **recorte conceitual seletivo**, não o inventário de todas as classes do sistema ([seção 19.4](#194-cl-g--núcleo-conceitual-integrado-de-classes)). Nenhum atributo, operação, associação ou multiplicidade foi acrescentado.
+
+**22.7.1 Classes do núcleo CL-G (16)**
+
+| Classe | Relações CL-G | Diagramas de domínio de origem | RF/US/caso |
+|---|---|---|---|
+| `Usuario` | R01, R14 | CL-01 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
+| `PessoaIdosa` | R01, R02 | CL-01 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
+| `RedeCuidado` | R02, R03 | CL-01 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
+| `MembroRede` | R03, R04, R05, R06, R14, R15, R16, R17, R18 | CL-01, CL-02 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
+| `AtribuicaoPapelFamiliar` | R04 | CL-01 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
+| `Plantao` | R05, R07 | CL-02 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
+| `SolicitacaoTrocaPlantao` | R07, R15, R16, R17 | CL-02 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
+| `Tarefa` | R06, R08 | CL-02 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
+| `ConclusaoTarefa` | R08, R18 | CL-02 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
+| `Medicamento` | R09 | CL-03 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
+| `RegimeMedicamento` | R09, R10 | CL-03 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
+| `HorarioRegime` | R10, R11 | CL-03 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
+| `OcorrenciaProgramada` | R11, R12 | CL-03 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
+| `AdministracaoMedicamento` | R12 | CL-03 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
+| `RegistroCuidado` | R13 | CL-03 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
+| `CorrecaoRegistro` | R13 | CL-03 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
+
+**22.7.2 Relações CL-G (18)**
+
+Multiplicidades na ordem Classe 1 / Classe 2; em R14–R18, reproduzidas como na fonte, com o rótulo de cada extremidade. Evidência física **somente quando a própria fonte a cita**; a FK foi conferida no SQL pela coluna citada.
+
+| Rel. | Associação | Multiplicidades | Contrato de origem | Limite registrado (matriz de 27/10) | Evidência física citada na fonte |
+|---|---|---|---|---|---|
+| R01 | Usuario — PessoaIdosa | 0..1 / 0..1 | CL01-R01 (CL-01) | Conta de titular idoso opcional | Não citada na fonte |
+| R02 | PessoaIdosa — RedeCuidado | 1 / 0..1 | CL01-R02 (CL-01) | Perfil sem rede possível; rede aponta a um perfil | Não citada na fonte |
+| R03 | RedeCuidado — MembroRede | 1 / 1..* operacional | CL01-R03 (CL-01) | 1..* **somente para rede operacional**; mínimo de Principal e Profissional é restrição de negócio, não capturável por essa multiplicidade | Não citada na fonte |
+| R04 | MembroRede — AtribuicaoPapelFamiliar | 1 / 0..* | CL01-R05 (CL-01) | Apenas membro familiar recebe papel | Não citada na fonte |
+| R05 | MembroRede — Plantao | 1 / 0..* | CL02-R01 (CL-02) | Responsável único por plantão; sobreposição entre plantões permitida | Não citada na fonte |
+| R06 | MembroRede — Tarefa | 0..1 / 0..* | CL02-R04 (CL-02) | Responsável opcional antes de atribuição | Não citada na fonte |
+| R07 | Plantao — SolicitacaoTrocaPlantao | 1 / 0..* | CL02-R02 (CL-02) | Uma solicitação refere-se a um plantão | Não citada na fonte |
+| R08 | Tarefa — ConclusaoTarefa | 1 / 0..1 | CL02-R05 (CL-02) | Ciclo único da V1 | Não citada na fonte |
+| R09 | Medicamento — RegimeMedicamento | 1 / 0..* | CL03-R01 (CL-03) | Um medicamento pode ter planos versionados | Não citada na fonte |
+| R10 | RegimeMedicamento — HorarioRegime | 1 / 0..* | CL03-R02 (CL-03) | Zero ou mais horários prescritos | Não citada na fonte |
+| R11 | HorarioRegime — OcorrenciaProgramada | 0..1 / 0..* | CL03-R03 (CL-03) | Quando origem é tarefa, horário ausente | Não citada na fonte |
+| R12 | OcorrenciaProgramada — AdministracaoMedicamento | 0..1 / 0..1 | CL03-R04 (CL-03) | Avulsa permitida, vinculação em até uma ocorrência | Não citada na fonte |
+| R13 | RegistroCuidado — CorrecaoRegistro | 1 / 0..* | CL03-R05 (CL-03) | Correção versão ligada ao original; não é composição | Não citada na fonte |
+| R14 | Usuario — MembroRede | Usuario 1; MembroRede 0..* | CL01-R04 (CL-01) | Relação integrada na 4ª rodada (AG3-006) | `membro_rede.usuario_id` → `fk_membro_usuario_tipo` (DOCUMENTADO; FK conferida no SQL) |
+| R15 | SolicitacaoTrocaPlantao — MembroRede (solicitante) | Solicitação 0..*; MembroRede 1 | CL02-R03a (CL-02) | Relação integrada na 4ª rodada (AG3-006) | `solicitacao_troca_plantao.solicitante_membro_id` → `fk_troca_solicitante` (DOCUMENTADO; FK conferida no SQL) |
+| R16 | SolicitacaoTrocaPlantao — MembroRede (destinatário) | Solicitação 0..*; MembroRede 1 | CL02-R03b (CL-02) | Relação integrada na 4ª rodada (AG3-006) | `solicitacao_troca_plantao.destinatario_membro_id` → `fk_troca_destinatario` (DOCUMENTADO; FK conferida no SQL) |
+| R17 | SolicitacaoTrocaPlantao — MembroRede (respondente) | Solicitação 0..*; MembroRede 0..1 | CL02-R03c (CL-02) | Relação integrada na 4ª rodada (AG3-006) | `solicitacao_troca_plantao.respondido_por_membro_id` → `fk_troca_respondente` (DOCUMENTADO; FK conferida no SQL) |
+| R18 | MembroRede — ConclusaoTarefa (executor) | MembroRede 1; ConclusaoTarefa 0..* | CL02-R06 (CL-02) | Relação integrada na 4ª rodada (AG3-006) | `conclusao_tarefa.executor_membro_id` → `fk_conclusao_executor` (DOCUMENTADO; FK conferida no SQL) |
+
+**Relação derivada, fora das 18:** `Tarefa — OcorrenciaProgramada` é suportada pelo SQL (`fk_ocorrencia_tarefa`, colunas `rede_id, tarefa_id`, com XOR de origem), mas "não é relação CL03-R03 e deve ser modelada conceitualmente como relação derivada" (matriz de 27/10). Não foi acrescentada ao CL-G; depende da decisão DB-029.
+
+**Classes deliberadamente excluídas do CL-G** (matriz de 27/10): `ContatoImportante`, `InformacaoEmergencia`, `Compromisso`, `Consulta`, `Recomendacao`, `Anexo`, `Auditoria`. Suas relações não são representadas como se os nós estivessem presentes.
+
+**22.7.3 Conceitos e dados candidatos por US** (CANDIDATO, não promovidos)
+
+A [matriz-rastreabilidade.md](../../docs/uml/matriz-rastreabilidade.md) propõe, por US, "classes/conceitos candidatos" e "dados persistentes candidatos". A própria fonte adverte que a coluna de classes "não garante classe final, atributo, cardinalidade ou tabela" e que os dados devem ser conferidos no SQL vigente. Os termos abaixo são reproduzidos literalmente, **sem** correspondência automática com as classes do CL-G nem com as tabelas do SQL.
+
+| US | Origem | Conceitos candidatos | Dados persistentes candidatos |
+|---|---|---|---|
+| US-001 | RF01 | Conta, Usuário, convite | usuário, convite, rate limit |
+| US-002 | RF02 | Conta, Credencial, Sessão | usuário, sessão, rate limit |
+| US-003 | RF03 | Pessoa Idosa, Rede, Membro | pessoa idosa, rede, membro |
+| US-004 | RF03 | Pessoa Idosa | pessoa idosa, auditoria |
+| US-005 | RF04 | Membro, vínculo, categoria, papel | membro, atribuição de papel |
+| US-006 | RF04 | Membro, vínculo, plantão/tarefa futuros | membro, histórico/auditoria |
+| US-007 | RF05 | Papel, atribuição, Membro | atribuição de papel, auditoria |
+| US-008 | RF06 | Plantão, responsável, histórico | plantão, histórico plantão |
+| US-009 | RF07 | Plantão, calendário | plantão |
+| US-010 | RF07 | Plantão, tarefa, cuidado programado, execução | dados de agenda/cuidado |
+| US-011 | RF08 | Plantão, Membro, condição temporal | plantão, histórico |
+| US-012 | RF09 | Solicitação de troca, Plantão, Membro | solicitação de troca |
+| US-013 | RF09 | Solicitação de troca, Plantão | solicitação, histórico plantão |
+| US-014 | RF10 | Evento de notificação, Plantão | outbox técnica/auditoria candidata |
+| US-015 | RF11 | Registro de Cuidado, Autor | registro cuidado, auditoria |
+| US-016 | RF12 | Registro de Cuidado, correção | registros/correções |
+| US-017 | RF14 | Medicamento, regime | medicamento, regime |
+| US-018 | RF15 | Regime, Horário, ocorrência programada | regime, horário, ocorrência |
+| US-019 | RF16 | Administração, ocorrência, Medicamento | administração, correção |
+| US-020 | RF17 | Ocorrência, responsável designado, entrega técnica | ocorrência, outbox/auditoria |
+| US-021 | RF18 | Registro de Cuidado | registro cuidado |
+| US-022 | RF19 | Consulta, Recomendação | consulta, recomendação, correção |
+| US-023 | RF20 | Compromisso | compromisso |
+| US-024 | RF21 | Tarefa, responsável, conclusão | tarefa |
+| US-025 | RF21 | Tarefa, Conclusão | conclusão, idempotência |
+| US-026 | RF22 | Contato Importante | contato |
+| US-027 | RF23 | Anexo, registro/consulta/administração | anexo/metadados |
+| US-028 | RF24 | Informação de Emergência | informação emergência |
+| US-029 | RF25 | Registro/Evento, entrega técnica | outbox/auditoria candidata |
+| US-030 | RF26 | Ocorrência, alerta, entrega técnica | ocorrência, outbox/auditoria |
+| US-031 | RF27 | Preferência de Notificação | preferências |
+| US-032 | RF28 | Exportação, Registro, Auditoria | auditoria, dados exportados conforme política |
+| US-033 | RF29 | Evento de Auditoria | auditoria |
+| US-034 | RNF02 | Original, Correção, versão | correções tipadas, auditoria |
+| US-035 | RNF01 | Autorização, Auditoria | auditoria de negação |
+| US-036 | RF30 | Pessoa Idosa, Conta, autorização | conta, habilitação, auditoria |
+
+### 22.8 Matriz de persistência e banco
+
+Fontes: [02_manifest_estrutura.json](../sql-eer/02_manifest_estrutura.json) e [01_schema_completo_v1.sql](../sql-eer/01_schema_completo_v1.sql), conferidos por busca direcionada (DOCUMENTADO: SQL V1 ratificado pelo solicitante, não executado em produção e sem homologação acadêmica), além de [DB-G.md](../../docs/uml/modelagem-geral/DB-G.md) (DOCUMENTADO, recorte). O dicionário de dados de `docs/09_BANCO_DE_DADOS/` é proposta e **não** foi usado como prova.
+
+**Workbench × SQL:** as seis "vistas" do `.mwb` são **diagramas do modelo** ([seção 16.2](#162-modelo-eer-editável)); o SQL tem 0 `CREATE VIEW`.
+
+**22.8.1 Tabelas do modelo físico consolidado (34)**
+
+Coluna "FKs (filha / pai)": quantas FKs a tabela declara e quantas a referenciam, segundo o manifesto. Coluna "Classe com evidência citada": somente as relações cuja fonte cita uma coluna física desta tabela.
+
+| Tabela | Fonte SQL | PK | FKs (filha / pai) | Diagramas Workbench temáticos | DB-G | Classe com evidência citada |
+|---|---|---|---|---|---|---|
+| `administracao_medicamento` | `001_rede_de_apoio_schema.sql` | sim | 5 / 2 | Medicação | Medicação e Programação | — |
+| `anexo` | `001_rede_de_apoio_schema.sql` | sim | 4 / 0 | Diário e consultas | — | — |
+| `atribuicao_papel_familiar` | `001_rede_de_apoio_schema.sql` | sim | 2 / 0 | Identidade e rede | Identidade e Rede | — |
+| `auditoria` | `001_rede_de_apoio_schema.sql` | sim | 3 / 0 | Suporte técnico | Registro e Auditoria | — |
+| `cadastro_rate_limit` | `004_cadastro_rate_limit.sql` | sim | 0 / 0 | Identidade e rede | — | — |
+| `compromisso` | `001_rede_de_apoio_schema.sql` | sim | 3 / 1 | Agenda e tarefas, Diário e consultas | — | — |
+| `conclusao_tarefa` | `001_rede_de_apoio_schema.sql` | sim | 3 / 0 | Agenda e tarefas | Plantões e Tarefas | R18 |
+| `consulta` | `001_rede_de_apoio_schema.sql` | sim | 3 / 3 | Diário e consultas | — | — |
+| `contato_importante` | `001_rede_de_apoio_schema.sql` | sim | 2 / 0 | Suporte técnico | — | — |
+| `convite_cadastro_cuidador` | `003_convite_cadastro_cuidador.sql` | sim | 1 / 0 | Identidade e rede | — | — |
+| `correcao_administracao_medicamento` | `001_rede_de_apoio_schema.sql` | sim | 2 / 0 | Medicação | — | — |
+| `correcao_consulta` | `001_rede_de_apoio_schema.sql` | sim | 2 / 0 | Diário e consultas | — | — |
+| `correcao_registro_cuidado` | `001_rede_de_apoio_schema.sql` | sim | 2 / 0 | Diário e consultas | Registro e Auditoria | — |
+| `entrega_tecnica_notificacao` | `001_rede_de_apoio_schema.sql` | sim | 2 / 0 | Suporte técnico | — | — |
+| `habilitacao_acesso_idoso` | `001_rede_de_apoio_schema.sql` | sim | 3 / 0 | Identidade e rede | — | — |
+| `historico_plantao` | `001_rede_de_apoio_schema.sql` | sim | 4 / 0 | Agenda e tarefas | — | — |
+| `horario_regime` | `001_rede_de_apoio_schema.sql` | sim | 1 / 2 | Medicação | Medicação e Programação | — |
+| `idempotencia_comando` | `001_rede_de_apoio_schema.sql` | sim | 2 / 0 | Suporte técnico | — | — |
+| `informacao_emergencia` | `001_rede_de_apoio_schema.sql` | sim | 2 / 0 | Suporte técnico | — | — |
+| `login_rate_limit` | `005_sessoes_login.sql` | sim | 0 / 0 | Identidade e rede | — | — |
+| `medicamento` | `001_rede_de_apoio_schema.sql` | sim | 2 / 1 | Medicação | Medicação e Programação | — |
+| `membro_rede` | `001_rede_de_apoio_schema.sql` | sim | 3 / 12 | Identidade e rede, Agenda e tarefas, Medicação, Diário e consultas, Suporte técnico | Identidade e Rede | R14 |
+| `ocorrencia_programada` | `001_rede_de_apoio_schema.sql` | sim | 4 / 1 | Agenda e tarefas, Medicação | Medicação e Programação | Tarefa–Ocorrência (derivada) |
+| `pessoa_idosa` | `001_rede_de_apoio_schema.sql` | sim | 2 / 3 | Identidade e rede, Agenda e tarefas, Medicação, Diário e consultas, Suporte técnico | Identidade e Rede | — |
+| `plantao` | `001_rede_de_apoio_schema.sql` | sim | 3 / 2 | Agenda e tarefas | Plantões e Tarefas | — |
+| `preferencia_notificacao` | `001_rede_de_apoio_schema.sql` | sim | 2 / 0 | Suporte técnico | — | — |
+| `recomendacao` | `001_rede_de_apoio_schema.sql` | sim | 3 / 0 | Diário e consultas | — | — |
+| `rede_cuidado` | `001_rede_de_apoio_schema.sql` | sim | 2 / 15 | Identidade e rede, Agenda e tarefas, Medicação, Diário e consultas, Suporte técnico | Identidade e Rede | — |
+| `regime_medicamento` | `001_rede_de_apoio_schema.sql` | sim | 2 / 2 | Medicação | Medicação e Programação | — |
+| `registro_cuidado` | `001_rede_de_apoio_schema.sql` | sim | 2 / 2 | Diário e consultas | Registro e Auditoria | — |
+| `sessao_usuario` | `005_sessoes_login.sql` | sim | 1 / 0 | Identidade e rede | — | — |
+| `solicitacao_troca_plantao` | `001_rede_de_apoio_schema.sql` | sim | 4 / 0 | Agenda e tarefas | Plantões e Tarefas | R15, R16, R17 |
+| `tarefa` | `001_rede_de_apoio_schema.sql` | sim | 3 / 2 | Agenda e tarefas | Plantões e Tarefas | — |
+| `usuario` | `001_rede_de_apoio_schema.sql` | sim | 0 / 31 | Identidade e rede, Agenda e tarefas, Medicação, Diário e consultas, Suporte técnico | Identidade e Rede | — |
+
+Totais conferidos: 34 tabelas (34 blocos `CREATE TABLE` no SQL = 34 do manifesto), 34 com `PRIMARY KEY`, 79 FKs no manifesto e 79 ocorrências de `FOREIGN KEY` no SQL. Todas as tabelas aparecem no diagrama Geral.
+
+**22.8.2 Recorte DB-G (17 tabelas)**
+
+| Agrupamento (DB-G) | Tabelas |
+|---|---|
+| Identidade e Rede | `usuario`, `pessoa_idosa`, `rede_cuidado`, `membro_rede`, `atribuicao_papel_familiar` |
+| Plantões e Tarefas | `plantao`, `solicitacao_troca_plantao`, `tarefa`, `conclusao_tarefa` |
+| Medicação e Programação | `medicamento`, `regime_medicamento`, `horario_regime`, `ocorrencia_programada`, `administracao_medicamento` |
+| Registro e Auditoria | `registro_cuidado`, `correcao_registro_cuidado`, `auditoria` |
+
+- **Natureza seletiva:** 17 das 34 tabelas e 11 segmentos exemplificativos. Não equivalem a 11 FKs: um segmento agrupa duas FKs.
+- **Não substitui o físico:** a fonte manda validar cada PK/FK contra o SQL e não usar o DB-G para engenharia reversa.
+- **Fora do DB-G:** 17 tabelas: `anexo`, `cadastro_rate_limit`, `compromisso`, `consulta`, `contato_importante`, `convite_cadastro_cuidador`, `correcao_administracao_medicamento`, `correcao_consulta`, `entrega_tecnica_notificacao`, `habilitacao_acesso_idoso`, `historico_plantao`, `idempotencia_comando`, `informacao_emergencia`, `login_rate_limit`, `preferencia_notificacao`, `recomendacao`, `sessao_usuario`.
+
+**22.8.3 Vínculos classe ↔ tabela**
+
+- **DOCUMENTADO** (coluna física citada na fonte, FK conferida no SQL): as 5 relações R14–R18 da seção 22.7.2 e a relação derivada `Tarefa — OcorrenciaProgramada` (`fk_ocorrencia_tarefa`).
+- **AUSENTE** (sem fonte explícita): a correspondência entre cada uma das 16 classes do CL-G e uma tabela. CL-G e DB-G selecionam recortes paralelos, com nomes semelhantes (por exemplo, `Plantao` e `plantao`, `CorrecaoRegistro` e `correcao_registro_cuidado`), mas **nenhuma fonte consultada declara essa correspondência** para todos os pares. A semelhança de nome não foi tratada como vínculo.
+- **CANDIDATO:** os "dados persistentes candidatos" por US (22.7.3), em linguagem livre e sem nomes de tabela verificados.
+
+### 22.9 Cobertura e lacunas ponta a ponta
+
+| Elo | Situação verificável | Classificação |
+|---|---|---|
+| Requisito → US | 31 de 33 requisitos com US de origem; RF13 e RNF03 transversais, sem US | APROVADO |
+| US → caso de uso ou nota | 36 de 36: 31 em casos, 5 só em notas | DOCUMENTADO |
+| Caso → classe | 0 vínculos aprovados ou documentados | AUSENTE |
+| US → conceitos candidatos | 36 linhas na matriz UML | CANDIDATO |
+| Relações entre classes (CL-G) | 18 relações e 16 classes | DOCUMENTADO |
+| Relação CL-G → FK física | 5 de 18 (R14–R18) com coluna citada na fonte e FK conferida; 13 sem evidência física citada | DOCUMENTADO / AUSENTE |
+| Classe → tabela (16 classes) | 0 correspondências declaradas explicitamente | AUSENTE |
+| Tabelas verificadas no SQL | 34 de 34 (CREATE TABLE, PK e manifesto); 79 FKs | DOCUMENTADO |
+| US → tabela | 0 vínculos aprovados ou documentados; 36 linhas de dados candidatos | CANDIDATO / AUSENTE |
+| Requisito → classe → tabela, ponta a ponta | 0 cadeias comprovadas diretamente | AUSENTE |
+
+**Sem comprovação direta:**
+
+- Qualquer cadeia completa requisito → US → caso → classe → tabela.
+- Os vínculos caso ↔ classe e US ↔ tabela, que existem apenas como candidatos.
+- A correspondência classe ↔ tabela fora das 5 relações com coluna citada.
+- O vínculo RN/RF/US ↔ tabelas, que está no PR #126 (Draft, não mesclado) e não foi usado.
+- Os componentes da cadeia oficial do TM, que não foram consultados.
+
+**Limites:**
+
+- A existência das 34 tabelas e 79 FKs comprova **estrutura física**. Não comprova que telas, serviços, autorização ou controles de acesso funcionam, nem que a implementação atende aos requisitos.
+- As relações CL-G e DB-G são recortes documentados e **não** provam cobertura integral nem homologação acadêmica.
+- A matriz do capítulo 22 continua **parcial**.
 
 ## 23. Processos e métricas
 
