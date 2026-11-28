@@ -3453,12 +3453,307 @@ A especificação formal cobre os 32 casos inventariados. As **lacunas da [seç�
 
 ## 22. Matrizes de rastreabilidade
 
-**Pendente.** É preciso unificar uma matriz bidirecional RF ↔ US ↔ Tela ↔ UC ↔ Classe ↔ Tabela.
+**Situação: parcialmente documentado.** Esta primeira parte (Rodada 4E.1) cobre a cadeia `Requisito ↔ User Story ↔ Tela/Estado ↔ Caso de Uso/Nota`. Os vínculos com classes, componentes e tabelas do banco **não** foram consolidados.
 
-- **Fontes previstas:**
-  - [TRACEABILITY_MATRIX.md](../../docs/03_INFORMATION_ARCHITECTURE/TRACEABILITY_MATRIX.md);
-  - [matriz-rastreabilidade.md](../../docs/uml/matriz-rastreabilidade.md);
-  - [MATRIZ-RASTREABILIDADE-2026-10-27.md](../../docs/uml/modelagem-geral/MATRIZ-RASTREABILIDADE-2026-10-27.md).
+### 22.1 Método e fontes
+
+As matrizes foram geradas e conferidas automaticamente a partir das fontes abaixo. Cada vínculo é classificado pela natureza da fonte:
+
+| Situação | Significado | Fontes |
+|---|---|---|
+| **APROVADO** | Vínculo canônico do GitHub | [REQUIREMENTS_INDEX.yaml](../../docs/01_REQUIREMENTS/REQUIREMENTS_INDEX.yaml); [USER_STORIES_INDEX.yaml](../../docs/01_REQUIREMENTS/USER_STORIES_INDEX.yaml) (origem e telas, declaradas canônicas no índice); [TRACEABILITY_MATRIX.md](../../docs/03_INFORMATION_ARCHITECTURE/TRACEABILITY_MATRIX.md) ("fonte canônica"); critérios aprovados (P01/#73) |
+| **DOCUMENTADO** | Registrado em contrato ou matriz de modelagem, **sem aprovação canônica** | Contratos UC-01/02/03 (status "PRONTA PARA VALIDAÇÃO"), via [capítulo 21](#21-especificação-dos-casos-de-uso); [MATRIZ-RASTREABILIDADE-2026-10-27.md](../../docs/uml/modelagem-geral/MATRIZ-RASTREABILIDADE-2026-10-27.md) (aceite documental do solicitante, com ressalvas, e não homologação acadêmica) |
+| **CANDIDATO** | Proposta de cobertura **a validar**, nunca promovida a vínculo aprovado | [matriz-rastreabilidade.md](../../docs/uml/matriz-rastreabilidade.md) ("'Candidato' é proposta de cobertura a validar") |
+| **AUSENTE** | Não identificado na fonte | — |
+
+**Bidirecionalidade:**
+
+- Cada vínculo pode ser lido nos dois sentidos: a matriz direta parte das US (22.2), a reversa parte dos requisitos (22.3), e as 22.4 e 22.5 partem dos casos e das telas.
+- **Conferências automáticas:**
+  - o conjunto requisito → US do `REQUIREMENTS_INDEX.yaml` é idêntico ao do `TRACEABILITY_MATRIX.md`;
+  - as 36 origens US → requisito batem com os 36 vínculos requisito → US;
+  - a origem citada na matriz UML candidata é igual à origem canônica nas 36 US;
+  - todo U-XX citado na matriz UC-G existe no inventário de 32 casos.
+- **Não se inferem associações por semelhança de nomes.** Estados e ações `E-XX` e notificações `N-XX` não são telas.
+
+### 22.2 Matriz direta: US → requisito → tela/estado → caso de uso
+
+Colunas:
+
+- **Origem** e **Telas (índice)**: APROVADO, do índice de US.
+- **Tela/ação (TM)**: APROVADO, coluna do `TRACEABILITY_MATRIX.md` para o requisito de origem.
+- **Caso/nota**: DOCUMENTADO, contratos via capítulo 21.
+- **Caso candidato (UML)**: CANDIDATO, não homologado.
+
+| US | Origem | Telas (índice) | Tela/ação (TM) | Caso de uso / nota | Caso candidato (UML) | Situação / ressalva |
+|---|---|---|---|---|---|---|
+| US-001 | RF01 | T02 | T02 | U-01 | Cadastrar conta | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-002 | RF02 | T01 | T01 | U-02 | Autenticar-se | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-003 | RF03 | T12 | T12 | U-03 | Cadastrar perfil da Pessoa Idosa | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-004 | RF03 | T12 | T12 | U-04 | Atualizar perfil | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-005 | RF04 | T13 | T13 | U-05 | Vincular membro | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-006 | RF04 | T13 | T13 | U-06 | Desvincular membro | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-007 | RF05 | T13 | T13/E24/E25 | U-07, U-08 | Gerenciar papéis familiares | Origem e telas APROVADAS; caso DOCUMENTADO; US em múltiplos casos; U-08 cita a US-007 sem RF explícito |
+| US-008 | RF06 | T04 | T04 | U-12 | Gerenciar plantões | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-009 | RF07 | T04, T03 | T04, T05 | U-13 | Consultar calendário | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-010 | RF07 | T05 | T04, T05 | U-14 | Consultar detalhe do dia | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-011 | RF08 | T04, T13 | T04/E05 | U-15 | Atribuir responsável a plantão | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-012 | RF09 | AUSENTE no índice | E06, E07 | U-16 | Solicitar troca de plantão | Origem APROVADA; caso DOCUMENTADO; tela ausente no índice; o TM indica ação E06, E07 |
+| US-013 | RF09 | AUSENTE no índice | E06, E07 | U-17 | Responder troca de plantão | Origem APROVADA; caso DOCUMENTADO; tela ausente no índice; o TM indica ação E06, E07 |
+| US-014 | RF10 | T04 | N01 → T04 | Nota UC-02/NT-01 (N01) | Notificar mudança de plantão | Origem APROVADA; nota DOCUMENTADA; o candidato UML trata como caso; os contratos tratam como nota de sistema |
+| US-015 | RF11 | T06 | T06 | U-22 | Registrar no diário | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-016 | RF12 | T07 | T07 | U-23 | Consultar histórico | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-017 | RF14 | T08 | T08 | U-24 | Cadastrar medicamento | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-018 | RF15 | T08 | T08 | U-25 | Definir posologia e horários | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-019 | RF16 | T08, T05 | T08/E16 | U-26 | Registrar administração | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-020 | RF17 | T03, T08, T09 | N02 → T05 | Nota UC-03/NT-01 (N02) | Receber lembrete programado | Origem APROVADA; nota DOCUMENTADA; o candidato UML trata como caso; os contratos tratam como nota de sistema |
+| US-021 | RF18 | T06, T05 | T06/T05 | U-28 | Registrar sintoma/intercorrência | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-022 | RF19 | T10 | T10 | U-29 | Registrar consulta/recomendação | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-023 | RF20 | T11, T05 | T11 | U-19 | Registrar compromisso | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-024 | RF21 | T09 | T09 | U-20 | Gerenciar tarefas | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-025 | RF21 | T09, T05 | T09 | U-21 | Concluir tarefa | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-026 | RF22 | T14 | T14 | U-09 | Manter contato importante | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-027 | RF23 | T06, T10 | E10 | U-30 | Anexar documento/imagem | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-028 | RF24 | T15 | T15 | U-10 | Consultar emergência | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-029 | RF25 | T03 | N03 → T05/T07 | Nota UC-03/NT-02 (N03) | Notificar cuidado realizado | Origem APROVADA; nota DOCUMENTADA; o candidato UML trata como caso; os contratos tratam como nota de sistema |
+| US-030 | RF26 | T03, T05, T09 | N04 → T05; resumo possível em T03 | Nota UC-03/NT-03 (N04) | Alertar atraso de cuidado | Origem APROVADA; nota DOCUMENTADA; o candidato UML trata como caso; os contratos tratam como nota de sistema |
+| US-031 | RF27 | T16 | T16 | U-33 | Configurar preferências | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-032 | RF28 | T07 | T07/E13 — Familiar Principal | U-34 | Exportar histórico CSV | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-033 | RF29 | T17 | T17 | U-35 | Consultar auditoria | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-034 | RNF02 | T06, T07 | E12 | U-36 | Corrigir registro | Origem e telas APROVADAS; caso DOCUMENTADO |
+| US-035 | RNF01 | T17 | E27/T17 | Nota UC-03/NT-04 (Bloqueio/auditoria (RNF01)) | Bloquear acesso não autorizado | Origem APROVADA; nota DOCUMENTADA; o candidato UML trata como caso; os contratos tratam como nota de sistema |
+| US-036 | RF30 | T01, T02, T12 | T01/T02 + T12 + estados read-only autorizados | U-02, U-10, U-11, U-23 | Consultar próprio cuidado | Origem e telas APROVADAS; caso DOCUMENTADO; US em múltiplos casos |
+
+### 22.3 Matriz reversa: requisito → US
+
+O vínculo requisito → US é APROVADO e idêntico no índice de requisitos e no `TRACEABILITY_MATRIX.md`. Requisitos transversais **não** recebem US fictícia; as US que os citam aparecem só como referências do snapshot dos critérios (capítulo 13), **sem** constituir segunda origem.
+
+| Requisito | Tipo | US de origem | Tela/ação (TM) | Casos de uso (via US) | Observação |
+|---|---|---|---|---|---|
+| RF01 | RF | US-001 | T02 | U-01 | — |
+| RF02 | RF | US-002 | T01 | U-02 | — |
+| RF03 | RF | US-003, US-004 | T12 | U-03, U-04 | — |
+| RF04 | RF | US-005, US-006 | T13 | U-05, U-06 | — |
+| RF05 | RF | US-007 | T13/E24/E25 | U-07, U-08 | o TM associa RF05 a E25 (Transferir Principal), mas o contrato não liga U-08 ao RF05 (ver 22.6) |
+| RF06 | RF | US-008 | T04 | U-12 | — |
+| RF07 | RF | US-009, US-010 | T04, T05 | U-13, U-14 | — |
+| RF08 | RF | US-011 | T04/E05 | U-15 | — |
+| RF09 | RF | US-012, US-013 | E06, E07 | U-16, U-17 | — |
+| RF10 | RF | US-014 | N01 → T04 | Nota UC-02/NT-01 (N01) | — |
+| RF11 | RF | US-015 | T06 | U-22 | — |
+| RF12 | RF | US-016 | T07 | U-23 | — |
+| RF13 | RF transversal | — (transversal) | todos os registros relevantes | — | Citado no snapshot dos critérios de US-015, US-019, US-021, US-022 (não é origem) |
+| RF14 | RF | US-017 | T08 | U-24 | — |
+| RF15 | RF | US-018 | T08 | U-25 | — |
+| RF16 | RF | US-019 | T08/E16 | U-26 | — |
+| RF17 | RF | US-020 | N02 → T05 | Nota UC-03/NT-01 (N02) | — |
+| RF18 | RF | US-021 | T06/T05 | U-28 | — |
+| RF19 | RF | US-022 | T10 | U-29 | — |
+| RF20 | RF | US-023 | T11 | U-19 | — |
+| RF21 | RF | US-024, US-025 | T09 | U-20, U-21 | — |
+| RF22 | RF | US-026 | T14 | U-09 | — |
+| RF23 | RF | US-027 | E10 | U-30 | — |
+| RF24 | RF | US-028 | T15 | U-10 | — |
+| RF25 | RF | US-029 | N03 → T05/T07 | Nota UC-03/NT-02 (N03) | — |
+| RF26 | RF | US-030 | N04 → T05; resumo possível em T03 | Nota UC-03/NT-03 (N04) | — |
+| RF27 | RF | US-031 | T16 | U-33 | — |
+| RF28 | RF | US-032 | T07/E13 — Familiar Principal | U-34 | — |
+| RF29 | RF | US-033 | T17 | U-35 | — |
+| RF30 | RF | US-036 | T01/T02 + T12 + estados read-only autorizados | U-02, U-10, U-11, U-23 | — |
+| RNF01 | RNF | US-035 | E27/T17 | Nota UC-03/NT-04 (Bloqueio/auditoria (RNF01)) | — |
+| RNF02 | RNF | US-034 | E12 | U-36 | — |
+| RNF03 | RNF transversal | — (transversal) | T17 / auditoria | — | Citado no snapshot dos critérios de US-033, US-035, US-036 (não é origem) |
+
+### 22.4 Casos de uso e notas
+
+**32 casos** (DOCUMENTADO) com seus vínculos e a correspondência com os objetivos do UC-G, segundo a [MATRIZ-RASTREABILIDADE-2026-10-27.md](../../docs/uml/modelagem-geral/MATRIZ-RASTREABILIDADE-2026-10-27.md). Essa matriz registra, para os 16 objetivos UCG-01 a UCG-16, os casos U-XX de origem.
+
+| Caso | Diagrama | RF/RNF | US | Objetivo(s) UC-G | Especificação |
+|---|---|---|---|---|---|
+| U-01 Cadastrar conta | UC-01 | RF01 | US-001 | — (não exibido no UC-G) | 21.6 |
+| U-02 Autenticar-se | UC-01 | RF02 | US-002, US-036 | — (não exibido no UC-G) | 21.6 |
+| U-03 Cadastrar perfil da Pessoa Idosa | UC-01 | RF03 | US-003 | UCG-01 | 21.6 |
+| U-04 Atualizar perfil da Pessoa Idosa | UC-01 | RF03 | US-004 | UCG-01 | 21.6 |
+| U-05 Vincular membro à rede | UC-01 | RF04 | US-005 | UCG-02 | 21.6 |
+| U-06 Desvincular membro da rede | UC-01 | RF04 | US-006 | UCG-02 | 21.6 |
+| U-07 Gerenciar papéis familiares | UC-01 | RF05 | US-007 | UCG-02 | 21.6 |
+| U-08 Transferir Familiar Principal | UC-01 | Não identificado na fonte | US-007 | UCG-02 | 21.6 |
+| U-09 Manter contato importante | UC-01 | RF22 | US-026 | — (não exibido no UC-G) | 21.6 |
+| U-10 Consultar informações de emergência | UC-01 | RF24 | US-028, US-036 | UCG-16 | 21.6 |
+| U-11 Consultar o próprio cuidado | UC-01 | RF30 | US-036 | UCG-13, UCG-14 | 21.6 |
+| U-12 Gerenciar plantões | UC-02 | RF06 | US-008 | UCG-03 | 21.7 |
+| U-13 Consultar escala de cuidados | UC-02 | RF07 | US-009 | UCG-05 | 21.7 |
+| U-14 Consultar detalhamento do dia | UC-02 | RF07 | US-010 | UCG-05 | 21.7 |
+| U-15 Atribuir responsável ao plantão | UC-02 | RF08 | US-011 | — (não exibido no UC-G) | 21.7 |
+| U-16 Solicitar troca de plantão | UC-02 | RF09 | US-012 | UCG-06 | 21.7 |
+| U-17 Responder troca de plantão | UC-02 | RF09 | US-013 | — (não exibido no UC-G) | 21.7 |
+| U-19 Registrar compromisso | UC-02 | RF20 | US-023 | — (não exibido no UC-G) | 21.7 |
+| U-20 Criar e atribuir tarefa | UC-02 | RF21 | US-024 | — (não exibido no UC-G) | 21.7 |
+| U-21 Concluir tarefa | UC-02 | RF21 | US-025 | — (não exibido no UC-G) | 21.7 |
+| U-22 Registrar ocorrência no diário | UC-03 | RF11 | US-015 | UCG-07 | 21.8 |
+| U-23 Consultar histórico de cuidados | UC-03 | RF12 | US-016, US-036 | UCG-15 | 21.8 |
+| U-24 Cadastrar medicamento | UC-03 | RF14 | US-017 | UCG-09 | 21.8 |
+| U-25 Registrar posologia e horários | UC-03 | RF15 | US-018 | — (não exibido no UC-G) | 21.8 |
+| U-26 Registrar administração de medicamento | UC-03 | RF16 | US-019 | UCG-10 | 21.8 |
+| U-28 Registrar sintoma ou intercorrência | UC-03 | RF18 | US-021 | UCG-07 | 21.9 |
+| U-29 Registrar consulta ou recomendação | UC-03 | RF19 | US-022 | UCG-11 | 21.9 |
+| U-30 Anexar documento ou imagem | UC-03 | RF23 | US-027 | UCG-12 | 21.9 |
+| U-33 Configurar notificações opcionais | UC-03 | RF27 | US-031 | — (não exibido no UC-G) | 21.9 |
+| U-34 Exportar histórico em CSV | UC-03 | RF28 | US-032 | UCG-04 | 21.9 |
+| U-35 Consultar auditoria | UC-03 | RF29 | US-033 | — (não exibido no UC-G) | 21.9 |
+| U-36 Corrigir registro | UC-03 | RNF02 | US-034 | UCG-08 | 21.9 |
+
+**Notas de sistema e de restrição** (DOCUMENTADO; **não são casos de uso**):
+
+| Nota | Evento ou obrigação | RF/RNF | US |
+|---|---|---|---|
+| UC-02/NT-01 | N01 | RF10 | US-014 |
+| UC-03/NT-01 | N02 | RF17 | US-020 |
+| UC-03/NT-02 | N03 | RF25 | US-029 |
+| UC-03/NT-03 | N04 | RF26 | US-030 |
+| UC-03/NT-04 | Bloqueio/auditoria (RNF01) | RNF01 | US-035 |
+
+`UC-02/NT-01` (N01) e `UC-03/NT-01` (N02) são notas diferentes com o mesmo identificador local (lacuna 2 da seção 21.5).
+
+**Objetivos UC-G e casos de origem** (DOCUMENTADO):
+
+| Objetivo | Ator exibido | Objetivo exibido | Casos de origem | Ressalva da fonte |
+|---|---|---|---|---|
+| UCG-01 | Familiar Principal | Cadastrar / manter perfil | U-03, U-04 | Cadastro inicial exige bootstrap restrito DB-002; papel Principal ainda não existe na constituição prévia |
+| UCG-02 | Familiar Principal | Constituir e gerir rede | U-05, U-06, U-07, U-08 | Caso resumido, não substitui vínculo, desvínculo, papel e transferência atômica em separado |
+| UCG-03 | Familiar Principal | Gerenciar plantões | U-12 | UC02 define «Usuário Autorizado»: aqui é uma participação autorizada, não exclusividade do Principal |
+| UCG-04 | Familiar Principal | Exportar histórico CSV | U-34 | Exclusivo do Principal vigente; auditar e limitar histórico |
+| UCG-05 | Familiar Apoio/Emergência | Consultar calendário | U-13, U-14 | Só com vínculo e contexto de leitura autorizados |
+| UCG-06 | Familiar Apoio/Emergência | Solicitar troca de plantão | U-16 | Deve ser Usuário Vinculado ao plantão do pedido; não é acesso irrestrito por categoria |
+| UCG-07 | Familiar Apoio/Emergência | Registrar cuidado | U-22, U-28 | Exige Plantonista Atual ou atribuição operacional explícita e autorização ao tipo |
+| UCG-08 | Familiar Apoio/Emergência | Corrigir registro | U-36 | Exige na hora da correção a permissão efetiva de produzir mesmo tipo |
+| UCG-09 | Profissional da Saúde | Cadastrar medicamento | U-24 | Profissional precisa estar vinculado/autorizado e respeitar domínio do recurso |
+| UCG-10 | Profissional da Saúde | Registrar administração | U-26 | Não inferir que só Profissional pode registrar; permissionamento é contextual |
+| UCG-11 | Profissional da Saúde | Registrar consulta | U-29 | Caso integral é «consulta ou recomendação»; assinatura visual é abreviada |
+| UCG-12 | Profissional da Saúde | Anexar documento | U-30 | Anexo a original compatível, um pai global e permissões do recurso |
+| UCG-13 | Pessoa Idosa | Consultar próprio perfil | U-11 | Não há caso U-xx exclusivo «Consultar próprio perfil» em UC01; é refinamento seletivo da whitelist |
+| UCG-14 | Pessoa Idosa | Consultar próprio cuidado | U-11 | Somente seu próprio contexto e leitura |
+| UCG-15 | Pessoa Idosa | Consultar histórico | U-23 | Sem exportar nem corrigir |
+| UCG-16 | Pessoa Idosa | Consultar emergência | U-10 | Somente leitura e escopo próprio |
+
+**Casos sem objetivo UC-G correspondente**, pela coluna "Fonte verificável": U-01, U-02, U-09, U-15, U-17, U-19, U-20, U-21, U-25, U-33, U-35 (11).
+
+A lista de "lacunas conscientes" da própria fonte (U-01, U-02, U-08, U-21, U-33 e U-35) **não coincide** com esse cálculo:
+
+- a U-08 aparece como origem do UCG-02, um resumo de gestão da rede;
+- U-09, U-15, U-17, U-19, U-20 e U-25 não são mencionados nas lacunas.
+
+A fonte adverte: "Não usar UC-G para provar cobertura integral". O UC-G permanece **cobertura executiva**, e nenhum novo U-XX foi criado.
+
+### 22.5 Rastreabilidade por telas e estados
+
+**Telas principais T01–T17:**
+
+| Tela | US (índice, APROVADO) | US (TM, APROVADO) | Casos via US (DOCUMENTADO) | Notificações com destino na tela | Divergência índice × TM |
+|---|---|---|---|---|---|
+| T01 | US-002, US-036 | US-002; autenticação compartilhada com US-036 | U-02, U-10, U-11, U-23 | — | — |
+| T02 | US-001, US-036 | US-001; ativação/cadastro compartilhado com US-036 | U-01, U-02, U-10, U-11, U-23 | — | — |
+| T03 | US-009, US-020, US-029, US-030 | US-009, US-020, US-029, US-030 | U-13 | N04 | — |
+| T04 | US-008, US-009, US-011, US-014 | US-008, US-009, US-011, US-012, US-013, US-014 | U-12, U-13, U-15 | N01 | só no TM: US-012, US-013 |
+| T05 | US-010, US-019, US-021, US-023, US-025, US-030 | US-010; contexto US-019, US-020, US-021, US-023, US-025, US-030, US-034 | U-14, U-19, U-21, U-26, U-28 | N02, N03, N04 | só no TM: US-020, US-034 |
+| T06 | US-015, US-021, US-027, US-034 | US-015, US-021, US-027 | U-22, U-28, U-30, U-36 | — | só no índice: US-034 |
+| T07 | US-016, US-032, US-034 | US-016, US-032, US-034 | U-23, U-34, U-36 | N03 | — |
+| T08 | US-017, US-018, US-019, US-020 | US-017, US-018, US-019, US-020 | U-24, U-25, U-26 | — | — |
+| T09 | US-020, US-024, US-025, US-030 | US-024, US-025; lembrete/atraso quando aplicável | U-20, U-21 | — | só no índice: US-020, US-030 |
+| T10 | US-022, US-027 | US-022, US-027 | U-29, U-30 | — | — |
+| T11 | US-023 | US-023 | U-19 | — | — |
+| T12 | US-003, US-004, US-036 | US-003, US-004, US-036 | U-02, U-03, U-04, U-10, U-11, U-23 | — | — |
+| T13 | US-005, US-006, US-007, US-011 | US-005, US-006, US-007; suporte US-011 | U-05, U-06, U-07, U-08, U-15 | — | — |
+| T14 | US-026 | US-026 | U-09 | — | — |
+| T15 | US-028 | US-028 | U-10 | — | — |
+| T16 | US-031 | US-031 | U-33 | — | — |
+| T17 | US-033, US-035 | US-033, US-035 | U-35 | — | — |
+
+Destinos das notificações conforme as decisões P04 registradas no TM e no capítulo 14. As notificações são **eventos automáticos**, não telas.
+
+**Estados e ações E01–E27** ([TRACEABILITY_MATRIX.md](../../docs/03_INFORMATION_ARCHITECTURE/TRACEABILITY_MATRIX.md), seção "Ações/estados não tratados como telas principais"): todos são ações ou estados dentro de telas existentes, **nunca telas independentes**. O vínculo com requisito só existe quando a tabela RF/RNF do TM cita o identificador.
+
+| Estado/ação | Descrição (TM) | Requisito que o cita no TM | Situação |
+|---|---|---|---|
+| E01 | Credenciais inválidas | Não identificado na fonte | AUSENTE (sem requisito no TM) |
+| E02 | Validação do cadastro | Não identificado na fonte | AUSENTE (sem requisito no TM) |
+| E03 | Novo plantão | Não identificado na fonte | AUSENTE (sem requisito no TM) |
+| E04 | Editar/cancelar plantão | Não identificado na fonte | AUSENTE (sem requisito no TM) |
+| E05 | Atribuir plantonista | RF08 | APROVADO |
+| E06 | Solicitar troca | RF09 | APROVADO |
+| E07 | Aceitar/recusar troca | RF09 | APROVADO |
+| E08 | Estados do dia | Não identificado na fonte | AUSENTE (sem requisito no TM) |
+| E09 | Novo registro de cuidado | Não identificado na fonte | AUSENTE (sem requisito no TM) |
+| E10 | Anexar documento/imagem | RF23 | APROVADO |
+| E11 | Detalhe de registro | Não identificado na fonte | AUSENTE (sem requisito no TM) |
+| E12 | Correção | RNF02 | APROVADO |
+| E13 | Exportação CSV | RF28 | APROVADO |
+| E14 | Cadastro de medicamento | Não identificado na fonte | AUSENTE (sem requisito no TM) |
+| E15 | Posologia/horários | Não identificado na fonte | AUSENTE (sem requisito no TM) |
+| E16 | Administração de medicamento | RF16 | APROVADO |
+| E17 | Criar/atribuir tarefa | Não identificado na fonte | AUSENTE (sem requisito no TM) |
+| E18 | Concluir tarefa | Não identificado na fonte | AUSENTE (sem requisito no TM) |
+| E19 | Consulta/recomendação | Não identificado na fonte | AUSENTE (sem requisito no TM) |
+| E20 | Compromisso | Não identificado na fonte | AUSENTE (sem requisito no TM) |
+| E21 | Cadastrar/atualizar pessoa idosa | Não identificado na fonte | AUSENTE (sem requisito no TM) |
+| E22 | Vincular membro | Não identificado na fonte | AUSENTE (sem requisito no TM) |
+| E23 | Desvincular membro | Não identificado na fonte | AUSENTE (sem requisito no TM) |
+| E24 | Gerenciar papéis | RF05 | APROVADO |
+| E25 | Transferir Principal | RF05 | APROVADO |
+| E26 | Manter contato | Não identificado na fonte | AUSENTE (sem requisito no TM) |
+| E27 | Acesso negado | RNF01 | APROVADO |
+
+Os estados de configuração do acesso da Pessoa Idosa (não configurado, convite, convite enviado e acesso ativo) são estados da T12, não telas (TM).
+
+### 22.6 Lacunas e cobertura
+
+**Contagens verificadas:**
+
+| Item | Valor |
+|---|---|
+| RF / RNF / US / casos / telas | 30 / 3 / 36 / 32 / 17 |
+| US na matriz direta | 36 de 36 |
+| Requisitos na matriz reversa | 33 de 33 (30 RF + 3 RNF) |
+| Estados/ações E-XX | 27 (nenhum tratado como tela) |
+
+**Vínculos por situação:**
+
+| Vínculo | APROVADO | DOCUMENTADO | CANDIDATO | AUSENTE |
+|---|---:|---:|---:|---:|
+| US → requisito de origem | 36 | — | — | 0 |
+| Requisito → tela/ação (TM) | 33 | — | — | 0 |
+| US → tela (índice) | 48 (em 34 US) | — | — | 2 US (US-012, US-013) |
+| E-XX → requisito (TM) | 10 | — | — | 17 |
+| Caso → US | — | 35 | — | 0 |
+| Caso → RF | — | 31 | — | 1 (U-08) |
+| Nota → US | — | 5 | — | 0 |
+| Objetivo UC-G → caso | — | 22 (16 objetivos) | — | 0 |
+| US → caso candidato (matriz UML) | — | — | 36 | — |
+| US → classes, dados e cenários candidatos (matriz UML) | — | — | 36 linhas, não consolidadas | — |
+
+**Divergências entre fontes** (registradas, não corrigidas):
+
+| # | Divergência | Fontes | Tratamento |
+|---|---|---|---|
+| 1 | **Correspondência UC-G ↔ U-XX existe na fonte.** A seção 21.3 e a lacuna 7 da 21.5 dizem que o UC-G não registra correspondência, com base só no `UC-G.md`. A matriz de 27/10 a registra para os 16 objetivos. | `UC-G.md` × MATRIZ-RASTREABILIDADE-2026-10-27 | Adotada a matriz de 27/10 (DOCUMENTADO). O capítulo 21 não foi reescrito; correção textual a decidir. |
+| 2 | **US-012 e US-013 sem tela no índice**, mas o TM as associa à T04 (Tela → US) e às ações E06/E07. | Índice de US × TM | Mantidas como AUSENTE no índice e APROVADO no TM; sem inferência. |
+| 3 | **Tela → US difere entre o índice e o TM** em 4 telas: T04: só TM US-012/US-013; T05: só TM US-020/US-034; T06: só índice US-034; T09: só índice US-020/US-030. | Índice de US × TM | Registrado. O TM inclui contextos ("suporte", "contexto") que o índice não lista, e vice-versa. |
+| 4 | **RF05 ↔ transferência de Principal.** O TM associa RF05 a T13/E24/**E25 (Transferir Principal)**, enquanto o contrato UC-01 não cita RF para a U-08. | TM × UC-01 | Evidência **indireta** para resolver a lacuna 3 da 21.5. RF05 **não** foi atribuído à U-08 sem decisão. |
+| 5 | **Notificações e bloqueio como casos candidatos.** A matriz UML lista US-014, US-020, US-029, US-030, US-035 com "caso de uso candidato", e os contratos os tratam como notas de sistema ou restrição. | Matriz UML × UC-02/UC-03 | Prevalecem os contratos; candidatos não promovidos. |
+| 6 | **Destino de N03:** T07 na integridade do protótipo; T05/T07 no catálogo e no TM. | Seção 15.6 | Já registrada; mantida. |
+| 7 | **Lacunas conscientes do UC-G** (U-01, U-02, U-08, U-21, U-33, U-35) × casos sem objetivo correspondente pelo mapeamento (U-01, U-02, U-09, U-15, U-17, U-19, U-20, U-21, U-25, U-33, U-35). | MATRIZ-RASTREABILIDADE-2026-10-27 | Registrada na 22.4; o UC-G não prova cobertura integral. |
+
+**Vínculos candidatos que exigem validação:**
+
+- Os 36 "casos de uso candidatos", as classes ou conceitos candidatos, os cenários de sequência, atividade ou estado candidatos e os dados persistentes candidatos da matriz UML.
+- Nenhum desses vínculos foi promovido. A própria fonte adverte que a coluna de classes "não garante classe final, atributo, cardinalidade ou tabela" e que os dados candidatos precisam ser conferidos no modelo e no SQL vigentes.
+
+**Limitações para a próxima etapa (classes, componentes e tabelas):**
+
+- **Classes:** não há matriz aprovada US ou caso → classe. O CL-G e os CL-0x são seletivos e de modelagem (capítulo 19).
+- **Tabelas:** não há matriz aprovada US ou RN → tabela. O vínculo RN/RF/US ↔ tabelas está no PR #126 (Draft, não mesclado), e o DB-G é um recorte de 17 tabelas (capítulo 16).
+- **Componentes:** a cadeia oficial do TM termina em "Componente", mas o mapeamento de componentes não foi consultado nesta rodada.
+- **Conclusão:** a matriz **não é ponta a ponta**. Cobre requisito, US, tela/estado e caso/nota; classes, componentes e tabelas continuam pendentes.
 
 ## 23. Processos e métricas
 
