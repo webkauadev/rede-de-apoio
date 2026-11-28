@@ -2,7 +2,7 @@
 
 **Projeto:** Rede de Apoio a Cuidadores de Idosos · **Entrega:** Milestone 3 (Final), 2026
 **Equipe:** David, Ruan, Henrique e Kauã Fernandes
-**Atualizado em:** 2026-11-28 (Rodada 4F.2)
+**Atualizado em:** 2026-11-28 (Rodadas 4F.2 e 4G)
 
 > 🚧 **A documentação final da M3 permanece EM CONSTRUÇÃO** enquanto houver entregável obrigatório incompleto. Este arquivo é o controle central das pendências, e o [capítulo 24 do `projeto.md`](projeto.md#24-limitações-e-pendências) o resume. Os placeholders `🚧 EM CONSTRUÇÃO` no [`projeto.md`](projeto.md) e no [`README.md`](README.md) indicam onde cada informação deve ser inserida.
 
@@ -40,7 +40,7 @@ Tipos usados: EQUIPE, CLIENTE, PROFESSOR/AVA, PESQUISA, REVISÃO TÉCNICA e ACOM
 | L12 | Lacunas do inventário e pendências dos casos de uso | Decidir cada lacuna da seção 21.5 e as pendências por caso | EQUIPE | Decisões registradas | [Seção 21.5](projeto.md#215-lacunas-a-esclarecer-antes-da-especificação-completa) | ABERTA | Lacunas decididas; mudanças de fonte por PR próprio |
 | L13 | Permissões de operações não explícitas na matriz | Definir quem pode operar plantões, tarefas, compromissos, medicamentos, consultas e T16 | EQUIPE | Regra registrada no GitHub | [Seção 21.7](projeto.md#217-especificação-formal--domínio-b-organização-dos-cuidados) | ABERTA | Regra de permissão registrada |
 | L14 | Critérios não declarados na U-02 e na U-08 | Declarar `US-036 CA2` (U-02) e `US-007 CA1` (U-08) no campo "Critérios utilizados" | REVISÃO TÉCNICA | Alteração da seção 21.6 na Rodada 4F.2 (PR #140) | [Seção 21.6](projeto.md#216-especificação-formal--domínio-a-pessoas-identidade-e-rede) | **RESOLVIDA COM EVIDÊNCIA** | Os dois campos declaram todos os critérios citados (verificação automática) |
-| L15 | Sistemas similares, viabilidade e suposições de negócio | Pesquisar sistemas similares; elaborar o estudo de viabilidade; fornecer as suposições de negócio | PESQUISA | Pesquisa com referências citáveis; texto da equipe | [Capítulos 7](projeto.md#7-abrangência-e-sistemas-similares), [8](projeto.md#8-suposições-e-dependências) e [9](projeto.md#9-estudo-de-viabilidade) | ABERTA | Capítulos redigidos com fontes |
+| L15 | Sistemas similares, viabilidade e suposições de negócio. Subitens: **L15-A** sistemas similares; **L15-B** estudo de viabilidade; **L15-C** suposições de negócio | **L15-A:** fornecer fonte oficial legível do CaringBridge (ou decidir substituí-lo) e validar a comparação. **L15-B:** fornecer dados econômicos reais ou decidir pelo tratamento qualitativo; revisão de segurança e LGPD; validar o estudo. **L15-C:** fornecer as suposições de negócio e de operação | PESQUISA | Fontes oficiais legíveis; dados econômicos com fonte; decisões e validação da equipe | [Capítulos 7](projeto.md#7-abrangência-e-sistemas-similares), [8](projeto.md#8-suposições-e-dependências) e [9](projeto.md#9-estudo-de-viabilidade) | ABERTA — **L15-A parcial** (2 de 3 sistemas comparados com fonte oficial; CaringBridge sem texto legível); **L15-B parcial** (técnica, operacional e legal documentadas; econômica sem dados); **L15-C aberta** | Os três subitens encerrados com fontes e validação; a L15 só é resolvida quando todos estiverem resolvidos |
 | L16 | Conferência do Figma atual | Conferir o snapshot de 09/10/2026 contra o Figma atual, inclusive após o PR #127 | REVISÃO TÉCNICA | Registro da conferência ou nova exportação datada | [Seção 14.2](projeto.md#142-snapshot-versionado) | ABERTA | Conferência registrada |
 | L17 | Divergências do protótipo | Decidir N03, telas de US-012/US-013, `SCREEN_STATES.md`, transições e "TARGET" | REVISÃO TÉCNICA | Decisões registradas | [Seção 15.6](projeto.md#156-limitações-e-divergências) | ABERTA | Divergências decididas |
 | L18 | Capturas UML históricas | Gerar capturas ou exportações do estado atual dos diagramas | REVISÃO TÉCNICA | Imagens datadas do estado atual | [Seção 17.1](projeto.md#171-como-ler-as-evidências-uml-capítulos-1720) | ABERTA | Evidência atual vinculada |
@@ -78,7 +78,7 @@ A ordem segue o impacto nos entregáveis obrigatórios informados (critérios ai
 1. **L10 — Priorização e estabilidade (D8):** decisão de Kauã.
 2. **L09, L11 — Requisitos:** decisões das ressalvas e validação com a cliente.
 3. **L12, L13 — Casos de uso e permissões:** decisões das lacunas e das regras de permissão.
-4. **L15 — Capítulos 7, 8 e 9:** pesquisa e elaboração.
+4. **L15 — Capítulos 7, 8 e 9:** fonte legível do CaringBridge e validação da comparação (L15-A); dados econômicos e revisão de LGPD (L15-B); suposições de negócio (L15-C).
 5. **L25, L26 — GitLab:** evidências das 24 issues e dados das métricas.
 6. **L16, L17 — Protótipo:** conferência do Figma e decisões das divergências.
 7. **L18, L19, L20, L32 — UML:** capturas atuais, decisão sobre máquina de estados, revisões e arquivos editáveis.

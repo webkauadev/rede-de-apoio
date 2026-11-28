@@ -81,9 +81,9 @@ Legenda:
 | 4 | [Concepção do sistema](projeto.md#4-concepção-do-sistema) | Documentada |
 | 5 | [Descrição geral](projeto.md#5-descrição-geral) | Documentada |
 | 6 | [Usuários, papéis e stakeholders](projeto.md#6-usuários-papéis-e-stakeholders) | Parcialmente documentada (faltam os stakeholders) |
-| 7 | [Abrangência e sistemas similares](projeto.md#7-abrangência-e-sistemas-similares) | Pendente |
+| 7 | [Abrangência e sistemas similares](projeto.md#7-abrangência-e-sistemas-similares) | Parcialmente documentada (abrangência e comparação com 2 de 3 sistemas; CaringBridge sem texto legível; validação da equipe pendente; L15-A) |
 | 8 | [Suposições e dependências](projeto.md#8-suposições-e-dependências) | Parcialmente documentada (faltam as suposições de negócio) |
-| 9 | [Estudo de viabilidade](projeto.md#9-estudo-de-viabilidade) | Pendente |
+| 9 | [Estudo de viabilidade](projeto.md#9-estudo-de-viabilidade) | Parcialmente documentada (técnica, operacional e legal documentadas; econômica sem dados; conclusão condicional; L15-B) |
 | 10 | [Metodologia Kanban](projeto.md#10-metodologia-kanban) | Pendente (auditoria do GitLab) |
 | 11 | [Requisitos funcionais](projeto.md#11-requisitos-funcionais) | Documentada (transcrição integral; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
 | 12 | [Requisitos não funcionais](projeto.md#12-requisitos-não-funcionais) | Documentada (transcrição integral; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
@@ -99,9 +99,9 @@ Legenda:
 | 22 | [Matrizes de rastreabilidade](projeto.md#22-matrizes-de-rastreabilidade) | Parcialmente documentada (requisito ↔ US ↔ tela/estado ↔ caso/nota; classes CL-G e banco documentados em 22.7–22.9; vínculos diretos classe ↔ US/tabela, componentes e homologação pendentes) |
 | 23 | [Processos e métricas](projeto.md#23-processos-e-métricas) | Pendente (auditoria do GitLab) |
 | 24 | [Limitações e pendências](projeto.md#24-limitações-e-pendências) | Documentada (registro de acompanhamento: 34 IDs L01–L34, 33 abertos e 1 resolvido com evidência, L14; não substitui os capítulos incompletos) |
-| 25 | [Referências](projeto.md#25-referências) | Parcialmente documentada (63 referências: 53 do repositório, conferidas, e 10 externas ou não versionadas; fontes acadêmicas do AVA, RFP e material de aula pendentes) |
+| 25 | [Referências](projeto.md#25-referências) | Parcialmente documentada (65 referências: 53 do repositório, conferidas, e 12 externas ou não versionadas, incluindo 2 páginas oficiais de sistemas similares; fontes acadêmicas do AVA, RFP e material de aula pendentes) |
 
-Resumo: **11** documentadas, **10** parcialmente documentadas e **4** pendentes. Os capítulos 11–13 foram transcritos dos YAML canônicos na Rodada 3A e verificados automaticamente contra a fonte. Os capítulos 14–15 foram redigidos na Rodada 4A a partir do snapshot e da documentação versionada. Os capítulos 17–20 foram redigidos na Rodada 4B a partir dos manifestos e das especificações UML; nenhum diagrama foi criado ou redesenhado. O capítulo 16 foi completado na Rodada 4C a partir dos artefatos SQL/EER versionados, sem alterar SQL nem `.mwb`. O capítulo 21 recebeu, na Rodada 4D.1, o inventário e a rastreabilidade dos casos de uso e, nas Rodadas 4D.2-A a 4D.2-C2, a especificação formal dos 32 casos (32 de 32), com as lacunas e pendências preservadas. O capítulo 22 recebeu, nas Rodadas 4E.1 e 4E.2, a matriz de rastreabilidade bidirecional e a rastreabilidade de classes e banco, com os vínculos ainda sem comprovação direta explicitados. Os capítulos 24 e 25 foram redigidos na Rodada 4F.1.
+Resumo: **11** documentadas, **12** parcialmente documentadas e **2** pendentes. Os capítulos 11–13 foram transcritos dos YAML canônicos na Rodada 3A e verificados automaticamente contra a fonte. Os capítulos 14–15 foram redigidos na Rodada 4A a partir do snapshot e da documentação versionada. Os capítulos 17–20 foram redigidos na Rodada 4B a partir dos manifestos e das especificações UML; nenhum diagrama foi criado ou redesenhado. O capítulo 16 foi completado na Rodada 4C a partir dos artefatos SQL/EER versionados, sem alterar SQL nem `.mwb`. O capítulo 21 recebeu, na Rodada 4D.1, o inventário e a rastreabilidade dos casos de uso e, nas Rodadas 4D.2-A a 4D.2-C2, a especificação formal dos 32 casos (32 de 32), com as lacunas e pendências preservadas. O capítulo 22 recebeu, nas Rodadas 4E.1 e 4E.2, a matriz de rastreabilidade bidirecional e a rastreabilidade de classes e banco, com os vínculos ainda sem comprovação direta explicitados. Os capítulos 24 e 25 foram redigidos na Rodada 4F.1. Os capítulos 7 e 9 foram parcialmente redigidos na Rodada 4G.
 
 ## Artefatos complementares
 
