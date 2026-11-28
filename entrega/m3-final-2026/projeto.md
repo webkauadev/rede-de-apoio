@@ -1960,7 +1960,7 @@ Quatro diagramas de casos de uso: três por domínio e uma visão sistêmica. Es
 
 ## 21. Especificação dos casos de uso
 
-**Situação: parcialmente documentado.** A Rodada 4D.1 fez o **inventário e a rastreabilidade** dos casos de uso (seções 21.1–21.5). A Rodada 4D.2-A acrescentou a **especificação formal dos 11 casos do domínio A** ([seção 21.6](#216-especificação-formal--domínio-a-pessoas-identidade-e-rede)), a partir dos critérios de aceite aprovados (P01/#73) e das regras de negócio. A Rodada 4D.2-B acrescentou o domínio B ([seção 21.7](#217-especificação-formal--domínio-b-organização-dos-cuidados)). O domínio C continua sem fluxos especificados.
+**Situação: parcialmente documentado.** A Rodada 4D.1 fez o **inventário e a rastreabilidade** dos casos de uso (seções 21.1–21.5). A Rodada 4D.2-A acrescentou a **especificação formal dos 11 casos do domínio A** ([seção 21.6](#216-especificação-formal--domínio-a-pessoas-identidade-e-rede)), a partir dos critérios de aceite aprovados (P01/#73) e das regras de negócio. A Rodada 4D.2-B acrescentou o domínio B ([seção 21.7](#217-especificação-formal--domínio-b-organização-dos-cuidados)). A Rodada 4D.2-C1 acrescentou a primeira parte do domínio C, U-22 a U-26 ([seção 21.8](#218-especificação-formal--domínio-c-parte-1-diário-histórico-e-medicamentos)). Os casos U-28 a U-36 continuam sem fluxos especificados.
 
 ### 21.1 Método
 
@@ -2903,6 +2903,238 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 | U-21 | RF21 / US-025 | US-025 CA1–CA3 | DB-007, DB-032 | Quem além do responsável pode concluir |
 
 **Pendência comum do domínio B:** a [matriz de permissões](../../docs/02_BUSINESS_RULES/PERMISSIONS_MATRIX.md) não atribui explicitamente as operações de gerenciar plantões, atribuir responsável, registrar compromisso e criar tarefa a categorias ou papéis. Os atores do UC-02 são rótulos e **não** foram convertidos em autorização universal.
+
+### 21.8 Especificação formal — domínio C, parte 1: Diário, histórico e medicamentos
+
+Especificação de 5 dos 12 casos do UC-03 (Rodada 4D.2-C1): U-22 a U-26. Os casos U-28 a U-36 ficam para a parte 2. **Não existe U-27** na fonte ([seção 21.2](#212-inventário-dos-casos-identificados)).
+
+Valem as convenções e a natureza do texto da [seção 21.6](#216-especificação-formal--domínio-a-pessoas-identidade-e-rede). Marcações adicionais desta parte:
+
+| Marcação | Fonte |
+|---|---|
+| `[UC-03]` | [Contrato UC-03](../../docs/uml/especificacao-para-figma/dominio-C-registros/UC-03.md) |
+| `[DB-010]`, `[DB-011]`, `[DB-021]`, `[DB-029]`, `[DB-030]`, `[DB-033]` | Decisões em [DECISOES_V1_HOMOLOGADAS.md](../../docs/10_IMPLEMENTACAO/DECISOES_V1_HOMOLOGADAS.md) |
+| `[V1-med]` | Parágrafo "Medicação" de [DECISOES_V1_HOMOLOGADAS.md](../../docs/10_IMPLEMENTACAO/DECISOES_V1_HOMOLOGADAS.md) |
+| `[N02]`, `[N03]`, `[N04]` | [NOTIFICATIONS_RULES.md](../../docs/02_BUSINESS_RULES/NOTIFICATIONS_RULES.md) |
+
+**Regras transversais desta parte:**
+
+- **Escrita (RN-010):**
+  - O ator "Usuário com Permissão Efetiva" do UC-03 é um rótulo e **não** concede autorização universal.
+  - Pela RN-010: o Familiar Principal cria registros compatíveis com o cuidado; Familiar de Apoio e de Emergência criam somente quando são Plantonista Atual ou têm responsabilidade operacional explicitamente atribuída; o Profissional da Saúde cria registros de saúde do seu domínio enquanto vinculado e autorizado. `[RN-010]` `[MP]`
+  - Acumular papéis não elimina condições contextuais. `[RN-002]` `[MP]`
+- **Leitura ≠ escrita:** permissão apenas de leitura não concede criação nem correção. `[RN-006]` `[MP]` A Pessoa Idosa tem somente leitura dos próprios dados autorizados; na T06 não há Novo Registro nem Corrigir, e na T08 não há cadastro nem edição. `[MP]` `[EA]` `[RN-009]`
+- **Imutabilidade:** registros de cuidado não são apagados, sobrescritos nem alterados diretamente para correção `[RN-005]`. A correção gera novo registro vinculado ao original `[RN-006]` `[RNF02]`. A correção é o caso **U-36**, a especificar na parte 2; aqui apenas se registra a relação.
+- **Medicação, três fatos distintos:** o planejado, o realizado e o alerta N04 são fatos diferentes `[V1-med]`. Ausência de registro não comprova omissão de cuidado `[DB-011]` `[DB-029]` `[N04]`. As decisões V1 de medicação definem limites de software; **não são prescrição, instrução médica nem permissão para alterar dose** `[V1-med]`.
+- **Notas de sistema:** no UC-03, `NT-01` é a **N02** (lembrete programado, junto da U-25) e `NT-02` é a **N03** (cuidado realizado, junto da U-26) `[UC-03]`. Não se confundem com `NT-01` do UC-02, que é a N01 ([seção 21.2](#212-inventário-dos-casos-identificados)). São eventos automáticos, não casos de uso.
+
+#### U-22 — Registrar ocorrência no diário
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Registrar autoria/data-hora; original imutável. `[UC-03]` |
+| Ator principal | Usuário com Permissão Efetiva (conexão UC03-C01) `[UC-03]` |
+| Atores secundários | Nenhum documentado. |
+| Pré-condições | O ator tem permissão efetiva de escrita para o tipo de registro no contexto do cuidado. `[US-015 CA1]` `[RN-010]` |
+| Evento de início | O ator inicia o registro de uma ocorrência em T06. `[US-015 CA1]` |
+| RF/US | RF11 / US-015 |
+| Critérios utilizados | US-015 CA1, CA2, CA3, CA4 |
+
+**Fluxo principal:**
+
+1. O ator registra uma ocorrência no Diário de Cuidados em T06. `[US-015 CA1]` `[RF11]`
+2. O registro preserva autoria e data/hora. `[US-015 CA2]` `[RF13]`
+3. Após criado, o registro não é apagado, sobrescrito nem alterado diretamente para correção. `[US-015 CA3]` `[RN-005]`
+
+**Fluxos alternativos:**
+
+- **A1 — Correção posterior:** quando permitida, segue a RN-006 e a US-034, ou seja, o caso U-36. `[US-015 CA4]` `[RN-006]`
+
+**Exceções:**
+
+- **X1 — Ator sem permissão efetiva de escrita** (por exemplo, Apoio ou Emergência fora da condição de Plantonista Atual e sem responsabilidade atribuída): o registro não é permitido, e o acesso negado é bloqueado e auditado. `[RN-010]` `[MP]` `[RNF01]`
+- **X2 — Pessoa Idosa:** sem Novo Registro na T06. `[MP]` `[EA]`
+
+**Pós-condições:**
+
+- A ocorrência fica registrada com autoria e data/hora e preservada historicamente. `[US-015 CA2]` `[RF11]`
+- A ocorrência é imutável. `[US-015 CA3]`
+
+**Fontes e pendências:**
+
+- Os campos da ocorrência não estão especificados.
+- Se o registro de ocorrência no diário dispara N03 não está documentado. O UC-03 associa a N03 à U-26, e a US-029 fala em "cuidado registrado como realizado".
+
+#### U-23 — Consultar histórico de cuidados
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Consultar registros autorizados sem alterá-los. `[UC-03]` |
+| Ator principal | Usuário Autorizado (conexão UC03-C02); Pessoa Idosa (conexão UC03-C03) `[UC-03]` |
+| Atores secundários | Nenhum documentado. |
+| Pré-condições | O ator está autenticado (U-02) e autorizado para o histórico do cuidado. `[US-016 CA1]` Para a Pessoa Idosa, vale só o próprio cuidado. `[US-036 CA2]` |
+| Evento de início | O ator abre o histórico de cuidados em T07. `[US-016 CA1]` |
+| RF/US | RF12 / US-016, US-036 |
+| Critérios utilizados | US-016 CA1, CA2, CA3; US-036 CA2, CA3 |
+
+**Fluxo principal:**
+
+1. O ator consulta o histórico de cuidados em T07. `[US-016 CA1]` `[RF12]`
+2. A consulta apresenta registros autorizados ao longo do tempo, sem alterar o conteúdo histórico. `[US-016 CA2]`
+3. Quando há correção versionada, o original permanece preservado e a correção vinculada pode ser identificada no histórico. `[US-016 CA3]` `[RN-006]`
+
+**Fluxos alternativos:**
+
+- **A1 — Pessoa Idosa:** consulta somente o próprio cuidado, em leitura e detalhe, sem Corrigir e sem Exportar CSV. `[US-036 CA2]` `[US-036 CA3]` `[MP]` `[EA]`
+
+**Exceções:**
+
+- **X1 — Registros fora do acesso do ator:** não são apresentados `[US-016 CA2]`; uma tentativa de acesso negado é bloqueada e auditada `[MP]` `[RNF01]`.
+- **X2 — Correção a partir da leitura:** a permissão apenas de leitura não concede correção. `[RN-006]` `[MP]`
+
+**Pós-condições:** nenhum registro é alterado pela consulta. `[US-016 CA2]`
+
+**Fontes e pendências:**
+
+- A exportação CSV a partir da T07 é o caso U-34, e a correção é o U-36, ambos da parte 2.
+- Filtros e ordenação do histórico não estão especificados.
+
+#### U-24 — Cadastrar medicamento
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Incluir medicamento no cuidado autorizado. `[UC-03]` |
+| Ator principal | Usuário com Permissão Efetiva (conexão UC03-C04) `[UC-03]` |
+| Atores secundários | Nenhum documentado. |
+| Pré-condições | O ator tem permissão efetiva de escrita para o contexto de medicação do cuidado. `[US-017 CA1]` `[US-017 CA3]` `[RN-010]` |
+| Evento de início | O ator inicia o cadastro de um medicamento em T08. `[US-017 CA1]` |
+| RF/US | RF14 / US-017 |
+| Critérios utilizados | US-017 CA1, CA2, CA3 |
+
+**Fluxo principal:**
+
+1. O ator cadastra um medicamento em T08. `[US-017 CA1]` `[RF14]`
+2. A operação permanece sujeita ao escopo de escrita autorizado ao ator. `[US-017 CA3]` `[RN-010]`
+3. O medicamento passa a integrar a informação de medicação do cuidado correspondente. `[US-017 CA2]`
+
+**Fluxos alternativos:** nenhum documentado.
+
+**Exceções:**
+
+- **X1 — Ator sem permissão efetiva:** o cadastro não é permitido, e o acesso negado é bloqueado e auditado. `[US-017 CA3]` `[MP]`
+- **X2 — Pessoa Idosa:** sem cadastrar nem editar na T08. `[MP]` `[EA]`
+
+**Pós-condições:**
+
+- O medicamento integra a informação de medicação do cuidado. `[US-017 CA2]`
+- O cadastro **não** define posologia, horários nem administração; esses são os casos U-25 e U-26. `[UC-03]`
+
+**Fontes e pendências:**
+
+- Se cadastrar medicamento é "registro de saúde do domínio" do Profissional ou "registro compatível com o cuidado" do Principal (RN-010) não está explicitado; nenhuma exclusividade foi atribuída.
+- Os campos do medicamento não estão especificados.
+- A edição de medicamento cadastrado não está documentada nesta US.
+
+#### U-25 — Registrar posologia e horários
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Associar posologia/horários a medicamento. `[UC-03]` |
+| Ator principal | Usuário com Permissão Efetiva (conexão UC03-C05) `[UC-03]` |
+| Atores secundários | Nenhum documentado. |
+| Pré-condições | (1) O medicamento está cadastrado (U-24). `[US-018 CA3]` (2) O ator tem permissão efetiva de escrita. `[US-018 CA1]` `[RN-010]` |
+| Evento de início | O ator inicia o registro de posologia ou horários de um medicamento. `[US-018 CA1]` `[US-018 CA2]` |
+| RF/US | RF15 / US-018 |
+| Critérios utilizados | US-018 CA1, CA2, CA3; referência à N02: US-020 CA1, CA2, CA3 |
+
+**Fluxo principal:**
+
+1. O ator registra a posologia de um medicamento. `[US-018 CA1]` `[RF15]`
+2. O ator registra os horários associados ao medicamento. `[US-018 CA2]` `[RF15]`
+3. Na V1, os horários são prescritos textualmente, com agenda diária ou semanal definida. O sistema **não** gera dose, unidade clínica ou intervalo ad hoc nem PRN automático, e a recorrência deve ser resolvida e validada pelo operador e pelo aplicativo. `[DB-010]`
+4. Posologia e horários permanecem associados ao contexto do medicamento. `[US-018 CA3]`
+5. As ocorrências programadas são persistidas de forma versionada por fonte e data, com origem exclusiva em tarefa ou em horário. `[DB-029]`
+
+**Consequência automática (nota NT-01 do UC-03, N02):**
+
+- No horário previsto, a N02 é disparada `[US-020 CA1]` `[N02]` ao responsável explicitamente designado para a ocorrência, desde que esteja elegível (vínculo e plantão ativo) naquele instante `[DB-030]`.
+- A N02 é obrigatória e não pode ser desativada `[US-020 CA3]`.
+- Na ausência de responsável elegível, **não** há envio a outro membro nem ao Familiar Principal como alternativa `[DB-030]`.
+- Isso não é ação do destinatário nem caso de uso `[UC-03]`.
+
+**Fluxos alternativos:** nenhum documentado.
+
+**Exceções:**
+
+- **X1 — Horário local ambíguo ou inexistente (DST):** impede a geração silenciosa de ocorrência; exige resolução explícita e auditoria, sem deslocamento automático da hora de medicação. `[DB-033]`
+- **X2 — Ator sem permissão efetiva:** o acesso negado é bloqueado e auditado. `[MP]`
+- **X3 — Pessoa Idosa:** sem cadastrar nem editar na T08. `[MP]` `[EA]`
+
+**Pós-condições:**
+
+- Posologia e horários ficam associados ao medicamento. `[US-018 CA3]`
+- Existem ocorrências programadas que **não** constituem fato de execução: o planejado é distinto do realizado. `[DB-029]` `[V1-med]`
+
+**Fontes e pendências:**
+
+- Os campos e o formato da posologia não estão especificados. Nenhuma dose, unidade ou regra clínica foi definida.
+- A designação do responsável por cada ocorrência não é especificada neste caso.
+- A permissão para posologia segue a mesma pendência da U-24 (RN-010).
+
+#### U-26 — Registrar administração de medicamento
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Registrar fato realizado com autoria/data-hora e imutabilidade. `[UC-03]` |
+| Ator principal | Usuário com Permissão Efetiva (conexão UC03-C06) `[UC-03]` |
+| Atores secundários | Nenhum documentado. |
+| Pré-condições | O ator tem permissão efetiva de escrita no contexto do cuidado. `[US-019 CA1]` `[RN-010]` |
+| Evento de início | O ator informa que uma administração de medicamento foi realizada. `[US-019 CA1]` `[DB-011]` |
+| RF/US | RF16 / US-019 |
+| Critérios utilizados | US-019 CA1, CA2, CA3, CA4 |
+
+**Fluxo principal:**
+
+1. O ator registra uma administração de medicamento. `[US-019 CA1]` `[RF16]`
+2. A administração é registrada **somente como fato realizado**, sem status clínico automático (omitida, parcial, adiada). `[DB-011]`
+3. Quando ligada a uma ocorrência programada, há no máximo uma administração vinculada por ocorrência na V1. `[DB-011]` `[DB-021]`
+4. O registro preserva autoria e data/hora. `[US-019 CA2]` `[RF13]`
+5. A administração passa a compor o histórico autorizado do cuidado. `[US-019 CA3]`
+6. O registro permanece imutável, admitindo somente correção versionada quando aplicável (U-36). `[US-019 CA4]` `[RN-005]` `[RN-006]`
+
+**Consequência automática (nota NT-02 do UC-03, N03):** o registro de cuidado realizado pode disparar a N03, obrigatória para o Familiar Principal e configurável para os demais elegíveis `[N03]` `[UC-03]`. Não é caso de uso do destinatário.
+
+**Fluxos alternativos:**
+
+- **A1 — Administração avulsa:** sem ocorrência programada, requer ação explícita e autorização, e nunca é gerada automaticamente nem transformada em dose extra por padrão. `[DB-021]` `[V1-med]`
+- **A2 — Reenvio do mesmo pedido:** reprocessar o mesmo pedido não produz nova administração. `[DB-021]` `[V1-med]`
+
+**Exceções:**
+
+- **X1 — Segunda administração para a mesma ocorrência:** não é aceita na V1. `[DB-011]` `[DB-021]` A resposta apresentada ao usuário não é especificada.
+- **X2 — Ator sem permissão efetiva:** o registro não é permitido, e o acesso negado é bloqueado e auditado `[RN-010]` `[MP]`. Na sequência SQ-G, o ramo negado não cria administração nem dispara N03 ([seção 18.4](#184-sq-g--sequência-integrada-do-registro-do-cuidado)).
+- **X3 — Pessoa Idosa:** não cria registros. `[RN-009]` `[MP]`
+
+**Pós-condições:**
+
+- A administração realizada fica registrada, imutável, com autoria e data/hora, no histórico. `[US-019 CA2]` `[US-019 CA3]` `[US-019 CA4]`
+- A ocorrência programada, se houver, tem no máximo uma administração confirmada. `[DB-011]` `[DB-021]`
+
+**Fontes e pendências:**
+
+- **Q04 (em aberto):** o RF16 cita "executor e horário real quando aplicável", e os critérios garantem "autoria e data/hora". A distinção entre executor e autor e entre horário real e horário do registro não foi resolvida.
+- **Ausência de registro:** não comprova omissão `[DB-011]`, e a N04 (atraso após 15 minutos) não é diagnóstico clínico `[N04]`. A N04 pertence à US-030 (parte 2).
+- A forma de selecionar a ocorrência programada, quando houver, não está especificada.
+
+#### Síntese — domínio C, parte 1
+
+| Caso | RF/US | Critérios usados | Decisões e notas | Pendências principais |
+|---|---|---|---|---|
+| U-22 | RF11 / US-015 | US-015 CA1–CA4 | RN-005, RN-006, RN-010 | Campos; N03 a partir do diário não documentado |
+| U-23 | RF12 / US-016, US-036 | US-016 CA1–CA3; US-036 CA2–CA3 | RN-006 | Filtros; CSV (U-34) e correção (U-36) na parte 2 |
+| U-24 | RF14 / US-017 | US-017 CA1–CA3 | RN-010, DB-010 | Categoria de escrita para medicamento; campos; edição |
+| U-25 | RF15 / US-018 | US-018 CA1–CA3; US-020 CA1–CA3 (N02) | DB-010, DB-029, DB-030, DB-033, NT-01 (N02) | Formato da posologia; designação do responsável |
+| U-26 | RF16 / US-019 | US-019 CA1–CA4 | DB-011, DB-021, RN-005, NT-02 (N03) | Q04; resposta à segunda administração; seleção da ocorrência |
 
 ## 22. Matrizes de rastreabilidade
 
