@@ -2,7 +2,7 @@
 
 **Disciplina:** Fábrica de Software I — IFRO · **Entrega:** Milestone 3 (Final), 2026
 **Equipe:** David, Ruan, Henrique e Kauã Fernandes
-**Versão:** em elaboração, 2026-11-28 (Rodada 3B)
+**Versão:** em elaboração, 2026-11-28 (Rodada 3B, reconciliada na Rodada 3B.1)
 
 > **Análise documental, não homologação.** Este documento avalia como os requisitos canônicos estão **escritos e vinculados** nas fontes do repositório. Ele não testa o produto, não aprova requisitos e não substitui a validação da cliente ou do professor. Nenhum requisito, User Story ou critério de aceite foi alterado.
 
@@ -35,6 +35,7 @@ Avaliar a qualidade documental dos requisitos do projeto segundo as oito caracte
 - [USER_STORIES_INDEX.yaml](../../docs/01_REQUIREMENTS/USER_STORIES_INDEX.yaml): User Stories.
 - [ACCEPTANCE_CRITERIA.yaml](../../docs/01_REQUIREMENTS/ACCEPTANCE_CRITERIA.yaml): registro da aprovação (P01/#73, 2026-09-15).
 - [ACCEPTANCE_CRITERIA_DRAFT.yaml](../../docs/01_REQUIREMENTS/ACCEPTANCE_CRITERIA_DRAFT.yaml): textos dos critérios. É o snapshot `8cdb03f` apontado pela aprovação; o conteúdo atual é idêntico.
+- Na reconciliação da Rodada 3B.1, para conferir ressalvas já decididas: [NOTIFICATIONS_RULES.md](../../docs/02_BUSINESS_RULES/NOTIFICATIONS_RULES.md#deliberação-homologada-v1--n02-com-plantões-simultâneos-db-030), [BUSINESS_RULES.md](../../docs/02_BUSINESS_RULES/BUSINESS_RULES.md#ratificação-operacional-da-v1--2026-10-09) e [DECISOES_V1_HOMOLOGADAS.md](../../docs/10_IMPLEMENTACAO/DECISOES_V1_HOMOLOGADAS.md). As decisões V1 foram homologadas pelo solicitante em 2026-10-09; isso é autorização interna, não homologação acadêmica.
 
 **Referência conceitual:** as oito características seguem o modelo de documentação fornecido pela equipe, que adota as boas práticas da IEEE 830-1998 para especificação de requisitos. O modelo não está versionado neste repositório.
 
@@ -97,7 +98,7 @@ Legenda: **VD** verificado documentalmente · **RI** ressalva identificada (cód
 | RF06 | PE | VD | VD | VD | PE | VD | VD | VD | US-008 / 4 |
 | RF07 | PE | VD | VD | VD | PE | VD | VD | VD | US-009, US-010 / 6 |
 | RF08 | PE | VD | VD | VD | PE | VD | VD | VD | US-011 / 4 |
-| RF09 | PE | RI (Q02) | VD | RI (Q02) | PE | VD | VD | VD | US-012, US-013 / 6 |
+| RF09 | PE | RI (Q02) | VD | VD | PE | VD | VD | VD | US-012, US-013 / 6 |
 | RF10 | PE | VD | VD | VD | PE | VD | VD | VD | US-014 / 4 |
 | RF11 | PE | VD | VD | VD | PE | VD | VD | VD | US-015 / 4 |
 | RF12 | PE | VD | VD | VD | PE | VD | VD | VD | US-016 / 3 |
@@ -105,7 +106,7 @@ Legenda: **VD** verificado documentalmente · **RI** ressalva identificada (cód
 | RF14 | PE | VD | VD | VD | PE | VD | VD | VD | US-017 / 3 |
 | RF15 | PE | VD | VD | VD | PE | VD | VD | VD | US-018 / 3 |
 | RF16 | PE | VD | RI (Q04) | VD | PE | RI (Q04) | VD | VD | US-019 / 4 |
-| RF17 | PE | VD | VD | RI (Q05) | PE | VD | VD | VD | US-020 / 4 |
+| RF17 | PE | VD | VD | VD | PE | VD | VD | VD | US-020 / 4 |
 | RF18 | PE | VD | VD | VD | PE | VD | VD | VD | US-021 / 4 |
 | RF19 | PE | VD | VD | VD | PE | VD | VD | VD | US-022 / 3 |
 | RF20 | PE | VD | VD | VD | PE | VD | VD | VD | US-023 / 3 |
@@ -132,7 +133,7 @@ Legenda: **VD** verificado documentalmente · **RI** ressalva identificada (cód
 - **Rastreabilidade — VD (todos):** vínculos bidirecionais confirmados; os transversais são rastreados pelas referências do snapshot dos critérios, sem virar origem.
 - **Verificabilidade — VD:** há comportamento observável e critérios aprovados associados. Isso é especificação verificável, não resultado de teste.
 
-**Totais:** 15 marcações RI em 9 requisitos; 66 marcações PE (correção e priorização em todos os 33 itens); nenhuma marcação NA.
+**Totais:** 13 marcações RI em 8 requisitos; 66 marcações PE (correção e priorização em todos os 33 itens); nenhuma marcação NA.
 
 ## 6. Relação das 36 US com rastreabilidade e verificabilidade
 
@@ -159,7 +160,7 @@ Rastreabilidade: origem única válida, issue e critérios aprovados. Telas: cam
 | US-017 | RF14 | #53 | T08 | 3 | VD | VD | VD |
 | US-018 | RF15 | #54 | T08 | 3 | VD | VD | VD |
 | US-019 | RF16 | #55 | T08, T05 | 4 | VD | VD | RI (Q04) |
-| US-020 | RF17 | #56 | T03, T08, T09 | 4 | VD | RI (Q09) — destino T05 nos critérios, fora de `screens` | RI (Q05) |
+| US-020 | RF17 | #56 | T03, T08, T09 | 4 | VD | RI (Q09) — destino T05 nos critérios, fora de `screens` | VD |
 | US-021 | RF18 | #57 | T06, T05 | 4 | VD | VD | VD |
 | US-022 | RF19 | #58 | T10 | 3 | VD | VD | VD |
 | US-023 | RF20 | #59 | T11, T05 | 3 | VD | VD | VD |
@@ -187,17 +188,27 @@ Rastreabilidade: origem única válida, issue e critérios aprovados. Telas: cam
 
 Cada ressalva cita o texto que a motiva, explica a dúvida e sugere o que esclarecer. **Nenhum requisito ou critério foi modificado.** As ressalvas são pontos de revisão, não defeitos confirmados.
 
+### 7.1 Ressalvas em aberto
+
 | Código | Itens | Base textual | Dúvida concreta | O que esclarecer |
 |---|---|---|---|---|
 | Q01 | RF01 | RF01 permite o cadastro de conta "para usuários autorizados", e os critérios de US-001 repetem "usuário autorizado". | O requisito não diz quem ou o que autoriza um usuário a se cadastrar antes de existir conta. | Indicar a fonte da autorização (por exemplo, a decisão V1 sobre convites, se aplicável) por referência explícita. |
-| Q02 | RF09 | RF09 fala em "troca de plantões entre usuários elegíveis"; US-012 e US-013 tratam de "troca de uma responsabilidade de plantão" entre usuário vinculado e usuário envolvido. | "Elegíveis" não é definido. "Troca de plantões entre usuários" admite a leitura de permuta bilateral, enquanto as histórias descrevem a reorganização de uma responsabilidade. | Definir quem é elegível e confirmar, por referência às decisões V1, se a troca é de responsável de um plantão ou permuta entre dois plantões. |
+| Q02 | RF09 | RF09 fala em troca "entre usuários elegíveis"; US-012 tem como ator "usuário vinculado" e US-013 "usuário envolvido". A natureza da troca já está decidida (ver Q02-N abaixo). | Os critérios de elegibilidade não estão definidos no requisito nem nas fontes consultadas nesta rodada: quem pode solicitar a troca e quem pode assumir a responsabilidade do plantão. DB-006 decide a natureza e o controle de versão, não a elegibilidade. A matriz de permissões não foi consultada. | Indicar, por referência à matriz de permissões ou a uma decisão registrada, quem pode solicitar a troca e quem pode ser o novo responsável. |
 | Q03 | RF13, RNF03 | RF13: "Todo registro relevante deve identificar autor e data/hora". RNF03: "Operações relevantes produzem trilha de auditoria". | "Relevante" não é enumerado nos requisitos. Sem US própria, a verificação depende dos critérios das US que os citam (RF13: US-015, US-019, US-021, US-022; RNF03: US-033, US-035, US-036). | Listar, por referência às regras de auditoria, quais registros e operações são "relevantes", ou declarar que o conjunto é o coberto pelas US citadas. |
 | Q04 | RF16 | RF16 inclui "executor e horário real quando aplicável"; os critérios de US-019 garantem "autoria e data/hora" do registro. | Executor (quem administrou) e autor (quem registrou) podem ser pessoas diferentes, e o horário real da administração pode diferir da data/hora do registro. "Quando aplicável" não define a condição. | Confirmar se executor e horário real são exigidos e em quais casos, e se os critérios atuais os cobrem. |
-| Q05 | RF17 | RF17 e US-020 determinam o envio a "o usuário que estiver ocupando a condição de Plantonista Atual" (singular). As decisões V1 resumidas no capítulo 4 do projeto admitem plantões sobrepostos, cada um com um responsável. | Com plantões simultâneos pode haver mais de um Plantonista Atual. O texto não diz se todos recebem N02 ou só o responsável pelo cuidado programado. | Esclarecer o destinatário de N02 quando houver sobreposição de plantões. |
 | Q06 | RF24 | RF24: "consultar **rapidamente** informações importantes em situação de emergência". | "Rapidamente" não é mensurável, e os critérios de US-028 não definem tempo ou número de passos. | Definir uma medida observável (por exemplo, número máximo de interações a partir de T03) ou declarar que "rapidamente" é uma diretriz de design, não um critério. |
 | Q07 | RF25 | RF25: "Familiar Principal obrigatório; demais elegíveis configuráveis". | "Demais elegíveis" não é definido no requisito. Os critérios de US-029 repetem o termo. | Indicar, por referência às regras de notificação, quem são os elegíveis para N03. |
 | Q08 | RF29 | RF29: "consultar o log de auditoria **conforme permissão**"; US-033 tem como ator "Familiar Principal autorizado". | O requisito sugere acesso por permissão (possivelmente mais de um perfil); a história e os critérios tratam apenas do Familiar Principal. | Confirmar, por referência à matriz de permissões, se só o Familiar Principal consulta T17. |
 | Q09 | US-020, US-029 | Nos critérios, a navegação de N02 abre T05 (US-020) e a de N03 abre T05 ou T07 (US-029). O campo `screens` registra T03, T08, T09 (US-020) e T03 (US-029). | O índice não define se `screens` lista as superfícies onde a história ocorre ou também os destinos de navegação. Não é contradição confirmada, mas impede usar o campo como cobertura completa de telas. | Definir a semântica do campo `screens` antes de montar a matriz de rastreabilidade do [capítulo 22](projeto.md#22-matrizes-de-rastreabilidade). |
+
+### 7.2 Dúvidas esclarecidas por decisões técnicas já registradas
+
+Os pontos abaixo foram levantados na Rodada 3B e reconciliados na Rodada 3B.1 com decisões V1 já registradas no repositório. Os identificadores ficam como **referência histórica** e não são pendências em aberto. Os textos de RF, US e critérios continuam inalterados.
+
+| Código | Itens | Dúvida original (Rodada 3B) | Decisão registrada | Efeito na classificação |
+|---|---|---|---|---|
+| Q05 | RF17, US-020 | Com plantões sobrepostos pode haver mais de um Plantonista Atual; o texto singular não dizia quem recebe N02. | **DB-030** ([DECISOES_V1_HOMOLOGADAS.md](../../docs/10_IMPLEMENTACAO/DECISOES_V1_HOMOLOGADAS.md); [NOTIFICATIONS_RULES.md](../../docs/02_BUSINESS_RULES/NOTIFICATIONS_RULES.md#deliberação-homologada-v1--n02-com-plantões-simultâneos-db-030)): cada ocorrência programada tem um responsável explicitamente designado; a elegibilidade (vínculo vigente, acesso autorizado e plantão ativo) é verificada no momento do disparo; N02 vai **somente** a esse responsável elegível; não há envio a todos os plantonistas simultâneos nem fallback automático ao Familiar Principal. | RF17 Consistência: RI → **VD**. US-020 Verificabilidade: RI → **VD**. |
+| Q02-N | RF09, US-012, US-013 | "Troca de plantões entre usuários" admitia a leitura de permuta bilateral entre plantões. | **DB-006** ([DECISOES_V1_HOMOLOGADAS.md](../../docs/10_IMPLEMENTACAO/DECISOES_V1_HOMOLOGADAS.md)) e ratificação V1 ([BUSINESS_RULES.md](../../docs/02_BUSINESS_RULES/BUSINESS_RULES.md#ratificação-operacional-da-v1--2026-10-09)): a V1 contempla **troca de responsável de um plantão**, com aceite/recusa e controle de versão; **não** há permuta bilateral nem troca cruzada automática. | RF09 Consistência: RI → **VD**. RF09 Precisão continua RI (Q02), restrita à elegibilidade. |
 
 **Observação (não é ressalva de qualidade):** quatro US têm responsável diferente do responsável pelo seu requisito de origem:
 
@@ -240,7 +251,7 @@ As duas atribuições estão registradas separadamente nas fontes e foram mantid
 |---|---|---|
 | 1 | Validar o conjunto de requisitos com a cliente (correção). | Equipe, com a cliente Giulia |
 | 2 | Decidir sobre prioridade e estabilidade (D8). | Kauã |
-| 3 | Responder às ressalvas Q01–Q08, mantendo o texto aprovado ou abrindo decisão explícita no GitHub para alterá-lo. | Responsáveis pelos requisitos |
+| 3 | Responder às ressalvas em aberto Q01, Q02 (elegibilidade), Q03, Q04, Q06, Q07 e Q08, mantendo o texto aprovado ou abrindo decisão explícita no GitHub para alterá-lo. Q05 e Q02-N já foram esclarecidas por DB-030 e DB-006 e não exigem nova decisão. | Responsáveis pelos requisitos |
 | 4 | Definir a semântica do campo `screens` (Q09) e decidir como registrar US-012/US-013 (que têm `E06`/`E07`). | Equipe |
 | 5 | Confirmar a divisão de responsáveis entre RF e US nos quatro casos listados na [seção 7](#7-ressalvas-e-ambiguidades-identificadas). | Equipe |
 | 6 | Revisar esta análise antes de usá-la como base da apresentação. | Revisor indicado pela equipe |
@@ -248,6 +259,6 @@ As duas atribuições estão registradas separadamente nas fontes e foram mantid
 ## 10. Conclusão limitada às evidências
 
 - **Estrutura documental:** os 33 requisitos e as 36 User Stories têm identificadores únicos, issue própria e status registrado. A rastreabilidade requisito ↔ US é bidirecional e sem divergência. Cada US tem exatamente uma origem e critérios de aceite aprovados (125 no total).
-- **Ressalvas:** 9 requisitos têm ressalvas de precisão, consistência, completude ou verificabilidade (Q01–Q08), e as US-020 e US-029 têm uma ressalva sobre o campo `screens` (Q09). Nenhuma foi tratada como defeito confirmado, e nenhuma justifica alterar o texto aprovado sem decisão da equipe.
+- **Ressalvas:** 8 requisitos têm ressalvas **em aberto** de precisão, completude, consistência (somente RF29, Q08) ou verificabilidade (Q01–Q04 e Q06–Q08), e as US-020 e US-029 têm uma ressalva sobre o campo `screens` (Q09). Duas dúvidas da Rodada 3B (Q05 e a natureza da troca em Q02) já tinham **decisões técnicas registradas** (DB-030 e DB-006) e foram reconciliadas na Rodada 3B.1. Nenhuma foi tratada como defeito confirmado, e nenhuma justifica alterar o texto aprovado sem decisão da equipe.
 - **Fora do que os documentos podem demonstrar:** a correção (validação com a cliente), a priorização e a estabilidade (D8) e qualquer resultado de teste.
 - **Limite:** esta análise **não** é aprovação, teste nem homologação dos requisitos ou do produto.
