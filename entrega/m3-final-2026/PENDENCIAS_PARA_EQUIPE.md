@@ -50,8 +50,8 @@ Tipos usados: EQUIPE, CLIENTE, PROFESSOR/AVA, PESQUISA, REVISÃO TÉCNICA e ACOM
 | L22 | Dicionário de dados e PR #126 | Conferir o dicionário contra o SQL; decidir sobre o PR #126 | REVISÃO TÉCNICA | Conferência e decisão registradas | [Seção 16.5](projeto.md#165-limitações-e-pendências) | ABERTA | Conferência e decisão registradas |
 | L23 | Revalidação das cardinalidades e projetor | Revisar as cardinalidades e a leitura dos diagramas | REVISÃO TÉCNICA | Revisão independente ou parecer docente | [Seção 16.5](projeto.md#165-limitações-e-pendências) | ABERTA | Revisão registrada |
 | L24 | Rastreabilidade classe, tabela e componente | Produzir ou aprovar vínculos caso → classe, classe → tabela, US → tabela e componentes | REVISÃO TÉCNICA | Matriz aprovada com fontes | [Seção 22.9](projeto.md#229-cobertura-e-lacunas-ponta-a-ponta) | ABERTA | Vínculos com fonte explícita |
-| L25 | Estado das 24 issues no GitLab e contribuição individual | Fornecer a exportação ou os prints das issues #255–#278 (autor, assignee, labels, movimentações, conclusões). **Risco de conformidade a verificar:** as issues teriam sido cadastradas inicialmente pela conta de Kauã, mas as fontes exigem que cada integrante crie e movimente suas próprias issues (RFP §7; Diretrizes §5, §7 e §9). Auditar as contribuições reais e, se necessário, pedir esclarecimento ao professor. Não alterar autoria nem inventar movimentações | EQUIPE / PROFESSOR/AVA | Dados do GitLab com data de coleta; esclarecimento do professor, se necessário | [Capítulo 10](projeto.md#10-metodologia-kanban) | ABERTA — evidência não auditada; risco de conformidade registrado | Contribuições auditadas e registradas; risco esclarecido |
-| L26 | Métricas do processo | Fornecer os dados para Throughput, Lead Time, Cycle Time e WIP | EQUIPE | Dados do GitLab com fonte, data e método | [Capítulo 23](projeto.md#23-processos-e-métricas) | ABERTA | Métricas calculadas a partir dos dados reais |
+| L25 | Regularização acadêmica das 24 issues no GitLab | **Coleta concluída** (M3-GITLAB-01, 28/11/2026; ver [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md)). **Regularização pendente:** cada integrante publica comentários com links das entregas, obtém o parecer do revisor e completa os checklists; Kauã atribui e movimenta as #274–#278; a equipe pede ao professor esclarecimento sobre a criação concentrada pela conta de Kauã (decisão operacional do Manual V2 × RFP §7). Não alterar autoria nem inventar movimentações | EQUIPE / PROFESSOR/AVA | Comentários, pareceres e checklists no GitLab; esclarecimento do professor | [Capítulo 10](projeto.md#10-metodologia-kanban); [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md) | ABERTA — **coleta de evidências concluída**; regularização acadêmica pendente | Tarefas regularizadas e validadas; criação concentrada esclarecida |
+| L26 | Métricas oficiais que dependem de fechamento nativo | **Disponíveis (28/11/2026):** Throughput por fechamento nativo = 0, WIP atual 1, WIP máximo reconstruído 5 e indicadores auxiliares pela label `Closed`. **Aguardam fechamento nativo:** Lead Time e Cycle Time oficiais. Recalcular por nova coleta somente leitura depois dos fechamentos | EQUIPE | Fechamentos nativos das tarefas validadas | [Capítulo 23](projeto.md#23-processos-e-métricas) | ABERTA — **métricas disponíveis calculadas**; Lead Time e Cycle Time aguardam fechamento nativo | Métricas oficiais recalculadas com fonte e data |
 | L27 | Capítulos pendentes ou parciais | Encerrar as pendências de origem (L06, L07, L15, L24, L25, L26 e as do capítulo 25) | ACOMPANHAMENTO | Ver as pendências de origem | [README](README.md#índice-e-situação-das-seções) | ABERTA | Capítulos atualizados com fontes |
 | L28 | Matrizes de rastreabilidade parciais | Ver L24 | ACOMPANHAMENTO | Ver L24 | [Capítulo 22](projeto.md#22-matrizes-de-rastreabilidade) | ABERTA | Encerrada junto com a L24 |
 | L29 | Apresentação final da M3 | Produzir os slides definitivos a partir do roteiro, no formato exigido: modelagem do banco de dados, 10 a 15 minutos, com descrição do produto, equipe, métricas, dificuldades e aprendizagem (R67 §8 e §8.3) | EQUIPE | Arquivo ou link da apresentação | README, "Itens fora do `projeto.md`"; [APRESENTACAO_FINAL_M3_ROTEIRO.md](APRESENTACAO_FINAL_M3_ROTEIRO.md) | ABERTA — roteiro e primeira versão visual em HTML ([APRESENTACAO_FINAL_M3.html](APRESENTACAO_FINAL_M3.html)) produzidos; revisão visual, evidências faltantes (slides 10 e 11), ensaio e aprovação da equipe pendentes | Slides definitivos vinculados |
@@ -72,7 +72,7 @@ A ordem segue o impacto nos entregáveis obrigatórios, conforme a pontuação c
 3. **L29 / L04 — Apresentação final da M3:** material existente ou a produzir.
 4. **L30 — Autoavaliação:** avaliação 360° coletiva da M3.
 5. **L06, L07 — Cliente e RFP:** decisão sobre o versionamento da RFP, já localizada, e dados autorizados da cliente e stakeholders.
-6. **L25 — GitLab:** auditar a contribuição individual nas issues da M3 (risco de conformidade).
+6. **L25 — GitLab:** coleta concluída; falta a regularização acadêmica das tarefas (comentários, pareceres, checklists, #274–#278) e o esclarecimento do professor sobre a criação concentrada.
 
 ### P1 — Insumos e decisões necessários
 
@@ -80,7 +80,7 @@ A ordem segue o impacto nos entregáveis obrigatórios, conforme a pontuação c
 2. **L09, L11 — Requisitos:** decisões das ressalvas e validação com a cliente.
 3. **L12, L13 — Casos de uso e permissões:** decisões das lacunas e das regras de permissão.
 4. **L15 — Capítulos 7, 8 e 9:** validação da comparação com os três sistemas (L15-A); dados econômicos e revisão de LGPD (L15-B); suposições de negócio (L15-C).
-5. **L26 — GitLab:** dados das métricas. As evidências das issues (L25) estão em P0.
+5. **L26 — GitLab:** Lead Time e Cycle Time oficiais aguardam fechamentos nativos; as demais métricas já estão no capítulo 23.
 6. **L16, L17 — Protótipo:** conferência do Figma e decisões das divergências.
 7. **L18, L19, L20, L32 — UML:** capturas atuais, decisão sobre máquina de estados, revisões e arquivos editáveis.
 8. **L22, L24, L28 — Banco e rastreabilidade:** conferência do dicionário, PR #126 e vínculos classe/tabela.
@@ -124,8 +124,8 @@ Os checkboxes começam desmarcados e só são marcados com comprovação real. "
 | L22 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | L23 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | L24 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| L25 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| L26 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L25 | [x] (coleta GET, 28/11/2026) | [x] | [x] (capítulo 10; RASTREABILIDADE_GITLAB_M3.md) | [x] (links das issues) | [ ] (regularização pela equipe) | [ ] |
+| L26 | [x] (coleta GET, 28/11/2026) | [x] | [x] (capítulo 23) | [x] (eventos de label e de estado) | [ ] (aguarda fechamentos nativos) | [ ] |
 | L27 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | L28 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | L29 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |

@@ -52,7 +52,7 @@ A Fábrica de Software I prioriza análise, documentação, requisitos, modelage
 - Em caso de divergência entre este documento e a fonte canônica, **prevalece a fonte canônica**, e a divergência deve ser registrada como pendência.
 - O **GitHub** é a fonte dos requisitos e dos artefatos técnicos (UML documental, SQL, Workbench).
 - O **Figma** (`tcyj2fkTXei2CJbqaRxqCp`) é a fonte do protótipo visual e das pranchas UML.
-- O **GitLab institucional** é obrigatório para comprovar academicamente o processo Kanban. Os dados dele ainda estão **pendentes de auditoria**.
+- O **GitLab institucional** é obrigatório para comprovar academicamente o processo Kanban. Os dados foram coletados em 28/11/2026 (somente leitura) e estão nos capítulos 10 e 23 e em [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md); a regularização acadêmica das tarefas continua pendente (L25).
 - O planejamento desta documentação está no PR #139 ([arquitetura](https://github.com/webkauadev/rede-de-apoio/blob/2936b8b347e3aa99403e2e6181840d9692e4eed1/docs/08_MILESTONE/M3_2026/ARQUITETURA_DA_DOCUMENTACAO_FINAL.md) e [decisões e bloqueios](https://github.com/webkauadev/rede-de-apoio/blob/2936b8b347e3aa99403e2e6181840d9692e4eed1/docs/08_MILESTONE/M3_2026/DECISOES_E_BLOQUEIOS.md), revisão `2936b8b`). Esse PR **ainda não está mesclado** à `main`.
 
 ## Índice e situação das seções
@@ -76,7 +76,7 @@ Legenda:
 | 7 | [Abrangência e sistemas similares](projeto.md#7-abrangência-e-sistemas-similares) | Parcialmente documentada (abrangência e comparação com 3 sistemas, todos com referência oficial; validação da equipe pendente; L15-A) |
 | 8 | [Suposições e dependências](projeto.md#8-suposições-e-dependências) | Parcialmente documentada (faltam as suposições de negócio) |
 | 9 | [Estudo de viabilidade](projeto.md#9-estudo-de-viabilidade) | Parcialmente documentada (técnica, operacional e legal documentadas; econômica sem dados; conclusão condicional; L15-B) |
-| 10 | [Metodologia Kanban](projeto.md#10-metodologia-kanban) | Pendente (auditoria do GitLab) |
+| 10 | [Metodologia Kanban](projeto.md#10-metodologia-kanban) | Parcialmente documentado (coleta do GitLab em 28/11/2026; regularização pendente, L25) |
 | 11 | [Requisitos funcionais](projeto.md#11-requisitos-funcionais) | Documentada (transcrição integral; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
 | 12 | [Requisitos não funcionais](projeto.md#12-requisitos-não-funcionais) | Documentada (transcrição integral; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
 | 13 | [User Stories](projeto.md#13-user-stories) | Documentada (transcrição integral de 36 US e 125 critérios aprovados; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
@@ -89,7 +89,7 @@ Legenda:
 | 20 | [Diagramas de casos de uso](projeto.md#20-diagramas-de-casos-de-uso) | Parcialmente documentada (UC-01/02/03 com capturas históricas de 16/10/2026; UC-G sem PNG; validação pendente) |
 | 21 | [Especificação dos casos de uso](projeto.md#21-especificação-dos-casos-de-uso) | Documentada (inventário e matriz preliminar; **32 de 32 casos formalmente especificados**: domínio A 11, B 9, C 12; lacunas da seção 21.5 e pendências por caso em aberto) |
 | 22 | [Matrizes de rastreabilidade](projeto.md#22-matrizes-de-rastreabilidade) | Parcialmente documentada (requisito ↔ US ↔ tela/estado ↔ caso/nota; classes CL-G e banco documentados em 22.7–22.9; vínculos diretos classe ↔ US/tabela, componentes e homologação pendentes) |
-| 23 | [Processos e métricas](projeto.md#23-processos-e-métricas) | Pendente (auditoria do GitLab) |
+| 23 | [Processos e métricas](projeto.md#23-processos-e-métricas) | Parcialmente documentado (Throughput 0 e WIP calculados; Lead/Cycle Time aguardam fechamento nativo, L26) |
 | 24 | [Limitações e pendências](projeto.md#24-limitações-e-pendências) | Documentada (registro de acompanhamento: 34 IDs L01–L34, 32 abertos e 2 resolvidos com evidência, L01 e L14; não substitui os capítulos incompletos) |
 | 25 | [Referências](projeto.md#25-referências) | Parcialmente documentada (69 referências: 53 do repositório, conferidas, e 16 externas ou não versionadas, incluindo 3 páginas de sistemas similares e 3 documentos do AVA em cópia arquivada; material de aula e padrão bibliográfico pendentes) |
 
@@ -101,6 +101,7 @@ Resumo: **11** documentadas, **12** parcialmente documentadas e **2** pendentes.
 |---|---|---|
 | [caracteristicas_requisitos.md](caracteristicas_requisitos.md) | Análise documental da qualidade dos 30 RF, 3 RNF e 36 US segundo as oito características; ressalvas Q01–Q09; pendência D8 (priorização e estabilidade) | Documentada (Rodada 3B); análise documental, não homologação |
 | [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md) | Procedência e trechos relevantes das Diretrizes GERAIS, do Cronograma e da RFP (cópias arquivadas do AVA) | Documentada (Rodada 4H.1); cópia arquivada pode não refletir o AVA atual |
+| [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md) | Matriz das 24 issues da M3: estado acadêmico no GitLab × evidência técnica no GitHub, ações de regularização e rascunhos de comentário | Documentada (M3-GITLAB-02); regularização pendente (L25) |
 | [APRESENTACAO_FINAL_M3_ROTEIRO.md](APRESENTACAO_FINAL_M3_ROTEIRO.md) | Roteiro preliminar da apresentação final (12 slides, cerca de 13 minutos, foco no banco de dados) | 🚧 EM CONSTRUÇÃO (L29): slides definitivos não produzidos |
 | [APRESENTACAO_FINAL_M3.html](APRESENTACAO_FINAL_M3.html) | Primeira versão visual da apresentação final (12 slides, 16:9, navegação por teclado e botões, tela cheia, notas do apresentador, impressão em PDF) | 🚧 EM CONSTRUÇÃO (L29): revisão visual, slides 10–11 sem evidências, ensaio e aprovação pendentes |
 
@@ -117,8 +118,8 @@ Resumo: **11** documentadas, **12** parcialmente documentadas e **2** pendentes.
   - apresentação final (L29);
   - autoavaliação/avaliação 360° coletiva (L30);
   - versionamento da RFP, já localizada, e dados da cliente (L06, L07);
-  - auditoria da contribuição individual no GitLab (L25, risco de conformidade).
-- **Outros bloqueios relevantes:** evidências e métricas do GitLab (L25, L26); priorização e estabilidade dos requisitos (L10); conferência do Figma (L16).
+  - regularização acadêmica das issues no GitLab e esclarecimento sobre a criação concentrada (L25, risco de conformidade).
+- **Outros bloqueios relevantes:** fechamentos nativos para Lead Time e Cycle Time (L26); priorização e estabilidade dos requisitos (L10); conferência do Figma (L16).
 - **Placeholders:** os pontos onde falta informação estão marcados com `🚧 EM CONSTRUÇÃO — PENDÊNCIA LXX`, neste README, no início do [`projeto.md`](projeto.md) e nos capítulos 6–11, 14–17, 21–23 e 25.
 
 ## Itens fora do `projeto.md` (pendentes)

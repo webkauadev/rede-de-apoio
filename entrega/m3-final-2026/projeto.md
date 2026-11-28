@@ -371,28 +371,50 @@ As evidências documentais mostram que o projeto tem uma **base documental estru
 
 ## 10. Metodologia Kanban
 
-**Pendente de auditoria.** O processo da M3 é comprovado academicamente no GitLab institucional (`fabrica-de-software-i-2026/projeto6`).
+**Situação: parcialmente documentado** (missão M3-GITLAB-01, coleta de 28/11/2026). A coleta das evidências foi concluída; a regularização acadêmica das tarefas continua pendente (L25). Detalhe por tarefa em [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md).
 
-| Integrante | Issues da M3 |
-|---|---|
-| David | #255–#260 |
-| Ruan | #261–#266 |
-| Henrique | #267–#272 |
-| Kauã | #273–#278 |
+### 10.1 Método e plataforma
 
-A equipe aprovou 24 tarefas, seis por integrante. O cadastro dessas issues foi informado como concluído em 12/11/2026.
+- **Metodologia:** Kanban, exigido para a FS I (Diretrizes GERAIS §2, [R67](#25-referências)).
+- **Plataforma:** GitLab institucional `fabrica-de-software-i-2026/projeto6`, obrigatório para comprovar o processo. O GitHub continua sendo a base técnica dos artefatos.
+- **Coleta:** somente leitura, por GET autenticado, em 28/11/2026. Horários em America/Porto_Velho (UTC−4).
 
-**Ainda não confirmados:** estado atual, responsáveis, movimentações no board e conclusões. Nenhuma tarefa é declarada aqui como em andamento ou concluída.
+### 10.2 Fluxo real do board
 
-**Fonte prevista:** auditoria do board e das issues do GitLab, com data de coleta.
+- **Labels usadas:** `workflow::Backlog` → `workflow::Opened` → `workflow::Doing` → `workflow::Closed`. O fluxo mínimo exigido na FS I é To Do → Doing → Done (Diretrizes §6).
+- **Label ≠ estado nativo:** a label `workflow::Closed` **não** fecha a issue (Diretrizes §6). O fechamento nativo é um evento próprio do GitLab.
+- **Situação em 28/11/2026:** nenhuma das 24 issues foi fechada nativamente. O DoD das issues prevê o fechamento nativo só depois do aceite da equipe, e as Diretrizes preveem correções obrigatórias após a monitoria (§3).
+
+### 10.3 Cadastro e distribuição das 24 tarefas
+
+- **Distribuição:** seis tarefas por integrante — David #255–#260, Ruan #261–#266, Henrique #267–#272 e Kauã #273–#278 —, todas na milestone "Milestone 3 (Final)".
+- **Cadastro:** as 24 issues foram criadas pela conta de Kauã em 11/11/2026, entre 21:32 e 22:01 no horário local (12/11 em UTC), todas sem assignee e com `workflow::Backlog`.
+- **Origem da decisão:** o cadastro administrativo pela conta de Kauã, sem assignee e com atribuição posterior, foi definido no *Manual V2* da equipe (documento recuperado pelo ChatGPT, não versionado neste repositório). A própria descrição de cada issue registra: "Não atribuir Assignee no cadastro. A criação será feita pela conta autenticada @kaua-fernandes".
+- **Divergência a esclarecer com o professor:** a RFP §7 diz que "cada integrante cria e movimenta suas próprias issues". A decisão operacional explica a autoria concentrada, mas **não** substitui nem atende automaticamente essa exigência (L25).
+
+### 10.4 Responsabilidade planejada × assignee × movimentação
+
+| Integrante | Planejadas | Criadas | Assignee (atribuído por) | Movimentou no board | Label `Closed` | Fechadas nativamente |
+|---|---:|---:|---|---:|---:|---:|
+| David | 6 | 0 | 6 (David) | 6 | 6 | 0 |
+| Ruan | 6 | 0 | 6 (Ruan) | 6 | 6 | 0 |
+| Henrique | 6 | 0 | 6 (Henrique) | 6 | 6 | 0 |
+| Kauã | 6 | 24 | 1 (Kauã) | 2 | 1 | 0 |
+
+Cada integrante atribuiu a si mesmo e movimentou **apenas as próprias tarefas**. As #274–#278 continuam sem assignee, e as #275–#278 nunca saíram de `workflow::Backlog`.
+
+### 10.5 Processo de aceite e validação
+
+- **DoD das issues:** escopo conferido; entrega vinculada na issue; critérios checados; conclusão do revisor designado; comentário final do executor com links; aceite da equipe; só então `workflow::Closed` e fechamento nativo.
+- **Situação observada:** 0 comentários de usuário e 0 merge requests nas 24 issues. Há 12 issues com label `Closed` e checklist 0/9 (#255–#258, #260 e #267–#273), além de checklists marcados sem os comentários que eles exigem (#261–#266).
 
 > 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L25**
 >
-> **Insumo necessário:** exportação ou prints das issues #255–#278 (assignee, labels, movimentações e conclusões), com data de coleta.
+> **Insumo necessário:** regularização das tarefas pelos integrantes (comentários com links, pareceres dos revisores e checklists) e esclarecimento do professor sobre a criação concentrada.
 >
-> **Providência:** a equipe fornece as evidências do GitLab institucional.
+> **Providência:** cada integrante segue as ações de [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md#ações-de-regularização-por-integrante). Nenhuma alteração é feita no GitLab por esta documentação.
 >
-> **Critério de conclusão:** estado das issues registrado com fonte e data; nenhuma tarefa declarada concluída sem evidência.
+> **Critério de conclusão:** tarefas regularizadas e validadas, com fechamento nativo registrado.
 >
 > **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
 
@@ -4225,18 +4247,59 @@ Totais conferidos: 34 tabelas (34 blocos `CREATE TABLE` no SQL = 34 do manifesto
 
 ## 23. Processos e métricas
 
-**Pendente de auditoria.** Nenhuma métrica (Lead Time, Cycle Time, Throughput, WIP) foi coletada nesta documentação, porque os dados do GitLab não foram auditados.
+**Situação: parcialmente documentado** (coleta de 28/11/2026). As métricas por fechamento nativo foram calculadas; Lead Time e Cycle Time oficiais aguardam fechamentos nativos (L26).
 
-- **Fonte prevista:** GitLab institucional, com fonte, data e método de coleta registrados.
-- **Snapshots antigos:** [METRICS_SNAPSHOT.md](../../docs/08_MILESTONE/METRICS_SNAPSHOT.md) é uma fotografia do GitHub de 2026-09-16 e não representa a M3.
+### 23.1 Fonte, período e população
+
+- **Fonte:** GitLab `projeto6`, via eventos de label (`resource_label_events`), eventos de estado (`resource_state_events`) e notas das issues, por GET autenticado em 28/11/2026. A exportação bruta não é publicada.
+- **Período:** 12/11/2026 a 28/11/2026, em America/Porto_Velho (UTC−4). As issues foram criadas em 11/11 no horário local, que corresponde a 12/11 em UTC.
+- **População:** as 24 issues #255–#278 da milestone "Milestone 3 (Final)".
+
+### 23.2 Situação das issues em 28/11/2026
+
+| Item | Quantidade |
+|---|---:|
+| Issues | 24 |
+| Abertas nativamente | 24 |
+| Fechadas nativamente | 0 |
+| Com `workflow::Closed` | 19 |
+| Com `workflow::Doing` | 1 (#274, também com `workflow::Backlog`) |
+| Só `workflow::Backlog` | 4 (#275–#278) |
+
+Em 26/11/2026, às 23:59: 17 com `workflow::Closed`, 1 com `workflow::Doing` (#273) e 6 com `workflow::Backlog`.
+
+### 23.3 Métricas oficiais (Diretrizes GERAIS §2)
+
+| Métrica | Definição e fórmula | População | Resultado | Limitação |
+|---|---|---|---|---|
+| **Throughput** | Issues fechadas nativamente no período | 24 | **0** | Nenhuma issue foi fechada nativamente |
+| **Lead Time** | Fechamento nativo − criação | Issues fechadas nativamente (0) | **Indisponível** | Depende de fechamento nativo |
+| **Cycle Time** | Fechamento nativo − primeiro `workflow::Doing` | Issues fechadas nativamente (0) | **Indisponível** | Depende de fechamento nativo |
+| **WIP** | Issues com `workflow::Doing` em um instante | 24 | **Atual: 1** (#274); **máximo reconstruído: 5** | Reconstruído pelos eventos de label, no fim de cada dia; a #274 tem duas labels de workflow |
+
+O fechamento nativo pode depender da validação na monitoria (Diretrizes §3) e do aceite previsto no DoD das issues. **Throughput zero não constitui, isoladamente, prova de irregularidade.**
+
+**WIP no fim de cada dia (UTC−4):** 12/11 5, 13/11 4, 14/11 4, 15/11 4, 16/11 5, 17/11 3, 18/11 5, 19/11 3, 20/11 3, 21/11 3, 22/11 3, 23/11 2, 24/11 3, 25/11 2, 26/11 1, 27/11 1, 28/11 1.
+
+### 23.4 Indicadores auxiliares (label `workflow::Closed`)
+
+Medem o tempo até a **label** `workflow::Closed`, que **não** é fechamento nativo. **Não substituem** as métricas oficiais da seção 23.3.
+
+| Indicador | Fórmula | População | Resultado |
+|---|---|---|---|
+| Criação até a label `Closed` | Primeira adição de `workflow::Closed` − criação | 19 issues com a label | Média 8.99 dias; mediana 7.93; mínimo 1.89; máximo 16.62 |
+| `Doing` até a label `Closed` | Primeira adição de `workflow::Closed` − primeira adição de `workflow::Doing` | 19 issues com as duas labels | Média 2.64 dias; mediana 1.23; mínimo 0.21; máximo 15.96 |
+| Labels `Closed` por semana ISO | Contagem por semana da primeira adição | 19 | Semana 46: 3; semana 47: 9; semana 48 (parcial, até 28/11): 7 |
+
+**Limitações:** a label pode ser aplicada sem que o checklist esteja completo (há 12 issues com label `Closed` e checklist 0/9). Os indicadores refletem movimentação no board, não a conclusão validada da tarefa.
 
 > 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L26**
 >
-> **Insumo necessário:** dados reais do GitLab para Throughput, Lead Time, Cycle Time e WIP.
+> **Insumo necessário:** fechamentos nativos das tarefas validadas, para calcular Lead Time e Cycle Time oficiais e atualizar o Throughput.
 >
-> **Providência:** a equipe fornece os dados, com fonte, data e método de coleta.
+> **Providência:** recalcular as métricas por nova coleta somente leitura depois dos fechamentos nativos.
 >
-> **Critério de conclusão:** métricas calculadas a partir dos dados fornecidos; nenhum valor inventado.
+> **Critério de conclusão:** métricas oficiais calculadas com fonte e data.
 >
 > **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
 
@@ -4303,8 +4366,8 @@ Colunas das tabelas:
 
 | ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
 |---|---|---|---|---|
-| L25 | A equipe relata 24 issues da M3 cadastradas no GitLab (#255–#278, seis por integrante). Atribuições, movimentações e conclusões **não** foram auditadas nesta documentação. **Risco de conformidade a verificar:** as issues teriam sido cadastradas inicialmente pela conta de Kauã, enquanto as fontes determinam que "cada integrante cria e movimenta suas próprias issues" (RFP §7) e exigem evidência de contribuição individual (Diretrizes §5, §7 e §9). Não se presume infração nem se altera autoria. | [Capítulo 10](#10-metodologia-kanban); [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md) | Processos | Auditoria das contribuições reais no GitLab e, se necessário, esclarecimento do professor |
-| L26 | Nenhuma métrica (Throughput, Lead Time, Cycle Time, WIP) foi coletada nesta documentação, e nenhum valor foi inventado. O `METRICS_SNAPSHOT.md` é uma fotografia do GitHub de 16/09/2026. | [Capítulo 23](#23-processos-e-métricas) | Processos | Métricas extraídas do GitLab, com fonte, data e método |
+| L25 | **Coleta de evidências concluída** (M3-GITLAB-01, 28/11/2026): 24 issues criadas pela conta de Kauã (decisão operacional do Manual V2), 19 assignees definidos pelos próprios integrantes, cada um movimentando só as suas tarefas, 0 comentários e 0 fechamentos nativos. **Regularização acadêmica pendente:** comentários com links, pareceres dos revisores, checklists, atribuição das #274–#278 e esclarecimento do professor sobre a criação concentrada (RFP §7). | [Capítulo 10](#10-metodologia-kanban); [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md) | Processos | Tarefas regularizadas e validadas; criação concentrada esclarecida |
+| L26 | **Métricas disponíveis:** Throughput por fechamento nativo = 0; WIP atual 1; WIP máximo reconstruído 5; indicadores auxiliares pela label `Closed`. **Aguardam fechamento nativo:** Lead Time e Cycle Time oficiais. Nenhum valor foi inventado. | [Capítulo 23](#23-processos-e-métricas) | Processos | Métricas oficiais recalculadas após os fechamentos nativos |
 
 ### 24.7 Entregáveis finais
 
