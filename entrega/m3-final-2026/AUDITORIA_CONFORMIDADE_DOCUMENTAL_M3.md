@@ -1,0 +1,100 @@
+# Auditoria de conformidade documental — M3
+
+**Projeto:** Rede de Apoio a Cuidadores de Idosos · **Disciplina:** Fábrica de Software I — IFRO · **Entrega:** Milestone 3 (Final), 2026
+**Rodada:** 4I · **Data:** 2026-11-28 · **Base:** branch `docs/m3-documentacao-base-20261128` (PR #140, Draft)
+
+> 🚧 **Esta auditoria não é homologação.** Ela confronta a documentação com o modelo de documentação da equipe e com as fontes do AVA em cópia arquivada. "Atendida com evidência" significa que o conteúdo exigido existe e tem fonte; **não** significa avaliação, nota ou aprovação do professor ou da cliente, que não foram localizadas (L03, L08). Controle das pendências: [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
+
+## 1. Fontes da conferência
+
+| Fonte | O que define | Ressalva |
+|---|---|---|
+| Modelo de documentação fornecido pela equipe (DoaÍ) | Estrutura: `README.md`, `projeto.md`, `caracteristicas_requisitos.md`, `LICENSE` (MIT de outros autores), imagens e arquivos editáveis | Não versionado neste repositório; descrito no planejamento do [PR #139](https://github.com/webkauadev/rede-de-apoio/blob/2936b8b347e3aa99403e2e6181840d9692e4eed1/docs/08_MILESTONE/M3_2026/ARQUITETURA_DA_DOCUMENTACAO_FINAL.md). Só a organização é seguida; conteúdo, autores e licença do modelo não são copiados. |
+| Diretrizes GERAIS (R67) | Rubrica da M3, apresentação, autoavaliação, GitLab, Kanban e métricas | Cópia arquivada ([FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md)) |
+| Cronograma (R68) e RFP (R69) | Datas e contexto do produto | Calendário declarado não definitivo pela própria fonte |
+| Oficina de Kanban no GitLab (R70) | Definições operacionais das métricas | Material da disciplina na mesma cópia arquivada |
+
+**Diretrizes específicas da FS I:** as Diretrizes GERAIS citam o documento "Diretrizes de Trabalho em Equipe – Fábrica de Software I" e dizem que, sem indicação específica, prevalece o padrão geral (R67). A pasta arquivada tem 11 arquivos (Diretrizes GERAIS, Cronograma, sete RFPs e dois `.zip`); nenhum é a diretriz específica da FS I. Vale, portanto, o padrão geral.
+
+## 2. Correspondência com o modelo de documentação
+
+| # | Exigência do modelo | Onde está | Situação | Ação restante |
+|---|---|---|---|---|
+| 1 | README de apresentação | [README.md](README.md) | Atendida com evidência | — |
+| 2 | Identificação completa da equipe | [README, Equipe](README.md#equipe) | **Parcial:** só prenomes e "Kauã Fernandes" | Cada integrante fornece os próprios dados (L35) |
+| 3 | Resumo do projeto | [Capítulo 1](projeto.md#1-resumo-do-projeto) | Atendida com evidência | — |
+| 4 | Stakeholders | [Capítulo 6](projeto.md#6-usuários-papéis-e-stakeholders) | **Parcial:** papéis e cliente Giulia; demais stakeholders ausentes | Dados autorizados da cliente (L07) |
+| 5 | Introdução | [Capítulo 2](projeto.md#2-introdução) | Atendida com evidência | — |
+| 6 | Concepção do sistema | [Capítulo 4](projeto.md#4-concepção-do-sistema) | Atendida com evidência | — |
+| 7 | Descrição geral | [Capítulo 5](projeto.md#5-descrição-geral) | Atendida com evidência | — |
+| 8 | Sistemas similares | [Capítulo 7](projeto.md#7-abrangência-e-sistemas-similares) | **Parcial:** 3 sistemas com fonte oficial | Validação da equipe (L15-A) |
+| 9 | Suposições e dependências | [Capítulo 8](projeto.md#8-suposições-e-dependências) | **Parcial:** faltam as suposições de negócio | L15-C |
+| 10 | Estudo de viabilidade | [Capítulo 9](projeto.md#9-estudo-de-viabilidade) | **Parcial:** econômica sem dados | L15-B |
+| 11 | Metodologia | [Capítulo 10](projeto.md#10-metodologia-kanban) | **Parcial:** dados reais do GitLab documentados | Regularização das issues (L25) |
+| 12 | Requisitos funcionais e não funcionais | [Capítulos 11](projeto.md#11-requisitos-funcionais)–[12](projeto.md#12-requisitos-não-funcionais); [caracteristicas_requisitos.md](caracteristicas_requisitos.md) | Atendida com evidência (transcrição fiel e análise de qualidade) | Decisões das ressalvas e validação com a cliente (L09–L11) |
+| 13 | User Stories | [Capítulo 13](projeto.md#13-user-stories) | Atendida com evidência (36 US, 125 critérios aprovados) | — |
+| 14 | Prototipagem | [Capítulos 14](projeto.md#14-prototipagem)–[15](projeto.md#15-fluxos-do-protótipo) | **Parcial:** snapshot de 09/10/2026; Figma atual não conferido | L16, L17 |
+| 15 | DER e dump SQL | [Capítulo 16](projeto.md#16-modelo-lógico-e-físico-do-banco-de-dados); [`entrega/sql-eer/`](../sql-eer/) | **Parcial:** DDL completo validado (34 tabelas, 79 FKs) e EER nativo com seis diagramas; o SQL é estrutural, sem dados | Dicionário conferido só por nome de tabela (26 de 27); colunas pendentes (L22); revisão de cardinalidades (L23) |
+| 16 | Diagramas UML | [Capítulos 17](projeto.md#17-diagramas-de-atividades)–[20](projeto.md#20-diagramas-de-casos-de-uso) | **Parcial:** capturas históricas; pranchas gerais sem PNG | L18, L19, L20 |
+| 17 | Especificação dos casos de uso | [Capítulo 21](projeto.md#21-especificação-dos-casos-de-uso) | Atendida com evidência (32 de 32 casos) | Decisões das lacunas (L12, L13) |
+| 18 | Rastreabilidade | [Capítulo 22](projeto.md#22-matrizes-de-rastreabilidade) | **Parcial:** vínculos classe, tabela e componente candidatos | L24, L28 |
+| 19 | Referências | [Capítulo 25](projeto.md#25-referências) | **Parcial:** 70 referências conferidas | Material de aula e padrão bibliográfico (L05) |
+| 20 | Imagens | Exportações em [`entrega/sql-eer/`](../sql-eer/) e evidências citadas nos capítulos 14–20; `img/` não criado | **Parcial** | Formato de entrega e exportações (L32) |
+| 21 | Arquivos editáveis | Figma (`tcyj2fkTXei2CJbqaRxqCp`) e [`rede_de_apoio_v1.mwb`](../sql-eer/rede_de_apoio_v1.mwb); `arquivos/` não criado | **Parcial** | Decisão D6 (L32) |
+| 22 | Licenciamento (MIT no modelo) | Não há `LICENSE` | **Não atendida:** o MIT do modelo pertence a outros autores | Decisão da equipe; `LICENSE` só depois dela (L33) |
+
+## 3. Exigências do AVA
+
+| Exigência | Fonte | Evidência | Situação | Ação restante |
+|---|---|---|---|---|
+| Rubrica da M3 (100 pontos) | R67 §9.1 | [FONTES §1.1](FONTES_ACADEMICAS_AVA_M3.md#11-pontuação-da-m3--fs-i-r67-91) | Conferida (L01 resolvida) | — |
+| Documentação do Projeto (40) | R67 §9.1 | Seção 2 desta auditoria | Parcial | Pendências da seção 2 |
+| Diagramas UML (20) | R67 §9.1 | Capítulos 17–21 | Parcial | L18–L20 |
+| Modelagem do Banco de Dados (10) | R67 §9.1 | Capítulo 16 | Parcial | L22, L23 |
+| Processos (5): GitLab obrigatório e contribuição individual | R67 §4, §5, §7, §9; R69 §7 | [Capítulo 10](projeto.md#10-metodologia-kanban); [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md) | **Parcial, com risco:** 24 issues criadas pela conta de Kauã; 0 comentários; contribuição individual comprovada só parcialmente (5 tarefas de Kauã) | Regularização e esclarecimento do professor (L25) |
+| Métricas Cycle Time, Lead Time, Throughput e WIP | R67 §2; R70 §5 | [Capítulo 23](projeto.md#23-processos-e-métricas) | **Parcial:** Throughput 0 e WIP calculados; Lead e Cycle Time indisponíveis sem fechamento nativo | Fechamentos nativos após validação (L26) |
+| Fluxo mínimo do board | R67 §6 | Capítulo 10 | Atendida com evidência: labels Backlog, Opened, Doing e Closed em uso | — |
+| Apresentação (15): banco de dados, 10–15 min, produto, equipe, métricas, dificuldades e aprendizagem | R67 §8, §8.3 | [Roteiro](APRESENTACAO_FINAL_M3_ROTEIRO.md) (13:15) e [HTML](APRESENTACAO_FINAL_M3.html) | Parcial | Missão própria da apresentação (L29) |
+| Autoavaliação 360° coletiva (5) | R67 §9 | Não localizada | **Não atendida** | A equipe preenche (L30) |
+| Nota do Cliente (5) | R67 §9.1 | Não localizada | **Não atendida** | Avaliação da cliente (L08, L31) |
+| Calendário | R68 | Datas de 01/12, 08/12 e 15/12/2026 | Pendente de confirmação | L02 |
+| Correções obrigatórias da monitoria | R67 §3 | Monitoria 3 prevista para 01/12/2026 | Acompanhamento | Registrar as correções apontadas |
+
+**Divergência entre fontes do AVA:** a oficina diz que "as métricas valem 20 pontos no Milestone 1 e 15 nos milestones 2 e 3" (R70), mas a rubrica da M3 da FS I atribui 5 pontos a Processos (R67 §9.1). A documentação segue R67, que reflete os templates cadastrados no FSQA. Incluir a dúvida na consulta ao professor prevista na L25.
+
+## 4. Conferência das contagens (Rodada 4I)
+
+| Item | Esperado | Conferido | Método |
+|---|---:|---:|---|
+| Capítulos do `projeto.md` | 25 | 25 | Cabeçalhos `## 1.` a `## 25.` em sequência |
+| Requisitos funcionais | 30 | 30 | IDs distintos no capítulo 11 |
+| Requisitos não funcionais | 3 | 3 | IDs distintos no capítulo 12 |
+| User Stories | 36 | 36 | Blocos `#### US-xxx` no capítulo 13 |
+| Critérios de aceite aprovados | 125 | 125 | Itens numerados após "Critérios de aceite aprovados" |
+| Casos de uso especificados | 32 | 32 | Blocos `#### U-xx` no capítulo 21 |
+| Issues da M3 no GitLab | 24 | 24 | #255–#278 únicas na matriz |
+| Pendências | 35 | 35 | L01–L35: 33 abertas e 2 resolvidas com evidência |
+| Links internos e âncoras | — | 0 quebrados | Verificação automática nos `.md` da entrega |
+
+## 5. Correções feitas nesta rodada
+
+- **README:** resumo dos capítulos (11 documentadas, 14 parcialmente documentadas, 0 sem redação); rubrica dada como conferida; situação da apresentação e das métricas atualizada; histórico das rodadas com 4H.2, M3-GITLAB-01/02 e 4I; placeholder de identificação da equipe.
+- **Capítulo 7:** a comparação confronta comportamento especificado com produtos em operação; nenhuma implementação é demonstrada.
+- **Capítulo 9:** o bloqueio e a auditoria de acessos negados (US-035) passam a ser descritos como comportamento especificado.
+- **Capítulo 10:** labels obrigatórias e colunas fixas do board (R67 §6 e §6.1; R70).
+- **Capítulo 16:** aviso condicionado à rubrica ajustado, porque a rubrica já foi conferida; conferência do dicionário contra o SQL por nome de tabela (L22 parcial).
+- **Capítulo 21:** avisos de "domínios pendentes" e "parte 2" substituídos por referências às seções 21.7–21.9; nota de que as lacunas da 21.5 antecedem a especificação.
+- **Capítulo 22:** limitação histórica da 22.6 remetida às seções 22.7–22.9.
+- **Capítulo 23:** definições operacionais com fonte (R67, R70); WIP separado em três recortes (momento da coleta, fim de dia e intradiário); Throughput semanal.
+- **Capítulo 24 e pendências:** L27 e L29 atualizadas; L35 aberta; nova classificação por natureza.
+- **Capítulo 25:** R70 incluída.
+- **Matriz GitLab:** quatro dimensões independentes para as 24 issues.
+
+## 6. Veredito
+
+A documentação está **estruturalmente completa e rastreável**, mas **não está pronta para a entrega definitiva**:
+
+- os 25 capítulos têm redação, e os conteúdos centrais (requisitos, User Stories, casos de uso e banco) estão transcritos ou especificados com fonte;
+- três itens da rubrica que somam 25 pontos dependem de trabalho fora da documentação: a apresentação definitiva (15), a autoavaliação 360° coletiva (5) e a nota da cliente (5);
+- o critério Processos tem risco de conformidade: criação concentrada das issues, ausência de comentários e de fechamentos nativos e contribuição individual não comprovada para 19 das 24 tarefas;
+- não há homologação acadêmica nem avaliação da cliente registradas.

@@ -24,11 +24,13 @@
 | Henrique |
 | Kauã Fernandes |
 
+> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L35.** Nomes completos e demais dados de identificação não foram inventados; cada integrante deve fornecê-los. Controle: [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
+
 Os registros históricos do repositório (registries, issues e validador) grafam "Rhuan". A grafia correta, confirmada pela equipe, é **Ruan**, e é a usada nesta documentação.
 
 ## Objetivo da entrega M3
 
-Consolidar em um documento acadêmico único a análise, os requisitos, a prototipagem, a modelagem UML, a modelagem do banco de dados e o processo do projeto. Isso atende aos critérios de avaliação da M3 informados pela equipe, que ainda precisam ser confirmados no AVA:
+Consolidar em um documento acadêmico único a análise, os requisitos, a prototipagem, a modelagem UML, a modelagem do banco de dados e o processo do projeto. Os critérios de avaliação da M3 foram conferidos nas Diretrizes GERAIS (R67 §9.1):
 
 | Critério | Pontos |
 |---|---:|
@@ -61,7 +63,7 @@ Legenda:
 
 - **Documentada:** conteúdo redigido a partir de fontes versionadas. **Não significa** pronto para entrega, homologado ou aprovado.
 - **Parcialmente documentada:** há texto sustentado por fontes, mas falta parte do conteúdo previsto.
-- **Pendente:** apenas a pendência e as fontes previstas estão identificadas.
+- **Pendente:** apenas a pendência e as fontes previstas estão identificadas. Nenhum capítulo está nessa situação.
 
 "Documentada" não significa aprovada nem pronta. Uma seção pode estar documentada e ainda ter pendências registradas em [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md).
 
@@ -76,7 +78,7 @@ Legenda:
 | 7 | [Abrangência e sistemas similares](projeto.md#7-abrangência-e-sistemas-similares) | Parcialmente documentada (abrangência e comparação com 3 sistemas, todos com referência oficial; validação da equipe pendente; L15-A) |
 | 8 | [Suposições e dependências](projeto.md#8-suposições-e-dependências) | Parcialmente documentada (faltam as suposições de negócio) |
 | 9 | [Estudo de viabilidade](projeto.md#9-estudo-de-viabilidade) | Parcialmente documentada (técnica, operacional e legal documentadas; econômica sem dados; conclusão condicional; L15-B) |
-| 10 | [Metodologia Kanban](projeto.md#10-metodologia-kanban) | Parcialmente documentado (coleta do GitLab em 28/11/2026; regularização pendente, L25) |
+| 10 | [Metodologia Kanban](projeto.md#10-metodologia-kanban) | Parcialmente documentada (coleta do GitLab em 28/11/2026; regularização pendente, L25) |
 | 11 | [Requisitos funcionais](projeto.md#11-requisitos-funcionais) | Documentada (transcrição integral; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
 | 12 | [Requisitos não funcionais](projeto.md#12-requisitos-não-funcionais) | Documentada (transcrição integral; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
 | 13 | [User Stories](projeto.md#13-user-stories) | Documentada (transcrição integral de 36 US e 125 critérios aprovados; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
@@ -89,11 +91,13 @@ Legenda:
 | 20 | [Diagramas de casos de uso](projeto.md#20-diagramas-de-casos-de-uso) | Parcialmente documentada (UC-01/02/03 com capturas históricas de 16/10/2026; UC-G sem PNG; validação pendente) |
 | 21 | [Especificação dos casos de uso](projeto.md#21-especificação-dos-casos-de-uso) | Documentada (inventário e matriz preliminar; **32 de 32 casos formalmente especificados**: domínio A 11, B 9, C 12; lacunas da seção 21.5 e pendências por caso em aberto) |
 | 22 | [Matrizes de rastreabilidade](projeto.md#22-matrizes-de-rastreabilidade) | Parcialmente documentada (requisito ↔ US ↔ tela/estado ↔ caso/nota; classes CL-G e banco documentados em 22.7–22.9; vínculos diretos classe ↔ US/tabela, componentes e homologação pendentes) |
-| 23 | [Processos e métricas](projeto.md#23-processos-e-métricas) | Parcialmente documentado (Throughput 0 e WIP calculados; Lead/Cycle Time aguardam fechamento nativo, L26) |
-| 24 | [Limitações e pendências](projeto.md#24-limitações-e-pendências) | Documentada (registro de acompanhamento: 34 IDs L01–L34, 32 abertos e 2 resolvidos com evidência, L01 e L14; não substitui os capítulos incompletos) |
-| 25 | [Referências](projeto.md#25-referências) | Parcialmente documentada (69 referências: 53 do repositório, conferidas, e 16 externas ou não versionadas, incluindo 3 páginas de sistemas similares e 3 documentos do AVA em cópia arquivada; material de aula e padrão bibliográfico pendentes) |
+| 23 | [Processos e métricas](projeto.md#23-processos-e-métricas) | Parcialmente documentada (coleta de 28/11/2026; Throughput 0 e WIP calculados com definições do AVA; Lead/Cycle Time aguardam fechamento nativo, L26) |
+| 24 | [Limitações e pendências](projeto.md#24-limitações-e-pendências) | Documentada (registro de acompanhamento: 35 IDs L01–L35, 33 abertos e 2 resolvidos com evidência, L01 e L14; não substitui os capítulos incompletos) |
+| 25 | [Referências](projeto.md#25-referências) | Parcialmente documentada (70 referências: 53 do repositório, conferidas, e 17 externas ou não versionadas, incluindo 3 páginas de sistemas similares e 4 fontes do AVA em cópia arquivada; material de aula e padrão bibliográfico pendentes) |
 
-Resumo: **11** documentadas, **12** parcialmente documentadas e **2** pendentes. Os capítulos 11–13 foram transcritos dos YAML canônicos na Rodada 3A e verificados automaticamente contra a fonte. Os capítulos 14–15 foram redigidos na Rodada 4A a partir do snapshot e da documentação versionada. Os capítulos 17–20 foram redigidos na Rodada 4B a partir dos manifestos e das especificações UML; nenhum diagrama foi criado ou redesenhado. O capítulo 16 foi completado na Rodada 4C a partir dos artefatos SQL/EER versionados, sem alterar SQL nem `.mwb`. O capítulo 21 recebeu, na Rodada 4D.1, o inventário e a rastreabilidade dos casos de uso e, nas Rodadas 4D.2-A a 4D.2-C2, a especificação formal dos 32 casos (32 de 32), com as lacunas e pendências preservadas. O capítulo 22 recebeu, nas Rodadas 4E.1 e 4E.2, a matriz de rastreabilidade bidirecional e a rastreabilidade de classes e banco, com os vínculos ainda sem comprovação direta explicitados. Os capítulos 24 e 25 foram redigidos na Rodada 4F.1. Os capítulos 7 e 9 foram parcialmente redigidos nas Rodadas 4G e 4G.1. A Rodada 4H.1 incorporou as fontes do AVA e criou o roteiro da apresentação.
+Resumo: **11** documentadas, **14** parcialmente documentadas e **0** sem redação.
+
+**Histórico das rodadas:** os capítulos 11–13 foram transcritos dos YAML canônicos na Rodada 3A e verificados automaticamente contra a fonte. Os capítulos 14–15 foram redigidos na Rodada 4A, os capítulos 17–20 na Rodada 4B e o capítulo 16 na Rodada 4C, sem criar nem redesenhar diagramas e sem alterar SQL ou `.mwb`. O capítulo 21 recebeu o inventário na Rodada 4D.1 e a especificação formal dos 32 casos nas Rodadas 4D.2-A a 4D.2-C2. O capítulo 22 foi redigido nas Rodadas 4E.1 e 4E.2. Os capítulos 24 e 25, na Rodada 4F.1; os capítulos 7 e 9, nas Rodadas 4G e 4G.1. A Rodada 4H.1 incorporou as fontes do AVA e criou o roteiro da apresentação, e a 4H.2, a primeira versão visual em HTML. As missões M3-GITLAB-01 e M3-GITLAB-02 coletaram os dados do GitLab (somente leitura) e preencheram os capítulos 10 e 23 e a matriz das 24 issues. A Rodada 4I saneou avisos históricos, separou a matriz GitLab em quatro dimensões, ajustou as métricas às definições da oficina de Kanban do AVA e criou a auditoria de conformidade.
 
 ## Artefatos complementares
 
@@ -101,21 +105,22 @@ Resumo: **11** documentadas, **12** parcialmente documentadas e **2** pendentes.
 |---|---|---|
 | [caracteristicas_requisitos.md](caracteristicas_requisitos.md) | Análise documental da qualidade dos 30 RF, 3 RNF e 36 US segundo as oito características; ressalvas Q01–Q09; pendência D8 (priorização e estabilidade) | Documentada (Rodada 3B); análise documental, não homologação |
 | [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md) | Procedência e trechos relevantes das Diretrizes GERAIS, do Cronograma e da RFP (cópias arquivadas do AVA) | Documentada (Rodada 4H.1); cópia arquivada pode não refletir o AVA atual |
-| [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md) | Matriz das 24 issues da M3: estado acadêmico no GitLab × evidência técnica no GitHub, ações de regularização e rascunhos de comentário | Documentada (M3-GITLAB-02); regularização pendente (L25) |
-| [APRESENTACAO_FINAL_M3_ROTEIRO.md](APRESENTACAO_FINAL_M3_ROTEIRO.md) | Roteiro preliminar da apresentação final (12 slides, cerca de 13 minutos, foco no banco de dados) | 🚧 EM CONSTRUÇÃO (L29): slides definitivos não produzidos |
-| [APRESENTACAO_FINAL_M3.html](APRESENTACAO_FINAL_M3.html) | Primeira versão visual da apresentação final (12 slides, 16:9, navegação por teclado e botões, tela cheia, notas do apresentador, impressão em PDF) | 🚧 EM CONSTRUÇÃO (L29): revisão visual, slides 10–11 sem evidências, ensaio e aprovação pendentes |
+| [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md) | Matriz das 24 issues da M3: quatro dimensões (estado acadêmico, artefato técnico, contribuição individual e validação do revisor), ações de regularização e rascunhos de comentário | Documentada (M3-GITLAB-02; revisada na Rodada 4I); regularização pendente (L25) |
+| [AUDITORIA_CONFORMIDADE_DOCUMENTAL_M3.md](AUDITORIA_CONFORMIDADE_DOCUMENTAL_M3.md) | Correspondência entre o modelo de documentação, as exigências do AVA e a documentação atual, com evidência, situação e ação restante; conferência das contagens | Documentada (Rodada 4I); não é homologação |
+| [APRESENTACAO_FINAL_M3_ROTEIRO.md](APRESENTACAO_FINAL_M3_ROTEIRO.md) | Roteiro preliminar da apresentação final (12 slides, cerca de 13 minutos, foco no banco de dados) | 🚧 EM CONSTRUÇÃO (L29): base para a versão definitiva |
+| [APRESENTACAO_FINAL_M3.html](APRESENTACAO_FINAL_M3.html) | Primeira versão visual da apresentação final (12 slides, 16:9, navegação por teclado e botões, tela cheia, notas do apresentador, impressão em PDF) | 🚧 EM CONSTRUÇÃO (L29): será reconstruída na identidade visual e na dinâmica da M2; slides 10–11 ainda sem as métricas do capítulo 23 |
 
 ## Controle de pendências e prontidão para entrega
 
 > 🚧 **A documentação final da M3 permanece EM CONSTRUÇÃO** enquanto houver entregáveis obrigatórios incompletos.
 
-- **Controle central:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md) registra os 34 IDs L01–L34 (32 abertos e 2 resolvidos com evidência, L01 e L14), com ações, tipos, evidências necessárias, prioridades P0/P1/P2 e checklist de fechamento.
+- **Controle central:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md) registra os 35 IDs L01–L35 (33 abertos e 2 resolvidos com evidência, L01 e L14), com ações, tipos, evidências necessárias, prioridades P0/P1/P2 e checklist de fechamento.
 - **"Documentada" ≠ pronta:** no índice acima, "documentada" significa conteúdo redigido a partir de fontes. **Não** significa pronto, homologado ou aprovado.
 - **Nenhuma tarefa é dada como concluída sem comprovação.** Informação não encontrada no repositório é tratada como evidência não localizada, não como atividade comprovadamente não realizada.
 - **Bloqueadores de entregáveis obrigatórios (P0):**
   - calendário definitivo (L02); a rubrica foi conferida (L01 resolvida);
   - avaliação da cliente (L08, L31);
-  - apresentação final (L29);
+  - versão definitiva da apresentação final (L29); o roteiro e a primeira versão em HTML existem;
   - autoavaliação/avaliação 360° coletiva (L30);
   - versionamento da RFP, já localizada, e dados da cliente (L06, L07);
   - regularização acadêmica das issues no GitLab e esclarecimento sobre a criação concentrada (L25, risco de conformidade).
@@ -124,19 +129,21 @@ Resumo: **11** documentadas, **12** parcialmente documentadas e **2** pendentes.
 
 ## Itens fora do `projeto.md` (pendentes)
 
-Entregáveis obrigatórios **não localizados** entre os arquivos versionados e consultados. Isso não comprova que não existam fora do repositório; a equipe deve apresentar a evidência ou providenciá-los.
+Entregáveis obrigatórios **incompletos ou não localizados** entre os arquivos versionados e consultados. Isso não comprova que não existam fora do repositório; a equipe deve apresentar a evidência ou providenciá-los.
 
 **Apresentação final da M3**
 
 > 🚧 **EM CONSTRUÇÃO — PENDÊNCIAS L29, L04**
 >
-> **Insumo necessário:** material da apresentação final da M3. O material existente pertence à M2.
+> **Situação:** existem o [roteiro](APRESENTACAO_FINAL_M3_ROTEIRO.md) e uma [primeira versão em HTML](APRESENTACAO_FINAL_M3.html). O material anterior pertence à M2.
 >
-> **Providência:** informar se a apresentação já existe e incluí-la, ou produzi-la no formato exigido pelo AVA.
+> **Insumo necessário:** versão definitiva, reconstruída na identidade visual e na dinâmica aprovadas na M2, com as métricas do capítulo 23.
 >
-> **Critério de conclusão:** arquivo ou link da apresentação vinculado.
+> **Providência:** missão própria da apresentação; ensaio e aprovação da equipe.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Critério de conclusão:** slides definitivos vinculados.
+>
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 **Autoavaliação/avaliação 360° coletiva**
 
@@ -148,7 +155,7 @@ Entregáveis obrigatórios **não localizados** entre os arquivos versionados e 
 >
 > **Critério de conclusão:** avaliação 360° coletiva vinculada.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 **Avaliação da cliente**
 
@@ -160,7 +167,7 @@ Entregáveis obrigatórios **não localizados** entre os arquivos versionados e 
 >
 > **Critério de conclusão:** registro real, com data e autoria, vinculado.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 **Materiais editáveis e imagens**
 
@@ -172,7 +179,7 @@ Entregáveis obrigatórios **não localizados** entre os arquivos versionados e 
 >
 > **Critério de conclusão:** arquivos versionados no formato decidido.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 **Licença**
 
@@ -184,7 +191,7 @@ Entregáveis obrigatórios **não localizados** entre os arquivos versionados e 
 >
 > **Critério de conclusão:** decisão registrada; `LICENSE` criado só depois dela, se for o caso.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 ## Situação acadêmica
 
@@ -201,4 +208,4 @@ Entregáveis obrigatórios **não localizados** entre os arquivos versionados e 
 >
 > **Critério de conclusão:** calendário definitivo confirmado; registro vinculado.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).

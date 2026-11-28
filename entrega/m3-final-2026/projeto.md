@@ -15,7 +15,7 @@
 >
 > **Critério de conclusão:** registros reais, com data e autoria, vinculados à documentação.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 ## Sumário
 
@@ -186,7 +186,7 @@ Fontes previstas: a RFP e informações da equipe. Nenhum dado além do nome da 
 >
 > **Critério de conclusão:** dados inseridos neste capítulo, com a RFP como fonte.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 ## 7. Abrangência e sistemas similares
 
@@ -220,7 +220,7 @@ A implementação do aplicativo não faz parte desta entrega.
 
 - **Fontes:** somente páginas oficiais, consultadas em 2026-11-28.
 - **O que se registra de cada sistema:** apenas o que **a página consultada declara**. Que uma página não mencione uma funcionalidade **não** significa que o produto não a tenha; por isso, as diferenças são escritas como "não descrito na página consultada".
-- **O que se registra da Rede de Apoio:** apenas os requisitos documentados, e não funcionalidades presumidas.
+- **O que se registra da Rede de Apoio:** apenas os requisitos documentados, e não funcionalidades presumidas. A comparação confronta o comportamento **especificado** da Rede de Apoio com o que as páginas declaram dos produtos em operação; nenhuma implementação da Rede de Apoio é demonstrada.
 - **Limites:** não se avalia superioridade, eficácia nem vantagem competitiva, e nenhum texto publicitário foi copiado.
 
 | Sistema | Página oficial | Resultado do acesso |
@@ -249,7 +249,7 @@ A implementação do aplicativo não faz parte desta entrega.
 >
 > **Critério de conclusão:** comparação validada pela equipe e registrada.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 ## 8. Suposições e dependências
 
@@ -287,7 +287,7 @@ Abaixo estão apenas as suposições, limites e dependências já registrados na
 >
 > **Critério de conclusão:** suposições inseridas com fonte.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 ## 9. Estudo de viabilidade
 
@@ -335,11 +335,11 @@ Abaixo estão apenas as suposições, limites e dependências já registrados na
 >
 > **Critério de conclusão:** fatores econômicos avaliados com fonte, ou decisão registrada.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 ### 9.4 Viabilidade legal e proteção de dados
 
-- **Fato:** o sistema trata dados pessoais e de saúde e exige controle de acesso e rastreabilidade (RNF01, RN-007). As tentativas negadas são bloqueadas e auditadas (US-035).
+- **Fato (documental):** os requisitos tratam dados pessoais e de saúde e exigem controle de acesso e rastreabilidade (RNF01, RN-007). A US-035 especifica que as tentativas negadas sejam bloqueadas e auditadas; é comportamento **especificado**, não implementação demonstrada.
 - **Fato:** as fontes registram que a ratificação da V1 **não prova** conformidade com a LGPD, e que o prazo legal de retenção depende de revisão específica antes de produção ([capítulo 8](#8-suposições-e-dependências)).
 - **Pendente:** revisão específica de segurança e de proteção de dados (LGPD). **Nenhuma conformidade jurídica é declarada** nesta documentação.
 
@@ -367,7 +367,7 @@ As evidências documentais mostram que o projeto tem uma **base documental estru
 >
 > **Critério de conclusão:** estudo validado e conclusão revista com base nas evidências.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 ## 10. Metodologia Kanban
 
@@ -381,7 +381,7 @@ As evidências documentais mostram que o projeto tem uma **base documental estru
 
 ### 10.2 Fluxo real do board
 
-- **Labels usadas:** `workflow::Backlog` → `workflow::Opened` → `workflow::Doing` → `workflow::Closed`. O fluxo mínimo exigido na FS I é To Do → Doing → Done (Diretrizes §6).
+- **Labels usadas:** `workflow::Backlog` → `workflow::Opened` → `workflow::Doing` → `workflow::Closed`. O fluxo mínimo exigido na FS I é To Do → Doing → Done (Diretrizes §6). `workflow::Backlog` está entre as labels de workflow obrigatórias (R67 §6.1). O board do GitLab mantém ainda as colunas fixas Open e Closed; a coluna Closed reúne só as issues fechadas nativamente (R67 §6; oficina da disciplina, [R70](#25-referências)).
 - **Label ≠ estado nativo:** a label `workflow::Closed` **não** fecha a issue (Diretrizes §6). O fechamento nativo é um evento próprio do GitLab.
 - **Situação em 28/11/2026:** nenhuma das 24 issues foi fechada nativamente. O DoD das issues prevê o fechamento nativo só depois do aceite da equipe, e as Diretrizes preveem correções obrigatórias após a monitoria (§3).
 
@@ -416,7 +416,7 @@ Cada integrante atribuiu a si mesmo e movimentou **apenas as próprias tarefas**
 >
 > **Critério de conclusão:** tarefas regularizadas e validadas, com fechamento nativo registrado.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 ## 11. Requisitos funcionais
 
@@ -435,7 +435,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 >
 > **Critério de conclusão:** decisões e validação registradas. Nenhuma prioridade é atribuída antes disso.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 ### 11.1 Visão geral
 
@@ -1478,7 +1478,7 @@ Este capítulo apresenta o protótipo a partir do **snapshot versionado** no rep
 >
 > **Critério de conclusão:** conferência registrada e vinculada.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 ### 14.3 Telas, estados, elementos e notificações
 
@@ -1708,7 +1708,7 @@ O [arquivo de integridade](../../docs/05_FIGMA/PROTOTYPE_INTEGRITY.yaml) (`last_
 >
 > **Critério de conclusão:** divergências decididas e registradas.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 ## 16. Modelo lógico e físico do banco de dados
 
@@ -1836,7 +1836,7 @@ Os diagramas panorâmicos exigem zoom para leitura integral. Para inspeção té
 - **Finalidade:** prancha-índice para localizar o EER geral e o `.mwb`.
 - A fonte declara que a prancha "é um índice/acesso ao artefato original, **não** uma cópia do EER geral" e que "o EER canônico já existia antes da modelagem geral".
 - O EER-G **não é um novo DER** nem um diagrama novo da M3; seu conteúdo é o diagrama Geral da seção 16.2.
-- **Pendente:** se a rubrica exigir o EER embutido no Figma, importar a exportação original, sem redesenho.
+- **Rubrica:** a pontuação conferida (R67 §9.1) não exige o EER embutido no Figma. Se a equipe ou o professor pedirem, importar a exportação original, sem redesenho.
 
 **Fontes que não são promovidas a esquema homologado:**
 
@@ -1871,7 +1871,11 @@ Os domínios A, B e C são os mesmos dos capítulos 18–20. O domínio D reúne
 
 - Homologação acadêmica do modelo de dados: **não localizada** nas fontes consultadas.
 - Revalidação independente das correções de cardinalidade: pendente.
-- Conferência do dicionário de dados contra o SQL V1: pendente.
+- **Conferência do dicionário contra o SQL V1, por nome de tabela (Rodada 4I):** o [dicionário](../../docs/09_BANCO_DE_DADOS/03_DICIONARIO_DE_DADOS.md) (proposta de 2026-10-09) lista 27 entidades candidatas (D01–D23 e C01–C04).
+  - 26 têm tabela de mesmo nome no SQL, incluindo as quatro extensões condicionais.
+  - A D18 (`correcao_registro`) não tem tabela de mesmo nome; o SQL tem `correcao_registro_cuidado`, `correcao_administracao_medicamento` e `correcao_consulta`. A correspondência é **candidata**, porque exige interpretação.
+  - Oito tabelas do SQL não têm entrada de mesmo nome no dicionário: as três `correcao_*`, `cadastro_rate_limit`, `convite_cadastro_cuidador`, `idempotencia_comando`, `login_rate_limit` e `sessao_usuario`.
+  - **Pendente:** conferência de colunas, chaves e nulidade, que exige decisão sobre a atualização do dicionário.
 - Vínculo RN/RF/US ↔ tabelas: depende do PR #126, não mesclado.
 - Leitura dos diagramas panorâmicos em projetor: não verificada.
 - As evidências de execução são de 2026-10-13 (MySQL) e 2026-10-16 (Workbench) e não foram reexecutadas nesta documentação. Apenas as contagens textuais foram reconferidas em 2026-11-28.
@@ -1884,7 +1888,7 @@ Os domínios A, B e C são os mesmos dos capítulos 18–20. O domínio D reúne
 >
 > **Critério de conclusão:** registros vinculados a este capítulo.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 ## 17. Diagramas de atividades
 
@@ -1914,7 +1918,7 @@ O termo de 27/10/2026 declara expressamente que o aceite "não equivale a nota, 
 >
 > **Critério de conclusão:** evidência atual vinculada e revisão registrada.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 ### 17.2 AT-G — Atividades gerais do cuidado colaborativo
 
@@ -1960,7 +1964,7 @@ O termo de 27/10/2026 declara expressamente que o aceite "não equivale a nota, 
 >
 > **Critério de conclusão:** decisão registrada.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 ## 18. Diagramas de sequência
 
@@ -2369,6 +2373,8 @@ O título do contrato do UC-03 é "Registros, Acompanhamento e Governança"; o �
 
 ### 21.5 Lacunas a esclarecer antes da especificação completa
 
+Lacunas registradas na Rodada 4D.1, **antes** da especificação formal. A especificação dos 32 casos foi concluída nas seções 21.6–21.9; a lacuna 8 foi tratada nelas, e as lacunas 1–7 continuam abertas para decisão da equipe (L12).
+
 | # | Lacuna | Evidência | O que esclarecer |
 |---|---|---|---|
 | 1 | IDs ausentes U-18, U-27, U-31, U-32 | Numeração dos três contratos | Confirmar se foram retirados, como as conexões "retiradas", ou reservados. |
@@ -2378,7 +2384,7 @@ O título do contrato do UC-03 é "Registros, Acompanhamento e Governança"; o �
 | 5 | Requisitos transversais não citados: RF13, RNF03 | Aparecem só no cabeçalho de fontes do UC-03, em nenhuma linha | Manter como transversais, sem caso próprio, conforme o índice canônico. |
 | 6 | Atores sem identificador em UC-02/UC-03 e ausência de A-05 no UC-01 | O UC-01 usa A-01–A-04 e A-06; UC-02/UC-03 nomeiam atores sem código | Definir se a especificação usará códigos de ator padronizados. |
 | 7 | Correspondência UC-G ↔ U-XX | O `UC-G.md` não registra IDs. A matriz de 27/10 documenta a correspondência dos 16 objetivos ([seção 22.4](#224-casos-de-uso-e-notas)), com ressalvas: não prova cobertura integral nem homologação, e suas "lacunas conscientes" não coincidem com os casos sem objetivo pelo próprio mapeamento (divergência 7 da [seção 22.6](#226-lacunas-e-cobertura)). | Validar a correspondência documentada e a lista de lacunas conscientes, sem adicionar casos ao UC-G. |
-| 8 | Fluxos, alternativas, exceções e pós-condições | Os contratos trazem objetivo e regras, não fluxos completos | Elaborar na etapa seguinte a partir dos critérios aprovados, sem acrescentar comportamento. |
+| 8 | Fluxos, alternativas, exceções e pós-condições | Os contratos trazem objetivo e regras, não fluxos completos | **Tratada** nas seções 21.6–21.9 (Rodadas 4D.2-A a 4D.2-C2), a partir dos critérios aprovados e sem acrescentar comportamento. |
 
 > 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L12**
 >
@@ -2388,11 +2394,11 @@ O título do contrato do UC-03 é "Registros, Acompanhamento e Governança"; o �
 >
 > **Critério de conclusão:** lacunas decididas e registradas.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 ### 21.6 Especificação formal — domínio A (Pessoas, Identidade e Rede)
 
-Especificação dos 11 casos do UC-01 (Rodada 4D.2-A). Os domínios B e C continuam pendentes.
+Especificação dos 11 casos do UC-01 (Rodada 4D.2-A). Os domínios B e C estão nas seções 21.7–21.9.
 
 **Convenções de fonte:**
 
@@ -2817,7 +2823,7 @@ O resultado de interface das exceções não é especificado.
 
 ### 21.7 Especificação formal — domínio B: Organização dos Cuidados
 
-Especificação dos 9 casos do UC-02 (Rodada 4D.2-B). **Não existe U-18** na fonte ([seção 21.2](#212-inventário-dos-casos-identificados)). O domínio C continua pendente.
+Especificação dos 9 casos do UC-02 (Rodada 4D.2-B). **Não existe U-18** na fonte ([seção 21.2](#212-inventário-dos-casos-identificados)). O domínio C está nas seções 21.8 e 21.9.
 
 Valem as convenções e a natureza do texto da [seção 21.6](#216-especificação-formal--domínio-a-pessoas-identidade-e-rede). Marcações adicionais deste domínio:
 
@@ -3173,11 +3179,11 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 >
 > **Critério de conclusão:** regra registrada e referenciada nos casos.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 ### 21.8 Especificação formal — domínio C, parte 1: Diário, histórico e medicamentos
 
-Especificação de 5 dos 12 casos do UC-03 (Rodada 4D.2-C1): U-22 a U-26. Os casos U-28 a U-36 ficam para a parte 2. **Não existe U-27** na fonte ([seção 21.2](#212-inventário-dos-casos-identificados)).
+Especificação de 5 dos 12 casos do UC-03 (Rodada 4D.2-C1): U-22 a U-26. Os casos U-28 a U-36 estão na [seção 21.9](#219-especificação-formal--domínio-c-parte-2-registros-e-governança). **Não existe U-27** na fonte ([seção 21.2](#212-inventário-dos-casos-identificados)).
 
 Valem as convenções e a natureza do texto da [seção 21.6](#216-especificação-formal--domínio-a-pessoas-identidade-e-rede). Marcações adicionais desta parte:
 
@@ -3195,7 +3201,7 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
   - Pela RN-010: o Familiar Principal cria registros compatíveis com o cuidado; Familiar de Apoio e de Emergência criam somente quando são Plantonista Atual ou têm responsabilidade operacional explicitamente atribuída; o Profissional da Saúde cria registros de saúde do seu domínio enquanto vinculado e autorizado. `[RN-010]` `[MP]`
   - Acumular papéis não elimina condições contextuais. `[RN-002]` `[MP]`
 - **Leitura ≠ escrita:** permissão apenas de leitura não concede criação nem correção. `[RN-006]` `[MP]` A Pessoa Idosa tem somente leitura dos próprios dados autorizados; na T06 não há Novo Registro nem Corrigir, e na T08 não há cadastro nem edição. `[MP]` `[EA]` `[RN-009]`
-- **Imutabilidade:** registros de cuidado não são apagados, sobrescritos nem alterados diretamente para correção `[RN-005]`. A correção gera novo registro vinculado ao original `[RN-006]` `[RNF02]`. A correção é o caso **U-36**, a especificar na parte 2; aqui apenas se registra a relação.
+- **Imutabilidade:** registros de cuidado não são apagados, sobrescritos nem alterados diretamente para correção `[RN-005]`. A correção gera novo registro vinculado ao original `[RN-006]` `[RNF02]`. A correção é o caso **U-36** (seção 21.9); aqui apenas se registra a relação.
 - **Medicação, três fatos distintos:** o planejado, o realizado e o alerta N04 são fatos diferentes `[V1-med]`. Ausência de registro não comprova omissão de cuidado `[DB-011]` `[DB-029]` `[N04]`. As decisões V1 de medicação definem limites de software; **não são prescrição, instrução médica nem permissão para alterar dose** `[V1-med]`.
 - **Notas de sistema:** no UC-03, `NT-01` é a **N02** (lembrete programado, junto da U-25) e `NT-02` é a **N03** (cuidado realizado, junto da U-26) `[UC-03]`. Não se confundem com `NT-01` do UC-02, que é a N01 ([seção 21.2](#212-inventário-dos-casos-identificados)). São eventos automáticos, não casos de uso.
 
@@ -3267,7 +3273,7 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 
 **Fontes e pendências:**
 
-- A exportação CSV a partir da T07 é o caso U-34, e a correção é o U-36, ambos da parte 2.
+- A exportação CSV a partir da T07 é o caso U-34, e a correção é o U-36, ambos na seção 21.9.
 - Filtros e ordenação do histórico não estão especificados.
 
 #### U-24 — Cadastrar medicamento
@@ -3399,7 +3405,7 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 **Fontes e pendências:**
 
 - **Q04 (em aberto):** o RF16 cita "executor e horário real quando aplicável", e os critérios garantem "autoria e data/hora". A distinção entre executor e autor e entre horário real e horário do registro não foi resolvida.
-- **Ausência de registro:** não comprova omissão `[DB-011]`, e a N04 (atraso após 15 minutos) não é diagnóstico clínico `[N04]`. A N04 pertence à US-030 (parte 2).
+- **Ausência de registro:** não comprova omissão `[DB-011]`, e a N04 (atraso após 15 minutos) não é diagnóstico clínico `[N04]`. A N04 pertence à US-030 (seção 21.9).
 - A forma de selecionar a ocorrência programada, quando houver, não está especificada.
 
 #### Síntese — domínio C, parte 1
@@ -3407,7 +3413,7 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 | Caso | RF/US | Critérios usados | Decisões e notas | Pendências principais |
 |---|---|---|---|---|
 | U-22 | RF11 / US-015 | US-015 CA1–CA4 | RN-005, RN-006, RN-010 | Campos; N03 a partir do diário não documentado |
-| U-23 | RF12 / US-016, US-036 | US-016 CA1–CA3; US-036 CA2–CA3 | RN-006 | Filtros; CSV (U-34) e correção (U-36) na parte 2 |
+| U-23 | RF12 / US-016, US-036 | US-016 CA1–CA3; US-036 CA2–CA3 | RN-006 | Filtros; CSV (U-34) e correção (U-36) na seção 21.9 |
 | U-24 | RF14 / US-017 | US-017 CA1–CA3 | RN-010, DB-010 | Categoria de escrita para medicamento; campos; edição |
 | U-25 | RF15 / US-018 | US-018 CA1–CA3; US-020 CA1–CA3 (N02) | DB-010, DB-029, DB-030, DB-033, NT-01 (N02) | Formato da posologia; designação do responsável |
 | U-26 | RF16 / US-019 | US-019 CA1–CA4 | DB-011, DB-021, RN-005, NT-02 (N03) | Q04; resposta à segunda administração; seleção da ocorrência |
@@ -4019,12 +4025,12 @@ Os estados de configuração do acesso da Pessoa Idosa (não configurado, convit
 - Os 36 "casos de uso candidatos", as classes ou conceitos candidatos, os cenários de sequência, atividade ou estado candidatos e os dados persistentes candidatos da matriz UML.
 - Nenhum desses vínculos foi promovido. A própria fonte adverte que a coluna de classes "não garante classe final, atributo, cardinalidade ou tabela" e que os dados candidatos precisam ser conferidos no modelo e no SQL vigentes.
 
-**Limitações para a próxima etapa (classes, componentes e tabelas):**
+**Limitações registradas na Rodada 4E.1 (classes, componentes e tabelas):** as seções 22.7–22.9 (Rodada 4E.2) trataram classes e banco; componentes e os vínculos diretos continuam pendentes (L24).
 
 - **Classes:** não há matriz aprovada US ou caso → classe. O CL-G e os CL-0x são seletivos e de modelagem (capítulo 19).
 - **Tabelas:** não há matriz aprovada US ou RN → tabela. O vínculo RN/RF/US ↔ tabelas está no PR #126 (Draft, não mesclado), e o DB-G é um recorte de 17 tabelas (capítulo 16).
 - **Componentes:** a cadeia oficial do TM termina em "Componente", mas o mapeamento de componentes não foi consultado nesta rodada.
-- **Conclusão:** a matriz **não é ponta a ponta**. Cobre requisito, US, tela/estado e caso/nota; classes, componentes e tabelas continuam pendentes.
+- **Conclusão:** esta seção cobre requisito, US, tela/estado e caso/nota. Classes e banco estão nas seções 22.7–22.8, com vínculos ainda candidatos; a cobertura ponta a ponta está na [seção 22.9](#229-cobertura-e-lacunas-ponta-a-ponta) e **não** é completa.
 
 ### 22.7 Matriz de classes e conceitos
 
@@ -4243,19 +4249,31 @@ Totais conferidos: 34 tabelas (34 blocos `CREATE TABLE` no SQL = 34 do manifesto
 >
 > **Critério de conclusão:** vínculos com fonte; nenhum vínculo por semelhança de nome.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 ## 23. Processos e métricas
 
-**Situação: parcialmente documentado** (coleta de 28/11/2026). As métricas por fechamento nativo foram calculadas; Lead Time e Cycle Time oficiais aguardam fechamentos nativos (L26).
+**Situação: parcialmente documentado** (coleta de 28/11/2026; revisão da Rodada 4I). O Throughput por fechamento nativo e o WIP foram calculados; Lead Time e Cycle Time aguardam fechamentos nativos (L26).
 
 ### 23.1 Fonte, período e população
 
-- **Fonte:** GitLab `projeto6`, via eventos de label (`resource_label_events`), eventos de estado (`resource_state_events`) e notas das issues, por GET autenticado em 28/11/2026. A exportação bruta não é publicada.
-- **Período:** 12/11/2026 a 28/11/2026, em America/Porto_Velho (UTC−4). As issues foram criadas em 11/11 no horário local, que corresponde a 12/11 em UTC.
+- **Fonte dos dados:** GitLab `projeto6`, via eventos de label (`resource_label_events`), eventos de estado (`resource_state_events`) e notas das issues, por GET autenticado. A exportação bruta não é publicada.
+- **Momento da coleta:** 28/11/2026, por volta das 15:31 (UTC−4); reconferida sem alterações na missão M3-GITLAB-02. O último evento de label registrado é de 28/11, 12:44.
+- **Período:** 12/11/2026 até o momento da coleta, em America/Porto_Velho (UTC−4). As issues foram criadas em 11/11 no horário local, que corresponde a 12/11 em UTC.
 - **População:** as 24 issues #255–#278 da milestone "Milestone 3 (Final)".
 
-### 23.2 Situação das issues em 28/11/2026
+### 23.2 Definições operacionais e fontes
+
+As Diretrizes GERAIS tornam as quatro métricas obrigatórias na FS I (R67 §2), mas só dão a regra de cálculo do Throughput. As fórmulas de Lead Time, Cycle Time e WIP vêm da oficina de Kanban da disciplina (R70), material da cópia arquivada do AVA; nenhuma fórmula é atribuída ao professor além do que essas fontes dizem.
+
+| Métrica | Definição adotada | Fonte |
+|---|---|---|
+| Throughput | Issues fechadas nativamente por período (semana) | R67 §6: "é esse fechamento — não a label — que deve ser usado para calcular o Throughput"; R70 §5 |
+| Lead Time | Fechamento nativo − criação da issue | R70 §5: "Data de criação até o fechamento" |
+| Cycle Time | Fechamento nativo − entrada em `workflow::Doing` | R70 §5: "Data em que entrou em workflow::Doing até o fechamento". Nenhuma issue entrou em `Doing` mais de uma vez, então não há ambiguidade de data. |
+| WIP | Issues com `workflow::Doing` num dado momento | R67 §6 ("Doing — conta para o WIP"); R70 §5 |
+
+### 23.3 Situação das issues no momento da coleta
 
 | Item | Quantidade |
 |---|---:|
@@ -4268,27 +4286,29 @@ Totais conferidos: 34 tabelas (34 blocos `CREATE TABLE` no SQL = 34 do manifesto
 
 Em 26/11/2026, às 23:59: 17 com `workflow::Closed`, 1 com `workflow::Doing` (#273) e 6 com `workflow::Backlog`.
 
-### 23.3 Métricas oficiais (Diretrizes GERAIS §2)
+### 23.4 Métricas oficiais
 
-| Métrica | Definição e fórmula | População | Resultado | Limitação |
-|---|---|---|---|---|
-| **Throughput** | Issues fechadas nativamente no período | 24 | **0** | Nenhuma issue foi fechada nativamente |
-| **Lead Time** | Fechamento nativo − criação | Issues fechadas nativamente (0) | **Indisponível** | Depende de fechamento nativo |
-| **Cycle Time** | Fechamento nativo − primeiro `workflow::Doing` | Issues fechadas nativamente (0) | **Indisponível** | Depende de fechamento nativo |
-| **WIP** | Issues com `workflow::Doing` em um instante | 24 | **Atual: 1** (#274); **máximo reconstruído: 5** | Reconstruído pelos eventos de label, no fim de cada dia; a #274 tem duas labels de workflow |
+| Métrica | População | Resultado | Limitação |
+|---|---|---|---|
+| **Throughput** | 24 | **0** no período; semana ISO 46: 0, 47: 0, 48 (parcial): 0 | Nenhuma issue foi fechada nativamente |
+| **Lead Time** | Issues fechadas nativamente (0) | **Indisponível** | Depende de fechamento nativo |
+| **Cycle Time** | Issues fechadas nativamente (0) | **Indisponível** | Depende de fechamento nativo |
+| **WIP no momento da coleta** | 24 | **1** (#274) | Valor de 28/11 às 15:31, não de fim de dia; a #274 tem duas labels de workflow |
+| **WIP máximo nos recortes diários** | 24 | **5** (fim de 12/11, 16/11 e 18/11) | Recorte às 23:59 de cada dia, de 12/11 a 27/11 |
+| **WIP máximo intradiário** | 24 | **5**, alcançado em 5 momentos, o primeiro em 12/11 às 19:16 | Calculado com todos os eventos de entrada e saída de `Doing`; o resultado não muda com a ordem de eventos simultâneos |
 
-O fechamento nativo pode depender da validação na monitoria (Diretrizes §3) e do aceite previsto no DoD das issues. **Throughput zero não constitui, isoladamente, prova de irregularidade.**
+O fechamento nativo deve ocorrer só após a validação, por exemplo na monitoria (R67 §6), e o DoD das issues também o exige. **Throughput zero não constitui, isoladamente, prova de irregularidade.** Como referência, a oficina sugere limite de 4 a 6 itens em `Doing` para um grupo de 4 pessoas (R70 §4.1); a configuração de limite no board não foi verificada.
 
-**WIP no fim de cada dia (UTC−4):** 12/11 5, 13/11 4, 14/11 4, 15/11 4, 16/11 5, 17/11 3, 18/11 5, 19/11 3, 20/11 3, 21/11 3, 22/11 3, 23/11 2, 24/11 3, 25/11 2, 26/11 1, 27/11 1, 28/11 1.
+**WIP às 23:59 de cada dia (UTC−4):** 12/11 5, 13/11 4, 14/11 4, 15/11 4, 16/11 5, 17/11 3, 18/11 5, 19/11 3, 20/11 3, 21/11 3, 22/11 3, 23/11 2, 24/11 3, 25/11 2, 26/11 1, 27/11 1; 28/11 (no momento da coleta) 1.
 
-### 23.4 Indicadores auxiliares (label `workflow::Closed`)
+### 23.5 Indicadores auxiliares (label `workflow::Closed`)
 
-Medem o tempo até a **label** `workflow::Closed`, que **não** é fechamento nativo. **Não substituem** as métricas oficiais da seção 23.3.
+Medem o tempo até a **label** `workflow::Closed`, que **não** é fechamento nativo. **Não substituem** as métricas oficiais da seção 23.4; contar pela label "infla a métrica e esconde trabalho não validado" (R70 §5).
 
 | Indicador | Fórmula | População | Resultado |
 |---|---|---|---|
 | Criação até a label `Closed` | Primeira adição de `workflow::Closed` − criação | 19 issues com a label | Média 8.99 dias; mediana 7.93; mínimo 1.89; máximo 16.62 |
-| `Doing` até a label `Closed` | Primeira adição de `workflow::Closed` − primeira adição de `workflow::Doing` | 19 issues com as duas labels | Média 2.64 dias; mediana 1.23; mínimo 0.21; máximo 15.96 |
+| `Doing` até a label `Closed` | Primeira adição de `workflow::Closed` − adição de `workflow::Doing` | 19 issues com as duas labels | Média 2.64 dias; mediana 1.23; mínimo 0.21; máximo 15.96 |
 | Labels `Closed` por semana ISO | Contagem por semana da primeira adição | 19 | Semana 46: 3; semana 47: 9; semana 48 (parcial, até 28/11): 7 |
 
 **Limitações:** a label pode ser aplicada sem que o checklist esteja completo (há 12 issues com label `Closed` e checklist 0/9). Os indicadores refletem movimentação no board, não a conclusão validada da tarefa.
@@ -4301,7 +4321,7 @@ Medem o tempo até a **label** `workflow::Closed`, que **não** é fechamento na
 >
 > **Critério de conclusão:** métricas oficiais calculadas com fonte e data.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 ## 24. Limitações e pendências
 
@@ -4358,7 +4378,7 @@ Colunas das tabelas:
 | ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
 |---|---|---|---|---|
 | L21 | Existem o SQL consolidado (34 tabelas, 79 FKs) e o modelo Workbench (6 diagramas). A integridade estrutural, porém, **não** comprova regras de negócio, autorização, segurança nem comportamento da aplicação. | [Seção 16.1](#161-modelo-físico); [seção 16.2](#162-modelo-eer-editável) | Banco | Fora do escopo documental; exige testes de aplicação |
-| L22 | O dicionário de dados é proposta e não foi conferido contra o SQL. O vínculo RN/RF/US ↔ tabelas está no PR #126 (Draft, não mesclado). | [Seção 16.3](#163-modelo-lógico); [seção 16.5](#165-limitações-e-pendências) | Banco | Conferência registrada e decisão sobre o PR #126 |
+| L22 | O dicionário de dados é proposta; a conferência contra o SQL foi feita só por nome de tabela (Rodada 4I, seção 16.5): 26 de 27 entidades têm tabela de mesmo nome, e colunas e chaves continuam sem conferência. O vínculo RN/RF/US ↔ tabelas está no PR #126 (Draft, não mesclado). | [Seção 16.3](#163-modelo-lógico); [seção 16.5](#165-limitações-e-pendências) | Banco | Conferência registrada e decisão sobre o PR #126 |
 | L23 | Revalidação independente das cardinalidades e leitura dos diagramas em projetor não foram localizadas nas fontes consultadas, nem comprovação de homologação acadêmica do modelo de dados. | [Seção 16.5](#165-limitações-e-pendências) | Banco | Revisão independente ou parecer docente |
 | L24 | Não há vínculos aprovados ou documentados caso → classe, classe → tabela (16 classes) e US → tabela, nem cadeia requisito → classe → tabela comprovada. Os componentes não foram rastreados. | [Seção 22.9](#229-cobertura-e-lacunas-ponta-a-ponta); [seção 22.6](#226-lacunas-e-cobertura) | Documentação, UML, Banco | Matriz aprovada de classes, tabelas e componentes |
 
@@ -4373,14 +4393,15 @@ Colunas das tabelas:
 
 | ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
 |---|---|---|---|---|
-| L27 | Os capítulos 7, 9, 10 e 23 estão pendentes; os capítulos 6, 8, 15–20, 22 e 25 estão parciais. | [README](README.md#índice-e-situação-das-seções) | Documentação, Processos | Fontes indicadas em cada capítulo |
+| L27 | Nenhum capítulo está sem redação. Os capítulos 6–10, 15–20, 22, 23 e 25 estão parcialmente documentados, e cada um tem suas pendências de origem. | [README](README.md#índice-e-situação-das-seções) | Documentação, UML, Banco, Processos | Pendências de origem encerradas |
 | L28 | As matrizes de rastreabilidade (capítulo 22) são parciais. | [Capítulo 22](#22-matrizes-de-rastreabilidade) | Documentação | Ver L24 |
-| L29 | **Apresentação final da M3:** material não localizado entre os arquivos versionados e consultados. A exigência é a modelagem do banco de dados em 10 a 15 minutos, com descrição do produto, equipe, métricas, dificuldades e aprendizagem (R67 §8 e §8.3). Há um roteiro preliminar em [APRESENTACAO_FINAL_M3_ROTEIRO.md](APRESENTACAO_FINAL_M3_ROTEIRO.md) e uma primeira versão visual em [APRESENTACAO_FINAL_M3.html](APRESENTACAO_FINAL_M3.html); revisão visual, evidências faltantes, ensaio e aprovação da equipe pendentes. | [README](README.md#itens-fora-do-projetomd-pendentes) | Apresentação | Slides definitivos produzidos a partir do roteiro e vinculados |
+| L29 | **Apresentação final da M3:** existem o [roteiro](APRESENTACAO_FINAL_M3_ROTEIRO.md) (12 slides, 13:15) e uma [primeira versão em HTML](APRESENTACAO_FINAL_M3.html). Falta a versão definitiva, a ser reconstruída na identidade visual e na dinâmica da M2, com as métricas do capítulo 23, ensaio e aprovação da equipe. A exigência é a modelagem do banco de dados em 10 a 15 minutos, com descrição do produto, equipe, métricas, dificuldades e aprendizagem (R67 §8 e §8.3). | [README](README.md#itens-fora-do-projetomd-pendentes) | Apresentação | Slides definitivos vinculados |
 | L30 | **Autoavaliação:** a exigência é uma autoavaliação/avaliação 360° **coletiva** por milestone, refletindo aprendizagem, dificuldades e participação de cada membro (R67 §9). Não foi localizada nas fontes consultadas. Nenhum texto foi redigido em nome da equipe. | [README](README.md#itens-fora-do-projetomd-pendentes) | Autoavaliação | Avaliação 360° coletiva preenchida pela equipe e vinculada |
 | L31 | **Avaliação da cliente:** ver L08. | [README](README.md#situação-acadêmica) | Cliente | Ver L08 |
 | L32 | **Materiais editáveis e imagens:** os diretórios `img/` e `arquivos/` não foram criados. As pranchas UML gerais não têm exportação versionada, e o único formato editável é o Figma (D6). | [README](README.md#itens-fora-do-projetomd-pendentes); [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720) | UML, Apresentação | Decisão sobre o formato e exportação versionada |
 | L33 | **Licença:** indefinida. Não há `LICENSE`, e a licença MIT do modelo DoaÍ **não** se aplica a este projeto (D10). | [README](README.md#itens-fora-do-projetomd-pendentes) | Documentação | Decisão da equipe registrada |
 | L34 | **Issue #135** (vulnerabilidades na CI do aplicativo) está aberta. É limitação fora do escopo documental. | Issue #135 no GitHub | — | Fora do escopo desta entrega |
+| L35 | **Identificação completa da equipe:** a documentação registra só os prenomes (David, Ruan, Henrique) e "Kauã Fernandes". Nomes completos e demais dados que o modelo de documentação preveja não foram inventados. | [README](README.md#equipe) | Documentação | Dados fornecidos e confirmados pelos próprios integrantes |
 
 ### 24.8 Síntese
 
@@ -4392,8 +4413,8 @@ Colunas das tabelas:
 | Protótipo e UML | 5 | 5 | 0 |
 | Banco de dados | 4 | 4 | 0 |
 | Processos e métricas | 2 | 2 | 0 |
-| Entregáveis finais | 8 | 8 | 0 |
-| **Total** | **34** | **32** | **2** |
+| Entregáveis finais | 9 | 9 | 0 |
+| **Total** | **35** | **33** | **2** |
 
 Os IDs são estáveis: L01 e L14 continuam registradas com a situação "resolvida com evidência". L21 e L34 estão abertas como acompanhamento, fora do escopo documental. O controle de cada pendência está em [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md). As decisões D1–D10 do planejamento estão no [PR #139](https://github.com/webkauadev/rede-de-apoio/blob/2936b8b347e3aa99403e2e6181840d9692e4eed1/docs/08_MILESTONE/M3_2026/DECISOES_E_BLOQUEIOS.md), ainda não mesclado.
 
@@ -4531,12 +4552,13 @@ Os caminhos referem-se ao repositório [webkauadev/rede-de-apoio](https://github
 | R67 | Diretrizes GERAIS de Trabalho em Equipe – Fábrica de Software | [`VitorBlan/AVA_offine` @ `de34036`, arquivo 150](https://github.com/VitorBlan/AVA_offine/blob/de340366f21ee1c3b7701f20b4fb71bd5012db01/FabricaDeSoftwareI_offline/arquivos/150_Diretrizes%20GERAIS%20de%20Trabalho%20em%20Equipe%20_%20Fa_brica%20de%20Software.html) | Cópia arquivada do AVA fornecida pela equipe; critérios, pontuação, apresentação, 360° e GitLab ([FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md)) |
 | R68 | Cronograma de Atividades — Fábrica de Software I · 2026/2 | [`VitorBlan/AVA_offine` @ `de34036`, arquivo 151](https://github.com/VitorBlan/AVA_offine/blob/de340366f21ee1c3b7701f20b4fb71bd5012db01/FabricaDeSoftwareI_offline/arquivos/151_Cronograma%20de%20Atividades%20_%20Fa_brica%20de%20Software%20I%20_2026-2_.html) | Cópia arquivada; calendário declarado não definitivo pela própria fonte |
 | R69 | RFP — Rede de Apoio a Cuidadores de Idosos · Fábrica de Software I | [`VitorBlan/AVA_offine` @ `de34036`, arquivo 155](https://github.com/VitorBlan/AVA_offine/blob/de340366f21ee1c3b7701f20b4fb71bd5012db01/FabricaDeSoftwareI_offline/arquivos/155_6%20RFP%20_%20Rede%20de%20Apoio%20a%20Cuidadores%20de%20Idosos.html) | Cópia arquivada; ponto de partida da elicitação, não define regras de negócio |
+| R70 | Oficina de Kanban no GitLab (Fábrica de Software I) — guia e slides | [`VitorBlan/AVA_offine` @ `de34036`, arquivo `194451_oficina-01-kanban-gitlab.zip`](https://github.com/VitorBlan/AVA_offine/blob/de340366f21ee1c3b7701f20b4fb71bd5012db01/FabricaDeSoftwareI_offline/arquivos/194451_oficina-01-kanban-gitlab.zip) (blob `87dfd08`) | Cópia arquivada de material da disciplina; definições operacionais de Cycle Time, Lead Time, Throughput e WIP usadas no capítulo 23 |
 
 **Fonte tentada e não usada:** a página indicada inicialmente do CaringBridge (`caringbridge.org/resources/ways-to-support-someone-during-health-journey`) foi acessada em 2026-11-28, mas não forneceu texto legível e foi substituída pela fonte oficial R66.
 
 **Referências não listadas:** normas e padrões apenas mencionados pelo modelo ou pelos registries (por exemplo, IEEE 830-1998 e Material Design 3) **não** foram consultados diretamente nesta documentação e, por isso, não aparecem como fontes utilizadas.
 
-**Pendente para concluir o capítulo:** confirmar o material de aula (L05) e definir o padrão bibliográfico a adotar. As fontes do AVA e a RFP foram incorporadas como cópias arquivadas (R67–R69).
+**Pendente para concluir o capítulo:** confirmar o material de aula (L05) e definir o padrão bibliográfico a adotar. As fontes do AVA, a RFP e a oficina de Kanban foram incorporadas como cópias arquivadas (R67–R70).
 
 > 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L05**
 >
@@ -4546,4 +4568,4 @@ Os caminhos referem-se ao repositório [webkauadev/rede-de-apoio](https://github
 >
 > **Critério de conclusão:** referências confirmadas e localizáveis.
 >
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
