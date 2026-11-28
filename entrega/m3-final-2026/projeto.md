@@ -1960,7 +1960,7 @@ Quatro diagramas de casos de uso: três por domínio e uma visão sistêmica. Es
 
 ## 21. Especificação dos casos de uso
 
-**Situação: parcialmente documentado.** Esta etapa (Rodada 4D.1) faz o **inventário e a rastreabilidade** dos casos de uso. Os fluxos principais, alternativos, exceções e pós-condições **não** foram redigidos aqui e serão elaborados na etapa seguinte a partir dos critérios de aceite aprovados (P01/#73).
+**Situação: parcialmente documentado.** A Rodada 4D.1 fez o **inventário e a rastreabilidade** dos casos de uso (seções 21.1–21.5). A Rodada 4D.2-A acrescentou a **especificação formal dos 11 casos do domínio A** ([seção 21.6](#216-especificação-formal--domínio-a-pessoas-identidade-e-rede)), a partir dos critérios de aceite aprovados (P01/#73) e das regras de negócio. Os domínios B e C continuam sem fluxos especificados.
 
 ### 21.1 Método
 
@@ -2128,6 +2128,431 @@ O título do contrato do UC-03 é "Registros, Acompanhamento e Governança"; o �
 | 6 | Atores sem identificador em UC-02/UC-03 e ausência de A-05 no UC-01 | O UC-01 usa A-01–A-04 e A-06; UC-02/UC-03 nomeiam atores sem código | Definir se a especificação usará códigos de ator padronizados. |
 | 7 | Correspondência UC-G ↔ U-XX | UC-G.md não registra IDs | Estabelecer a correspondência explicitamente, se for exigida. |
 | 8 | Fluxos, alternativas, exceções e pós-condições | Os contratos trazem objetivo e regras, não fluxos completos | Elaborar na etapa seguinte a partir dos critérios aprovados, sem acrescentar comportamento. |
+
+### 21.6 Especificação formal — domínio A (Pessoas, Identidade e Rede)
+
+Especificação dos 11 casos do UC-01 (Rodada 4D.2-A). Os domínios B e C continuam pendentes.
+
+**Convenções de fonte:**
+
+| Marcação | Fonte |
+|---|---|
+| `[US-001 CA2]` | 2º critério de aceite aprovado da US-001, conforme o [capítulo 13](#13-user-stories) |
+| `[RF01]`, `[RNF01]` | Descrição do requisito no [capítulo 11](#11-requisitos-funcionais) ou no [capítulo 12](#12-requisitos-não-funcionais) |
+| `[RN-001]` … `[RN-011]` | [BUSINESS_RULES.md](../../docs/02_BUSINESS_RULES/BUSINESS_RULES.md) |
+| `[V1]` | [Ratificação operacional da V1](../../docs/02_BUSINESS_RULES/BUSINESS_RULES.md#ratificação-operacional-da-v1--2026-10-09), em `BUSINESS_RULES.md` |
+| `[V1-bootstrap]` | [Exceção controlada de constituição inicial](../../docs/02_BUSINESS_RULES/BUSINESS_RULES.md#exceção-controlada-de-constituição-inicial--us-003rn-001), em `BUSINESS_RULES.md` |
+| `[MP]` | [PERMISSIONS_MATRIX.md](../../docs/02_BUSINESS_RULES/PERMISSIONS_MATRIX.md) |
+| `[UR]` | [USERS_AND_ROLES.md](../../docs/02_BUSINESS_RULES/USERS_AND_ROLES.md) |
+| `[EA]` | [ELDERLY_READ_ONLY_ACCESS.md](../../docs/02_BUSINESS_RULES/ELDERLY_READ_ONLY_ACCESS.md) |
+| `[UC-01]` | [Contrato UC-01](../../docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md) |
+
+**Natureza do texto:**
+
+- A **ordem numerada dos passos é uma sequência proposta** para organizar a especificação. O **conteúdo** de cada passo é documentado na fonte indicada.
+- Quando a fonte define uma regra, mas não o resultado apresentado ao usuário (mensagem, tela, estado), registra-se "resultado de interface não especificado".
+- Esta especificação não declara implementação nem testes.
+
+#### U-01 — Cadastrar conta
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Criar conta para uso posterior; não concede papel/permissão por si. `[UC-01]` |
+| Ator principal | A-01 Pessoa Elegível ao Cadastro `[UC-01]`. A US-001 designa o ator como "usuário autorizado". |
+| Atores secundários | Nenhum documentado. |
+| Pré-condições | (1) O ator ainda não é uma conta autenticada `[UC-01]`. (2) O ator é elegível ou autorizado ao cadastro `[UC-01]` `[US-001 CA1]`. O critério de elegibilidade não está definido (ressalva Q01). |
+| Evento de início | O ator inicia o cadastro de conta em T02 `[US-001 CA1]`. |
+| RF/US | RF01 / US-001 |
+| Critérios utilizados | US-001 CA1, CA2, CA3 |
+
+**Fluxo principal:**
+
+1. O ator cadastra uma conta de acesso em T02. `[US-001 CA1]` `[RF01]`
+2. A conta criada passa a utilizar a autenticação comum do aplicativo. `[US-001 CA2]`
+3. O cadastro não concede, por si só, papel ou permissão não autorizada. `[US-001 CA3]` `[UC-01]`
+
+**Fluxos alternativos:** nenhum documentado nas fontes consultadas.
+
+**Exceções:** não documentadas. As fontes não definem regras de validação nem falhas do cadastro.
+
+**Pós-condições:**
+
+- A conta existe e permite autenticação posterior (U-02). `[RF01]` `[US-001 CA2]`
+- A conta não recebe acesso além das permissões atribuídas ao usuário. `[US-001 CA2]`
+- A conta não expõe informações sensíveis. `[RF01]`
+
+**Fontes e pendências:**
+
+- **Q01:** quem autoriza o cadastro não está definido.
+- **Conta da Pessoa Idosa:** a V1 prevê conta própria, com senha definida pelo titular por convite temporário de uso único `[V1]`, e a whitelist permite T02 "quando aplicável ao fluxo da própria conta" `[MP]`. O UC-01, porém, não associa a Pessoa Idosa (A-06) à U-01. O vínculo precisa ser confirmado.
+- Os campos da conta não estão especificados.
+
+#### U-02 — Autenticar-se
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Validar identidade; acesso posterior continua limitado a categoria, vínculo, papel e contexto. `[UC-01]` |
+| Ator principal | A-02 Usuário Cadastrado; A-06 Pessoa Idosa (conexões UC01-C02 e UC01-C03) `[UC-01]` |
+| Atores secundários | Nenhum documentado. |
+| Pré-condições | (1) O ator possui conta válida. `[RF02]` (2) Para a Pessoa Idosa, a conta é vinculada ao próprio perfil. `[US-036 CA1]` |
+| Evento de início | O ator solicita autenticação em T01. `[US-002 CA1]` |
+| RF/US | RF02 / US-002, US-036 |
+| Critérios utilizados | US-002 CA1, CA2, CA3; US-036 CA1 |
+
+**Fluxo principal:**
+
+1. O ator se autentica por T01. `[US-002 CA1]` `[RF02]`
+2. Com autenticação válida, o ator acessa somente os recursos permitidos para sua categoria, papéis e contexto. `[US-002 CA2]` `[UC-01]`
+
+**Fluxos alternativos:**
+
+- **A1 — Pessoa Idosa:** a Pessoa Idosa usa a mesma autenticação do aplicativo, com conta vinculada ao próprio perfil `[US-036 CA1]` `[RN-009]`. Após autenticada, segue para o modo somente leitura da U-11. `[US-036 CA2]`
+
+**Exceções:**
+
+- **X1 — Credenciais inválidas:** o sistema gera feedback sem revelar dados sensíveis `[RF02]`, e a autenticação inválida não concede acesso aos recursos protegidos. `[US-002 CA3]` O resultado de interface não é especificado.
+- **X2 — Autenticação sem autorização:** não concede acesso aos recursos protegidos `[US-002 CA3]`. O login não obtém permissões sem vínculo vigente. `[UR]`
+
+**Pós-condições:**
+
+- O usuário autenticado acessa apenas o que sua categoria, papéis e contexto permitem. `[US-002 CA2]`
+- A autenticação, por si só, não concede acesso ao cuidado. `[UC-01]` `[UR]`
+
+**Fontes e pendências:** as fontes consultadas não especificam a forma do feedback, a política de tentativas nem a duração do acesso autenticado.
+
+#### U-03 — Cadastrar perfil da Pessoa Idosa
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Criar perfil/contexto; bootstrap segue decisão V1 B3, sem criar Principal antes da constituição válida. `[UC-01]` |
+| Ator principal | A-03 Familiar Principal `[UC-01]` `[US-003]`. **No bootstrap**, o ator é o "cuidador autenticado que será o primeiro Principal" `[V1-bootstrap]`, chamado Familiar Iniciador na partição do AT-G ([seção 17.2](#172-at-g--atividades-gerais-do-cuidado-colaborativo)). Ele **não** é Familiar Principal até a constituição válida da rede. |
+| Atores secundários | Nenhum documentado como ator. A constituição da rede exige ao menos um Profissional da Saúde `[V1]`, mas a fonte não o registra como ator deste caso. |
+| Pré-condições | (1) O ator está autenticado (U-02). `[V1-bootstrap]` (2) No bootstrap, o vínculo operacional ainda não existe. `[V1-bootstrap]` |
+| Evento de início | O ator inicia o cadastro da Pessoa Idosa em T12. `[US-003 CA1]` `[V1-bootstrap]` |
+| RF/US | RF03 / US-003 |
+| Critérios utilizados | US-003 CA1, CA2, CA3 |
+
+**Fluxo principal:**
+
+1. O ator cadastra a Pessoa Idosa em T12. `[US-003 CA1]` `[RF03]`
+2. O perfil cadastrado passa a representar o contexto de cuidado ao qual a rede será vinculada. `[US-003 CA2]`
+3. No bootstrap, o cadastro **não concede papel nem leitura de cuidado** ao ator; um perfil sem rede não é rede operacional. `[V1-bootstrap]`
+4. O Familiar Principal efetivo **só surge na transação que cria a rede** junto com ao menos um Profissional, de forma atômica e sem estado operacional incompleto. `[V1-bootstrap]` `[V1]` `[RN-001]`
+5. A operação respeita a existência de exatamente um Familiar Principal ativo por rede. `[US-003 CA3]` `[RN-001]`
+
+**Fluxos alternativos:**
+
+- **A1 — Perfil sem rede constituída:** o perfil pode existir antes da rede `[UR]` `[V1]`. Enquanto a rede não é constituída, o perfil não é rede operacional e o ator não tem papel nem leitura de cuidado. `[V1-bootstrap]`
+
+**Exceções:**
+
+- **X1 — Falha na constituição da rede:** ocorre rollback, sem estado operacional incompleto. `[V1]`
+- **X2 — Violação do Principal único:** a operação não pode resultar em mais de um ou em nenhum Familiar Principal ativo na rede constituída. `[US-003 CA3]` `[RN-001]` O resultado de interface não é especificado.
+
+**Pós-condições:**
+
+- O perfil existe como contexto de cuidado. `[US-003 CA2]`
+- Na V1, há uma única rede por perfil. `[V1]`
+- Após a constituição válida, a rede tem exatamente um Familiar Principal ativo e ao menos um Profissional. `[RN-001]` `[V1]`
+- Sem constituição, nenhum papel ou leitura é concedido. `[V1-bootstrap]`
+
+**Fontes e pendências:**
+
+- A **constituição atômica da rede** não aparece como caso de uso próprio no UC-01; é tratada apenas como condição.
+- O UC-01 cita a "decisão V1 B3", cujo documento de origem (`DECISOES_V1_HOMOLOGADAS.md`) não foi consultado nesta rodada. Foi usada apenas a exceção registrada em `BUSINESS_RULES.md`.
+- O CA1 da US-003 nomeia o ator como "Familiar Principal", enquanto a exceção de bootstrap o qualifica como o cuidador que **será** o primeiro Principal. Esta especificação segue a exceção, sem conceder o papel antes da constituição.
+- Os campos do perfil não estão especificados.
+
+#### U-04 — Atualizar perfil da Pessoa Idosa
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Manter dados atuais autorizados. `[UC-01]` |
+| Ator principal | A-03 Familiar Principal `[UC-01]` `[US-004]` |
+| Atores secundários | Nenhum documentado. |
+| Pré-condições | (1) O perfil da Pessoa Idosa existe (U-03). (2) O ator tem acesso ao perfil correspondente. `[US-004 CA3]` |
+| Evento de início | O ator inicia a atualização do perfil em T12. `[US-004 CA1]` |
+| RF/US | RF03 / US-004 |
+| Critérios utilizados | US-004 CA1, CA2, CA3 |
+
+**Fluxo principal:**
+
+1. O ator atualiza os dados do perfil da Pessoa Idosa em T12. `[US-004 CA1]` `[RF03]`
+2. A atualização permanece sujeita ao controle de acesso do perfil correspondente. `[US-004 CA3]` `[RNF01]`
+3. As consultas ao perfil passam a refletir os dados atuais autorizados. `[US-004 CA2]`
+
+**Fluxos alternativos:** nenhum documentado.
+
+**Exceções:**
+
+- **X1 — Ator sem acesso ao perfil:** o acesso negado é bloqueado e auditado. `[US-004 CA3]` `[MP]` `[RNF01]`
+- **X2 — Pessoa Idosa:** a T12 é apenas leitura do próprio perfil, sem edição administrativa `[MP]` `[EA]`. Uma tentativa não autorizada é bloqueada e auditada. `[EA]`
+
+**Pós-condições:** as consultas autorizadas ao perfil refletem os dados atualizados. `[US-004 CA2]`
+
+**Fontes e pendências:** os campos editáveis e as validações não estão especificados.
+
+#### U-05 — Vincular membro à rede
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Criar vínculo sem violar Principal único ou misturar categoria Profissional e papéis familiares. `[UC-01]` |
+| Ator principal | A-03 Familiar Principal `[UC-01]` `[US-005]` |
+| Atores secundários | Nenhum documentado. O membro vinculado não é registrado como ator. |
+| Pré-condições | (1) A rede existe. (2) O ator administra a própria rede; essa permissão é exclusiva do Familiar Principal. `[MP]` |
+| Evento de início | O ator inicia a vinculação de um membro em T13. `[US-005 CA1]` |
+| RF/US | RF04 / US-005 |
+| Critérios utilizados | US-005 CA1, CA2, CA3 |
+
+**Fluxo principal:**
+
+1. O ator vincula um membro à rede em T13. `[US-005 CA1]` `[RF04]`
+2. A vinculação respeita a existência de exatamente um Familiar Principal ativo e não mistura Profissional da Saúde com papéis familiares. `[US-005 CA3]` `[RN-001]` `[RN-004]`
+3. O membro passa a integrar a rede com as permissões decorrentes de sua categoria e papéis e das restrições aplicáveis. `[US-005 CA2]` `[RN-002]`
+
+**Fluxos alternativos:**
+
+- **A1 — Reingresso de membro desvinculado:** o reingresso é um novo episódio; os papéis do episódio anterior não se reativam. `[UR]` `[V1]`
+
+**Exceções:**
+
+- **X1 — Violação de regra de composição:** uma vinculação que violaria o Principal único ou atribuiria papel familiar a Profissional da Saúde não pode ser realizada. `[US-005 CA3]` `[RN-001]` `[RN-004]` O resultado de interface não é especificado.
+- **X2 — Ator sem permissão de administrar a rede:** o acesso negado é bloqueado e auditado. `[MP]`
+
+**Pós-condições:**
+
+- O membro integra a rede com permissões de sua categoria e papéis. `[US-005 CA2]`
+- Permanece exatamente um Familiar Principal ativo. `[RN-001]`
+
+**Fontes e pendências:** a forma de identificar ou convidar o membro não foi especificada nas fontes consultadas.
+
+#### U-06 — Desvincular membro da rede
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Revogar acesso futuro preservando histórico. `[UC-01]` |
+| Ator principal | A-03 Familiar Principal `[UC-01]` `[US-006]` |
+| Atores secundários | Nenhum documentado. |
+| Pré-condições | (1) O membro está vinculado à rede. (2) O ator administra a própria rede. `[MP]` |
+| Evento de início | O ator inicia o desvínculo de um membro em T13. `[US-006 CA1]` |
+| RF/US | RF04 / US-006 |
+| Critérios utilizados | US-006 CA1, CA2, CA3 |
+
+**Fluxo principal:**
+
+1. O ator desvincula um membro da rede em T13. `[US-006 CA1]` `[RF04]`
+2. Não se desvincula o último Principal ou o último Profissional sem substituição atômica. `[V1]`
+3. As pendências futuras de plantões e tarefas do membro são resolvidas expressamente antes da saída, sem atribuição silenciosa. `[V1]`
+4. O membro deixa de possuir acesso futuro derivado daquele vínculo; o desvínculo revoga o acesso futuro e os papéis. `[US-006 CA2]` `[V1]`
+5. O histórico anterior de operações e registros associados ao membro é preservado. `[US-006 CA3]` `[RF04]`
+
+**Fluxos alternativos:** nenhum documentado. Um eventual retorno do membro segue U-05, fluxo A1.
+
+**Exceções:**
+
+- **X1 — Último Principal ou último Profissional:** o desvínculo sem substituição atômica não é permitido. `[V1]` O resultado de interface não é especificado.
+- **X2 — Pendências futuras não resolvidas:** a fonte exige resolução expressa antes da saída `[V1]`, mas não detalha o tratamento operacional.
+- **X3 — Ator sem permissão de administrar a rede:** o acesso negado é bloqueado e auditado. `[MP]`
+
+**Pós-condições:**
+
+- O membro não tem acesso futuro pelo vínculo encerrado. `[US-006 CA2]`
+- O histórico anterior permanece. `[US-006 CA3]`
+
+**Fontes e pendências:** o snapshot dos critérios da US-006 cita RN-008 (auditoria de operações relevantes). Se o desvínculo é registrado na trilha de auditoria, depende de RN-008 enumerar essa operação, o que corresponde à ressalva Q03.
+
+#### U-07 — Gerenciar papéis familiares
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Atribuir/revogar papéis acumuláveis; preservar restrições e Principal único. `[UC-01]` |
+| Ator principal | A-03 Familiar Principal `[UC-01]` `[US-007]` |
+| Atores secundários | Nenhum documentado. |
+| Pré-condições | (1) O membro é da categoria Familiar e está vinculado à rede. `[RN-002]` (2) O ator administra a própria rede. `[MP]` |
+| Evento de início | O ator inicia a gestão de papéis em T13. `[US-007 CA1]` |
+| RF/US | RF05 / US-007 |
+| Critérios utilizados | US-007 CA1, CA2, CA3, CA4 |
+
+**Fluxo principal:**
+
+1. O ator gerencia, em T13, os papéis familiares acumuláveis (Principal, Apoio e Emergência) de um membro Familiar. `[US-007 CA1]` `[RF05]` `[RN-002]`
+2. A composição respeita as acumulações permitidas: o Principal pode acumular Apoio, e Emergência pode acumular Principal ou Apoio. `[RN-002]` `[UR]`
+3. Permanece exatamente um Familiar Principal ativo. `[US-007 CA3]` `[RN-001]`
+4. A permissão efetiva resulta da união das permissões positivas dos papéis acumulados, preservadas as restrições explícitas e as condições contextuais. `[US-007 CA2]` `[RN-002]` `[MP]`
+5. Papéis acumulados não geram notificações duplicadas para a mesma pessoa pelo mesmo evento. `[US-007 CA4]`
+
+**Fluxos alternativos:**
+
+- **A1 — Mudança do titular do papel Principal:** segue U-08, que o UC-01 trata como objetivo próprio, sem ponto de extensão em U-07. `[UC-01]`
+
+**Exceções:**
+
+- **X1 — Resultado com zero ou dois Principais:** não é permitido. `[US-007 CA3]` `[RN-001]`
+- **X2 — Papel familiar para Profissional da Saúde ou Pessoa Idosa:** não é permitido, porque essas categorias não recebem papéis familiares. `[RN-004]` `[RN-009]`
+
+O resultado de interface das exceções não é especificado.
+
+**Pós-condições:**
+
+- Os papéis atualizados determinam a permissão efetiva por união. `[US-007 CA2]`
+- Permanece exatamente um Principal ativo. `[US-007 CA3]`
+- Não há notificação duplicada por acúmulo. `[US-007 CA4]`
+
+**Fontes e pendências:** nenhuma específica além das gerais do domínio.
+
+#### U-08 — Transferir Familiar Principal
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Transferir a responsabilidade de Principal de forma atômica, mantendo exatamente um Principal ativo. É objetivo próprio de gestão, sem ponto de extensão documentado em U-07. `[UC-01]` |
+| Ator principal | A-03 Familiar Principal, na condição de Principal vigente (conexão UC01-C13) `[UC-01]` |
+| Atores secundários | Nenhum documentado. O Familiar que recebe o papel não é registrado como ator. |
+| Pré-condições | (1) O ator é o Familiar Principal ativo da rede. `[RN-001]` (2) O destinatário pertence à categoria Familiar; Profissional da Saúde e Pessoa Idosa não recebem papéis familiares. `[RN-004]` `[RN-009]` |
+| Evento de início | O ator inicia a transferência do papel Principal em T13. A gestão de papéis ocorre em T13 `[US-007 CA1]`, e a matriz lista "transferir Principal" entre as ações da T13 `[MP]`. |
+| RF/US | RF: **Não identificado na fonte** (lacuna 3 da [seção 21.5](#215-lacunas-a-esclarecer-antes-da-especificação-completa)) / US-007 |
+| Critérios utilizados | US-007 CA2 e CA3, compartilhados com U-07 |
+
+**Fluxo principal:**
+
+1. O ator indica o Familiar que assumirá o papel Principal. `[US-007 CA1]` `[RN-001]`
+2. A transferência é atômica: não pode existir intervalo com dois Principais nem com nenhum Principal. `[RN-001]` `[UR]` `[US-007 CA3]`
+3. Ao final, permanece exatamente um Familiar Principal ativo. `[US-007 CA3]`
+4. A permissão efetiva de cada pessoa continua resultando da união das permissões positivas de seus papéis. `[US-007 CA2]`
+
+**Fluxos alternativos:** nenhum documentado.
+
+**Exceções:**
+
+- **X1 — Transferência não atômica:** uma operação que deixaria intervalo com zero ou dois Principais não é aceita. `[RN-001]`
+- **X2 — Destinatário não Familiar:** Profissional da Saúde ou Pessoa Idosa não podem receber o papel. `[RN-004]` `[RN-009]`
+
+O resultado de interface das exceções não é especificado.
+
+**Pós-condições:** a rede tem exatamente um Familiar Principal ativo, o destinatário. `[US-007 CA3]` `[RN-001]`
+
+**Fontes e pendências:**
+
+- O **RF não está identificado na fonte**. A US-007 tem origem canônica RF05, já vinculada à U-07, e a atribuição não foi feita por inferência.
+- A situação do Principal anterior (se permanece membro ou se mantém outros papéis) não está documentada.
+- Outros critérios de elegibilidade do destinatário, além da categoria, não estão documentados.
+
+#### U-09 — Manter contato importante
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Consultar e incluir/alterar contato segundo contexto autorizado. `[UC-01]` |
+| Ator principal | A-04 Usuário Autorizado `[UC-01]` `[US-026]` |
+| Atores secundários | Nenhum documentado. |
+| Pré-condições | O ator possui acesso à Pessoa Idosa e à rede dos contatos. `[US-026 CA3]` |
+| Evento de início | O ator acessa os contatos importantes em T14. `[US-026 CA1]` |
+| RF/US | RF22 / US-026 |
+| Critérios utilizados | US-026 CA1, CA2, CA3 |
+
+**Fluxo principal:**
+
+1. O ator consulta os contatos importantes em T14. `[US-026 CA1]` `[RF22]`
+2. A consulta fica restrita aos contatos da Pessoa Idosa e da rede às quais o ator tem acesso. `[US-026 CA3]`
+3. Se o ator tiver permissão de manutenção, inclui ou altera contatos conforme seu contexto autorizado. `[US-026 CA2]`
+
+**Fluxos alternativos:**
+
+- **A1 — Somente consulta:** sem permissão de manutenção, o caso se encerra na consulta, nos passos 1–2. `[US-026 CA1]` `[US-026 CA2]`
+
+**Exceções:**
+
+- **X1 — Acesso fora do contexto autorizado:** é bloqueado e auditado. `[US-026 CA3]` `[MP]`
+
+**Pós-condições:** os contatos incluídos ou alterados pertencem à Pessoa Idosa e à rede autorizadas. `[US-026 CA2]` `[US-026 CA3]`
+
+**Fontes e pendências:**
+
+- A matriz de permissões não define quem tem "permissão de manutenção" de contatos.
+- A exclusão de contato não está documentada; o critério cita apenas incluir e alterar.
+- A whitelist permite à Pessoa Idosa ler a T14, sem adicionar nem editar `[MP]` `[EA]`, mas o UC-01 não associa A-06 à U-09.
+
+#### U-10 — Consultar informações de emergência
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Consultar informação autorizada; não amplia edição/administração. `[UC-01]` |
+| Ator principal | A-04 Usuário Autorizado; A-06 Pessoa Idosa (conexões UC01-C10 e UC01-C11) `[UC-01]` |
+| Atores secundários | Nenhum documentado. |
+| Pré-condições | O ator está autenticado (U-02) e autorizado para a Pessoa Idosa correspondente. `[US-028 CA2]` |
+| Evento de início | O ator acessa as informações de emergência em T15. `[US-028 CA1]` |
+| RF/US | RF24 / US-028, US-036 |
+| Critérios utilizados | US-028 CA1, CA2, CA3; US-036 CA2 |
+
+**Fluxo principal:**
+
+1. O ator consulta as informações de emergência em T15. `[US-028 CA1]` `[RF24]`
+2. A consulta apresenta somente as informações autorizadas para a Pessoa Idosa correspondente. `[US-028 CA2]`
+3. A consulta não amplia permissões de alteração ou administração. `[US-028 CA3]`
+
+**Fluxos alternativos:**
+
+- **A1 — Pessoa Idosa:** consulta a T15 em modo somente leitura do próprio cuidado, sem edição. `[US-036 CA2]` `[MP]` `[EA]`
+
+**Exceções:**
+
+- **X1 — Acesso não autorizado:** é bloqueado e auditado. `[RNF01]` `[MP]`
+
+**Pós-condições:** nenhuma informação é alterada pela consulta. `[US-028 CA3]`
+
+**Fontes e pendências:**
+
+- Na V1, a edição da T15 é exclusiva do Familiar Principal vigente `[MP]`, mas o UC-01 não traz caso de uso de manutenção das informações de emergência; o RF24 trata apenas de consulta.
+- "Rapidamente", no RF24, não é mensurável (ressalva Q06).
+
+#### U-11 — Consultar o próprio cuidado
+
+| Campo | Especificação |
+|---|---|
+| Objetivo | Consultar somente recursos autorizados do próprio perfil, sem escrita, administração ou CSV. `[UC-01]` |
+| Ator principal | A-06 Pessoa Idosa (conexão UC01-C12) `[UC-01]` `[US-036]` |
+| Atores secundários | Nenhum documentado. |
+| Pré-condições | (1) A conta é vinculada ao próprio perfil e usa a mesma autenticação do aplicativo. `[US-036 CA1]` (2) A senha é definida pelo próprio titular. `[EA]` `[UR]` |
+| Evento de início | Após a autenticação (U-02), a Pessoa Idosa acessa as superfícies de leitura. `[US-036 CA2]` |
+| RF/US | RF30 / US-036 |
+| Critérios utilizados | US-036 CA1, CA2, CA3, CA4, CA5 |
+
+**Fluxo principal:**
+
+1. A Pessoa Idosa se autentica pela mesma autenticação do aplicativo. `[US-036 CA1]` `[RF30]`
+2. Consulta somente o próprio cuidado nas superfícies autorizadas T03–T15. `[US-036 CA2]` `[EA]`
+3. Na T13, consulta apenas quem compõe a própria rede. `[EA]`
+4. Quando abertas no modo Pessoa Idosa, as Configurações exibem somente T12, T13, T14 e T15. `[EA]` `[MP]`
+5. O controle de acesso filtra os dados para o próprio perfil e para os recursos autorizados. `[MP]` `[RNF01]`
+
+**Fluxos alternativos:** nenhum documentado.
+
+**Exceções:**
+
+- **X1 — Rota ou recurso não autorizado,** inclusive T16 e T17: a tentativa direta é bloqueada e registrada. `[US-036 CA4]` `[EA]`
+- **X2 — Ação de escrita:** criação, correção, conclusão, edição, administração da rede, plantões ou tarefas e exportação CSV permanecem indisponíveis. `[US-036 CA3]` `[EA]` `[MP]`
+- **X3 — Auditoria:** o fato de a tentativa negada ser auditada não concede à Pessoa Idosa a consulta da auditoria. `[EA]`
+
+**Pós-condições:**
+
+- Nenhum registro é criado ou alterado. `[US-036 CA3]`
+- A Pessoa Idosa não recebe papéis familiares, não é Plantonista Atual e não obtém acesso a dados de outra Pessoa Idosa. `[US-036 CA5]` `[RN-009]`
+
+**Fontes e pendências:** nenhuma específica. A leitura por tela segue a whitelist `[MP]` `[EA]`.
+
+#### Síntese — domínio A
+
+| Caso | RF/US | Critérios usados | Pendências principais |
+|---|---|---|---|
+| U-01 | RF01 / US-001 | US-001 CA1–CA3 | Q01; vínculo da conta da Pessoa Idosa com U-01; campos |
+| U-02 | RF02 / US-002, US-036 | US-002 CA1–CA3; US-036 CA1 | Feedback, tentativas e duração do acesso não especificados |
+| U-03 | RF03 / US-003 | US-003 CA1–CA3 | Constituição da rede sem caso próprio; decisão B3 não consultada; campos |
+| U-04 | RF03 / US-004 | US-004 CA1–CA3 | Campos e validações |
+| U-05 | RF04 / US-005 | US-005 CA1–CA3 | Forma de identificar ou convidar o membro |
+| U-06 | RF04 / US-006 | US-006 CA1–CA3 | Tratamento das pendências futuras; auditoria do desvínculo (Q03) |
+| U-07 | RF05 / US-007 | US-007 CA1–CA4 | — |
+| U-08 | Não identificado / US-007 | US-007 CA2–CA3 | RF ausente; situação do Principal anterior; elegibilidade do destinatário |
+| U-09 | RF22 / US-026 | US-026 CA1–CA3 | Quem mantém contatos; exclusão; leitura da Pessoa Idosa sem associação |
+| U-10 | RF24 / US-028, US-036 | US-028 CA1–CA3; US-036 CA2 | Edição da T15 sem caso de uso; Q06 |
+| U-11 | RF30 / US-036 | US-036 CA1–CA5 | — |
 
 ## 22. Matrizes de rastreabilidade
 
