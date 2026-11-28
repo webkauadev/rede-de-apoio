@@ -1491,55 +1491,169 @@ O [arquivo de integridade](../../docs/05_FIGMA/PROTOTYPE_INTEGRITY.yaml) (`last_
 
 ## 16. Modelo lógico e físico do banco de dados
 
-Panorama a partir do [relatório da entrega SQL+EER](../sql-eer/RELATORIO_FINAL.md) e do [relatório Workbench nativo](../sql-eer/RELATORIO_WORKBENCH_NATIVO.md). Nenhum artefato do banco foi alterado.
+Este capítulo usa exclusivamente artefatos já versionados. **Nenhum SQL, modelo `.mwb`, diagrama ou script foi alterado, e nenhum MySQL foi executado nesta documentação.** Hierarquia das fontes:
+
+| Papel | Artefato |
+|---|---|
+| Modelo físico canônico | [01_schema_completo_v1.sql](../sql-eer/01_schema_completo_v1.sql) |
+| Modelo físico editável | [rede_de_apoio_v1.mwb](../sql-eer/rede_de_apoio_v1.mwb) |
+| Resultados documentados | [Relatório SQL+EER](../sql-eer/RELATORIO_FINAL.md) e [relatório Workbench nativo](../sql-eer/RELATORIO_WORKBENCH_NATIVO.md) |
+| Perspectiva lógica seletiva | DB-G ([DB-G.md](../../docs/uml/modelagem-geral/DB-G.md)) |
+| Referência ao EER existente | EER-G ([EER-G.md](../../docs/uml/modelagem-geral/EER-G.md)) |
+| Evidências históricas da M2 | [Manifesto da auditoria de 16/10/2026](../../docs/uml/auditoria-final/evidencias/MANIFESTO.json) |
 
 ### 16.1 Modelo físico
 
-O pacote de importação é [01_schema_completo_v1.sql](../sql-eer/01_schema_completo_v1.sql). Conforme o [manifesto](../sql-eer/02_manifest_estrutura.json), ele consolida as tabelas de quatro fontes em `database/mysql/`, que continuam preservadas: `001` (30 tabelas), `003`, `004` (1 tabela cada) e `005` (2 tabelas). O `002` é um script de validação. Como o `001_rede_de_apoio_schema.sql` sozinho tem 30 tabelas, ele **não** deve ser citado como modelo completo.
+**Origem:** o [SQL consolidado](../sql-eer/01_schema_completo_v1.sql) é o pacote único de importação. Conforme o [manifesto estrutural](../sql-eer/02_manifest_estrutura.json), ele reúne as tabelas de quatro fontes em `database/mysql/`, que continuam preservadas: `001_rede_de_apoio_schema.sql` (30 tabelas), `003_convite_cadastro_cuidador.sql` (1 tabela), `004_cadastro_rate_limit.sql` (1 tabela), `005_sessoes_login.sql` (2 tabelas). O `002_validar_estrutura.sql` é um script de validação. O `001_rede_de_apoio_schema.sql` sozinho tem 30 tabelas e **não** representa o pacote completo. O manifesto exige MySQL `8.4.x`.
 
-| Verificação (MySQL 8.4.11, importação em 2026-10-13) | Resultado registrado |
-|---|---|
-| Tabelas (todas InnoDB) | 34 |
-| PRIMARY KEY | 34 |
-| FOREIGN KEY | 79 |
-| CHECK | 50 |
-| UNIQUE secundárias | 44 |
-| Casos negativos estruturais | 8 PASS, com rollback |
+**Ambiente de validação** ([relatório SQL+EER](../sql-eer/RELATORIO_FINAL.md)):
 
-As contagens de 34 tabelas e 79 FKs foram reconferidas diretamente no arquivo SQL em 2026-11-28.
+- **Data:** 2026-10-13.
+- **Banco:** MySQL **8.4.11** local e descartável, em contêiner Podman rootless novo (imagem oficial `mysql:8.4`), com porta restrita a 127.0.0.1 e host Fedora 44.
+- **Importação:** uma única, em schema inexistente.
+- **Engenharia reversa:** feita no MySQL Workbench 8.0.47, em contêiner próprio, também descartável.
+- **Limpeza:** recursos removidos ao final; credenciais efêmeras mantidas fora do repositório.
 
-**Limite da evidência:** a importação ocorreu em um ambiente MySQL local e descartável. A prova é estrutural e **não comprova** regras de negócio ou de autorização ([manifesto](../sql-eer/02_manifest_estrutura.json)).
+**Estrutura e verificações:**
 
-### 16.2 Modelo editável (EER)
-
-O modelo [rede_de_apoio_v1.mwb](../sql-eer/rede_de_apoio_v1.mwb) foi salvo e reaberto no MySQL Workbench 8.0.47. Ele contém as 34 tabelas, as 79 relações e **6 diagramas**. A palavra "vistas" do relatório se refere a esses diagramas: o SQL não tem `CREATE VIEW`.
-
-| Diagrama | Tabelas / conexões | Exportação |
+| Item | Registrado no relatório (2026-10-13) | Contagem textual no SQL (2026-11-28) |
 |---|---|---|
-| Geral | 34 / 79 | [SVG](../sql-eer/diagrama_geral.svg) |
-| Identidade e rede | 10 / 14 | [SVG](../sql-eer/diagrama_identidade_rede.svg) |
-| Agenda e tarefas | 11 / 30 | [SVG](../sql-eer/diagrama_agenda_tarefas.svg) |
-| Medicação | 10 / 22 | [SVG](../sql-eer/diagrama_medicacao.svg) |
-| Diário e consultas | 11 / 25 | [SVG](../sql-eer/diagrama_diario_consultas.svg) |
-| Suporte técnico | 10 / 20 | [SVG](../sql-eer/diagrama_suporte_tecnico.svg) |
+| Tabelas | 34, todas InnoDB | 34 `CREATE TABLE`; 34 `ENGINE=InnoDB` |
+| PRIMARY KEY | 34 | 34 |
+| FOREIGN KEY | 79, com nomes, tabelas, colunas ordenadas e regras conferidos | 79 |
+| CHECK | 50 | 50 ocorrências de `CHECK (` |
+| UNIQUE secundárias | 44, além das 34 PK | 44 `UNIQUE KEY` (outras ocorrências da palavra estão só em comentários) |
+| `CREATE VIEW` | — | 0 |
+| Casos negativos estruturais | 8 PASS, com rollback; todas as 34 tabelas vazias ao final | — |
 
-Os diagramas temáticos repetem figuras das mesmas tabelas do catálogo, sem duplicar tabelas físicas. Em 2026-10-16, os extremos de cardinalidade foram corrigidos e as vistas reexportadas ([relatório nativo](../sql-eer/RELATORIO_WORKBENCH_NATIVO.md)).
+Mensagem do verificador registrada no relatório: `PASS MySQL 8.4.11: 34 tabelas, 34 PK, 79 FKs, todas UNIQUE/CHECK conferidas; somente leitura.`
+
+Evidências: [validacao_sql_real.json](../sql-eer/validacao_sql_real.json), [estrutura_fisica.json](../sql-eer/estrutura_fisica.json), [testes_estruturais.json](../sql-eer/testes_estruturais.json) e [evidencias_integridade.json](../sql-eer/evidencias_integridade.json) (hashes SHA-256).
+
+**Limites da validação estrutural:**
+
+- O relatório declara: "A DDL e os casos negativos comprovam integridade estrutural, não autorização contextual nem comportamento clínico."
+- Continuam sob contratos e testes de aplicação:
+  - a exigência de ao menos um Principal e um Profissional;
+  - a elegibilidade do bootstrap (DB-002);
+  - a idempotência de serviços e a serialização de operações;
+  - a expiração efetiva de sessões.
+- O CHECK de sessão garante `expira_em > criado_em`, mas não certifica autenticação em runtime.
+- O [manifesto](../sql-eer/02_manifest_estrutura.json) registra: "estrutura SQL; nao comprova autorizacao de negocio ou EER Workbench".
+- **Não comprova** regras de negócio, segurança em produção, desempenho ou funcionamento do aplicativo. Não há dados reais nem implantação.
+
+### 16.2 Modelo EER editável
+
+O [rede_de_apoio_v1.mwb](../sql-eer/rede_de_apoio_v1.mwb) contém as 34 tabelas, as 79 relações e **seis diagramas**. Esses diagramas são **vistas diagramáticas do Workbench, não `CREATE VIEW` do SQL**: o SQL tem 0 visões. Os diagramas temáticos repetem figuras das mesmas tabelas do catálogo, sem duplicar tabelas físicas.
+
+**Reabertura nativa de 2026-10-16** ([relatório Workbench nativo](../sql-eer/RELATORIO_WORKBENCH_NATIVO.md)):
+
+- **Ambiente:** MySQL Workbench CE 8.0.47 (build 5817297), Ubuntu 24.04.5, Xvfb. Nenhum servidor MySQL foi iniciado ou conectado.
+- **Processo:** o modelo foi salvo e reaberto em processo independente, e as 12 exportações SVG/PNG retornaram 0.
+- **Comparação SQL↔MWB:** 34 tabelas, 305 colunas, 79 FKs e 6 vistas, com `comparison_differences: []`.
+- **Cardinalidades:** revisão das 79 FKs. `many=0` em 4 e `1` em 75; `mandatory=0` em 79; `referencedMandatory=1` em 58 e `0` em 21. Para `fk_rede_pessoa`, cada rede tem exatamente uma Pessoa Idosa, e a Pessoa Idosa tem zero ou uma rede.
+- **CHECKs:** o modelo Workbench **não contém objetos CHECK**. Os 50 CHECKs devem ser consultados no SQL.
+- **Limite:** nenhum forward engineering ou reconstrução de SQL a partir do `.mwb` foi certificado ([relatório SQL+EER](../sql-eer/RELATORIO_FINAL.md)).
+
+| # | Diagrama | Tabelas / conexões | Exportação |
+|---|---|---|---|
+| 1 | Geral | 34 / 79 | [SVG](../sql-eer/diagrama_geral.svg) · [PNG](../sql-eer/diagrama_geral.png) |
+| 2 | Identidade e rede | 10 / 14 | [SVG](../sql-eer/diagrama_identidade_rede.svg) · [PNG](../sql-eer/diagrama_identidade_rede.png) |
+| 3 | Agenda e tarefas | 11 / 30 | [SVG](../sql-eer/diagrama_agenda_tarefas.svg) · [PNG](../sql-eer/diagrama_agenda_tarefas.png) |
+| 4 | Medicação | 10 / 22 | [SVG](../sql-eer/diagrama_medicacao.svg) · [PNG](../sql-eer/diagrama_medicacao.png) |
+| 5 | Diário e consultas | 11 / 25 | [SVG](../sql-eer/diagrama_diario_consultas.svg) · [PNG](../sql-eer/diagrama_diario_consultas.png) |
+| 6 | Suporte técnico | 10 / 20 | [SVG](../sql-eer/diagrama_suporte_tecnico.svg) · [PNG](../sql-eer/diagrama_suporte_tecnico.png) |
+
+Nomes e contagens conferidos com o relatório nativo e com o [workbench_vistas.json](../sql-eer/workbench_vistas.json). As tabelas de cada diagrama temático são as listadas no campo `scope` desse arquivo. As quatro tabelas de contexto comum (`usuario`, `pessoa_idosa`, `rede_cuidado` e `membro_rede`) aparecem em todos os temáticos.
+
+**Geral** (34 tabelas / 79 conexões): todas as 34 tabelas e 79 relações.
+
+![Diagrama Workbench — Geral](../sql-eer/diagrama_geral.png)
+
+**Identidade e rede** (10 tabelas / 14 conexões): `usuario`, `pessoa_idosa`, `rede_cuidado`, `membro_rede`, `atribuicao_papel_familiar`, `convite_cadastro_cuidador`, `habilitacao_acesso_idoso`, `sessao_usuario`, `cadastro_rate_limit`, `login_rate_limit`.
+
+![Diagrama Workbench — Identidade e rede](../sql-eer/diagrama_identidade_rede.png)
+
+**Agenda e tarefas** (11 tabelas / 30 conexões): `usuario`, `pessoa_idosa`, `rede_cuidado`, `membro_rede`, `plantao`, `solicitacao_troca_plantao`, `historico_plantao`, `tarefa`, `conclusao_tarefa`, `compromisso`, `ocorrencia_programada`.
+
+![Diagrama Workbench — Agenda e tarefas](../sql-eer/diagrama_agenda_tarefas.png)
+
+**Medicação** (10 tabelas / 22 conexões): `usuario`, `pessoa_idosa`, `rede_cuidado`, `membro_rede`, `medicamento`, `regime_medicamento`, `horario_regime`, `ocorrencia_programada`, `administracao_medicamento`, `correcao_administracao_medicamento`.
+
+![Diagrama Workbench — Medicação](../sql-eer/diagrama_medicacao.png)
+
+**Diário e consultas** (11 tabelas / 25 conexões): `usuario`, `pessoa_idosa`, `rede_cuidado`, `membro_rede`, `registro_cuidado`, `correcao_registro_cuidado`, `consulta`, `correcao_consulta`, `recomendacao`, `anexo`, `compromisso`.
+
+![Diagrama Workbench — Diário e consultas](../sql-eer/diagrama_diario_consultas.png)
+
+**Suporte técnico** (10 tabelas / 20 conexões): `usuario`, `pessoa_idosa`, `rede_cuidado`, `membro_rede`, `contato_importante`, `informacao_emergencia`, `preferencia_notificacao`, `entrega_tecnica_notificacao`, `auditoria`, `idempotencia_comando`.
+
+![Diagrama Workbench — Suporte técnico](../sql-eer/diagrama_suporte_tecnico.png)
+
+Os diagramas panorâmicos exigem zoom para leitura integral. Para inspeção técnica, prefira o SVG ou o `.mwb`.
 
 ### 16.3 Modelo lógico
 
-O modelo lógico tem duas bases:
+**DB-G — recorte seletivo de persistência** ([DB-G.md](../../docs/uml/modelagem-geral/DB-G.md); Figma, frame [`6435:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6435-3326)):
 
-- o **DB-G**, um recorte didático de 17 tabelas com PKs e FKs prioritárias ([Modelagem Geral](../../docs/uml/modelagem-geral/README.md));
-- o **EER-G**, uma prancha que referencia o modelo Workbench integral já existente e **não** é um diagrama novo da M3.
+- **Finalidade:** perspectiva didática com **17 das 34 tabelas** reais, PKs e FKs destacadas, em quatro agrupamentos:
+  - Identidade e Rede: `usuario`, `pessoa_idosa`, `rede_cuidado`, `membro_rede`, `atribuicao_papel_familiar`;
+  - Plantões e Tarefas: `plantao`, `solicitacao_troca_plantao`, `tarefa`, `conclusao_tarefa`;
+  - Medicação e Programação: `medicamento`, `regime_medicamento`, `horario_regime`, `ocorrencia_programada`, `administracao_medicamento`;
+  - Registro e Auditoria: `registro_cuidado`, `correcao_registro_cuidado`, `auditoria`.
+- **Ligações:** 11 segmentos exemplificativos rotulados, sem pretensão de cardinalidade Crow's Foot. Não devem ser lidos como "11 FKs", porque um segmento agrupa duas FKs distintas.
+- **Pontos de atenção da fonte:**
+  - `rede_cuidado.pessoa_idosa_id` é UNIQUE (uma rede por Pessoa Idosa na V1);
+  - FKs de contexto são frequentemente compostas;
+  - a origem de `ocorrencia_programada` é exclusiva (XOR) e depende de CHECK;
+  - a troca tem três FKs compostas com papéis distintos.
+- **Não substitui** o modelo físico integral: a fonte manda validar cada PK/FK contra o SQL e não usar o DB-G para engenharia reversa.
+- **Pendente,** segundo a fonte: legibilidade em projetor, ligações entre domínios representadas apenas em texto e comparação independente com o SQL V1 completo.
 
-O [dicionário de dados](../../docs/09_BANCO_DE_DADOS/03_DICIONARIO_DE_DADOS.md) está marcado como proposta e precisa ser conferido contra o SQL V1 antes de ser usado como base.
+**EER-G — referência ao modelo nativo integral** ([EER-G.md](../../docs/uml/modelagem-geral/EER-G.md); Figma, frame [`6438:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6438-3326)):
 
-**Pendente:**
+- **Finalidade:** prancha-índice para localizar o EER geral e o `.mwb`.
+- A fonte declara que a prancha "é um índice/acesso ao artefato original, **não** uma cópia do EER geral" e que "o EER canônico já existia antes da modelagem geral".
+- O EER-G **não é um novo DER** nem um diagrama novo da M3; seu conteúdo é o diagrama Geral da seção 16.2.
+- **Pendente:** se a rubrica exigir o EER embutido no Figma, importar a exportação original, sem redesenho.
 
-- descrição do modelo lógico por domínio;
-- inclusão das figuras;
-- reconciliação entre dicionário e SQL;
-- vínculo RN/RF/US ↔ tabelas, que existe no PR #126 (Draft, não mesclado).
+**Fontes que não são promovidas a esquema homologado:**
+
+- O [dicionário de dados](../../docs/09_BANCO_DE_DADOS/03_DICIONARIO_DE_DADOS.md) e o diagrama em `docs/09_BANCO_DE_DADOS/` são **propostas** ([AGENTS.md](../../AGENTS.md), §10) e precisam ser conferidos contra o SQL V1 antes de servir de base.
+- O vínculo RN/RF/US ↔ tabelas está no PR #126 (Draft, **não mesclado**).
+
+### 16.4 Evidências históricas da M2 (DB/EER)
+
+Índice dos dez artefatos DB/EER registrados no [manifesto da auditoria](../../docs/uml/auditoria-final/evidencias/MANIFESTO.json) (captura de 2026-10-16, página Figma `6103:3636`):
+
+- **DB-x:** recortes físicos editáveis no Figma.
+- **EER-x:** incorporação das exportações do Workbench.
+
+**As capturas são históricas e não são versões finais corrigidas.** Os frames EER receberam depois os SVGs nativos reexportados (correção técnica do AUD-M2-003), e os DB receberam ajustes de tipos e multiplicidades. Como as capturas originais da auditoria foram preservadas, elas **não refletem** essas correções ([seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)).
+
+| ID | Domínio | Node ID | Figma | Captura histórica |
+|---|---|---|---|---|
+| DB-A | A | `6259:3484` | [abrir frame](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6259-3484) | [6259-3484.png](../../docs/uml/auditoria-final/evidencias/6259-3484.png) |
+| EER-A | A | `6238:3578` | [abrir frame](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6238-3578) | [6238-3578.png](../../docs/uml/auditoria-final/evidencias/6238-3578.png) |
+| DB-B | B | `6266:3484` | [abrir frame](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6266-3484) | [6266-3484.png](../../docs/uml/auditoria-final/evidencias/6266-3484.png) |
+| EER-B | B | `6268:3484` | [abrir frame](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6268-3484) | [6268-3484.png](../../docs/uml/auditoria-final/evidencias/6268-3484.png) |
+| DB-C1 | C | `6275:3484` | [abrir frame](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6275-3484) | [6275-3484.png](../../docs/uml/auditoria-final/evidencias/6275-3484.png) |
+| EER-C1 | C | `6278:3484` | [abrir frame](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6278-3484) | [6278-3484.png](../../docs/uml/auditoria-final/evidencias/6278-3484.png) |
+| DB-C2 | C | `6276:3484` | [abrir frame](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6276-3484) | [6276-3484.png](../../docs/uml/auditoria-final/evidencias/6276-3484.png) |
+| EER-C2 | C | `6278:3565` | [abrir frame](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6278-3565) | [6278-3565.png](../../docs/uml/auditoria-final/evidencias/6278-3565.png) |
+| DB-D | D | `6287:3485` | [abrir frame](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6287-3485) | [6287-3485.png](../../docs/uml/auditoria-final/evidencias/6287-3485.png) |
+| EER-D | D | `6288:3484` | [abrir frame](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6288-3484) | [6288-3484.png](../../docs/uml/auditoria-final/evidencias/6288-3484.png) |
+
+Os domínios A, B e C são os mesmos dos capítulos 18–20. O domínio D reúne a governança e o suporte técnico. Nenhuma dessas capturas é usada como figura principal deste capítulo, porque as figuras da seção 16.2 vêm das exportações nativas vigentes.
+
+### 16.5 Limitações e pendências
+
+- Homologação acadêmica do modelo de dados: **não há**.
+- Revalidação independente das correções de cardinalidade: pendente.
+- Conferência do dicionário de dados contra o SQL V1: pendente.
+- Vínculo RN/RF/US ↔ tabelas: depende do PR #126, não mesclado.
+- Leitura dos diagramas panorâmicos em projetor: não verificada.
+- As evidências de execução são de 2026-10-13 (MySQL) e 2026-10-16 (Workbench) e não foram reexecutadas nesta documentação. Apenas as contagens textuais foram reconferidas em 2026-11-28.
 
 ## 17. Diagramas de atividades
 

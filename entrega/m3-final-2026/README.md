@@ -79,7 +79,7 @@ Legenda:
 | 13 | [User Stories](projeto.md#13-user-stories) | Documentada (transcrição integral de 36 US e 125 critérios aprovados; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
 | 14 | [Prototipagem](projeto.md#14-prototipagem) | Documentada (base: snapshot de 2026-10-09 com 17 telas e 9 estados; Figma atual não verificado) |
 | 15 | [Fluxos do protótipo](projeto.md#15-fluxos-do-protótipo) | Parcialmente documentada (wiring documentado em parte das telas; transições completas pendentes de validação no Figma atual) |
-| 16 | [Modelo lógico e físico do banco de dados](projeto.md#16-modelo-lógico-e-físico-do-banco-de-dados) | Parcialmente documentada (só o panorama) |
+| 16 | [Modelo lógico e físico do banco de dados](projeto.md#16-modelo-lógico-e-físico-do-banco-de-dados) | Parcialmente documentada (modelo físico, EER editável com 6 diagramas, DB-G/EER-G e índice DB/EER da M2 documentados; validação acadêmica, dicionário e vínculo RN/RF/US ↔ tabelas pendentes) |
 | 17 | [Diagramas de atividades](projeto.md#17-diagramas-de-atividades) | Parcialmente documentada (AT-G documentado; sem PNG versionado; validação acadêmica e decisão sobre máquina de estados pendentes) |
 | 18 | [Diagramas de sequência](projeto.md#18-diagramas-de-sequência) | Parcialmente documentada (SQ-01/02/03 com capturas históricas de 16/10/2026; SQ-G sem PNG; validação pendente) |
 | 19 | [Diagramas de classes](projeto.md#19-diagramas-de-classes) | Parcialmente documentada (CL-01/02/03 com capturas históricas de 16/10/2026; CL-G sem PNG; validação pendente) |
@@ -90,7 +90,7 @@ Legenda:
 | 24 | [Limitações e pendências](projeto.md#24-limitações-e-pendências) | Pendente |
 | 25 | [Referências](projeto.md#25-referências) | Pendente |
 
-Resumo: **9** documentadas, **8** parcialmente documentadas e **8** pendentes. Os capítulos 11–13 foram transcritos dos YAML canônicos na Rodada 3A e verificados automaticamente contra a fonte. Os capítulos 14–15 foram redigidos na Rodada 4A a partir do snapshot e da documentação versionada. Os capítulos 17–20 foram redigidos na Rodada 4B a partir dos manifestos e das especificações UML; nenhum diagrama foi criado ou redesenhado.
+Resumo: **9** documentadas, **8** parcialmente documentadas e **8** pendentes. Os capítulos 11–13 foram transcritos dos YAML canônicos na Rodada 3A e verificados automaticamente contra a fonte. Os capítulos 14–15 foram redigidos na Rodada 4A a partir do snapshot e da documentação versionada. Os capítulos 17–20 foram redigidos na Rodada 4B a partir dos manifestos e das especificações UML; nenhum diagrama foi criado ou redesenhado. O capítulo 16 foi completado na Rodada 4C a partir dos artefatos SQL/EER versionados, sem alterar SQL nem `.mwb`.
 
 ## Artefatos complementares
 
