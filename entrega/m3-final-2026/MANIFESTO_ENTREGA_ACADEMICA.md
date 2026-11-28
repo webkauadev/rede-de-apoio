@@ -6,7 +6,7 @@
 
 ## 1. Estrutura do pacote
 
-O pacote segue o modelo de documentação da disciplina e usa só caminhos relativos, para poder ser transferido ao GitLab institucional sem ajustes de caminho local.
+O pacote segue o modelo de documentação da disciplina. **Teste de independência (Rodada 4L):** numa cópia isolada da pasta, fora do repositório, os 844 links locais dos documentos Markdown funcionaram e nenhum aponta para fora do pacote. As fontes canônicas não duplicadas são citadas por permalink do GitHub fixado em `51bb001` e exigem acesso online. A apresentação HTML ainda referencia 7 imagens de `../sql-eer/` (tratamento previsto na reconstrução visual). Nada foi publicado no GitLab.
 
 ```text
 entrega/m3-final-2026/
@@ -16,7 +16,9 @@ entrega/m3-final-2026/
 ├── MANIFESTO_ENTREGA_ACADEMICA.md      este arquivo
 ├── (documentos complementares: pendências, fontes do AVA, rastreabilidade, dicionário, auditoria, apresentação)
 ├── img/
-│   ├── prototipo/   26 PNG (T01–T17 e estados)
+│   ├── prototipo/   26 PNG do snapshot de 09/10/2026 (T01–T17 e estados)
+│   │   ├── atual-2026-11-28/     15 frames do Fluxo Final alterados desde o snapshot
+│   │   └── correcoes-auditoria/  4 variantes corrigidas da T04 e da T08 (evidência, não versão final)
 │   ├── sitemap/     1 PNG
 │   ├── uml/         6 pranchas gerais (AT-G, UC-G, SQ-G, CL-G, DB-G, EER-G)
 │   │   └── m2/      19 diagramas por domínio da M2
@@ -62,6 +64,35 @@ entrega/m3-final-2026/
 | T16 | PNG (390×844) | [`img/prototipo/T16.png`](img/prototipo/T16.png) | `docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T16.png` (Figma `Fluxo Final`, `5926:1014`) | snapshot de 2026-10-09 (`cb3a247`) | Cópia íntegra; Figma atual não conferido | Figma (link) | L16 | SHA-256 = fonte |
 | T17-ACESSO-NEGADO | PNG (390×844) | [`img/prototipo/T17-ACESSO-NEGADO.png`](img/prototipo/T17-ACESSO-NEGADO.png) | `docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T17-ACESSO-NEGADO.png` (Figma `Fluxo Final`, `5926:1014`) | snapshot de 2026-10-09 (`cb3a247`) | Cópia íntegra; Figma atual não conferido | Figma (link) | L16 | SHA-256 = fonte |
 | T17 | PNG (390×844) | [`img/prototipo/T17.png`](img/prototipo/T17.png) | `docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/assets/T17.png` (Figma `Fluxo Final`, `5926:1014`) | snapshot de 2026-10-09 (`cb3a247`) | Cópia íntegra; Figma atual não conferido | Figma (link) | L16 | SHA-256 = fonte |
+
+### Protótipo — estado atual (Fluxo Final)
+
+| Nome | Tipo | Localização no pacote | Fonte original | Versão | Estado | Editável | Pendência | Verificação |
+|---|---|---|---|---|---|---|---|---|
+| T03-PESSOA-IDOSA | PNG (390×844) | [`img/prototipo/atual-2026-11-28/T03-PESSOA-IDOSA.png`](img/prototipo/atual-2026-11-28/T03-PESSOA-IDOSA.png) | Figma `Fluxo Final`, frame [`5948:5317`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5948-5317) — mesmo frame do snapshot | exportado em 2026-11-28 | Alterado em relação ao snapshot (790 pixels); ver seção 14.7 do projeto.md | Figma (link) | L17 | PNG válido; difere do snapshot |
+| T03 | PNG (390×844) | [`img/prototipo/atual-2026-11-28/T03.png`](img/prototipo/atual-2026-11-28/T03.png) | Figma `Fluxo Final`, frame [`5926:1151`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1151) — mesmo frame do snapshot | exportado em 2026-11-28 | Alterado em relação ao snapshot (38440 pixels); ver seção 14.7 do projeto.md | Figma (link) | L17 | PNG válido; difere do snapshot |
+| T04 | PNG (390×844) | [`img/prototipo/atual-2026-11-28/T04.png`](img/prototipo/atual-2026-11-28/T04.png) | Figma `Fluxo Final`, frame [`5926:1261`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1261) — mesmo frame do snapshot | exportado em 2026-11-28 | Alterado em relação ao snapshot (790 pixels); ver seção 14.7 do projeto.md | Figma (link) | L17 | PNG válido; difere do snapshot |
+| T06 | PNG (390×844) | [`img/prototipo/atual-2026-11-28/T06.png`](img/prototipo/atual-2026-11-28/T06.png) | Figma `Fluxo Final`, frame [`5926:1542`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1542) — mesmo frame do snapshot | exportado em 2026-11-28 | Alterado em relação ao snapshot (790 pixels); ver seção 14.7 do projeto.md | Figma (link) | L17 | PNG válido; difere do snapshot |
+| T07 | PNG (390×844) | [`img/prototipo/atual-2026-11-28/T07.png`](img/prototipo/atual-2026-11-28/T07.png) | Figma `Fluxo Final`, frame [`5926:1712`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1712) — mesmo frame do snapshot | exportado em 2026-11-28 | Alterado em relação ao snapshot (790 pixels); ver seção 14.7 do projeto.md | Figma (link) | L17 | PNG válido; difere do snapshot |
+| T08 | PNG (390×844) | [`img/prototipo/atual-2026-11-28/T08.png`](img/prototipo/atual-2026-11-28/T08.png) | Figma `Fluxo Final`, frame [`5926:1801`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1801) — mesmo frame do snapshot | exportado em 2026-11-28 | Alterado em relação ao snapshot (790 pixels); ver seção 14.7 do projeto.md | Figma (link) | L17 | PNG válido; difere do snapshot |
+| T09 | PNG (390×844) | [`img/prototipo/atual-2026-11-28/T09.png`](img/prototipo/atual-2026-11-28/T09.png) | Figma `Fluxo Final`, frame [`5926:1886`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1886) — mesmo frame do snapshot | exportado em 2026-11-28 | Alterado em relação ao snapshot (790 pixels); ver seção 14.7 do projeto.md | Figma (link) | L17 | PNG válido; difere do snapshot |
+| T10 | PNG (390×844) | [`img/prototipo/atual-2026-11-28/T10.png`](img/prototipo/atual-2026-11-28/T10.png) | Figma `Fluxo Final`, frame [`5926:1993`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1993) — mesmo frame do snapshot | exportado em 2026-11-28 | Alterado em relação ao snapshot (790 pixels); ver seção 14.7 do projeto.md | Figma (link) | L17 | PNG válido; difere do snapshot |
+| T11 | PNG (390×844) | [`img/prototipo/atual-2026-11-28/T11.png`](img/prototipo/atual-2026-11-28/T11.png) | Figma `Fluxo Final`, frame [`5926:2060`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-2060) — mesmo frame do snapshot | exportado em 2026-11-28 | Alterado em relação ao snapshot (790 pixels); ver seção 14.7 do projeto.md | Figma (link) | L17 | PNG válido; difere do snapshot |
+| T12 | PNG (390×844) | [`img/prototipo/atual-2026-11-28/T12.png`](img/prototipo/atual-2026-11-28/T12.png) | Figma `Fluxo Final`, frame [`5926:2126`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-2126) — mesmo frame do snapshot | exportado em 2026-11-28 | Alterado em relação ao snapshot (5439 pixels); ver seção 14.7 do projeto.md | Figma (link) | L17 | PNG válido; difere do snapshot |
+| T13-PESSOA-IDOSA | PNG (390×844) | [`img/prototipo/atual-2026-11-28/T13-PESSOA-IDOSA.png`](img/prototipo/atual-2026-11-28/T13-PESSOA-IDOSA.png) | Figma `Fluxo Final`, frame [`5948:6516`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5948-6516) — mesmo frame do snapshot | exportado em 2026-11-28 | Alterado em relação ao snapshot (1496 pixels); ver seção 14.7 do projeto.md | Figma (link) | L17 | PNG válido; difere do snapshot |
+| T13 | PNG (390×844) | [`img/prototipo/atual-2026-11-28/T13.png`](img/prototipo/atual-2026-11-28/T13.png) | Figma `Fluxo Final`, frame [`5926:2160`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-2160) — mesmo frame do snapshot | exportado em 2026-11-28 | Alterado em relação ao snapshot (1496 pixels); ver seção 14.7 do projeto.md | Figma (link) | L17 | PNG válido; difere do snapshot |
+| T14 | PNG (390×844) | [`img/prototipo/atual-2026-11-28/T14.png`](img/prototipo/atual-2026-11-28/T14.png) | Figma `Fluxo Final`, frame [`5926:2229`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-2229) — mesmo frame do snapshot | exportado em 2026-11-28 | Alterado em relação ao snapshot (1237 pixels); ver seção 14.7 do projeto.md | Figma (link) | L17 | PNG válido; difere do snapshot |
+| T15 | PNG (390×844) | [`img/prototipo/atual-2026-11-28/T15.png`](img/prototipo/atual-2026-11-28/T15.png) | Figma `Fluxo Final`, frame [`5926:2278`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-2278) — mesmo frame do snapshot | exportado em 2026-11-28 | Alterado em relação ao snapshot (1237 pixels); ver seção 14.7 do projeto.md | Figma (link) | L17 | PNG válido; difere do snapshot |
+| T17 | PNG (390×844) | [`img/prototipo/atual-2026-11-28/T17.png`](img/prototipo/atual-2026-11-28/T17.png) | Figma `Fluxo Final`, frame [`5926:2379`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-2379) — mesmo frame do snapshot | exportado em 2026-11-28 | Alterado em relação ao snapshot (1237 pixels); ver seção 14.7 do projeto.md | Figma (link) | L17 | PNG válido; difere do snapshot |
+
+### Protótipo — versões corrigidas (evidência de divergência)
+
+| Nome | Tipo | Localização no pacote | Fonte original | Versão | Estado | Editável | Pendência | Verificação |
+|---|---|---|---|---|---|---|---|---|
+| T04_canonico-6223-6364 | PNG (390×844) | [`img/prototipo/correcoes-auditoria/T04_canonico-6223-6364.png`](img/prototipo/correcoes-auditoria/T04_canonico-6223-6364.png) | arquivo canônico, página `Fluxo Final — CORREÇÕES AUDITORIA`, frame [`6223:6364`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6223-6364) | exportado em 2026-11-28 | Versão corrigida com "Solicitar troca" e "Responder troca" (E06/E07); não aprovada | Figma (link) | L17 | PNG válido |
+| T08_canonico-6223-6593 | PNG (390×844) | [`img/prototipo/correcoes-auditoria/T08_canonico-6223-6593.png`](img/prototipo/correcoes-auditoria/T08_canonico-6223-6593.png) | arquivo canônico, página `Fluxo Final — CORREÇÕES AUDITORIA`, frame [`6223:6593`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6223-6593) | exportado em 2026-11-28 | Versão corrigida com "Registrar administração" (E16); não aprovada | Figma (link) | L17 | PNG válido |
+| T04_trabalho-PR127-6223-6364 | PNG (390×844) | [`img/prototipo/correcoes-auditoria/T04_trabalho-PR127-6223-6364.png`](img/prototipo/correcoes-auditoria/T04_trabalho-PR127-6223-6364.png) | arquivo de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página homologada pelo solicitante no PR #127 (não mesclado), frame [`6223:6364`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=6223-6364) | exportado em 2026-11-28 | Versão com "Gerenciar plantões"; aceite humano de 16/10/2026 registrado só no PR #127 | Figma (link) | L17 | PNG válido |
+| T08_trabalho-PR127-6223-6593 | PNG (390×844) | [`img/prototipo/correcoes-auditoria/T08_trabalho-PR127-6223-6593.png`](img/prototipo/correcoes-auditoria/T08_trabalho-PR127-6223-6593.png) | arquivo de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página homologada pelo solicitante no PR #127 (não mesclado), frame [`6223:6593`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=6223-6593) | exportado em 2026-11-28 | Versão sem ação de administração; aceite humano de 16/10/2026 registrado só no PR #127 | Figma (link) | L17 | PNG válido |
 
 ### Site Map
 
@@ -136,14 +167,14 @@ Arquivo canônico: [`tcyj2fkTXei2CJbqaRxqCp`](https://www.figma.com/design/tcyj2
 
 | Página ou arquivo | Node | Natureza | Tratamento no pacote |
 |---|---|---|---|
-| Fluxo Final | [`5926:1014`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1014) | Protótipo canônico | Representado pelo snapshot de 09/10/2026 (`img/prototipo/`); conferência com o estado atual pendente (L16) |
-| Fluxo Final — CORREÇÕES AUDITORIA | [`6223:6270`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6223-6270) | Versões corrigidas das telas e estados (inclui seções `LEGACY` e `NON-CANONICAL`) | Não exportado; depende da conferência da L16 para decidir qual versão representa o protótipo final |
+| Fluxo Final | [`5926:1014`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1014) | Protótipo canônico | Snapshot de 09/10/2026 (`img/prototipo/`) e frames alterados no estado atual (`img/prototipo/atual-2026-11-28/`); conferência feita na Rodada 4L (seção 14.7) |
+| Fluxo Final — CORREÇÕES AUDITORIA | [`6223:6270`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6223-6270) | Versões corrigidas das telas e estados (inclui seções `LEGACY` e `NON-CANONICAL`) | Conferida na Rodada 4L: 15 telas idênticas ao Fluxo Final atual; T04 e T08 têm entradas E06/E07/E16. Só essas duas variantes foram exportadas, como evidência (`img/prototipo/correcoes-auditoria/`). A versão definitiva depende de decisão (L17) |
 | Apresentação — Milestone 2 · Protótipo e Modelagem | [`6103:3636`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6103-3636) | Apresentação da M2 | Não incorporada; a apresentação da M3 tem missão própria |
 | Apresentação Final — Milestone 2 · Narrativa 15 min | [`6330:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6330-3326) | Apresentação da M2 | Não incorporada |
 | Modelagem Geral — Entrega Final | [`6430:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6430-3326) | Pranchas gerais | **Incorporadas** (`img/uml/`) |
 | M3 — Rascunho CL-03 / AUD-M2-008 | [`6466:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6466-3326) | Rascunho: o próprio frame se declara "revisão geométrica isolada — não homologada" | **Não incorporado**; não é artefato aprovado |
 | M3 — Lab de navegação E06 E07 E16 (simulação) | [`6480:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6480-3326) | Laboratório com dados fictícios ("SIMULAÇÃO ACADÊMICA") | **Não incorporado**; não é protótipo canônico |
-| Arquivo de trabalho histórico | `ljFSoPfNcvDgZtdR2sHmti` | Arquivo de trabalho anterior | Não consultado nesta rodada; registrado só como origem histórica |
+| Arquivo de trabalho histórico | `ljFSoPfNcvDgZtdR2sHmti`, página `6223:6270` | Versão homologada pelo solicitante em 16/10/2026, segundo o PR #127 (não mesclado) | T03, T04 e T08 conferidas na Rodada 4L: diferem da página homônima do arquivo canônico; T04 e T08 exportadas como evidência |
 
 ## 4. Materiais ainda ausentes
 
@@ -151,7 +182,7 @@ Arquivo canônico: [`tcyj2fkTXei2CJbqaRxqCp`](https://www.figma.com/design/tcyj2
 |---|---|---|
 | Diagramas de máquina de estados | Não existem; decisão pendente sobre criá-los ou registrá-los como não aplicáveis | L19 |
 | Diagramas de atividades por domínio | Só existe o AT-G (geral) | L19, L20 |
-| Exportação do protótipo no estado atual do Figma | O pacote usa o snapshot de 09/10/2026 | L16 |
+| Decisão sobre a versão definitiva do protótipo | Três versões coexistem: Fluxo Final, página de correções do arquivo canônico e página homologada no arquivo de trabalho (PR #127) | L17 |
 | Arquivo editável `.fig` ou outro formato acordado | Só o link do Figma; o formato de entrega não foi decidido (D6) | L32 |
 | `LICENSE` | Não criado: depende de decisão da equipe | L33 |
 | PDF e transcrição da aula de UML | Não versionados nem localizados | L05 |
@@ -159,7 +190,7 @@ Arquivo canônico: [`tcyj2fkTXei2CJbqaRxqCp`](https://www.figma.com/design/tcyj2
 
 ## 5. Totais
 
-- **Arquivos em `img/` e `arquivos/`:** 66 (mais o `SHA256SUMS`).
+- **Arquivos em `img/` e `arquivos/`:** 85 (mais o `SHA256SUMS`).
 - **Cópias de arquivos do repositório:** 40, todas com SHA-256 idêntico ao da fonte.
-- **Exportações do Figma:** 26 (6 pranchas gerais, 19 diagramas da M2 e o Site Map).
-- **Tamanho:** 10.6 MB.
+- **Exportações do Figma:** 45 (6 pranchas gerais, 19 diagramas da M2, o Site Map e 19 frames do protótipo).
+- **Tamanho:** 11.8 MB.

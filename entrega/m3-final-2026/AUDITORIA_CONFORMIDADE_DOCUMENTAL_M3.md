@@ -33,8 +33,8 @@
 | 11 | Metodologia | [Capítulo 10](projeto.md#10-metodologia-kanban) | **Parcial:** dados reais do GitLab documentados | Regularização das issues (L25) |
 | 12 | Requisitos funcionais e não funcionais | [Capítulos 11](projeto.md#11-requisitos-funcionais)–[12](projeto.md#12-requisitos-não-funcionais); [caracteristicas_requisitos.md](caracteristicas_requisitos.md) | Atendida com evidência (transcrição fiel e análise de qualidade) | Decisões das ressalvas e validação com a cliente (L09–L11) |
 | 13 | User Stories | [Capítulo 13](projeto.md#13-user-stories) | Atendida com evidência (36 US, 125 critérios aprovados) | — |
-| 14 | Prototipagem | [Capítulos 14](projeto.md#14-prototipagem)–[15](projeto.md#15-fluxos-do-protótipo) | **Parcial:** snapshot de 09/10/2026; Figma atual não conferido | L16, L17 |
-| 15 | DER e dump SQL | [Capítulo 16](projeto.md#16-modelo-lógico-e-físico-do-banco-de-dados); [`entrega/sql-eer/`](../sql-eer/) | **Parcial:** DDL completo validado (34 tabelas, 79 FKs) e EER nativo com seis diagramas; o SQL é estrutural, sem dados | Dicionário físico das 34 tabelas em [DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md); decisões sobre o dicionário preliminar e o PR #126 (L22); revisão de cardinalidades (L23) |
+| 14 | Prototipagem | [Capítulos 14](projeto.md#14-prototipagem)–[15](projeto.md#15-fluxos-do-protótipo) | **Parcial:** snapshot conferido com o Figma atual (seção 14.7); versão definitiva e divergências dependem da equipe (L17) | L16, L17 |
+| 15 | DER e dump SQL | [Capítulo 16](projeto.md#16-modelo-lógico-e-físico-do-banco-de-dados); [`entrega/sql-eer/`](https://github.com/webkauadev/rede-de-apoio/tree/51bb001d925aa1962a56772caf6618a6a05d48f1/entrega/sql-eer) | **Parcial:** DDL completo validado (34 tabelas, 79 FKs) e EER nativo com seis diagramas; o SQL é estrutural, sem dados | Dicionário físico das 34 tabelas em [DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md); decisões sobre o dicionário preliminar e o PR #126 (L22); revisão de cardinalidades (L23) |
 | 16 | Diagramas UML | [Capítulos 17](projeto.md#17-diagramas-de-atividades)–[20](projeto.md#20-diagramas-de-casos-de-uso) | **Parcial:** 6 pranchas gerais e 19 diagramas da M2 exportados no estado atual (`img/uml/`); máquina de estados e revisões pendentes | L19, L20 |
 | 17 | Especificação dos casos de uso | [Capítulo 21](projeto.md#21-especificação-dos-casos-de-uso) | Atendida com evidência (32 de 32 casos) | Decisões das lacunas (L12, L13) |
 | 18 | Rastreabilidade | [Capítulo 22](projeto.md#22-matrizes-de-rastreabilidade); [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md) | **Parcial:** cadeia consolidada com fonte (documentada, por grupo e analítica); vínculos não aprovados | Aprovação da equipe (L24, L28) |
@@ -73,12 +73,13 @@
 | Critérios de aceite aprovados | 125 | 125 | Itens numerados após "Critérios de aceite aprovados" |
 | Casos de uso especificados | 32 | 32 | Blocos `#### U-xx` no capítulo 21 |
 | Issues da M3 no GitLab | 24 | 24 | #255–#278 únicas na matriz |
-| Pendências | 35 | 35 | L01–L35: 32 abertas e 3 resolvidas com evidência |
-| Arquivos do pacote (`img/`, `arquivos/`) | — | 66 | Manifesto × arquivos e `SHA256SUMS` conferidos por script |
+| Pendências | 35 | 35 | L01–L35: 31 abertas e 4 resolvidas com evidência |
+| Arquivos do pacote (`img/`, `arquivos/`) | — | 85 | Manifesto × arquivos e `SHA256SUMS` conferidos por script |
 | Tabelas no dicionário físico | 34 | 34 | Script sobre o SQL; FKs, CHECKs e índices conferidos contra `estrutura_fisica.json` |
 | PK / FK / CHECK / UNIQUE secundárias | 34 / 79 / 50 / 44 | 34 / 79 / 50 / 44 | Idem |
 | US na matriz técnica | 36 | 36 | IDs do índice canônico |
 | Links internos e âncoras | — | 0 quebrados | Verificação automática nos `.md` da entrega |
+| Links locais em cópia isolada do pacote | — | 844 funcionando; 0 para fora do pacote | Cópia fora do repositório (Rodada 4L); 264 permalinks fixados em `51bb001` para fontes canônicas |
 
 ## 5. Correções feitas nesta rodada
 
@@ -93,6 +94,13 @@
 - **Capítulo 24 e pendências:** L27 e L29 atualizadas; L35 aberta; nova classificação por natureza.
 - **Capítulo 25:** R70 incluída.
 - **Matriz GitLab:** quatro dimensões independentes para as 24 issues.
+
+## 5.3 Correções da Rodada 4L
+
+- Links: 352 links que saíam do pacote foram trocados por cópias internas (88) ou por permalinks fixados em `main` @ `51bb001` com o mesmo caminho e âncora (264). Teste em cópia isolada sem falhas. A apresentação HTML e o roteiro não foram alterados.
+- Protótipo: 26 frames conferidos pixel a pixel com o Figma atual (L16 resolvida); três versões coexistentes registradas na seção 14.7; 15 versões atuais e 4 variantes corrigidas exportadas por leitura.
+- Natureza dos artefatos visuais (conceitual, lógico, físico, UML, prancha, evidência) registrada na seção 17.1.
+- Controle de pendências reorganizado por natureza; preparar a entrega não depende de homologação do professor.
 
 ## 5.2 Correções da Rodada 4K
 

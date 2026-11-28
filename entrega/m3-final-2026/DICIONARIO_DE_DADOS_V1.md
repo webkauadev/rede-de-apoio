@@ -2,16 +2,16 @@
 
 **Projeto:** Rede de Apoio a Cuidadores de Idosos · **Entrega:** Milestone 3 (Final), 2026 · **Rodada:** 4J (2026-11-28)
 
-> **Natureza:** documentação gerada do [SQL consolidado](../sql-eer/01_schema_completo_v1.sql) (`main` @ `51bb001`; arquivo inalterado desde `a5ca4aa`, 13/10/2026). **Não** altera o SQL, o modelo Workbench nem o [dicionário preliminar](../../docs/09_BANCO_DE_DADOS/03_DICIONARIO_DE_DADOS.md), que continua como registro histórico. A estrutura descrita é a do DDL; ela **não** comprova autorização, regras de negócio nem comportamento da aplicação ([seção 16.1](projeto.md#161-modelo-físico)).
+> **Natureza:** documentação gerada do [SQL consolidado](arquivos/sql/01_schema_completo_v1.sql) (`main` @ `51bb001`; arquivo inalterado desde `a5ca4aa`, 13/10/2026). **Não** altera o SQL, o modelo Workbench nem o [dicionário preliminar](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/09_BANCO_DE_DADOS/03_DICIONARIO_DE_DADOS.md), que continua como registro histórico. A estrutura descrita é a do DDL; ela **não** comprova autorização, regras de negócio nem comportamento da aplicação ([seção 16.1](projeto.md#161-modelo-físico)).
 
 ## 1. Fontes e método
 
 | Fonte | Uso | Situação |
 |---|---|---|
-| [`01_schema_completo_v1.sql`](../sql-eer/01_schema_completo_v1.sql) | Colunas, tipos, nulidade, padrões, PK, FK, UNIQUE, CHECK, índices e comentários | Pacote único de importação, validado em MySQL 8.4.11 em 13/10/2026 ([relatório](../sql-eer/RELATORIO_FINAL.md)) |
-| [`estrutura_fisica.json`](../sql-eer/estrutura_fisica.json) | Conferência das FKs (colunas e ordem), dos CHECKs e dos índices PK/UNIQUE | Extraído do MySQL real na validação de 13/10/2026 |
-| [`02_manifest_estrutura.json`](../sql-eer/02_manifest_estrutura.json) | Lista de tabelas, arquivo SQL de origem e UNIQUE secundárias | Manifesto estrutural |
-| [Decisões V1](../../docs/10_IMPLEMENTACAO/DECISOES_V1_HOMOLOGADAS.md) (DB-001–DB-038) | Responsabilidades que o DDL não garante | Canônico |
+| [`01_schema_completo_v1.sql`](arquivos/sql/01_schema_completo_v1.sql) | Colunas, tipos, nulidade, padrões, PK, FK, UNIQUE, CHECK, índices e comentários | Pacote único de importação, validado em MySQL 8.4.11 em 13/10/2026 ([relatório](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/entrega/sql-eer/RELATORIO_FINAL.md)) |
+| [`estrutura_fisica.json`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/entrega/sql-eer/estrutura_fisica.json) | Conferência das FKs (colunas e ordem), dos CHECKs e dos índices PK/UNIQUE | Extraído do MySQL real na validação de 13/10/2026 |
+| [`02_manifest_estrutura.json`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/entrega/sql-eer/02_manifest_estrutura.json) | Lista de tabelas, arquivo SQL de origem e UNIQUE secundárias | Manifesto estrutural |
+| [Decisões V1](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/10_IMPLEMENTACAO/DECISOES_V1_HOMOLOGADAS.md) (DB-001–DB-038) | Responsabilidades que o DDL não garante | Canônico |
 | [PR #126](https://github.com/webkauadev/rede-de-apoio/pull/126) @ `2808cf9` (Draft, não mesclado) | Finalidade de negócio por tabela e vínculos DB-xxx → tabela | **Análise**, não fonte canônica; base `4712047`, com SQL idêntico ao atual |
 
 **Método:** o DDL foi lido por script, sem execução de SQL. Cada tabela foi isolada pelo `CREATE TABLE`, e seus itens foram classificados em coluna, PK, UNIQUE, índice, CHECK e FK. As FKs foram conferidas coluna a coluna e na ordem contra o `estrutura_fisica.json`; os CHECKs, pelo nome; as UNIQUE, contra o manifesto.
@@ -1029,7 +1029,7 @@ Agrupamento e finalidade de negócio do PR #126 (análise); comentário de tabel
 
 ## 5. Divergências entre o dicionário preliminar e o SQL consolidado
 
-O [dicionário preliminar](../../docs/09_BANCO_DE_DADOS/03_DICIONARIO_DE_DADOS.md) (proposta de 2026-10-09) declara que nomes e atributos são "hipóteses técnicas a confirmar". As divergências abaixo são **registro**, não erro do SQL nem do dicionário: o SQL ratificado é posterior e prevalece como estrutura física.
+O [dicionário preliminar](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/09_BANCO_DE_DADOS/03_DICIONARIO_DE_DADOS.md) (proposta de 2026-10-09) declara que nomes e atributos são "hipóteses técnicas a confirmar". As divergências abaixo são **registro**, não erro do SQL nem do dicionário: o SQL ratificado é posterior e prevalece como estrutura física.
 
 **Comparação automática por texto:** para cada entidade, a PK citada e os identificadores com sublinhado (`snake_case`) citados no texto foram procurados entre as colunas da tabela de mesmo nome. Palavras sem sublinhado (por exemplo, `nome`, `ativo`) não foram comparadas.
 

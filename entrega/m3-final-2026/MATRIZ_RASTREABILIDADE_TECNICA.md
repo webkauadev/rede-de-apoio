@@ -19,12 +19,12 @@
 
 | Camada | Fonte | Classificação |
 |---|---|---|
-| US → requisito de origem, telas | [USER_STORIES_INDEX.yaml](../../docs/01_REQUIREMENTS/USER_STORIES_INDEX.yaml) | Canônica |
+| US → requisito de origem, telas | [USER_STORIES_INDEX.yaml](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/01_REQUIREMENTS/USER_STORIES_INDEX.yaml) | Canônica |
 | US → caso de uso | Contratos UC-01/02/03, via [seção 22.2](projeto.md#222-matriz-direta-us--requisito--telaestado--caso-de-uso) | DOCUMENTADA |
-| US/caso → classe | [00-matriz-rastreabilidade.md](../../docs/uml/especificacao-para-figma/00-matriz-rastreabilidade.md) (especificação UML da M2) | DOCUMENTADA POR GRUPO |
-| Classe → tabela | Coluna "Evidência" de [CL-01](../../docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/CL-01.md), [CL-02](../../docs/uml/especificacao-para-figma/dominio-B-organizacao/CL-02.md) e [CL-03](../../docs/uml/especificacao-para-figma/dominio-C-registros/CL-03.md); exclusões em [00-mapeamento-eer.md](../../docs/uml/especificacao-para-figma/00-mapeamento-eer.md) | DOCUMENTADA / NÃO APLICÁVEL |
+| US/caso → classe | [00-matriz-rastreabilidade.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/especificacao-para-figma/00-matriz-rastreabilidade.md) (especificação UML da M2) | DOCUMENTADA POR GRUPO |
+| Classe → tabela | Coluna "Evidência" de [CL-01](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/CL-01.md), [CL-02](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/especificacao-para-figma/dominio-B-organizacao/CL-02.md) e [CL-03](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/especificacao-para-figma/dominio-C-registros/CL-03.md); exclusões em [00-mapeamento-eer.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/especificacao-para-figma/00-mapeamento-eer.md) | DOCUMENTADA / NÃO APLICÁVEL |
 | Requisito/US → tabela; RN e DB-xxx → tabela | [PR #126](https://github.com/webkauadev/rede-de-apoio/pull/126) @ `2808cf9`: `MATRIZ_RASTREABILIDADE.json`, `MATRIZ_RF_RNF_US_TABELAS.md`, `AUDITORIA_REGRAS_NEGOCIO.md` | ANALÍTICA |
-| Tela → componente | `screen_component_discovery` de [COMPONENT_MAP.yaml](../../docs/04_DESIGN_SYSTEM/COMPONENT_MAP.yaml) | DOCUMENTADA (semântica; a própria fonte manda inspecionar o frame atual para IDs exatos) |
+| Tela → componente | `screen_component_discovery` de [COMPONENT_MAP.yaml](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/04_DESIGN_SYSTEM/COMPONENT_MAP.yaml) | DOCUMENTADA (semântica; a própria fonte manda inspecionar o frame atual para IDs exatos) |
 
 **Conferência do PR #126 nesta rodada:**
 
