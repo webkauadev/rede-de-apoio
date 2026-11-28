@@ -35,12 +35,12 @@
 | 13 | User Stories | [Capítulo 13](projeto.md#13-user-stories) | Atendida com evidência (36 US, 125 critérios aprovados) | — |
 | 14 | Prototipagem | [Capítulos 14](projeto.md#14-prototipagem)–[15](projeto.md#15-fluxos-do-protótipo) | **Parcial:** snapshot de 09/10/2026; Figma atual não conferido | L16, L17 |
 | 15 | DER e dump SQL | [Capítulo 16](projeto.md#16-modelo-lógico-e-físico-do-banco-de-dados); [`entrega/sql-eer/`](../sql-eer/) | **Parcial:** DDL completo validado (34 tabelas, 79 FKs) e EER nativo com seis diagramas; o SQL é estrutural, sem dados | Dicionário físico das 34 tabelas em [DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md); decisões sobre o dicionário preliminar e o PR #126 (L22); revisão de cardinalidades (L23) |
-| 16 | Diagramas UML | [Capítulos 17](projeto.md#17-diagramas-de-atividades)–[20](projeto.md#20-diagramas-de-casos-de-uso) | **Parcial:** capturas históricas; pranchas gerais sem PNG | L18, L19, L20 |
+| 16 | Diagramas UML | [Capítulos 17](projeto.md#17-diagramas-de-atividades)–[20](projeto.md#20-diagramas-de-casos-de-uso) | **Parcial:** 6 pranchas gerais e 19 diagramas da M2 exportados no estado atual (`img/uml/`); máquina de estados e revisões pendentes | L19, L20 |
 | 17 | Especificação dos casos de uso | [Capítulo 21](projeto.md#21-especificação-dos-casos-de-uso) | Atendida com evidência (32 de 32 casos) | Decisões das lacunas (L12, L13) |
 | 18 | Rastreabilidade | [Capítulo 22](projeto.md#22-matrizes-de-rastreabilidade); [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md) | **Parcial:** cadeia consolidada com fonte (documentada, por grupo e analítica); vínculos não aprovados | Aprovação da equipe (L24, L28) |
 | 19 | Referências | [Capítulo 25](projeto.md#25-referências) | **Parcial:** 73 referências conferidas | Material de aula e padrão bibliográfico (L05) |
-| 20 | Imagens | Exportações em [`entrega/sql-eer/`](../sql-eer/) e evidências citadas nos capítulos 14–20; `img/` não criado | **Parcial** | Formato de entrega e exportações (L32) |
-| 21 | Arquivos editáveis | Figma (`tcyj2fkTXei2CJbqaRxqCp`) e [`rede_de_apoio_v1.mwb`](../sql-eer/rede_de_apoio_v1.mwb); `arquivos/` não criado | **Parcial** | Decisão D6 (L32) |
+| 20 | Imagens | [`img/`](img/): protótipo (snapshot), Site Map, UML e EER; [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md) | **Parcial:** protótipo ainda é o snapshot de 09/10/2026 | Conferência do Figma atual (L16) |
+| 21 | Arquivos editáveis | [`arquivos/`](arquivos/): SQL e `.mwb` (cópias íntegras); Figma por link | **Parcial** | Decisão D6 (L32) |
 | 22 | Licenciamento (MIT no modelo) | Não há `LICENSE` | **Não atendida:** o MIT do modelo pertence a outros autores | Decisão da equipe; `LICENSE` só depois dela (L33) |
 
 ## 3. Exigências do AVA
@@ -73,7 +73,8 @@
 | Critérios de aceite aprovados | 125 | 125 | Itens numerados após "Critérios de aceite aprovados" |
 | Casos de uso especificados | 32 | 32 | Blocos `#### U-xx` no capítulo 21 |
 | Issues da M3 no GitLab | 24 | 24 | #255–#278 únicas na matriz |
-| Pendências | 35 | 35 | L01–L35: 33 abertas e 2 resolvidas com evidência |
+| Pendências | 35 | 35 | L01–L35: 32 abertas e 3 resolvidas com evidência |
+| Arquivos do pacote (`img/`, `arquivos/`) | — | 66 | Manifesto × arquivos e `SHA256SUMS` conferidos por script |
 | Tabelas no dicionário físico | 34 | 34 | Script sobre o SQL; FKs, CHECKs e índices conferidos contra `estrutura_fisica.json` |
 | PK / FK / CHECK / UNIQUE secundárias | 34 / 79 / 50 / 44 | 34 / 79 / 50 / 44 | Idem |
 | US na matriz técnica | 36 | 36 | IDs do índice canônico |
@@ -92,6 +93,14 @@
 - **Capítulo 24 e pendências:** L27 e L29 atualizadas; L35 aberta; nova classificação por natureza.
 - **Capítulo 25:** R70 incluída.
 - **Matriz GitLab:** quatro dimensões independentes para as 24 issues.
+
+## 5.2 Correções da Rodada 4K
+
+- Pacote acadêmico organizado: `img/` e `arquivos/` com 66 arquivos (40 cópias com SHA-256 idêntico e 26 exportações de leitura do Figma), `SHA256SUMS` e [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md).
+- L18 resolvida (exportações atuais da UML); L32 avançou (falta a decisão D6).
+- O Site Map de `ES-03/` pertence a outro projeto e **não** foi incorporado; o Site Map do projeto foi exportado do Figma (`5003:42`).
+- Rascunho CL-03 e laboratório de navegação registrados e não incorporados.
+- Cobertura padronizada como "caso de uso ou nota sistêmica".
 
 ## 5.1 Correções da Rodada 4J
 

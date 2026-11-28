@@ -1470,6 +1470,10 @@ Este capítulo apresenta o protótipo a partir do **snapshot versionado** no rep
 - O snapshot é de 2026-10-09. Correções visuais posteriores, como as do PR #127 (**não mesclado**), não estão refletidas nele.
 - A conferência entre o snapshot e o Figma atual está **pendente**.
 
+**No pacote acadêmico (Rodada 4K):** os 26 PNG do snapshot foram copiados, com SHA-256 idêntico, para [`img/prototipo/`](img/prototipo/), e o Site Map do Figma (frame `5003:42`) foi exportado para [`img/sitemap/`](img/sitemap/SiteMap_5003-42.png). A página `Fluxo Final — CORREÇÕES AUDITORIA` (`6223:6270`) tem versões corrigidas das telas; elas não foram exportadas, porque a escolha da versão final depende da conferência da L16. Detalhes em [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md).
+
+![Site Map — Figma 5003:42](img/sitemap/SiteMap_5003-42.png)
+
 > 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L16**
 >
 > **Insumo necessário:** conferência do snapshot de 09/10/2026 contra o Figma atual, inclusive após o PR #127.
@@ -1765,6 +1769,8 @@ Evidências: [validacao_sql_real.json](../sql-eer/validacao_sql_real.json), [est
 
 ### 16.2 Modelo EER editável
 
+Cópias íntegras do SQL, do `.mwb` e das exportações nativas estão no pacote acadêmico ([`arquivos/`](arquivos/SHA256SUMS) e [`img/banco/`](img/banco/)); as fontes originais continuam em `entrega/sql-eer/`.
+
 O [rede_de_apoio_v1.mwb](../sql-eer/rede_de_apoio_v1.mwb) contém as 34 tabelas, as 79 relações e **seis diagramas**. Esses diagramas são **vistas diagramáticas do Workbench, não `CREATE VIEW` do SQL**: o SQL tem 0 visões. Os diagramas temáticos repetem figuras das mesmas tabelas do catálogo, sem duplicar tabelas físicas.
 
 **Reabertura nativa de 2026-10-16** ([relatório Workbench nativo](../sql-eer/RELATORIO_WORKBENCH_NATIVO.md)):
@@ -1892,7 +1898,7 @@ Os domínios A, B e C são os mesmos dos capítulos 18–20. O domínio D reúne
 
 ### 17.1 Como ler as evidências UML (capítulos 17–20)
 
-Os capítulos 17 a 20 apresentam **diagramas que já existem** no Figma do projeto. Nenhum diagrama foi criado, redesenhado ou exportado nesta documentação. Para cada um, distinguem-se estas naturezas de evidência:
+Os capítulos 17 a 20 apresentam **diagramas que já existem** no Figma do projeto. Nenhum diagrama foi criado ou redesenhado. Na Rodada 4K, os frames existentes foram **exportados do Figma, só por leitura**, para o pacote acadêmico. Para cada um, distinguem-se estas naturezas de evidência:
 
 | Natureza | O que significa | Fonte |
 |---|---|---|
@@ -1902,19 +1908,28 @@ Os capítulos 17 a 20 apresentam **diagramas que já existem** no Figma do proje
 | Revisão da Modelagem Geral (27/10/2026) | Rodadas de auditoria interna e correções em AT-G, UC-G, SQ-G e CL-G; status `revisado_sem_homologacao` no manifesto. | [Manifesto da Modelagem Geral](../../docs/uml/modelagem-geral/MANIFESTO-FIGMA.json) |
 | Aceite documental do solicitante (27/10/2026) | Homologação **documental e de versionamento, com ressalvas**, dos arquivos de `docs/uml/modelagem-geral/`. Não abrange os 19 artefatos anteriores. | [Termo de homologação documental](../../docs/uml/modelagem-geral/HOMOLOGACAO-DOCUMENTAL-2026-10-27.md) |
 | Encerramento operacional da M2 (09/11/2026) | Registrado no PR #137, **não mesclado**; não é usado como evidência aqui. | PR #137 |
+| Exportação atual (28/11/2026) | Render de cada frame no estado atual, feito por leitura do Figma: 6 pranchas gerais e 19 diagramas por domínio. Substitui as capturas históricas como representação do estado atual. | [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md) |
 | Homologação acadêmica | **Não localizada.** Nenhuma das fontes consultadas registra parecer ou nota dos professores sobre os diagramas. | — |
 
 O termo de 27/10/2026 declara expressamente que o aceite "não equivale a nota, avaliação ou parecer dos professores".
 
-**Formato editável:** o único formato editável dos diagramas UML é o Figma. Não há exportação versionada das pranchas da Modelagem Geral no repositório. Os PNGs dos 9 diagramas por domínio são evidências de auditoria, não exportações finais.
+**Formato editável:** o único formato editável dos diagramas UML é o Figma (link do frame no [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md)). As capturas históricas de 16/10/2026 continuam em `docs/uml/auditoria-final/evidencias/`; as exportações atuais estão no pacote. As 19 pranchas da M2 têm 1920×1080; para leitura detalhada dos EER, use as exportações nativas do Workbench em [`img/banco/`](img/banco/).
 
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIAS L18, L20, L32**
+**Exportações no pacote (estado atual em 28/11/2026):**
+
+| Pranchas gerais (`img/uml/`) | Diagramas por domínio da M2 (`img/uml/m2/`) |
+|---|---|
+| [AT-G](img/uml/AT-G_6431-3326.png) · [UC-G](img/uml/UC-G_6432-3326.png) · [SQ-G](img/uml/SQ-G_6433-3326.png) · [CL-G](img/uml/CL-G_6434-3326.png) · [DB-G](img/uml/DB-G_6435-3326.png) · [EER-G](img/uml/EER-G_6438-3326.png) | [UC-01](img/uml/m2/UC-01_6250-3484.png) · [CL-01](img/uml/m2/CL-01_6255-3484.png) · [SQ-01](img/uml/m2/SQ-01_6257-3484.png) · [DB-A](img/uml/m2/DB-A_6259-3484.png) · [EER-A](img/uml/m2/EER-A_6238-3578.png) · [UC-02](img/uml/m2/UC-02_6262-3484.png) · [CL-02](img/uml/m2/CL-02_6263-3484.png) · [SQ-02](img/uml/m2/SQ-02_6265-3484.png) · [DB-B](img/uml/m2/DB-B_6266-3484.png) · [EER-B](img/uml/m2/EER-B_6268-3484.png) · [UC-03](img/uml/m2/UC-03_6270-3484.png) · [CL-03](img/uml/m2/CL-03_6272-3484.png) · [SQ-03](img/uml/m2/SQ-03_6273-3484.png) · [DB-C1](img/uml/m2/DB-C1_6275-3484.png) · [EER-C1](img/uml/m2/EER-C1_6278-3484.png) · [DB-C2](img/uml/m2/DB-C2_6276-3484.png) · [EER-C2](img/uml/m2/EER-C2_6278-3565.png) · [DB-D](img/uml/m2/DB-D_6287-3485.png) · [EER-D](img/uml/m2/EER-D_6288-3484.png) |
+
+**Natureza da UML nesta disciplina:** segundo o material de aula "UML — Modelagem do Sistema" (HTML fornecido pela equipe ao ChatGPT, não versionado neste repositório), a UML é usada como **esboço seletivo para comunicação**: um diagrama incompleto não é necessariamente defeituoso, desde que o conteúdo apresentado esteja correto e cumpra sua finalidade. Por isso, nenhuma classe foi criada só para representar tabelas do SQL, e ausência de classe de domínio não significa ausência de tabela física. O PDF e a transcrição da aula de UML continuam não localizados (L05).
+
+> 🚧 **EM CONSTRUÇÃO — PENDÊNCIAS L20, L32**
 >
-> **Insumo necessário:** capturas ou exportações do estado atual dos diagramas, decisão sobre o formato editável de entrega (D6) e revisão das pendências declaradas pelas fontes UML.
+> **Insumo necessário:** decisão sobre o formato editável de entrega (D6) e revisão das pendências declaradas pelas fontes UML. As exportações do estado atual foram feitas na Rodada 4K (L18 resolvida).
 >
-> **Providência:** exportar e versionar os diagramas no formato decidido e registrar a revisão.
+> **Providência:** decidir o formato e registrar a revisão.
 >
-> **Critério de conclusão:** evidência atual vinculada e revisão registrada.
+> **Critério de conclusão:** formato decidido e revisão registrada.
 >
 > **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
@@ -4215,7 +4230,7 @@ Totais conferidos: 34 tabelas (34 blocos `CREATE TABLE` no SQL = 34 do manifesto
 | Elo | Situação verificável | Classificação |
 |---|---|---|
 | Requisito → US | 31 de 33 requisitos com US de origem; RF13 e RNF03 transversais, sem US | APROVADO |
-| US → caso de uso ou nota | 36 de 36: 31 em casos, 5 só em notas | DOCUMENTADO |
+| US → caso de uso ou nota sistêmica | 36 de 36: 31 em casos de uso, 5 só em notas sistêmicas | DOCUMENTADO |
 | Caso → classe | 36 de 36 US ligadas a classes **por grupo** na especificação UML (`00-matriz-rastreabilidade.md`); nenhum vínculo item a item | DOCUMENTADO POR GRUPO (Rodada 4J) |
 | US → conceitos candidatos | 36 linhas na matriz UML | CANDIDATO |
 | Relações entre classes (CL-G) | 18 relações e 16 classes | DOCUMENTADO |
@@ -4254,8 +4269,9 @@ Totais conferidos: 34 tabelas (34 blocos `CREATE TABLE` no SQL = 34 do manifesto
 
 [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md) reúne, para as 36 US, os elos requisito → US → caso → classe → tabela e tela → componente, com a natureza de cada vínculo: DOCUMENTADA, DOCUMENTADA POR GRUPO, ANALÍTICA (PR #126, conferida), CANDIDATA, NÃO APLICÁVEL ou LACUNA. Nenhum vínculo foi criado, e o PR #126 não foi promovido a fonte canônica.
 
+- **Tabelas sem classe:** a UML da disciplina é esboço seletivo (ver [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)); as quatro tabelas sem classe não recebem correspondência inventada.
 - **Correção desta rodada:** as seções 22.7.1 e 22.9 diziam que não havia vínculo documentado caso → classe nem classe → tabela. A especificação UML da M2 (`docs/uml/especificacao-para-figma/`) os registra: por grupo, na matriz de elementos, e por classe, na coluna "Evidência" dos CL-01/02/03. Esses arquivos estão "prontos para validação", não homologados.
-- **Cobertura:** US → caso 36/36; US → classe 36/36 por grupo; tabela → classe 23/34, com 7 não aplicáveis e 4 lacunas; tela → componente 17/17.
+- **Cobertura:** US → caso de uso ou nota sistêmica 36/36; US → classe 36/36 por grupo; tabela → classe 23/34, com 7 não aplicáveis e 4 lacunas; tela → componente 17/17.
 
 ## 23. Processos e métricas
 
@@ -4375,7 +4391,7 @@ Colunas das tabelas:
 |---|---|---|---|---|
 | L16 | O Figma atual **não** foi verificado. O snapshot de 09/10/2026 é estático, e as correções do PR #127 (não mesclado) não estão refletidas. | [Seção 14.2](#142-snapshot-versionado); [seção 15.6](#156-limitações-e-divergências) | Documentação, Apresentação | Conferência registrada entre o snapshot, o catálogo e o Figma atual |
 | L17 | Divergências do protótipo: destino de N03; telas de US-012/US-013; tabela desatualizada em `SCREEN_STATES.md`; transições não comprovadas; rótulo "TARGET". | [Seção 15.6](#156-limitações-e-divergências) | Documentação | Decisão e correção das fontes por PR próprio |
-| L18 | As capturas UML de 16/10/2026 são **históricas** e podem não refletir as correções AUD-M2 posteriores. Não comprovam automaticamente o estado atual. | [Seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720); [seção 16.4](#164-evidências-históricas-da-m2-dbeer) | UML, Banco | Nova captura ou exportação do estado atual, com data |
+| L18 | **Resolvida com evidência (Rodada 4K):** as 6 pranchas gerais e os 19 diagramas por domínio foram exportados do Figma no estado atual (28/11/2026) para `img/uml/`, com node, data e verificação no [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md). As capturas de 16/10/2026 continuam como registro histórico. | [Seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720) | UML | Evidência atual vinculada |
 | L19 | Não há máquina de estados. A decisão D2 (escopo de atividades e estados) está pendente. | [Seção 17.3](#173-outros-diagramas-de-atividades-e-máquinas-de-estados) | UML | Decisão registrada, confrontada com o AVA |
 | L20 | Pendências declaradas pelas fontes UML: leitura em projetor; cobertura RF/US do UC-G; cenários 409 e de idempotência no SQ-G; classes omitidas do CL-G; fluxos navegáveis de troca e administração (AUD-M2-013). | [Capítulos 17–20](#17-diagramas-de-atividades) | UML, Apresentação | Revisão independente e validação da equipe ou do professor |
 
@@ -4386,7 +4402,7 @@ Colunas das tabelas:
 | L21 | Existem o SQL consolidado (34 tabelas, 79 FKs) e o modelo Workbench (6 diagramas). A integridade estrutural, porém, **não** comprova regras de negócio, autorização, segurança nem comportamento da aplicação. | [Seção 16.1](#161-modelo-físico); [seção 16.2](#162-modelo-eer-editável) | Banco | Fora do escopo documental; exige testes de aplicação |
 | L22 | Dicionário físico das 34 tabelas produzido e conferido contra o SQL ([DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md), Rodada 4J), com as divergências do dicionário preliminar registradas. Falta decidir se o dicionário preliminar será atualizado ou aposentado e se a análise do PR #126 (Draft) será aceita. | [Seção 16.5](#165-limitações-e-pendências) | Banco | Decisão sobre o dicionário preliminar e o PR #126 registrada |
 | L23 | Revalidação independente das cardinalidades e leitura dos diagramas em projetor não foram localizadas nas fontes consultadas, nem comprovação de homologação acadêmica do modelo de dados. | [Seção 16.5](#165-limitações-e-pendências) | Banco | Revisão independente ou parecer docente |
-| L24 | Vínculos consolidados em [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md): US → caso (36/36), US → classe por grupo (36/36), classe → tabela documentada na especificação CL-0x, US → tabela analítica (PR #126) e tela → componente (17/17). Faltam aprovação, vínculo caso → classe item a item e decisão sobre 4 tabelas sem classe. | [Seção 22.9](#229-cobertura-e-lacunas-ponta-a-ponta); [seção 22.10](#2210-matriz-técnica-consolidada-rodada-4j) | Documentação, UML, Banco | Matriz aprovada pela equipe, com decisão sobre o PR #126 |
+| L24 | Vínculos consolidados em [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md): US → caso de uso ou nota sistêmica (36/36), US → classe por grupo (36/36), classe → tabela documentada na especificação CL-0x, US → tabela analítica (PR #126) e tela → componente (17/17). Faltam aprovação, vínculo caso → classe item a item e decisão sobre 4 tabelas sem classe. | [Seção 22.9](#229-cobertura-e-lacunas-ponta-a-ponta); [seção 22.10](#2210-matriz-técnica-consolidada-rodada-4j) | Documentação, UML, Banco | Matriz aprovada pela equipe, com decisão sobre o PR #126 |
 
 ### 24.6 Processos e métricas
 
@@ -4404,7 +4420,7 @@ Colunas das tabelas:
 | L29 | **Apresentação final da M3:** existem o [roteiro](APRESENTACAO_FINAL_M3_ROTEIRO.md) (12 slides, 13:15) e uma [primeira versão em HTML](APRESENTACAO_FINAL_M3.html). Falta a versão definitiva, a ser reconstruída na identidade visual e na dinâmica da M2, com as métricas do capítulo 23, ensaio e aprovação da equipe. A exigência é a modelagem do banco de dados em 10 a 15 minutos, com descrição do produto, equipe, métricas, dificuldades e aprendizagem (R67 §8 e §8.3). | [README](README.md#itens-fora-do-projetomd-pendentes) | Apresentação | Slides definitivos vinculados |
 | L30 | **Autoavaliação:** a exigência é uma autoavaliação/avaliação 360° **coletiva** por milestone, refletindo aprendizagem, dificuldades e participação de cada membro (R67 §9). Não foi localizada nas fontes consultadas. Nenhum texto foi redigido em nome da equipe. | [README](README.md#itens-fora-do-projetomd-pendentes) | Autoavaliação | Avaliação 360° coletiva preenchida pela equipe e vinculada |
 | L31 | **Avaliação da cliente:** ver L08. | [README](README.md#situação-acadêmica) | Cliente | Ver L08 |
-| L32 | **Materiais editáveis e imagens:** os diretórios `img/` e `arquivos/` não foram criados. As pranchas UML gerais não têm exportação versionada, e o único formato editável é o Figma (D6). | [README](README.md#itens-fora-do-projetomd-pendentes); [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720) | UML, Apresentação | Decisão sobre o formato e exportação versionada |
+| L32 | **Materiais editáveis e imagens:** `img/` e `arquivos/` criados na Rodada 4K, com 66 arquivos (cópias íntegras e exportações atuais) e `SHA256SUMS`; ver [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md). Falta decidir o formato editável de entrega (D6): hoje, Figma (link) para protótipo e UML, e `.mwb` e SQL para o banco. | [README](README.md#itens-fora-do-projetomd-pendentes); [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720) | UML, Apresentação | Decisão sobre o formato registrada |
 | L33 | **Licença:** indefinida. Não há `LICENSE`, e a licença MIT do modelo DoaÍ **não** se aplica a este projeto (D10). | [README](README.md#itens-fora-do-projetomd-pendentes) | Documentação | Decisão da equipe registrada |
 | L34 | **Issue #135** (vulnerabilidades na CI do aplicativo) está aberta. É limitação fora do escopo documental. | Issue #135 no GitHub | — | Fora do escopo desta entrega |
 | L35 | **Identificação da equipe:** nomes de exibição no GitLab institucional (David Balbino, Ruan Nogueira, Henrique Bonatto e Kauã Fernandes) registrados a partir dos dados de membros do projeto (coleta de 28/11/2026). Não foi confirmado que sejam os nomes completos; matrícula e contato não foram buscados nem inventados. | [README](README.md#equipe) | Documentação | Nomes completos confirmados pelos próprios integrantes |
@@ -4416,13 +4432,13 @@ Colunas das tabelas:
 | Fontes acadêmicas | 5 | 4 | 1 (L01) |
 | Cliente e stakeholders | 3 | 3 | 0 |
 | Requisitos e casos de uso | 7 | 6 | 1 (L14) |
-| Protótipo e UML | 5 | 5 | 0 |
+| Protótipo e UML | 5 | 4 | 1 (L18) |
 | Banco de dados | 4 | 4 | 0 |
 | Processos e métricas | 2 | 2 | 0 |
 | Entregáveis finais | 9 | 9 | 0 |
-| **Total** | **35** | **33** | **2** |
+| **Total** | **35** | **32** | **3** |
 
-Os IDs são estáveis: L01 e L14 continuam registradas com a situação "resolvida com evidência". L21 e L34 estão abertas como acompanhamento, fora do escopo documental. O controle de cada pendência está em [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md). As decisões D1–D10 do planejamento estão no [PR #139](https://github.com/webkauadev/rede-de-apoio/blob/2936b8b347e3aa99403e2e6181840d9692e4eed1/docs/08_MILESTONE/M3_2026/DECISOES_E_BLOQUEIOS.md), ainda não mesclado.
+Os IDs são estáveis: L01, L14 e L18 continuam registradas com a situação "resolvida com evidência". L21 e L34 estão abertas como acompanhamento, fora do escopo documental. O controle de cada pendência está em [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md). As decisões D1–D10 do planejamento estão no [PR #139](https://github.com/webkauadev/rede-de-apoio/blob/2936b8b347e3aa99403e2e6181840d9692e4eed1/docs/08_MILESTONE/M3_2026/DECISOES_E_BLOQUEIOS.md), ainda não mesclado.
 
 ## 25. Referências
 

@@ -2,7 +2,7 @@
 
 **Projeto:** Rede de Apoio a Cuidadores de Idosos · **Entrega:** Milestone 3 (Final), 2026
 **Equipe:** David, Ruan, Henrique e Kauã Fernandes
-**Atualizado em:** 2026-11-28 (Rodadas 4F.2, 4G, 4G.1, 4H.1, 4H.2, M3-GITLAB-02, 4I e 4J)
+**Atualizado em:** 2026-11-28 (Rodadas 4F.2, 4G, 4G.1, 4H.1, 4H.2, M3-GITLAB-02, 4I, 4J e 4K)
 
 > 🚧 **A documentação final da M3 permanece EM CONSTRUÇÃO** enquanto houver entregável obrigatório incompleto. Este arquivo é o controle central das pendências, e o [capítulo 24 do `projeto.md`](projeto.md#24-limitações-e-pendências) o resume. Os placeholders `🚧 EM CONSTRUÇÃO` no [`projeto.md`](projeto.md) e no [`README.md`](README.md) indicam onde cada informação deve ser inserida.
 
@@ -20,7 +20,7 @@
 
 ## B. Registro L01–L35
 
-**35 IDs rastreados:** 33 abertos e 2 resolvidos com evidência (L01 e L14). A L35 foi aberta na Rodada 4I. Na Rodada 4J, L22, L24, L28 e L35 avançaram, sem que nenhum critério de conclusão fosse integralmente satisfeito.
+**35 IDs rastreados:** 32 abertos e 3 resolvidos com evidência (L01, L14 e L18). A L35 foi aberta na Rodada 4I. Na Rodada 4J, L22, L24, L28 e L35 avançaram, sem que nenhum critério de conclusão fosse integralmente satisfeito. Na Rodada 4K, a L18 foi resolvida e a L32 avançou.
 
 A existência de um ID não significa que a atividade não aconteceu: muitas pendências dependem apenas de a equipe **apresentar evidência** de algo que pode já existir fora do repositório.
 
@@ -43,9 +43,9 @@ Tipos usados: EQUIPE, CLIENTE, PROFESSOR/AVA, PESQUISA, REVISÃO TÉCNICA e ACOM
 | L13 | Permissões de operações não explícitas na matriz | Definir quem pode operar plantões, tarefas, compromissos, medicamentos, consultas e T16 | EQUIPE | Regra registrada no GitHub | [Seção 21.7](projeto.md#217-especificação-formal--domínio-b-organização-dos-cuidados) | ABERTA | Regra de permissão registrada |
 | L14 | Critérios não declarados na U-02 e na U-08 | Declarar `US-036 CA2` (U-02) e `US-007 CA1` (U-08) no campo "Critérios utilizados" | REVISÃO TÉCNICA | Alteração da seção 21.6 na Rodada 4F.2 (PR #140) | [Seção 21.6](projeto.md#216-especificação-formal--domínio-a-pessoas-identidade-e-rede) | **RESOLVIDA COM EVIDÊNCIA** | Os dois campos declaram todos os critérios citados (verificação automática) |
 | L15 | Sistemas similares, viabilidade e suposições de negócio. Subitens: **L15-A** sistemas similares; **L15-B** estudo de viabilidade; **L15-C** suposições de negócio | **L15-A:** validar a comparação com os três sistemas. **L15-B:** fornecer dados econômicos reais ou decidir pelo tratamento qualitativo; revisão de segurança e LGPD; validar o estudo. **L15-C:** fornecer as suposições de negócio e de operação | PESQUISA | Fontes oficiais legíveis; dados econômicos com fonte; decisões e validação da equipe | [Capítulos 7](projeto.md#7-abrangência-e-sistemas-similares), [8](projeto.md#8-suposições-e-dependências) e [9](projeto.md#9-estudo-de-viabilidade) | ABERTA — **L15-A parcial** (3 de 3 sistemas comparados com fonte oficial; aguarda validação da equipe); **L15-B parcial** (técnica, operacional e legal documentadas; econômica sem dados); **L15-C aberta** | Os três subitens encerrados com fontes e validação; a L15 só é resolvida quando todos estiverem resolvidos |
-| L16 | Conferência do Figma atual | Conferir o snapshot de 09/10/2026 contra o Figma atual, inclusive após o PR #127 | REVISÃO TÉCNICA | Registro da conferência ou nova exportação datada | [Seção 14.2](projeto.md#142-snapshot-versionado) | ABERTA | Conferência registrada |
+| L16 | Conferência do Figma atual | Conferir o snapshot de 09/10/2026 contra o Figma atual, inclusive após o PR #127 | REVISÃO TÉCNICA | Registro da conferência ou nova exportação datada | [Seção 14.2](projeto.md#142-snapshot-versionado) | ABERTA — snapshot copiado para `img/prototipo/` (Rodada 4K); conferência com o Figma atual pendente | Conferência registrada |
 | L17 | Divergências do protótipo | Decidir N03, telas de US-012/US-013, `SCREEN_STATES.md`, transições e "TARGET" | REVISÃO TÉCNICA | Decisões registradas | [Seção 15.6](projeto.md#156-limitações-e-divergências) | ABERTA | Divergências decididas |
-| L18 | Capturas UML históricas | Gerar capturas ou exportações do estado atual dos diagramas | REVISÃO TÉCNICA | Imagens datadas do estado atual | [Seção 17.1](projeto.md#171-como-ler-as-evidências-uml-capítulos-1720) | ABERTA | Evidência atual vinculada |
+| L18 | Capturas UML históricas | Gerar capturas ou exportações do estado atual dos diagramas | REVISÃO TÉCNICA | Imagens datadas do estado atual | [Seção 17.1](projeto.md#171-como-ler-as-evidências-uml-capítulos-1720); [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md) | **RESOLVIDA COM EVIDÊNCIA** (Rodada 4K): 6 pranchas gerais e 19 diagramas da M2 exportados do Figma em 28/11/2026, em `img/uml/` | Evidência atual vinculada |
 | L19 | Máquina de estados (D2) | Decidir se será criada ou registrada como não aplicável | EQUIPE | Decisão registrada, confrontada com o AVA | [Seção 17.3](projeto.md#173-outros-diagramas-de-atividades-e-máquinas-de-estados) | ABERTA | Decisão registrada |
 | L20 | Pendências declaradas pelas fontes UML | Revisar projetor, cobertura do UC-G, 409/idempotência, classes omitidas e AUD-M2-013 | REVISÃO TÉCNICA | Revisão registrada | [Seção 17.1](projeto.md#171-como-ler-as-evidências-uml-capítulos-1720) | ABERTA | Revisão registrada |
 | L21 | Integridade estrutural não comprova comportamento | Registrar apenas; exige testes de aplicação, fora do escopo documental | ACOMPANHAMENTO | — | [Seção 16.1](projeto.md#161-modelo-físico) | ABERTA (acompanhamento) | Fora do escopo desta entrega |
@@ -59,7 +59,7 @@ Tipos usados: EQUIPE, CLIENTE, PROFESSOR/AVA, PESQUISA, REVISÃO TÉCNICA e ACOM
 | L29 | Apresentação final da M3 | Produzir os slides definitivos a partir do roteiro, no formato exigido: modelagem do banco de dados, 10 a 15 minutos, com descrição do produto, equipe, métricas, dificuldades e aprendizagem (R67 §8 e §8.3) | EQUIPE | Arquivo ou link da apresentação | README, "Itens fora do `projeto.md`"; [APRESENTACAO_FINAL_M3_ROTEIRO.md](APRESENTACAO_FINAL_M3_ROTEIRO.md) | ABERTA — roteiro e primeira versão visual em HTML ([APRESENTACAO_FINAL_M3.html](APRESENTACAO_FINAL_M3.html)) produzidos; falta reconstruí-la na identidade visual e na dinâmica da M2, levar as métricas do capítulo 23 aos slides 10 e 11, ensaiar e obter a aprovação da equipe | Slides definitivos vinculados |
 | L30 | Autoavaliação/avaliação 360° coletiva | A equipe preenche a autoavaliação/avaliação 360° **coletiva** da M3, refletindo aprendizagem, dificuldades e participação de cada membro (R67 §9) | EQUIPE | Avaliação 360° coletiva preenchida | README, "Itens fora do `projeto.md`" | ABERTA — não localizada nas fontes consultadas | Avaliação 360° coletiva vinculada |
 | L31 | Avaliação da cliente (entregável) | Ver L08 | CLIENTE | Ver L08 | Ver L08 | ABERTA | Encerrada junto com a L08 |
-| L32 | Materiais editáveis e imagens | Decidir o formato de entrega (D6) e exportar as pranchas UML e as imagens exigidas | EQUIPE | Exportações versionadas | README, "Itens fora do `projeto.md`"; [seção 17.1](projeto.md#171-como-ler-as-evidências-uml-capítulos-1720) | ABERTA | Arquivos versionados no formato decidido |
+| L32 | Materiais editáveis e imagens | Decidir o formato editável de entrega (D6) | EQUIPE | Decisão registrada | README, "Itens fora do `projeto.md`"; [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md) | ABERTA — **`img/` e `arquivos/` criados** (Rodada 4K, 66 arquivos com SHA-256); decisão D6 pendente | Arquivos versionados no formato decidido |
 | L33 | Licença do projeto (D10) | Decidir a licença, os titulares e o ano, ou registrar que não haverá licença aberta | EQUIPE | Decisão registrada | README, "Itens fora do `projeto.md`" | ABERTA | Decisão registrada; `LICENSE` só depois dela |
 | L34 | Issue #135 (vulnerabilidades na CI) | Acompanhar; fora do escopo documental | ACOMPANHAMENTO | — | — | ABERTA (acompanhamento) | Fora do escopo desta entrega |
 | L35 | Identificação completa da equipe | Cada integrante confirma o próprio nome completo; os nomes de exibição do GitLab já estão no README | EQUIPE | Confirmação dos próprios integrantes | [README](README.md#equipe); [projeto.md](projeto.md) (cabeçalho) | ABERTA — nomes de exibição do GitLab registrados (Rodada 4J); confirmação pendente | Nomes completos confirmados |
@@ -85,7 +85,7 @@ A ordem segue o impacto nos entregáveis obrigatórios, conforme a pontuação c
 4. **L15 — Capítulos 7, 8 e 9:** validação da comparação com os três sistemas (L15-A); dados econômicos e revisão de LGPD (L15-B); suposições de negócio (L15-C).
 5. **L26 — GitLab:** Lead Time e Cycle Time oficiais aguardam fechamentos nativos; as demais métricas já estão no capítulo 23.
 6. **L16, L17 — Protótipo:** conferência do Figma e decisões das divergências.
-7. **L18, L19, L20, L32 — UML:** capturas atuais, decisão sobre máquina de estados, revisões e arquivos editáveis.
+7. **L19, L20, L32 — UML:** decisão sobre máquina de estados, revisões e formato editável. A L18 foi resolvida na Rodada 4K.
 8. **L22, L24, L28 — Banco e rastreabilidade:** conferência do dicionário, PR #126 e vínculos classe/tabela.
 9. **L27 — Capítulos pendentes:** consequência das pendências acima.
 
@@ -121,7 +121,7 @@ Os checkboxes começam desmarcados e só são marcados com comprovação real. "
 | L15 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | L16 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | L17 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| L18 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L18 | [x] (exportação de leitura do Figma, 28/11/2026) | [x] | [x] (seção 17.1; manifesto) | [x] (`img/uml/`) | [ ] (aguarda auditoria) | [ ] |
 | L19 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | L20 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | L21 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
@@ -150,7 +150,7 @@ Cada ID aparece uma vez, pela natureza principal da providência. A classificaç
 | Dados ou decisões que dependem da equipe | L05, L06, L09, L10, L12, L13, L15, L17, L19, L22, L24, L25, L26, L28, L30, L32, L33, L35 | 18 | Fornecer material, decidir e registrar no GitHub ou no GitLab; L25 e L26 incluem a regularização e os fechamentos nativos |
 | Dados que dependem da cliente | L07, L08, L11, L31 | 4 | Dados autorizados, avaliação e validação dos requisitos |
 | Decisões ou registros do professor/AVA | L02, L03 | 2 | Calendário definitivo e registro oficial; a L25 também depende de esclarecimento do professor |
-| Validações técnicas ainda necessárias | L16, L18, L20, L23, L21, L34 | 6 | Conferências no Figma, capturas atuais, revisões UML e de cardinalidades; L21 e L34 são acompanhamento fora do escopo documental |
+| Validações técnicas ainda necessárias | L16, L20, L23, L21, L34 | 5 | Conferência do protótipo no Figma, revisões UML e de cardinalidades; L21 e L34 são acompanhamento fora do escopo documental |
 | Trabalho exclusivo da apresentação | L29, L04 | 2 | Missão própria, na identidade visual e na dinâmica aprovadas na M2 |
-| Resolvidas com evidência | L01, L14 | 2 | — |
+| Resolvidas com evidência | L01, L14, L18 | 3 | — |
 | **Total** | | **35** | |

@@ -36,7 +36,7 @@
 
 ## 3. Matriz por User Story (36 IDs oficiais)
 
-| US | Origem | Telas | Caso de uso / nota (DOCUMENTADA) | Classes do grupo (DOCUMENTADA POR GRUPO) | Tabelas do requisito de origem (ANALÍTICA) |
+| US | Origem | Telas | Caso de uso / nota sistêmica (DOCUMENTADA) | Classes do grupo (DOCUMENTADA POR GRUPO) | Tabelas do requisito de origem (ANALÍTICA) |
 |---|---|---|---|---|---|
 | US-001 | RF01 | T02 | U-01 | C-A01 `Usuario` | `usuario`, `convite_cadastro_cuidador`, `cadastro_rate_limit`, `auditoria` |
 | US-002 | RF02 | T01 | U-02 | C-A01 `Usuario` | `usuario`, `sessao_usuario`, `login_rate_limit`, `auditoria` |
@@ -109,6 +109,8 @@ A especificação UML cita, para cada classe, a tabela em que ela se apoia. Isso
 | C-C11 `Auditoria` | CL-03 | PRONTA PARA VALIDAÇÃO | `auditoria` | RF29/RNF03; `auditoria`. |
 
 ### Tabelas sem classe
+
+A UML desta disciplina é esboço seletivo para comunicação (material "UML — Modelagem do Sistema", ver [seção 17.1](projeto.md#171-como-ler-as-evidências-uml-capítulos-1720)). Ausência de classe de domínio não é ausência de tabela física, e nenhuma classe é criada só para cobrir o SQL.
 
 | Tabela | Classificação | Motivo |
 |---|---|---|
@@ -208,7 +210,7 @@ A coluna "Constraints citadas" lista os nomes que o PR #126 cita como garantia; 
 | Elo | Cobertura | Classificação |
 |---|---|---|
 | US → requisito de origem | 36/36 | Canônica |
-| US → caso de uso ou nota | 36/36 | DOCUMENTADA (seção 22.2) |
+| US → caso de uso ou nota sistêmica | 36/36 | DOCUMENTADA (seção 22.2) |
 | US → classe | 36/36 por grupo | DOCUMENTADA POR GRUPO; não há vínculo item a item |
 | Classe → tabela | 23/24 entradas de classe (23 classes distintas; `MembroRede` aparece em CL-01 e CL-02) | DOCUMENTADA |
 | Tabela → classe | 23/34 com classe; 7 não aplicáveis; 4 lacunas | DOCUMENTADA / NÃO APLICÁVEL / LACUNA |

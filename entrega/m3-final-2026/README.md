@@ -84,22 +84,26 @@ Legenda:
 | 11 | [Requisitos funcionais](projeto.md#11-requisitos-funcionais) | Documentada (transcrição integral; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
 | 12 | [Requisitos não funcionais](projeto.md#12-requisitos-não-funcionais) | Documentada (transcrição integral; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
 | 13 | [User Stories](projeto.md#13-user-stories) | Documentada (transcrição integral de 36 US e 125 critérios aprovados; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
-| 14 | [Prototipagem](projeto.md#14-prototipagem) | Documentada (base: snapshot de 2026-10-09 com 17 telas e 9 estados; Figma atual não verificado) |
+| 14 | [Prototipagem](projeto.md#14-prototipagem) | Documentada (base: snapshot de 2026-10-09 com 17 telas e 9 estados; Figma atual não verificado; imagens em img/prototipo e Site Map em img/sitemap) |
 | 15 | [Fluxos do protótipo](projeto.md#15-fluxos-do-protótipo) | Parcialmente documentada (wiring documentado em parte das telas; transições completas pendentes de validação no Figma atual) |
 | 16 | [Modelo lógico e físico do banco de dados](projeto.md#16-modelo-lógico-e-físico-do-banco-de-dados) | Parcialmente documentada (modelo físico, EER editável com 6 diagramas, DB-G/EER-G e índice DB/EER da M2 documentados; dicionário físico das 34 tabelas em DICIONARIO_DE_DADOS_V1.md (Rodada 4J); validação acadêmica e decisões sobre o dicionário preliminar e o PR #126 pendentes) |
-| 17 | [Diagramas de atividades](projeto.md#17-diagramas-de-atividades) | Parcialmente documentada (AT-G documentado; sem PNG versionado; validação acadêmica e decisão sobre máquina de estados pendentes) |
-| 18 | [Diagramas de sequência](projeto.md#18-diagramas-de-sequência) | Parcialmente documentada (SQ-01/02/03 com capturas históricas de 16/10/2026; SQ-G sem PNG; validação pendente) |
-| 19 | [Diagramas de classes](projeto.md#19-diagramas-de-classes) | Parcialmente documentada (CL-01/02/03 com capturas históricas de 16/10/2026; CL-G sem PNG; validação pendente) |
-| 20 | [Diagramas de casos de uso](projeto.md#20-diagramas-de-casos-de-uso) | Parcialmente documentada (UC-01/02/03 com capturas históricas de 16/10/2026; UC-G sem PNG; validação pendente) |
+| 17 | [Diagramas de atividades](projeto.md#17-diagramas-de-atividades) | Parcialmente documentada (AT-G documentado e exportado em img/uml (Rodada 4K); validação acadêmica e decisão sobre máquina de estados pendentes) |
+| 18 | [Diagramas de sequência](projeto.md#18-diagramas-de-sequência) | Parcialmente documentada (SQ-01/02/03 e SQ-G exportados no estado atual em img/uml (Rodada 4K); validação pendente) |
+| 19 | [Diagramas de classes](projeto.md#19-diagramas-de-classes) | Parcialmente documentada (CL-01/02/03 e CL-G exportados no estado atual em img/uml (Rodada 4K); validação pendente) |
+| 20 | [Diagramas de casos de uso](projeto.md#20-diagramas-de-casos-de-uso) | Parcialmente documentada (UC-01/02/03 e UC-G exportados no estado atual em img/uml (Rodada 4K); validação pendente) |
 | 21 | [Especificação dos casos de uso](projeto.md#21-especificação-dos-casos-de-uso) | Documentada (inventário e matriz preliminar; **32 de 32 casos formalmente especificados**: domínio A 11, B 9, C 12; lacunas da seção 21.5 e pendências por caso em aberto) |
 | 22 | [Matrizes de rastreabilidade](projeto.md#22-matrizes-de-rastreabilidade) | Parcialmente documentada (requisito ↔ US ↔ tela/estado ↔ caso/nota; classes CL-G e banco documentados em 22.7–22.9; matriz técnica consolidada em MATRIZ_RASTREABILIDADE_TECNICA.md (Rodada 4J); aprovação dos vínculos e homologação pendentes) |
 | 23 | [Processos e métricas](projeto.md#23-processos-e-métricas) | Parcialmente documentada (coleta de 28/11/2026; Throughput 0 e WIP calculados com definições do AVA; Lead/Cycle Time aguardam fechamento nativo, L26) |
-| 24 | [Limitações e pendências](projeto.md#24-limitações-e-pendências) | Documentada (registro de acompanhamento: 35 IDs L01–L35, 33 abertos e 2 resolvidos com evidência, L01 e L14; não substitui os capítulos incompletos) |
+| 24 | [Limitações e pendências](projeto.md#24-limitações-e-pendências) | Documentada (registro de acompanhamento: 35 IDs L01–L35, 32 abertos e 3 resolvidos com evidência, L01, L14 e L18; não substitui os capítulos incompletos) |
 | 25 | [Referências](projeto.md#25-referências) | Parcialmente documentada (73 referências: 55 do repositório, conferidas, e 18 externas ou não versionadas, incluindo 3 páginas de sistemas similares e 4 fontes do AVA em cópia arquivada; material de aula e padrão bibliográfico pendentes) |
 
 Resumo: **11** documentadas, **14** parcialmente documentadas e **0** sem redação.
 
-**Histórico das rodadas:** os capítulos 11–13 foram transcritos dos YAML canônicos na Rodada 3A e verificados automaticamente contra a fonte. Os capítulos 14–15 foram redigidos na Rodada 4A, os capítulos 17–20 na Rodada 4B e o capítulo 16 na Rodada 4C, sem criar nem redesenhar diagramas e sem alterar SQL ou `.mwb`. O capítulo 21 recebeu o inventário na Rodada 4D.1 e a especificação formal dos 32 casos nas Rodadas 4D.2-A a 4D.2-C2. O capítulo 22 foi redigido nas Rodadas 4E.1 e 4E.2. Os capítulos 24 e 25, na Rodada 4F.1; os capítulos 7 e 9, nas Rodadas 4G e 4G.1. A Rodada 4H.1 incorporou as fontes do AVA e criou o roteiro da apresentação, e a 4H.2, a primeira versão visual em HTML. As missões M3-GITLAB-01 e M3-GITLAB-02 coletaram os dados do GitLab (somente leitura) e preencheram os capítulos 10 e 23 e a matriz das 24 issues. A Rodada 4J produziu o dicionário físico e a matriz técnica e corrigiu as seções 22.7 e 22.9. A Rodada 4I saneou avisos históricos, separou a matriz GitLab em quatro dimensões, ajustou as métricas às definições da oficina de Kanban do AVA e criou a auditoria de conformidade.
+**Histórico das rodadas:** os capítulos 11–13 foram transcritos dos YAML canônicos na Rodada 3A e verificados automaticamente contra a fonte. Os capítulos 14–15 foram redigidos na Rodada 4A, os capítulos 17–20 na Rodada 4B e o capítulo 16 na Rodada 4C, sem criar nem redesenhar diagramas e sem alterar SQL ou `.mwb`. O capítulo 21 recebeu o inventário na Rodada 4D.1 e a especificação formal dos 32 casos nas Rodadas 4D.2-A a 4D.2-C2. O capítulo 22 foi redigido nas Rodadas 4E.1 e 4E.2. Os capítulos 24 e 25, na Rodada 4F.1; os capítulos 7 e 9, nas Rodadas 4G e 4G.1. A Rodada 4H.1 incorporou as fontes do AVA e criou o roteiro da apresentação, e a 4H.2, a primeira versão visual em HTML. As missões M3-GITLAB-01 e M3-GITLAB-02 coletaram os dados do GitLab (somente leitura) e preencheram os capítulos 10 e 23 e a matriz das 24 issues. A Rodada 4K organizou o pacote acadêmico (`img/`, `arquivos/` e manifesto) e exportou do Figma, só por leitura, as pranchas UML e o Site Map. A Rodada 4J produziu o dicionário físico e a matriz técnica e corrigiu as seções 22.7 e 22.9. A Rodada 4I saneou avisos históricos, separou a matriz GitLab em quatro dimensões, ajustou as métricas às definições da oficina de Kanban do AVA e criou a auditoria de conformidade.
+
+## Pacote acadêmico
+
+Segue o modelo da disciplina: `README.md`, `projeto.md`, `caracteristicas_requisitos.md`, [`img/`](img/) (protótipo, Site Map, diagramas UML e EER) e [`arquivos/`](arquivos/) (SQL e modelo Workbench, com [`SHA256SUMS`](arquivos/SHA256SUMS)). Todos os caminhos são relativos, e o pacote pode ser copiado para o GitLab institucional sem ajustes. Não há `LICENSE` (L33). Inventário completo em [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md).
 
 ## Artefatos complementares
 
@@ -109,6 +113,7 @@ Resumo: **11** documentadas, **14** parcialmente documentadas e **0** sem redaç
 | [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md) | Procedência e trechos relevantes das Diretrizes GERAIS, do Cronograma e da RFP (cópias arquivadas do AVA) | Documentada (Rodada 4H.1); cópia arquivada pode não refletir o AVA atual |
 | [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md) | Matriz das 24 issues da M3: quatro dimensões (estado acadêmico, artefato técnico, contribuição individual e validação do revisor), ações de regularização e rascunhos de comentário | Documentada (M3-GITLAB-02; revisada na Rodada 4I); regularização pendente (L25) |
 | [AUDITORIA_CONFORMIDADE_DOCUMENTAL_M3.md](AUDITORIA_CONFORMIDADE_DOCUMENTAL_M3.md) | Correspondência entre o modelo de documentação, as exigências do AVA e a documentação atual, com evidência, situação e ação restante; conferência das contagens | Documentada (Rodada 4I); não é homologação |
+| [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md) | Estrutura do pacote acadêmico (`img/`, `arquivos/`), origem, versão, estado e integridade de cada arquivo; fontes Figma não incorporadas; materiais ausentes | Documentada (Rodada 4K) |
 | [DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md) | Dicionário físico das 34 tabelas do SQL V1 (colunas, tipos, nulidade, padrões, PK, FK, UNIQUE, CHECK, índices), responsabilidades fora do DDL e divergências com o dicionário preliminar | Documentada (Rodada 4J); gerada do SQL e conferida contra a extração do MySQL |
 | [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md) | Rastreabilidade técnica das 36 US: caso, classe, tabela e componente, com a natureza de cada vínculo | Documentada (Rodada 4J); vínculos não aprovados |
 | [APRESENTACAO_FINAL_M3_ROTEIRO.md](APRESENTACAO_FINAL_M3_ROTEIRO.md) | Roteiro preliminar da apresentação final (12 slides, cerca de 13 minutos, foco no banco de dados) | 🚧 EM CONSTRUÇÃO (L29): base para a versão definitiva |
@@ -118,7 +123,7 @@ Resumo: **11** documentadas, **14** parcialmente documentadas e **0** sem redaç
 
 > 🚧 **A documentação final da M3 permanece EM CONSTRUÇÃO** enquanto houver entregáveis obrigatórios incompletos.
 
-- **Controle central:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md) registra os 35 IDs L01–L35 (33 abertos e 2 resolvidos com evidência, L01 e L14), com ações, tipos, evidências necessárias, prioridades P0/P1/P2 e checklist de fechamento.
+- **Controle central:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md) registra os 35 IDs L01–L35 (32 abertos e 3 resolvidos com evidência, L01, L14 e L18), com ações, tipos, evidências necessárias, prioridades P0/P1/P2 e checklist de fechamento.
 - **"Documentada" ≠ pronta:** no índice acima, "documentada" significa conteúdo redigido a partir de fontes. **Não** significa pronto, homologado ou aprovado.
 - **Nenhuma tarefa é dada como concluída sem comprovação.** Informação não encontrada no repositório é tratada como evidência não localizada, não como atividade comprovadamente não realizada.
 - **Bloqueadores de entregáveis obrigatórios (P0):**
@@ -177,7 +182,9 @@ Entregáveis obrigatórios **incompletos ou não localizados** entre os arquivos
 
 > 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L32**
 >
-> **Insumo necessário:** decisão sobre o formato de entrega (D6) e exportação das pranchas UML e imagens exigidas. Os diretórios `img/` e `arquivos/` não foram criados.
+> **Situação:** `img/` e `arquivos/` foram criados na Rodada 4K, com 66 arquivos: protótipo, Site Map, pranchas UML gerais e da M2, exportações do Workbench, SQL e `.mwb` ([MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md)).
+>
+> **Insumo necessário:** decisão sobre o formato editável de entrega (D6).
 >
 > **Providência:** decidir o formato e versionar as exportações.
 >
