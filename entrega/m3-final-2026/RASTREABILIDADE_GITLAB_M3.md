@@ -1,7 +1,7 @@
 # Rastreabilidade GitLab — tarefas da M3
 
 **Projeto:** Rede de Apoio a Cuidadores de Idosos · **GitLab institucional:** `fabrica-de-software-i-2026/projeto6` (id 492)
-**Coleta:** 28/11/2026, por volta das 15:31 (UTC−4), somente leitura (GET autenticado), missão M3-GITLAB-01; reconferida sem alterações na M3-GITLAB-02. **Revisão:** Rodada 4I (quatro dimensões).
+**Coleta:** 28/11/2026, por volta das 15:31 (UTC−4), somente leitura (GET autenticado), missão M3-GITLAB-01; reconferida sem alterações na M3-GITLAB-02. **Revisão:** Rodadas 4I (quatro dimensões) e 4J (dicionário físico e matriz técnica).
 
 > 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L25.** A coleta de evidências foi concluída; a **regularização acadêmica** (comentários, pareceres, checklists e fechamento nativo após validação) continua pendente e depende dos integrantes. Controle: [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
@@ -27,7 +27,7 @@ Cada tarefa é avaliada em **quatro dimensões independentes**. Uma dimensão n�
 | Dimensão | Resultado nas 24 tarefas |
 |---|---|
 | 1. Estado acadêmico | 24 abertas e 0 fechadas nativamente; 19 com `workflow::Closed`, 1 com `workflow::Doing` + `workflow::Backlog` (#274) e 4 só com `workflow::Backlog`; 0 comentários de usuário e 0 merge requests |
-| 2. Artefato técnico | 3 EVIDENCIADA, 17 PARCIALMENTE EVIDENCIADA, 4 NÃO LOCALIZADA |
+| 2. Artefato técnico | 4 EVIDENCIADA, 16 PARCIALMENTE EVIDENCIADA, 4 NÃO LOCALIZADA |
 | 3. Contribuição individual | 0 COMPROVADA, 5 PARCIALMENTE COMPROVADA, 19 NÃO COMPROVADA |
 | 4. Validação do revisor | 0 REGISTRADA, 1 INDÍCIO SEM PARECER, 23 NÃO REGISTRADA |
 
@@ -36,7 +36,7 @@ As quatro tarefas sem artefato localizado são as revisões cruzadas (#258, #264
 | Tarefa | Issue | Responsável | Assignee (atribuído por) | 1. Acadêmico (nativo · label · checklist) | 2. Artefato | 3. Contribuição | 4. Revisor |
 |---|---|---|---|---|---|---|---|
 | M3-DAV-01 | [#255](https://gitlab.fslab.dev/fabrica-de-software-i-2026/projeto6/-/issues/255) | David | David (David) | aberta · `workflow::Closed` · 0/9 | PARCIALMENTE EVIDENCIADA | NÃO COMPROVADA | NÃO REGISTRADA |
-| M3-DAV-02 | [#256](https://gitlab.fslab.dev/fabrica-de-software-i-2026/projeto6/-/issues/256) | David | David (David) | aberta · `workflow::Closed` · 0/9 | PARCIALMENTE EVIDENCIADA | NÃO COMPROVADA | NÃO REGISTRADA |
+| M3-DAV-02 | [#256](https://gitlab.fslab.dev/fabrica-de-software-i-2026/projeto6/-/issues/256) | David | David (David) | aberta · `workflow::Closed` · 0/9 | EVIDENCIADA | NÃO COMPROVADA | NÃO REGISTRADA |
 | M3-DAV-03 | [#257](https://gitlab.fslab.dev/fabrica-de-software-i-2026/projeto6/-/issues/257) | David | David (David) | aberta · `workflow::Closed` · 0/9 | PARCIALMENTE EVIDENCIADA | NÃO COMPROVADA | NÃO REGISTRADA |
 | M3-DAV-04 | [#258](https://gitlab.fslab.dev/fabrica-de-software-i-2026/projeto6/-/issues/258) | David | David (David) | aberta · `workflow::Closed` · 0/9 | NÃO LOCALIZADA | NÃO COMPROVADA | NÃO REGISTRADA |
 | M3-DAV-05 | [#259](https://gitlab.fslab.dev/fabrica-de-software-i-2026/projeto6/-/issues/259) | David | David (David) | aberta · `workflow::Closed` · 3/9 | PARCIALMENTE EVIDENCIADA | NÃO COMPROVADA | NÃO REGISTRADA |
@@ -80,9 +80,9 @@ As quatro tarefas sem artefato localizado são as revisões cruzadas (#258, #264
 - **Critério de aceite específico:** Restrições citadas por nome/coluna e SQL; nenhuma regra de aplicação alegada como garantida pela FK; divergências documentadas sem mudar DDL.
 - **Evidência obrigatória:** Tabela de PK/FK/UNIQUE/CHECK relevantes + referências aos diagramas e ao SQL/MWB.
 - **1. Estado acadêmico:** aberta; `workflow::Closed`; checklist 0/9. Datas (UTC−4): criação 11/11 21:34; início do `Doing` 16/11 08:37; label `Closed` 17/11 23:27; fechamento nativo —.
-- **2. Artefato técnico — PARCIALMENTE EVIDENCIADA:** [seção 16.1](projeto.md#161-modelo-físico) (contagens de PK, FK, UNIQUE e CHECK), [seção 16.3](projeto.md#163-modelo-lógico) (UNIQUE de `rede_cuidado.pessoa_idosa_id`; FKs compostas) e [seção 22.8](projeto.md#228-matriz-de-persistência-e-banco).
-  - **Cobre:** Restrições globais conferidas contra o SQL; limites da validação estrutural declarados.
-  - **Lacunas:** Não há tabela por coluna e restrição de `pessoa_idosa`, `usuario`, `rede_cuidado`, `membro_rede`, papel e contatos, nem conferência do bootstrap do Familiar Principal.
+- **2. Artefato técnico — EVIDENCIADA:** [DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md) (tabelas `pessoa_idosa`, `usuario`, `rede_cuidado`, `membro_rede`, `atribuicao_papel_familiar`, `contato_importante`, `informacao_emergencia`: colunas, nulidade, PK, FK, UNIQUE e CHECK), [seção 16.1](projeto.md#161-modelo-físico) e [seção 16.3](projeto.md#163-modelo-lógico).
+  - **Cobre:** Restrições citadas por nome e coluna e conferidas no SQL; responsabilidades fora do DDL separadas (bootstrap DB-002, Principal mínimo DB-004); divergências registradas sem mudar o DDL.
+  - **Lacunas:** Sem parecer do revisor; o artefato foi produzido pela conta de Kauã na Rodada 4J.
 - **3. Contribuição individual — NÃO COMPROVADA:** No GitLab: autoatribuição, movimentação das labels. Nenhum commit, merge request, comentário ou link do responsável. O artefato correspondente foi produzido por commits da conta de Kauã e não é atribuído ao responsável.
 - **4. Validação do revisor — NÃO REGISTRADA:** Revisor designado: Ruan. Nenhum parecer em comentário ou artefato vinculado.
 
@@ -222,9 +222,9 @@ As quatro tarefas sem artefato localizado são as revisões cruzadas (#258, #264
 - **Critério de aceite específico:** Anexo tem exatamente um pai global; nulidade das três FKs individuais; registros originais preservados; assinatura de operação/autor e consequência N03 descritas com limites.
 - **Evidência obrigatória:** Tabela de chaves/regras e casos de borda ligados ao SQL e UML, sem alteração de esquema.
 - **1. Estado acadêmico:** aberta; `workflow::Closed`; checklist 0/9. Datas (UTC−4): criação 11/11 21:48; início do `Doing` 13/11 20:57; label `Closed` 18/11 19:01; fechamento nativo —.
-- **2. Artefato técnico — PARCIALMENTE EVIDENCIADA:** [seção 16.2](projeto.md#162-modelo-eer-editável), [seção 16.3](projeto.md#163-modelo-lógico) (origem XOR de `ocorrencia_programada`) e [seção 21.9](projeto.md#219-especificação-formal--domínio-c-parte-2-registros-e-governança) (U-30, anexo com um pai; U-36, correção).
-  - **Cobre:** Registros originais preservados (RN-005, RN-006); consequência N03 descrita com limites.
-  - **Lacunas:** Não há tabela das três FKs individuais do anexo com a nulidade de cada uma, nem casos de borda ligados ao SQL.
+- **2. Artefato técnico — PARCIALMENTE EVIDENCIADA:** [DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md) (`anexo`: três FKs anuláveis e `ck_anexo_pai`; correções tipadas; `ocorrencia_programada`), [seção 16.2](projeto.md#162-modelo-eer-editável), [seção 16.3](projeto.md#163-modelo-lógico) e [seção 21.9](projeto.md#219-especificação-formal--domínio-c-parte-2-registros-e-governança).
+  - **Cobre:** Anexo com exatamente um pai (`ck_anexo_pai`) e nulidade das três FKs individuais; registros originais preservados (RN-005, RN-006); consequência N03 com limites.
+  - **Lacunas:** Não há casos de borda ligados ao SQL além dos exemplos analíticos do PR #126.
 - **3. Contribuição individual — NÃO COMPROVADA:** No GitLab: autoatribuição, movimentação das labels. Nenhum commit, merge request, comentário ou link do responsável. O artefato correspondente foi produzido por commits da conta de Kauã e não é atribuído ao responsável.
 - **4. Validação do revisor — NÃO REGISTRADA:** Revisor designado: Kauã. Nenhum parecer em comentário ou artefato vinculado.
 
@@ -293,9 +293,9 @@ As quatro tarefas sem artefato localizado são as revisões cruzadas (#258, #264
 - **Critério de aceite específico:** Exatamente 36 IDs oficiais, nenhum link presumido e lacunas etiquetadas; revisores dos outros domínios confirmam suas linhas.
 - **Evidência obrigatória:** Matriz global versionada com estado por linha, links profundos e lacunas de cobertura.
 - **1. Estado acadêmico:** aberta; `workflow::Backlog` + `workflow::Doing`; checklist 0/9. Datas (UTC−4): criação 11/11 21:56; início do `Doing` 28/11 12:26; label `Closed` —; fechamento nativo —.
-- **2. Artefato técnico — PARCIALMENTE EVIDENCIADA:** [capítulo 22](projeto.md#22-matrizes-de-rastreabilidade) (22.2–22.9) e [caracteristicas_requisitos.md](caracteristicas_requisitos.md).
-  - **Cobre:** Exatamente 36 US; RF/RNF → US → tela/estado → caso/nota com classificação; nenhum vínculo presumido; lacunas etiquetadas.
-  - **Lacunas:** Elos classe/operação → SQ → SQL parciais (22.9); não consolida matrizes dos outros domínios, que não foram localizadas.
+- **2. Artefato técnico — PARCIALMENTE EVIDENCIADA:** [capítulo 22](projeto.md#22-matrizes-de-rastreabilidade) (22.2–22.10), [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md) e [caracteristicas_requisitos.md](caracteristicas_requisitos.md).
+  - **Cobre:** Exatamente 36 US; requisito → US → caso → classe (por grupo) → tabela (analítica) → tela → componente, com a natureza de cada vínculo; nenhum vínculo presumido; lacunas etiquetadas.
+  - **Lacunas:** Não consolida matrizes dos outros domínios, que não foram localizadas; os revisores não confirmaram suas linhas.
 - **3. Contribuição individual — PARCIALMENTE COMPROVADA:** Artefato em commits da conta de Kauã no PR #140 (todos com coautoria registrada do agente Claude). No GitLab: movimentação das labels.
 - **4. Validação do revisor — NÃO REGISTRADA:** Revisor designado: David. Nenhum parecer em comentário ou artefato vinculado.
 
@@ -379,9 +379,9 @@ Rascunhos só para as tarefas de Kauã com artefato localizado, porque só nelas
 **M3-KAU-02 ([#274](https://gitlab.fslab.dev/fabrica-de-software-i-2026/projeto6/-/issues/274))**
 
 ```markdown
-**Entrega localizada:** capítulo 22 (22.2–22.9) e caracteristicas_requisitos.md, no PR #140 (https://github.com/webkauadev/rede-de-apoio/pull/140).
-**Critérios atendidos:** Exatamente 36 US; RF/RNF → US → tela/estado → caso/nota com classificação; nenhum vínculo presumido; lacunas etiquetadas.
-**Ressalvas e pendências:** Elos classe/operação → SQ → SQL parciais (22.9); não consolida matrizes dos outros domínios, que não foram localizadas.
+**Entrega localizada:** capítulo 22 (22.2–22.10), MATRIZ_RASTREABILIDADE_TECNICA.md e caracteristicas_requisitos.md, no PR #140 (https://github.com/webkauadev/rede-de-apoio/pull/140).
+**Critérios atendidos:** Exatamente 36 US; requisito → US → caso → classe (por grupo) → tabela (analítica) → tela → componente, com a natureza de cada vínculo; nenhum vínculo presumido; lacunas etiquetadas.
+**Ressalvas e pendências:** Não consolida matrizes dos outros domínios, que não foram localizadas; os revisores não confirmaram suas linhas.
 **Ainda falta:** parecer do revisor David; conferência dos critérios pela equipe antes de qualquer fechamento nativo.
 ```
 

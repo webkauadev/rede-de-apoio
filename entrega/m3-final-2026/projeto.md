@@ -1,7 +1,7 @@
 # PROJETO DE SOFTWARE — Rede de Apoio a Cuidadores de Idosos
 
 **Disciplina:** Fábrica de Software I — IFRO · **Entrega:** Milestone 3 (Final), 2026
-**Equipe:** David, Ruan, Henrique e Kauã Fernandes
+**Equipe:** David Balbino, Ruan Nogueira, Henrique Bonatto e Kauã Fernandes (nomes de exibição no GitLab institucional; ver L35)
 **Cliente:** Giulia — identificada na RFP (cópia arquivada do AVA; ver [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md))
 **Versão:** em elaboração, 2026-11-28 · base `main` @ `51bb001`
 
@@ -1841,7 +1841,9 @@ Os diagramas panorâmicos exigem zoom para leitura integral. Para inspeção té
 **Fontes que não são promovidas a esquema homologado:**
 
 - O [dicionário de dados](../../docs/09_BANCO_DE_DADOS/03_DICIONARIO_DE_DADOS.md) e o diagrama em `docs/09_BANCO_DE_DADOS/` são **propostas** ([AGENTS.md](../../AGENTS.md), §10) e precisam ser conferidos contra o SQL V1 antes de servir de base.
-- O vínculo RN/RF/US ↔ tabelas está no PR #126 (Draft, **não mesclado**).
+- O vínculo RN/RF/US ↔ tabelas está no PR #126 (Draft, **não mesclado**); foi conferido e reaproveitado como análise em [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md).
+
+**Dicionário físico (Rodada 4J):** [DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md) descreve as 34 tabelas a partir do SQL consolidado — 305 colunas com tipo, nulidade e padrão, 34 PKs, 79 FKs, 50 CHECKs, 44 UNIQUE secundárias e 71 índices declarados —, conferidas contra o `estrutura_fisica.json` extraído do MySQL. Registra também as responsabilidades que o DDL não garante e as divergências com o dicionário preliminar.
 
 ### 16.4 Evidências históricas da M2 (DB/EER)
 
@@ -1871,18 +1873,14 @@ Os domínios A, B e C são os mesmos dos capítulos 18–20. O domínio D reúne
 
 - Homologação acadêmica do modelo de dados: **não localizada** nas fontes consultadas.
 - Revalidação independente das correções de cardinalidade: pendente.
-- **Conferência do dicionário contra o SQL V1, por nome de tabela (Rodada 4I):** o [dicionário](../../docs/09_BANCO_DE_DADOS/03_DICIONARIO_DE_DADOS.md) (proposta de 2026-10-09) lista 27 entidades candidatas (D01–D23 e C01–C04).
-  - 26 têm tabela de mesmo nome no SQL, incluindo as quatro extensões condicionais.
-  - A D18 (`correcao_registro`) não tem tabela de mesmo nome; o SQL tem `correcao_registro_cuidado`, `correcao_administracao_medicamento` e `correcao_consulta`. A correspondência é **candidata**, porque exige interpretação.
-  - Oito tabelas do SQL não têm entrada de mesmo nome no dicionário: as três `correcao_*`, `cadastro_rate_limit`, `convite_cadastro_cuidador`, `idempotencia_comando`, `login_rate_limit` e `sessao_usuario`.
-  - **Pendente:** conferência de colunas, chaves e nulidade, que exige decisão sobre a atualização do dicionário.
-- Vínculo RN/RF/US ↔ tabelas: depende do PR #126, não mesclado.
+- **Dicionário de dados:** a conferência contra o SQL V1 foi concluída na Rodada 4J em [DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md). Divergências com o dicionário preliminar (proposta de 2026-10-09): 26 de 27 entidades com tabela de mesmo nome; a D18 com correspondência candidata nas três correções tipadas; 8 tabelas do SQL sem entidade de mesmo nome; 1 PK com nome diferente (C01); e identificadores do texto sem coluna de mesma grafia em 19 das 26 entidades com tabela. **Pendente:** decidir se o dicionário preliminar será atualizado ou aposentado, e se a análise do PR #126 será aceita.
+- Vínculo RN/RF/US ↔ tabelas: análise do PR #126 conferida e reaproveitada em [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md); não é fonte canônica enquanto o PR não for decidido.
 - Leitura dos diagramas panorâmicos em projetor: não verificada.
 - As evidências de execução são de 2026-10-13 (MySQL) e 2026-10-16 (Workbench) e não foram reexecutadas nesta documentação. Apenas as contagens textuais foram reconferidas em 2026-11-28.
 
 > 🚧 **EM CONSTRUÇÃO — PENDÊNCIAS L22, L23**
 >
-> **Insumo necessário:** conferência do dicionário contra o SQL, decisão sobre o PR #126 e revisão independente das cardinalidades.
+> **Insumo necessário:** decisão sobre o dicionário preliminar e sobre o PR #126 (a conferência contra o SQL foi feita na Rodada 4J) e revisão independente das cardinalidades.
 >
 > **Providência:** registrar a conferência, a decisão e a revisão.
 >
@@ -4029,7 +4027,7 @@ Os estados de configuração do acesso da Pessoa Idosa (não configurado, convit
 
 - **Classes:** não há matriz aprovada US ou caso → classe. O CL-G e os CL-0x são seletivos e de modelagem (capítulo 19).
 - **Tabelas:** não há matriz aprovada US ou RN → tabela. O vínculo RN/RF/US ↔ tabelas está no PR #126 (Draft, não mesclado), e o DB-G é um recorte de 17 tabelas (capítulo 16).
-- **Componentes:** a cadeia oficial do TM termina em "Componente", mas o mapeamento de componentes não foi consultado nesta rodada.
+- **Componentes:** a cadeia oficial do TM termina em "Componente"; o mapeamento semântico tela → componente foi consolidado na Rodada 4J em [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md).
 - **Conclusão:** esta seção cobre requisito, US, tela/estado e caso/nota. Classes e banco estão nas seções 22.7–22.8, com vínculos ainda candidatos; a cobertura ponta a ponta está na [seção 22.9](#229-cobertura-e-lacunas-ponta-a-ponta) e **não** é completa.
 
 ### 22.7 Matriz de classes e conceitos
@@ -4042,22 +4040,22 @@ O CL-G é um **recorte conceitual seletivo**, não o inventário de todas as cla
 
 | Classe | Relações CL-G | Diagramas de domínio de origem | RF/US/caso |
 |---|---|---|---|
-| `Usuario` | R01, R14 | CL-01 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
-| `PessoaIdosa` | R01, R02 | CL-01 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
-| `RedeCuidado` | R02, R03 | CL-01 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
-| `MembroRede` | R03, R04, R05, R06, R14, R15, R16, R17, R18 | CL-01, CL-02 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
-| `AtribuicaoPapelFamiliar` | R04 | CL-01 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
-| `Plantao` | R05, R07 | CL-02 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
-| `SolicitacaoTrocaPlantao` | R07, R15, R16, R17 | CL-02 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
-| `Tarefa` | R06, R08 | CL-02 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
-| `ConclusaoTarefa` | R08, R18 | CL-02 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
-| `Medicamento` | R09 | CL-03 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
-| `RegimeMedicamento` | R09, R10 | CL-03 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
-| `HorarioRegime` | R10, R11 | CL-03 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
-| `OcorrenciaProgramada` | R11, R12 | CL-03 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
-| `AdministracaoMedicamento` | R12 | CL-03 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
-| `RegistroCuidado` | R13 | CL-03 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
-| `CorrecaoRegistro` | R13 | CL-03 | AUSENTE (nenhum vínculo aprovado ou documentado nas fontes consultadas; ver 22.7.3) |
+| `Usuario` | R01, R14 | CL-01 | DOCUMENTADO POR GRUPO na especificação CL-0x (Rodada 4J; ver [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md)) |
+| `PessoaIdosa` | R01, R02 | CL-01 | DOCUMENTADO POR GRUPO na especificação CL-0x (Rodada 4J; ver [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md)) |
+| `RedeCuidado` | R02, R03 | CL-01 | DOCUMENTADO POR GRUPO na especificação CL-0x (Rodada 4J; ver [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md)) |
+| `MembroRede` | R03, R04, R05, R06, R14, R15, R16, R17, R18 | CL-01, CL-02 | DOCUMENTADO POR GRUPO na especificação CL-0x (Rodada 4J; ver [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md)) |
+| `AtribuicaoPapelFamiliar` | R04 | CL-01 | DOCUMENTADO POR GRUPO na especificação CL-0x (Rodada 4J; ver [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md)) |
+| `Plantao` | R05, R07 | CL-02 | DOCUMENTADO POR GRUPO na especificação CL-0x (Rodada 4J; ver [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md)) |
+| `SolicitacaoTrocaPlantao` | R07, R15, R16, R17 | CL-02 | DOCUMENTADO POR GRUPO na especificação CL-0x (Rodada 4J; ver [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md)) |
+| `Tarefa` | R06, R08 | CL-02 | DOCUMENTADO POR GRUPO na especificação CL-0x (Rodada 4J; ver [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md)) |
+| `ConclusaoTarefa` | R08, R18 | CL-02 | DOCUMENTADO POR GRUPO na especificação CL-0x (Rodada 4J; ver [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md)) |
+| `Medicamento` | R09 | CL-03 | DOCUMENTADO POR GRUPO na especificação CL-0x (Rodada 4J; ver [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md)) |
+| `RegimeMedicamento` | R09, R10 | CL-03 | DOCUMENTADO POR GRUPO na especificação CL-0x (Rodada 4J; ver [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md)) |
+| `HorarioRegime` | R10, R11 | CL-03 | DOCUMENTADO POR GRUPO na especificação CL-0x (Rodada 4J; ver [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md)) |
+| `OcorrenciaProgramada` | R11, R12 | CL-03 | DOCUMENTADO POR GRUPO na especificação CL-0x (Rodada 4J; ver [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md)) |
+| `AdministracaoMedicamento` | R12 | CL-03 | DOCUMENTADO POR GRUPO na especificação CL-0x (Rodada 4J; ver [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md)) |
+| `RegistroCuidado` | R13 | CL-03 | DOCUMENTADO POR GRUPO na especificação CL-0x (Rodada 4J; ver [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md)) |
+| `CorrecaoRegistro` | R13 | CL-03 | DOCUMENTADO POR GRUPO na especificação CL-0x (Rodada 4J; ver [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md)) |
 
 **22.7.2 Relações CL-G (18)**
 
@@ -4218,22 +4216,23 @@ Totais conferidos: 34 tabelas (34 blocos `CREATE TABLE` no SQL = 34 do manifesto
 |---|---|---|
 | Requisito → US | 31 de 33 requisitos com US de origem; RF13 e RNF03 transversais, sem US | APROVADO |
 | US → caso de uso ou nota | 36 de 36: 31 em casos, 5 só em notas | DOCUMENTADO |
-| Caso → classe | 0 vínculos aprovados ou documentados | AUSENTE |
+| Caso → classe | 36 de 36 US ligadas a classes **por grupo** na especificação UML (`00-matriz-rastreabilidade.md`); nenhum vínculo item a item | DOCUMENTADO POR GRUPO (Rodada 4J) |
 | US → conceitos candidatos | 36 linhas na matriz UML | CANDIDATO |
 | Relações entre classes (CL-G) | 18 relações e 16 classes | DOCUMENTADO |
 | Relação CL-G → FK física | 5 de 18 (R14–R18) com coluna citada na fonte e FK conferida; 13 sem evidência física citada | DOCUMENTADO / AUSENTE |
-| Classe → tabela (16 classes) | 0 correspondências declaradas explicitamente | AUSENTE |
+| Classe → tabela | 23 classes dos CL-01/02/03 (incluindo as 16 do CL-G) com tabela citada na própria especificação; 7 tabelas declaradas fora do modelo de domínio; 4 tabelas sem classe | DOCUMENTADO / NÃO APLICÁVEL / LACUNA (Rodada 4J) |
 | Tabelas verificadas no SQL | 34 de 34 (CREATE TABLE, PK e manifesto); 79 FKs | DOCUMENTADO |
-| US → tabela | 0 vínculos aprovados ou documentados; 36 linhas de dados candidatos | CANDIDATO / AUSENTE |
-| Requisito → classe → tabela, ponta a ponta | 0 cadeias comprovadas diretamente | AUSENTE |
+| US → tabela | 36 de 36 pelo requisito de origem, na análise do PR #126 conferida contra as fontes vigentes; 36 linhas de dados candidatos na matriz UML | ANALÍTICO (não canônico) / CANDIDATO |
+| Requisito → classe → tabela, ponta a ponta | Cadeia montada por elos de naturezas diferentes (canônico, documentado por grupo, analítico); nenhuma cadeia aprovada | PARCIAL |
+| Tela → componente | 17 de 17 telas com componentes semânticos (`COMPONENT_MAP.yaml`); IDs de instância não verificados | DOCUMENTADO (semântico, Rodada 4J) |
 
 **Sem comprovação direta:**
 
 - Qualquer cadeia completa requisito → US → caso → classe → tabela.
-- Os vínculos caso ↔ classe e US ↔ tabela, que existem apenas como candidatos.
-- A correspondência classe ↔ tabela fora das 5 relações com coluna citada.
-- O vínculo RN/RF/US ↔ tabelas, que está no PR #126 (Draft, não mesclado) e não foi usado.
-- Os componentes da cadeia oficial do TM, que não foram consultados.
+- O vínculo caso ↔ classe item a item: a fonte só agrupa.
+- A aprovação dos vínculos classe ↔ tabela citados na especificação CL-0x, que está "pronta para validação".
+- O vínculo RN/RF/US ↔ tabelas, que é análise do PR #126 (Draft, não mesclado), conferida mas não canônica.
+- A ligação entre componentes de interface e classes ou tabelas: nenhuma fonte a registra.
 
 **Limites:**
 
@@ -4243,13 +4242,20 @@ Totais conferidos: 34 tabelas (34 blocos `CREATE TABLE` no SQL = 34 do manifesto
 
 > 🚧 **EM CONSTRUÇÃO — PENDÊNCIAS L24, L28**
 >
-> **Insumo necessário:** vínculos aprovados caso → classe, classe → tabela, US → tabela e mapeamento de componentes.
+> **Insumo necessário:** aprovação dos vínculos consolidados em [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md) (por grupo, documentados e analíticos), decisão sobre o PR #126 e sobre as 4 tabelas sem classe.
 >
 > **Providência:** produzir ou aprovar a matriz, com fonte explícita para cada vínculo.
 >
 > **Critério de conclusão:** vínculos com fonte; nenhum vínculo por semelhança de nome.
 >
 > **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
+
+### 22.10 Matriz técnica consolidada (Rodada 4J)
+
+[MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md) reúne, para as 36 US, os elos requisito → US → caso → classe → tabela e tela → componente, com a natureza de cada vínculo: DOCUMENTADA, DOCUMENTADA POR GRUPO, ANALÍTICA (PR #126, conferida), CANDIDATA, NÃO APLICÁVEL ou LACUNA. Nenhum vínculo foi criado, e o PR #126 não foi promovido a fonte canônica.
+
+- **Correção desta rodada:** as seções 22.7.1 e 22.9 diziam que não havia vínculo documentado caso → classe nem classe → tabela. A especificação UML da M2 (`docs/uml/especificacao-para-figma/`) os registra: por grupo, na matriz de elementos, e por classe, na coluna "Evidência" dos CL-01/02/03. Esses arquivos estão "prontos para validação", não homologados.
+- **Cobertura:** US → caso 36/36; US → classe 36/36 por grupo; tabela → classe 23/34, com 7 não aplicáveis e 4 lacunas; tela → componente 17/17.
 
 ## 23. Processos e métricas
 
@@ -4378,9 +4384,9 @@ Colunas das tabelas:
 | ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
 |---|---|---|---|---|
 | L21 | Existem o SQL consolidado (34 tabelas, 79 FKs) e o modelo Workbench (6 diagramas). A integridade estrutural, porém, **não** comprova regras de negócio, autorização, segurança nem comportamento da aplicação. | [Seção 16.1](#161-modelo-físico); [seção 16.2](#162-modelo-eer-editável) | Banco | Fora do escopo documental; exige testes de aplicação |
-| L22 | O dicionário de dados é proposta; a conferência contra o SQL foi feita só por nome de tabela (Rodada 4I, seção 16.5): 26 de 27 entidades têm tabela de mesmo nome, e colunas e chaves continuam sem conferência. O vínculo RN/RF/US ↔ tabelas está no PR #126 (Draft, não mesclado). | [Seção 16.3](#163-modelo-lógico); [seção 16.5](#165-limitações-e-pendências) | Banco | Conferência registrada e decisão sobre o PR #126 |
+| L22 | Dicionário físico das 34 tabelas produzido e conferido contra o SQL ([DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md), Rodada 4J), com as divergências do dicionário preliminar registradas. Falta decidir se o dicionário preliminar será atualizado ou aposentado e se a análise do PR #126 (Draft) será aceita. | [Seção 16.5](#165-limitações-e-pendências) | Banco | Decisão sobre o dicionário preliminar e o PR #126 registrada |
 | L23 | Revalidação independente das cardinalidades e leitura dos diagramas em projetor não foram localizadas nas fontes consultadas, nem comprovação de homologação acadêmica do modelo de dados. | [Seção 16.5](#165-limitações-e-pendências) | Banco | Revisão independente ou parecer docente |
-| L24 | Não há vínculos aprovados ou documentados caso → classe, classe → tabela (16 classes) e US → tabela, nem cadeia requisito → classe → tabela comprovada. Os componentes não foram rastreados. | [Seção 22.9](#229-cobertura-e-lacunas-ponta-a-ponta); [seção 22.6](#226-lacunas-e-cobertura) | Documentação, UML, Banco | Matriz aprovada de classes, tabelas e componentes |
+| L24 | Vínculos consolidados em [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md): US → caso (36/36), US → classe por grupo (36/36), classe → tabela documentada na especificação CL-0x, US → tabela analítica (PR #126) e tela → componente (17/17). Faltam aprovação, vínculo caso → classe item a item e decisão sobre 4 tabelas sem classe. | [Seção 22.9](#229-cobertura-e-lacunas-ponta-a-ponta); [seção 22.10](#2210-matriz-técnica-consolidada-rodada-4j) | Documentação, UML, Banco | Matriz aprovada pela equipe, com decisão sobre o PR #126 |
 
 ### 24.6 Processos e métricas
 
@@ -4401,7 +4407,7 @@ Colunas das tabelas:
 | L32 | **Materiais editáveis e imagens:** os diretórios `img/` e `arquivos/` não foram criados. As pranchas UML gerais não têm exportação versionada, e o único formato editável é o Figma (D6). | [README](README.md#itens-fora-do-projetomd-pendentes); [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720) | UML, Apresentação | Decisão sobre o formato e exportação versionada |
 | L33 | **Licença:** indefinida. Não há `LICENSE`, e a licença MIT do modelo DoaÍ **não** se aplica a este projeto (D10). | [README](README.md#itens-fora-do-projetomd-pendentes) | Documentação | Decisão da equipe registrada |
 | L34 | **Issue #135** (vulnerabilidades na CI do aplicativo) está aberta. É limitação fora do escopo documental. | Issue #135 no GitHub | — | Fora do escopo desta entrega |
-| L35 | **Identificação completa da equipe:** a documentação registra só os prenomes (David, Ruan, Henrique) e "Kauã Fernandes". Nomes completos e demais dados que o modelo de documentação preveja não foram inventados. | [README](README.md#equipe) | Documentação | Dados fornecidos e confirmados pelos próprios integrantes |
+| L35 | **Identificação da equipe:** nomes de exibição no GitLab institucional (David Balbino, Ruan Nogueira, Henrique Bonatto e Kauã Fernandes) registrados a partir dos dados de membros do projeto (coleta de 28/11/2026). Não foi confirmado que sejam os nomes completos; matrícula e contato não foram buscados nem inventados. | [README](README.md#equipe) | Documentação | Nomes completos confirmados pelos próprios integrantes |
 
 ### 24.8 Síntese
 
@@ -4531,7 +4537,7 @@ Os caminhos referem-se ao repositório [webkauadev/rede-de-apoio](https://github
 | R56 | Planejamento da M3 (PR #139) | [ARQUITETURA_DA_DOCUMENTACAO_FINAL.md](https://github.com/webkauadev/rede-de-apoio/blob/2936b8b347e3aa99403e2e6181840d9692e4eed1/docs/08_MILESTONE/M3_2026/ARQUITETURA_DA_DOCUMENTACAO_FINAL.md) e [DECISOES_E_BLOQUEIOS.md](https://github.com/webkauadev/rede-de-apoio/blob/2936b8b347e3aa99403e2e6181840d9692e4eed1/docs/08_MILESTONE/M3_2026/DECISOES_E_BLOQUEIOS.md), revisão `2936b8b` | **PR não mesclado** (Draft) |
 | R57 | PRs citados como pendentes | [#126](https://github.com/webkauadev/rede-de-apoio/pull/126), [#127](https://github.com/webkauadev/rede-de-apoio/pull/127), [#137](https://github.com/webkauadev/rede-de-apoio/pull/137) | **Não mesclados**; não usados como evidência canônica |
 | R58 | Issue de segurança da CI | [#135](https://github.com/webkauadev/rede-de-apoio/issues/135) | Aberta; fora do escopo documental |
-| R59 | GitLab institucional | `fabrica-de-software-i-2026/projeto6` | Evidência de processo; **não consultado** (capítulos 10 e 23) |
+| R59 | GitLab institucional | `fabrica-de-software-i-2026/projeto6` (id 492) | Evidência de processo; **consultado** em 28/11/2026, somente leitura (missões M3-GITLAB-01 e M3-GITLAB-02), nos capítulos 10 e 23 e em [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md) |
 | R60 | RFP da cliente | Ver R69 | Localizada na cópia arquivada do AVA (R69); não versionada neste repositório (L06) |
 | R61 | Aula de UML (PDF e transcrição) | `diagramas/Aula_UML_60_Slides_Integral.pdf`; `Aula_UML_Transcricao.md` | Citados em `diretrizes-professor.md`; **não versionados** e não consultados diretamente |
 | R62 | Modelo de documentação acadêmica (DoaÍ) | Fornecido pela equipe; não versionado | Usado **apenas como estrutura**; seus dados e sua licença MIT **não** se aplicam a este projeto |
@@ -4553,6 +4559,9 @@ Os caminhos referem-se ao repositório [webkauadev/rede-de-apoio](https://github
 | R68 | Cronograma de Atividades — Fábrica de Software I · 2026/2 | [`VitorBlan/AVA_offine` @ `de34036`, arquivo 151](https://github.com/VitorBlan/AVA_offine/blob/de340366f21ee1c3b7701f20b4fb71bd5012db01/FabricaDeSoftwareI_offline/arquivos/151_Cronograma%20de%20Atividades%20_%20Fa_brica%20de%20Software%20I%20_2026-2_.html) | Cópia arquivada; calendário declarado não definitivo pela própria fonte |
 | R69 | RFP — Rede de Apoio a Cuidadores de Idosos · Fábrica de Software I | [`VitorBlan/AVA_offine` @ `de34036`, arquivo 155](https://github.com/VitorBlan/AVA_offine/blob/de340366f21ee1c3b7701f20b4fb71bd5012db01/FabricaDeSoftwareI_offline/arquivos/155_6%20RFP%20_%20Rede%20de%20Apoio%20a%20Cuidadores%20de%20Idosos.html) | Cópia arquivada; ponto de partida da elicitação, não define regras de negócio |
 | R70 | Oficina de Kanban no GitLab (Fábrica de Software I) — guia e slides | [`VitorBlan/AVA_offine` @ `de34036`, arquivo `194451_oficina-01-kanban-gitlab.zip`](https://github.com/VitorBlan/AVA_offine/blob/de340366f21ee1c3b7701f20b4fb71bd5012db01/FabricaDeSoftwareI_offline/arquivos/194451_oficina-01-kanban-gitlab.zip) (blob `87dfd08`) | Cópia arquivada de material da disciplina; definições operacionais de Cycle Time, Lead Time, Throughput e WIP usadas no capítulo 23 |
+| R71 | PR #126 — Auditoria V1: regras de negócio × modelo MySQL (`AUDITORIA_REGRAS_NEGOCIO.md`, `MATRIZ_RF_RNF_US_TABELAS.md`, `MATRIZ_RASTREABILIDADE.json`) | [PR #126 @ `2808cf9`](https://github.com/webkauadev/rede-de-apoio/tree/2808cf9ca9ab6142bd8ca70724c110eff02ff6d9/docs/09_BANCO_DE_DADOS/AUDITORIA_REGRAS_V1) | Draft, não mesclado; análise conferida e reaproveitada na Rodada 4J, não canônica |
+| R72 | Especificação UML para Figma — matriz de elementos, mapeamento EER e CL-01/02/03 | [`docs/uml/especificacao-para-figma/`](../../docs/uml/especificacao-para-figma/README.md) | Versionada; "pronta para validação"; usada na matriz técnica |
+| R73 | Mapa de componentes | [`COMPONENT_MAP.yaml`](../../docs/04_DESIGN_SYSTEM/COMPONENT_MAP.yaml) | Versionado; mapeamento semântico tela → componente |
 
 **Fonte tentada e não usada:** a página indicada inicialmente do CaringBridge (`caringbridge.org/resources/ways-to-support-someone-during-health-journey`) foi acessada em 2026-11-28, mas não forneceu texto legível e foi substituída pela fonte oficial R66.
 

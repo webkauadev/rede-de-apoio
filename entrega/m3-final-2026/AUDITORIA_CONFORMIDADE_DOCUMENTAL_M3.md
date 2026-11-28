@@ -21,7 +21,7 @@
 | # | Exigência do modelo | Onde está | Situação | Ação restante |
 |---|---|---|---|---|
 | 1 | README de apresentação | [README.md](README.md) | Atendida com evidência | — |
-| 2 | Identificação completa da equipe | [README, Equipe](README.md#equipe) | **Parcial:** só prenomes e "Kauã Fernandes" | Cada integrante fornece os próprios dados (L35) |
+| 2 | Identificação completa da equipe | [README, Equipe](README.md#equipe) | **Parcial:** nomes de exibição e usuários do GitLab institucional | Cada integrante confirma o nome completo (L35) |
 | 3 | Resumo do projeto | [Capítulo 1](projeto.md#1-resumo-do-projeto) | Atendida com evidência | — |
 | 4 | Stakeholders | [Capítulo 6](projeto.md#6-usuários-papéis-e-stakeholders) | **Parcial:** papéis e cliente Giulia; demais stakeholders ausentes | Dados autorizados da cliente (L07) |
 | 5 | Introdução | [Capítulo 2](projeto.md#2-introdução) | Atendida com evidência | — |
@@ -34,11 +34,11 @@
 | 12 | Requisitos funcionais e não funcionais | [Capítulos 11](projeto.md#11-requisitos-funcionais)–[12](projeto.md#12-requisitos-não-funcionais); [caracteristicas_requisitos.md](caracteristicas_requisitos.md) | Atendida com evidência (transcrição fiel e análise de qualidade) | Decisões das ressalvas e validação com a cliente (L09–L11) |
 | 13 | User Stories | [Capítulo 13](projeto.md#13-user-stories) | Atendida com evidência (36 US, 125 critérios aprovados) | — |
 | 14 | Prototipagem | [Capítulos 14](projeto.md#14-prototipagem)–[15](projeto.md#15-fluxos-do-protótipo) | **Parcial:** snapshot de 09/10/2026; Figma atual não conferido | L16, L17 |
-| 15 | DER e dump SQL | [Capítulo 16](projeto.md#16-modelo-lógico-e-físico-do-banco-de-dados); [`entrega/sql-eer/`](../sql-eer/) | **Parcial:** DDL completo validado (34 tabelas, 79 FKs) e EER nativo com seis diagramas; o SQL é estrutural, sem dados | Dicionário conferido só por nome de tabela (26 de 27); colunas pendentes (L22); revisão de cardinalidades (L23) |
+| 15 | DER e dump SQL | [Capítulo 16](projeto.md#16-modelo-lógico-e-físico-do-banco-de-dados); [`entrega/sql-eer/`](../sql-eer/) | **Parcial:** DDL completo validado (34 tabelas, 79 FKs) e EER nativo com seis diagramas; o SQL é estrutural, sem dados | Dicionário físico das 34 tabelas em [DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md); decisões sobre o dicionário preliminar e o PR #126 (L22); revisão de cardinalidades (L23) |
 | 16 | Diagramas UML | [Capítulos 17](projeto.md#17-diagramas-de-atividades)–[20](projeto.md#20-diagramas-de-casos-de-uso) | **Parcial:** capturas históricas; pranchas gerais sem PNG | L18, L19, L20 |
 | 17 | Especificação dos casos de uso | [Capítulo 21](projeto.md#21-especificação-dos-casos-de-uso) | Atendida com evidência (32 de 32 casos) | Decisões das lacunas (L12, L13) |
-| 18 | Rastreabilidade | [Capítulo 22](projeto.md#22-matrizes-de-rastreabilidade) | **Parcial:** vínculos classe, tabela e componente candidatos | L24, L28 |
-| 19 | Referências | [Capítulo 25](projeto.md#25-referências) | **Parcial:** 70 referências conferidas | Material de aula e padrão bibliográfico (L05) |
+| 18 | Rastreabilidade | [Capítulo 22](projeto.md#22-matrizes-de-rastreabilidade); [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md) | **Parcial:** cadeia consolidada com fonte (documentada, por grupo e analítica); vínculos não aprovados | Aprovação da equipe (L24, L28) |
+| 19 | Referências | [Capítulo 25](projeto.md#25-referências) | **Parcial:** 73 referências conferidas | Material de aula e padrão bibliográfico (L05) |
 | 20 | Imagens | Exportações em [`entrega/sql-eer/`](../sql-eer/) e evidências citadas nos capítulos 14–20; `img/` não criado | **Parcial** | Formato de entrega e exportações (L32) |
 | 21 | Arquivos editáveis | Figma (`tcyj2fkTXei2CJbqaRxqCp`) e [`rede_de_apoio_v1.mwb`](../sql-eer/rede_de_apoio_v1.mwb); `arquivos/` não criado | **Parcial** | Decisão D6 (L32) |
 | 22 | Licenciamento (MIT no modelo) | Não há `LICENSE` | **Não atendida:** o MIT do modelo pertence a outros autores | Decisão da equipe; `LICENSE` só depois dela (L33) |
@@ -74,6 +74,9 @@
 | Casos de uso especificados | 32 | 32 | Blocos `#### U-xx` no capítulo 21 |
 | Issues da M3 no GitLab | 24 | 24 | #255–#278 únicas na matriz |
 | Pendências | 35 | 35 | L01–L35: 33 abertas e 2 resolvidas com evidência |
+| Tabelas no dicionário físico | 34 | 34 | Script sobre o SQL; FKs, CHECKs e índices conferidos contra `estrutura_fisica.json` |
+| PK / FK / CHECK / UNIQUE secundárias | 34 / 79 / 50 / 44 | 34 / 79 / 50 / 44 | Idem |
+| US na matriz técnica | 36 | 36 | IDs do índice canônico |
 | Links internos e âncoras | — | 0 quebrados | Verificação automática nos `.md` da entrega |
 
 ## 5. Correções feitas nesta rodada
@@ -89,6 +92,14 @@
 - **Capítulo 24 e pendências:** L27 e L29 atualizadas; L35 aberta; nova classificação por natureza.
 - **Capítulo 25:** R70 incluída.
 - **Matriz GitLab:** quatro dimensões independentes para as 24 issues.
+
+## 5.1 Correções da Rodada 4J
+
+- [DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md): dicionário físico das 34 tabelas, gerado do SQL e conferido contra a extração do MySQL; divergências do dicionário preliminar registradas.
+- [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md): rastreabilidade técnica das 36 US, reaproveitando o PR #126 depois de conferi-lo contra as fontes vigentes.
+- Seções 22.7.1 e 22.9 corrigidas: os vínculos caso → classe (por grupo) e classe → tabela estão documentados na especificação UML da M2.
+- R59 corrigida (GitLab consultado); R71–R73 incluídas; nomes de exibição do GitLab registrados no README (L35 parcial).
+- O material "UML — Modelagem do Sistema" em HTML não foi localizado no repositório nem na cópia arquivada do AVA. O inventário de materiais registra só uma captura PNG dessa página, mantida fora do Git; a L05 continua aberta.
 
 ## 6. Veredito
 

@@ -2,7 +2,7 @@
 
 **Projeto:** Rede de Apoio a Cuidadores de Idosos · **Entrega:** Milestone 3 (Final), 2026
 **Equipe:** David, Ruan, Henrique e Kauã Fernandes
-**Atualizado em:** 2026-11-28 (Rodadas 4F.2, 4G, 4G.1, 4H.1, 4H.2, M3-GITLAB-02 e 4I)
+**Atualizado em:** 2026-11-28 (Rodadas 4F.2, 4G, 4G.1, 4H.1, 4H.2, M3-GITLAB-02, 4I e 4J)
 
 > 🚧 **A documentação final da M3 permanece EM CONSTRUÇÃO** enquanto houver entregável obrigatório incompleto. Este arquivo é o controle central das pendências, e o [capítulo 24 do `projeto.md`](projeto.md#24-limitações-e-pendências) o resume. Os placeholders `🚧 EM CONSTRUÇÃO` no [`projeto.md`](projeto.md) e no [`README.md`](README.md) indicam onde cada informação deve ser inserida.
 
@@ -20,7 +20,7 @@
 
 ## B. Registro L01–L35
 
-**35 IDs rastreados:** 33 abertos e 2 resolvidos com evidência (L01 e L14). A L35 foi aberta na Rodada 4I; nenhuma outra situação mudou.
+**35 IDs rastreados:** 33 abertos e 2 resolvidos com evidência (L01 e L14). A L35 foi aberta na Rodada 4I. Na Rodada 4J, L22, L24, L28 e L35 avançaram, sem que nenhum critério de conclusão fosse integralmente satisfeito.
 
 A existência de um ID não significa que a atividade não aconteceu: muitas pendências dependem apenas de a equipe **apresentar evidência** de algo que pode já existir fora do repositório.
 
@@ -49,20 +49,20 @@ Tipos usados: EQUIPE, CLIENTE, PROFESSOR/AVA, PESQUISA, REVISÃO TÉCNICA e ACOM
 | L19 | Máquina de estados (D2) | Decidir se será criada ou registrada como não aplicável | EQUIPE | Decisão registrada, confrontada com o AVA | [Seção 17.3](projeto.md#173-outros-diagramas-de-atividades-e-máquinas-de-estados) | ABERTA | Decisão registrada |
 | L20 | Pendências declaradas pelas fontes UML | Revisar projetor, cobertura do UC-G, 409/idempotência, classes omitidas e AUD-M2-013 | REVISÃO TÉCNICA | Revisão registrada | [Seção 17.1](projeto.md#171-como-ler-as-evidências-uml-capítulos-1720) | ABERTA | Revisão registrada |
 | L21 | Integridade estrutural não comprova comportamento | Registrar apenas; exige testes de aplicação, fora do escopo documental | ACOMPANHAMENTO | — | [Seção 16.1](projeto.md#161-modelo-físico) | ABERTA (acompanhamento) | Fora do escopo desta entrega |
-| L22 | Dicionário de dados e PR #126 | Conferir o dicionário contra o SQL; decidir sobre o PR #126 | REVISÃO TÉCNICA | Conferência e decisão registradas | [Seção 16.5](projeto.md#165-limitações-e-pendências) | ABERTA — conferência por nome de tabela feita na Rodada 4I (26 de 27 entidades com tabela de mesmo nome; D18 com correspondência candidata); colunas e chaves pendentes | Conferência e decisão registradas |
+| L22 | Dicionário de dados e PR #126 | Decidir se o dicionário preliminar será atualizado ou aposentado; decidir sobre o PR #126 | EQUIPE | Decisões registradas | [Seção 16.5](projeto.md#165-limitações-e-pendências); [DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md) | ABERTA — **conferência contra o SQL concluída** (Rodada 4J: dicionário físico das 34 tabelas e divergências registradas); decisões pendentes | Decisões registradas |
 | L23 | Revalidação das cardinalidades e projetor | Revisar as cardinalidades e a leitura dos diagramas | REVISÃO TÉCNICA | Revisão independente ou parecer docente | [Seção 16.5](projeto.md#165-limitações-e-pendências) | ABERTA | Revisão registrada |
-| L24 | Rastreabilidade classe, tabela e componente | Produzir ou aprovar vínculos caso → classe, classe → tabela, US → tabela e componentes | REVISÃO TÉCNICA | Matriz aprovada com fontes | [Seção 22.9](projeto.md#229-cobertura-e-lacunas-ponta-a-ponta) | ABERTA | Vínculos com fonte explícita |
+| L24 | Rastreabilidade classe, tabela e componente | Aprovar os vínculos consolidados; decidir o vínculo caso → classe item a item, o PR #126 e as 4 tabelas sem classe | EQUIPE | Matriz aprovada com fontes | [Seção 22.9](projeto.md#229-cobertura-e-lacunas-ponta-a-ponta); [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md) | ABERTA — **vínculos consolidados com fonte** (Rodada 4J); aprovação pendente | Vínculos aprovados com fonte explícita |
 | L25 | Regularização acadêmica das 24 issues no GitLab | **Coleta concluída** (M3-GITLAB-01, 28/11/2026; ver [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md)). **Regularização pendente:** cada integrante publica comentários com links das entregas, obtém o parecer do revisor e completa os checklists; Kauã atribui e movimenta as #274–#278; a equipe pede ao professor esclarecimento sobre a criação concentrada pela conta de Kauã (decisão operacional do Manual V2 × RFP §7). Não alterar autoria nem inventar movimentações | EQUIPE / PROFESSOR/AVA | Comentários, pareceres e checklists no GitLab; esclarecimento do professor | [Capítulo 10](projeto.md#10-metodologia-kanban); [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md) | ABERTA — **coleta de evidências concluída**; regularização acadêmica pendente | Tarefas regularizadas e validadas; criação concentrada esclarecida |
 | L26 | Métricas oficiais que dependem de fechamento nativo | **Disponíveis (28/11/2026):** Throughput por fechamento nativo = 0, WIP atual 1, WIP máximo reconstruído 5 e indicadores auxiliares pela label `Closed`. **Aguardam fechamento nativo:** Lead Time e Cycle Time oficiais. Recalcular por nova coleta somente leitura depois dos fechamentos | EQUIPE | Fechamentos nativos das tarefas validadas | [Capítulo 23](projeto.md#23-processos-e-métricas) | ABERTA — **métricas disponíveis calculadas**; Lead Time e Cycle Time aguardam fechamento nativo | Métricas oficiais recalculadas com fonte e data |
 | L27 | Capítulos pendentes ou parciais | Encerrar as pendências de origem (L06, L07, L15, L24, L25, L26 e as do capítulo 25) | ACOMPANHAMENTO | Ver as pendências de origem | [README](README.md#índice-e-situação-das-seções) | ABERTA | Capítulos atualizados com fontes |
-| L28 | Matrizes de rastreabilidade parciais | Ver L24 | ACOMPANHAMENTO | Ver L24 | [Capítulo 22](projeto.md#22-matrizes-de-rastreabilidade) | ABERTA | Encerrada junto com a L24 |
+| L28 | Matrizes de rastreabilidade parciais | Ver L24 | ACOMPANHAMENTO | Ver L24 | [Capítulo 22](projeto.md#22-matrizes-de-rastreabilidade) | ABERTA — avança com a L24 (matriz técnica, Rodada 4J) | Encerrada junto com a L24 |
 | L29 | Apresentação final da M3 | Produzir os slides definitivos a partir do roteiro, no formato exigido: modelagem do banco de dados, 10 a 15 minutos, com descrição do produto, equipe, métricas, dificuldades e aprendizagem (R67 §8 e §8.3) | EQUIPE | Arquivo ou link da apresentação | README, "Itens fora do `projeto.md`"; [APRESENTACAO_FINAL_M3_ROTEIRO.md](APRESENTACAO_FINAL_M3_ROTEIRO.md) | ABERTA — roteiro e primeira versão visual em HTML ([APRESENTACAO_FINAL_M3.html](APRESENTACAO_FINAL_M3.html)) produzidos; falta reconstruí-la na identidade visual e na dinâmica da M2, levar as métricas do capítulo 23 aos slides 10 e 11, ensaiar e obter a aprovação da equipe | Slides definitivos vinculados |
 | L30 | Autoavaliação/avaliação 360° coletiva | A equipe preenche a autoavaliação/avaliação 360° **coletiva** da M3, refletindo aprendizagem, dificuldades e participação de cada membro (R67 §9) | EQUIPE | Avaliação 360° coletiva preenchida | README, "Itens fora do `projeto.md`" | ABERTA — não localizada nas fontes consultadas | Avaliação 360° coletiva vinculada |
 | L31 | Avaliação da cliente (entregável) | Ver L08 | CLIENTE | Ver L08 | Ver L08 | ABERTA | Encerrada junto com a L08 |
 | L32 | Materiais editáveis e imagens | Decidir o formato de entrega (D6) e exportar as pranchas UML e as imagens exigidas | EQUIPE | Exportações versionadas | README, "Itens fora do `projeto.md`"; [seção 17.1](projeto.md#171-como-ler-as-evidências-uml-capítulos-1720) | ABERTA | Arquivos versionados no formato decidido |
 | L33 | Licença do projeto (D10) | Decidir a licença, os titulares e o ano, ou registrar que não haverá licença aberta | EQUIPE | Decisão registrada | README, "Itens fora do `projeto.md`" | ABERTA | Decisão registrada; `LICENSE` só depois dela |
 | L34 | Issue #135 (vulnerabilidades na CI) | Acompanhar; fora do escopo documental | ACOMPANHAMENTO | — | — | ABERTA (acompanhamento) | Fora do escopo desta entrega |
-| L35 | Identificação completa da equipe | Cada integrante fornece e confirma o próprio nome completo e os demais dados que o modelo de documentação preveja; nada é inferido de nomes de usuário | EQUIPE | Dados confirmados pelos próprios integrantes | [README](README.md#equipe); [projeto.md](projeto.md) (cabeçalho) | ABERTA | Identificação inserida e confirmada |
+| L35 | Identificação completa da equipe | Cada integrante confirma o próprio nome completo; os nomes de exibição do GitLab já estão no README | EQUIPE | Confirmação dos próprios integrantes | [README](README.md#equipe); [projeto.md](projeto.md) (cabeçalho) | ABERTA — nomes de exibição do GitLab registrados (Rodada 4J); confirmação pendente | Nomes completos confirmados |
 
 ## C. Lista prática para a equipe
 
@@ -125,9 +125,9 @@ Os checkboxes começam desmarcados e só são marcados com comprovação real. "
 | L19 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | L20 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | L21 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| L22 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L22 | [x] (SQL e extração do MySQL) | [x] | [x] (DICIONARIO_DE_DADOS_V1.md; seção 16.5) | [x] | [ ] (decisões da equipe) | [ ] |
 | L23 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| L24 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L24 | [x] (especificação UML, PR #126, COMPONENT_MAP) | [x] | [x] (MATRIZ_RASTREABILIDADE_TECNICA.md; seção 22.10) | [x] | [ ] (aprovação da equipe) | [ ] |
 | L25 | [x] (coleta GET, 28/11/2026) | [x] | [x] (capítulo 10; RASTREABILIDADE_GITLAB_M3.md) | [x] (links das issues) | [ ] (regularização pela equipe) | [ ] |
 | L26 | [x] (coleta GET, 28/11/2026) | [x] | [x] (capítulo 23) | [x] (eventos de label e de estado) | [ ] (aguarda fechamentos nativos) | [ ] |
 | L27 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
@@ -146,8 +146,8 @@ Cada ID aparece uma vez, pela natureza principal da providência. A classificaç
 
 | Natureza | IDs | Qtd. | Providência |
 |---|---|---:|---|
-| Trabalho documental solucionável por agentes com as fontes existentes | L22, L24, L27, L28 | 4 | Conferir o dicionário contra o SQL; vincular classe, tabela e componente só onde a fonte for explícita; atualizar capítulos conforme as demais pendências fecharem |
-| Dados ou decisões que dependem da equipe | L05, L06, L09, L10, L12, L13, L15, L17, L19, L25, L26, L30, L32, L33, L35 | 15 | Fornecer material, decidir e registrar no GitHub ou no GitLab; L25 e L26 incluem a regularização e os fechamentos nativos |
+| Trabalho documental solucionável por agentes com as fontes existentes | L27 | 1 | Atualizar capítulos conforme as demais pendências fecharem; a parte documental de L22, L24 e L28 foi concluída na Rodada 4J |
+| Dados ou decisões que dependem da equipe | L05, L06, L09, L10, L12, L13, L15, L17, L19, L22, L24, L25, L26, L28, L30, L32, L33, L35 | 18 | Fornecer material, decidir e registrar no GitHub ou no GitLab; L25 e L26 incluem a regularização e os fechamentos nativos |
 | Dados que dependem da cliente | L07, L08, L11, L31 | 4 | Dados autorizados, avaliação e validação dos requisitos |
 | Decisões ou registros do professor/AVA | L02, L03 | 2 | Calendário definitivo e registro oficial; a L25 também depende de esclarecimento do professor |
 | Validações técnicas ainda necessárias | L16, L18, L20, L23, L21, L34 | 6 | Conferências no Figma, capturas atuais, revisões UML e de cardinalidades; L21 e L34 são acompanhamento fora do escopo documental |
