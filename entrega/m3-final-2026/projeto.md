@@ -229,109 +229,1008 @@ A equipe aprovou 24 tarefas, seis por integrante. O cadastro dessas issues foi i
 
 ## 11. Requisitos funcionais
 
-Panorama dos requisitos funcionais canônicos, na ordem e com os identificadores de [REQUIREMENTS_INDEX.yaml](../../docs/01_REQUIREMENTS/REQUIREMENTS_INDEX.yaml):
+Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDEX.yaml](../../docs/01_REQUIREMENTS/REQUIREMENTS_INDEX.yaml), na ordem e com os identificadores originais. Títulos e descrições foram copiados literalmente da fonte, de forma automatizada.
 
-- **Transcrição detalhada:** descrições completas, critérios e análise individual de qualidade (correção, precisão, completude, consistência, priorização, verificabilidade, modificabilidade e rastreabilidade) ficam para uma rodada específica.
-- **Prioridade:** o índice canônico não tem campo de prioridade, e nenhuma prioridade é atribuída aqui.
+- **Prioridade e estabilidade:** a fonte não registra esses atributos, e nenhum valor é atribuído aqui.
+- **Análise de qualidade:** a análise individual de qualidade fica para uma rodada específica.
+- **Responsável:** a fonte grafa "Rhuan"; aqui se exibe a grafia correta, Ruan, com a forma original indicada.
+- **Status `canonical_transversal`:** o requisito não tem User Story própria e não pode ser usado como segunda origem de uma US.
 
-| RF | Título | Issue | Responsável | User Stories |
-|---|---|---|---|---|
-| RF01 | Cadastrar conta de acesso | #5 | David | US-001 |
-| RF02 | Autenticar-se | #6 | David | US-002 |
-| RF03 | Manter perfil da pessoa idosa | #7 | David | US-003, US-004 |
-| RF04 | Vincular/desvincular membros | #8 | David | US-005, US-006 |
-| RF05 | Gerenciar papéis acumuláveis e permissões | #9 | David | US-007 |
-| RF06 | Gerenciar plantões | #10 | Ruan | US-008 |
-| RF07 | Consultar calendário e histórico diário | #11 | Ruan | US-009, US-010 |
-| RF08 | Atribuir plantonista | #12 | Ruan | US-011 |
-| RF09 | Solicitar/registrar troca de plantão | #13 | Ruan | US-012, US-013 |
-| RF10 | Notificar eventos de plantão | #14 | Ruan | US-014 |
-| RF11 | Registrar diário | #15 | David | US-015 |
-| RF12 | Consultar histórico | #16 | David | US-016 |
-| RF13 | Identificar autoria e data/hora | #17 | Henrique | — (transversal) |
-| RF14 | Cadastrar medicamentos | #18 | Henrique | US-017 |
-| RF15 | Registrar posologia e horários | #19 | Henrique | US-018 |
-| RF16 | Registrar administração de medicamento | #20 | Henrique | US-019 |
-| RF17 | Lembrete obrigatório de cuidado programado ao plantonista | #21 | Henrique | US-020 |
-| RF18 | Registrar sintomas e intercorrências | #22 | Henrique | US-021 |
-| RF19 | Registrar consultas e recomendações | #23 | Ruan | US-022 |
-| RF20 | Registrar compromissos | #24 | Ruan | US-023 |
-| RF21 | Gerenciar tarefas | #25 | Ruan | US-024, US-025 |
-| RF22 | Manter contatos importantes | #26 | David | US-026 |
-| RF23 | Anexar documentos e imagens | #27 | Henrique | US-027 |
-| RF24 | Consultar informações de emergência | #28 | David | US-028 |
-| RF25 | Notificar registros/ações realizados | #29 | Kauã | US-029 |
-| RF26 | Alertar atraso após 15 minutos | #30 | Kauã | US-030 |
-| RF27 | Preferências de notificações opcionais | #31 | Kauã | US-031 |
-| RF28 | Exportar históricos em CSV | #32 | Kauã | US-032 |
-| RF29 | Consultar log de auditoria | #33 | Kauã | US-033 |
-| RF30 | Permitir acesso de consulta à Pessoa Idosa | #34 | David | US-036 |
+### 11.1 Visão geral
 
-Observações:
+| RF | Título | Status | User Stories |
+|---|---|---|---|
+| [RF01](#rf01--cadastrar-conta-de-acesso) | Cadastrar conta de acesso | `canonical` | US-001 |
+| [RF02](#rf02--autenticar-se) | Autenticar-se | `canonical` | US-002 |
+| [RF03](#rf03--manter-perfil-da-pessoa-idosa) | Manter perfil da pessoa idosa | `canonical` | US-003, US-004 |
+| [RF04](#rf04--vinculardesvincular-membros) | Vincular/desvincular membros | `canonical` | US-005, US-006 |
+| [RF05](#rf05--gerenciar-papéis-acumuláveis-e-permissões) | Gerenciar papéis acumuláveis e permissões | `canonical` | US-007 |
+| [RF06](#rf06--gerenciar-plantões) | Gerenciar plantões | `canonical` | US-008 |
+| [RF07](#rf07--consultar-calendário-e-histórico-diário) | Consultar calendário e histórico diário | `canonical` | US-009, US-010 |
+| [RF08](#rf08--atribuir-plantonista) | Atribuir plantonista | `canonical` | US-011 |
+| [RF09](#rf09--solicitarregistrar-troca-de-plantão) | Solicitar/registrar troca de plantão | `canonical` | US-012, US-013 |
+| [RF10](#rf10--notificar-eventos-de-plantão) | Notificar eventos de plantão | `canonical` | US-014 |
+| [RF11](#rf11--registrar-diário) | Registrar diário | `canonical` | US-015 |
+| [RF12](#rf12--consultar-histórico) | Consultar histórico | `canonical` | US-016 |
+| [RF13](#rf13--identificar-autoria-e-datahora) | Identificar autoria e data/hora | `canonical_transversal` | — (transversal) |
+| [RF14](#rf14--cadastrar-medicamentos) | Cadastrar medicamentos | `canonical` | US-017 |
+| [RF15](#rf15--registrar-posologia-e-horários) | Registrar posologia e horários | `canonical` | US-018 |
+| [RF16](#rf16--registrar-administração-de-medicamento) | Registrar administração de medicamento | `canonical` | US-019 |
+| [RF17](#rf17--lembrete-obrigatório-de-cuidado-programado-ao-plantonista) | Lembrete obrigatório de cuidado programado ao plantonista | `canonical` | US-020 |
+| [RF18](#rf18--registrar-sintomas-e-intercorrências) | Registrar sintomas e intercorrências | `canonical` | US-021 |
+| [RF19](#rf19--registrar-consultas-e-recomendações) | Registrar consultas e recomendações | `canonical` | US-022 |
+| [RF20](#rf20--registrar-compromissos) | Registrar compromissos | `canonical` | US-023 |
+| [RF21](#rf21--gerenciar-tarefas) | Gerenciar tarefas | `canonical` | US-024, US-025 |
+| [RF22](#rf22--manter-contatos-importantes) | Manter contatos importantes | `canonical` | US-026 |
+| [RF23](#rf23--anexar-documentos-e-imagens) | Anexar documentos e imagens | `canonical` | US-027 |
+| [RF24](#rf24--consultar-informações-de-emergência) | Consultar informações de emergência | `canonical` | US-028 |
+| [RF25](#rf25--notificar-registrosações-realizados) | Notificar registros/ações realizados | `canonical` | US-029 |
+| [RF26](#rf26--alertar-atraso-após-15-minutos) | Alertar atraso após 15 minutos | `canonical` | US-030 |
+| [RF27](#rf27--preferências-de-notificações-opcionais) | Preferências de notificações opcionais | `canonical` | US-031 |
+| [RF28](#rf28--exportar-históricos-em-csv) | Exportar históricos em CSV | `canonical` | US-032 |
+| [RF29](#rf29--consultar-log-de-auditoria) | Consultar log de auditoria | `canonical` | US-033 |
+| [RF30](#rf30--permitir-acesso-de-consulta-à-pessoa-idosa) | Permitir acesso de consulta à Pessoa Idosa | `canonical` | US-036 |
 
-- **RF13** é transversal (`canonical_transversal`): não tem User Story própria e não pode ser usado como segunda origem de uma US.
-- **Responsáveis:** a fonte grafa "Rhuan". O responsável pelo RF é registrado separadamente do responsável pela US ([capítulo 13](#13-user-stories)). As duas atribuições são reproduzidas como estão nas fontes.
+### 11.2 Especificação
+
+#### RF01 — Cadastrar conta de acesso
+
+- **Descrição:** Permitir o cadastro de uma conta de acesso ao sistema para usuários autorizados. A conta deve permitir autenticação posterior e não deve expor informações sensíveis.
+- **Issue de origem:** #5
+- **Responsável registrado:** David
+- **User Stories vinculadas:** [US-001](#us-001--cadastrar-conta)
+- **Status canônico:** `canonical`
+
+#### RF02 — Autenticar-se
+
+- **Descrição:** Permitir que um usuário com conta válida se autentique no aplicativo. Credenciais inválidas devem gerar feedback sem revelar dados sensíveis.
+- **Issue de origem:** #6
+- **Responsável registrado:** David
+- **User Stories vinculadas:** [US-002](#us-002--entrar)
+- **Status canônico:** `canonical`
+
+#### RF03 — Manter perfil da pessoa idosa
+
+- **Descrição:** Permitir cadastrar e atualizar os dados do perfil da pessoa idosa vinculada à rede de cuidado.
+- **Issue de origem:** #7
+- **Responsável registrado:** David
+- **User Stories vinculadas:** [US-003](#us-003--cadastrar-pessoa-idosa), [US-004](#us-004--atualizar-perfil)
+- **Status canônico:** `canonical`
+
+#### RF04 — Vincular/desvincular membros
+
+- **Descrição:** Permitir vincular e desvincular membros da rede de cuidado sem apagar o histórico de ações já registradas.
+- **Issue de origem:** #8
+- **Responsável registrado:** David
+- **User Stories vinculadas:** [US-005](#us-005--vincular-membro), [US-006](#us-006--desvincular-membro)
+- **Status canônico:** `canonical`
+
+#### RF05 — Gerenciar papéis acumuláveis e permissões
+
+- **Descrição:** Permitir gerenciar os papéis familiares de Principal, Apoio e Emergência, respeitando a existência de exatamente um Principal ativo. A permissão efetiva resulta da união das permissões positivas dos papéis acumulados, preservadas condições contextuais e restrições explícitas.
+- **Issue de origem:** #9
+- **Responsável registrado:** David
+- **User Stories vinculadas:** [US-007](#us-007--gerenciar-papéis-acumuláveis)
+- **Status canônico:** `canonical`
+
+#### RF06 — Gerenciar plantões
+
+- **Descrição:** Permitir criar, alterar e cancelar plantões.
+- **Issue de origem:** #10
+- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **User Stories vinculadas:** [US-008](#us-008--criaralterarcancelar-plantão)
+- **Status canônico:** `canonical`
+
+#### RF07 — Consultar calendário e histórico diário
+
+- **Descrição:** Permitir consultar a escala por calendário e acessar os detalhes/histórico de determinado dia.
+- **Issue de origem:** #11
+- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **User Stories vinculadas:** [US-009](#us-009--consultar-escala-calendário), [US-010](#us-010--consultar-detalheshistórico-de-um-dia)
+- **Status canônico:** `canonical`
+
+#### RF08 — Atribuir plantonista
+
+- **Descrição:** Permitir atribuir o responsável por um intervalo de plantão. Plantonista Atual é condição temporária, não papel permanente.
+- **Issue de origem:** #12
+- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **User Stories vinculadas:** [US-011](#us-011--atribuir-plantonista)
+- **Status canônico:** `canonical`
+
+#### RF09 — Solicitar/registrar troca de plantão
+
+- **Descrição:** Permitir solicitar, aceitar/recusar e registrar a troca de plantões entre usuários elegíveis.
+- **Issue de origem:** #13
+- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **User Stories vinculadas:** [US-012](#us-012--solicitar-troca), [US-013](#us-013--responder-troca)
+- **Status canônico:** `canonical`
+
+#### RF10 — Notificar eventos de plantão
+
+- **Descrição:** Notificar usuário afetado e Familiar Principal quando houver atribuição, alteração, cancelamento ou troca de plantão. A superfície é feedback transitório global com destino contextual em T04.
+- **Issue de origem:** #14
+- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **User Stories vinculadas:** [US-014](#us-014--receber-avisos-de-mudanças-no-plantão)
+- **Status canônico:** `canonical`
+
+#### RF11 — Registrar diário
+
+- **Descrição:** Permitir registrar ocorrências no Diário de Cuidados, com autoria, data/hora e preservação histórica.
+- **Issue de origem:** #15
+- **Responsável registrado:** David
+- **User Stories vinculadas:** [US-015](#us-015--registrar-ocorrência-no-diário)
+- **Status canônico:** `canonical`
+
+#### RF12 — Consultar histórico
+
+- **Descrição:** Permitir consultar o histórico de registros de cuidado.
+- **Issue de origem:** #16
+- **Responsável registrado:** David
+- **User Stories vinculadas:** [US-016](#us-016--consultar-histórico)
+- **Status canônico:** `canonical`
+
+#### RF13 — Identificar autoria e data/hora
+
+- **Descrição:** Todo registro relevante deve identificar autor e data/hora. É transversal e não deve ser usado como segunda origem de uma US.
+- **Issue de origem:** #17
+- **Responsável registrado:** Henrique
+- **User Stories vinculadas:** — (requisito transversal, sem US própria)
+- **Status canônico:** `canonical_transversal`
+
+#### RF14 — Cadastrar medicamentos
+
+- **Descrição:** Permitir cadastrar medicamentos relacionados ao cuidado.
+- **Issue de origem:** #18
+- **Responsável registrado:** Henrique
+- **User Stories vinculadas:** [US-017](#us-017--cadastrar-medicamento)
+- **Status canônico:** `canonical`
+
+#### RF15 — Registrar posologia e horários
+
+- **Descrição:** Permitir registrar posologia e horários previstos de medicamentos.
+- **Issue de origem:** #19
+- **Responsável registrado:** Henrique
+- **User Stories vinculadas:** [US-018](#us-018--registrar-posologiahorários)
+- **Status canônico:** `canonical`
+
+#### RF16 — Registrar administração de medicamento
+
+- **Descrição:** Permitir registrar uma administração de medicamento, incluindo executor e horário real quando aplicável.
+- **Issue de origem:** #20
+- **Responsável registrado:** Henrique
+- **User Stories vinculadas:** [US-019](#us-019--registrar-administração-de-medicamento)
+- **Status canônico:** `canonical`
+
+#### RF17 — Lembrete obrigatório de cuidado programado ao plantonista
+
+- **Descrição:** Enviar lembrete obrigatório no horário previsto ao usuário que estiver ocupando a condição de Plantonista Atual. A superfície é feedback transitório global com destino contextual em T05.
+- **Issue de origem:** #21
+- **Responsável registrado:** Henrique
+- **User Stories vinculadas:** [US-020](#us-020--receber-lembrete-obrigatório)
+- **Status canônico:** `canonical`
+
+#### RF18 — Registrar sintomas e intercorrências
+
+- **Descrição:** Permitir registrar sintomas e intercorrências espontâneas. Sintoma espontâneo não é classificado como atraso.
+- **Issue de origem:** #22
+- **Responsável registrado:** Henrique
+- **User Stories vinculadas:** [US-021](#us-021--registrar-sintomaintercorrência)
+- **Status canônico:** `canonical`
+
+#### RF19 — Registrar consultas e recomendações
+
+- **Descrição:** Permitir registrar consultas realizadas e recomendações relacionadas à saúde.
+- **Issue de origem:** #23
+- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **User Stories vinculadas:** [US-022](#us-022--registrar-consultarecomendação)
+- **Status canônico:** `canonical`
+
+#### RF20 — Registrar compromissos
+
+- **Descrição:** Permitir registrar compromissos planejados relacionados ao cuidado.
+- **Issue de origem:** #24
+- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **User Stories vinculadas:** [US-023](#us-023--registrar-compromisso)
+- **Status canônico:** `canonical`
+
+#### RF21 — Gerenciar tarefas
+
+- **Descrição:** Permitir criar, atribuir e concluir tarefas de cuidado.
+- **Issue de origem:** #25
+- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **User Stories vinculadas:** [US-024](#us-024--criaratribuir-tarefa), [US-025](#us-025--concluir-tarefa)
+- **Status canônico:** `canonical`
+
+#### RF22 — Manter contatos importantes
+
+- **Descrição:** Permitir cadastrar e manter contatos importantes relacionados ao cuidado.
+- **Issue de origem:** #26
+- **Responsável registrado:** David
+- **User Stories vinculadas:** [US-026](#us-026--manter-contatos-importantes)
+- **Status canônico:** `canonical`
+
+#### RF23 — Anexar documentos e imagens
+
+- **Descrição:** Permitir anexar documentos/imagens de forma contextual. Não criar área principal Documentos.
+- **Issue de origem:** #27
+- **Responsável registrado:** Henrique
+- **User Stories vinculadas:** [US-027](#us-027--anexar-documentoimagem)
+- **Status canônico:** `canonical`
+
+#### RF24 — Consultar informações de emergência
+
+- **Descrição:** Permitir consultar rapidamente informações importantes em situação de emergência.
+- **Issue de origem:** #28
+- **Responsável registrado:** David
+- **User Stories vinculadas:** [US-028](#us-028--consultar-informações-de-emergência)
+- **Status canônico:** `canonical`
+
+#### RF25 — Notificar registros/ações realizados
+
+- **Descrição:** Notificar que um cuidado/ação foi registrado. Familiar Principal obrigatório; demais elegíveis configuráveis. A superfície é feedback transitório global com destino contextual em T05 ou T07.
+- **Issue de origem:** #29
+- **Responsável registrado:** Kauã
+- **User Stories vinculadas:** [US-029](#us-029--receber-notificação-de-cuidado-realizado)
+- **Status canônico:** `canonical`
+
+#### RF26 — Alertar atraso após 15 minutos
+
+- **Descrição:** Alertar quando ação programada permanecer sem registro por 15 minutos. Sem registro não comprova que o cuidado não ocorreu. A superfície é feedback transitório global com destino contextual em T05 e pode refletir resumo operacional em T03.
+- **Issue de origem:** #30
+- **Responsável registrado:** Kauã
+- **User Stories vinculadas:** [US-030](#us-030--receber-alerta-de-atraso-após-15-min)
+- **Status canônico:** `canonical`
+
+#### RF27 — Preferências de notificações opcionais
+
+- **Descrição:** Permitir configurar apenas notificações opcionais. Eventos obrigatórios não podem ser desligados.
+- **Issue de origem:** #31
+- **Responsável registrado:** Kauã
+- **User Stories vinculadas:** [US-031](#us-031--configurar-notificações-opcionais)
+- **Status canônico:** `canonical`
+
+#### RF28 — Exportar históricos em CSV
+
+- **Descrição:** Permitir ao Familiar Principal exportar, de forma contextual em T07, o histórico autorizado da Pessoa Idosa selecionada em CSV. A exportação deve ser auditada.
+- **Issue de origem:** #32
+- **Responsável registrado:** Kauã
+- **User Stories vinculadas:** [US-032](#us-032--exportar-históricos-csv)
+- **Status canônico:** `canonical`
+
+#### RF29 — Consultar log de auditoria
+
+- **Descrição:** Permitir consultar o log de auditoria conforme permissão, registrando usuário, categoria/papéis, pessoa idosa, data/hora, operação, recurso e resultado.
+- **Issue de origem:** #33
+- **Responsável registrado:** Kauã
+- **User Stories vinculadas:** [US-033](#us-033--consultar-log-de-auditoria)
+- **Status canônico:** `canonical`
+
+#### RF30 — Permitir acesso de consulta à Pessoa Idosa
+
+- **Descrição:** Permitir que a Pessoa Idosa use a mesma autenticação do aplicativo e consulte, em modo somente leitura, informações autorizadas relacionadas ao próprio cuidado, sem papéis familiares, sem Plantonista Atual, sem escrita/administração e sem exportação CSV na primeira versão.
+- **Issue de origem:** #34
+- **Responsável registrado:** David
+- **User Stories vinculadas:** [US-036](#us-036--acessar-informações-do-próprio-cuidado)
+- **Status canônico:** `canonical`
 
 ## 12. Requisitos não funcionais
 
-Panorama conforme [REQUIREMENTS_INDEX.yaml](../../docs/01_REQUIREMENTS/REQUIREMENTS_INDEX.yaml). A transcrição detalhada e a análise de qualidade ficam para uma rodada específica.
+Transcrição fiel dos 3 requisitos não funcionais canônicos de [REQUIREMENTS_INDEX.yaml](../../docs/01_REQUIREMENTS/REQUIREMENTS_INDEX.yaml). Valem as mesmas regras do [capítulo 11](#11-requisitos-funcionais): sem prioridade atribuída e com o responsável normalizado.
 
-| RNF | Título | Issue | Responsável | Situação | User Story de origem |
-|---|---|---|---|---|---|
-| RNF01 | Controle de acesso a dados pessoais e de saúde | #35 | Kauã | canônico | US-035 |
-| RNF02 | Imutabilidade e correção versionada | #82 | Kauã | canônico | US-034 |
-| RNF03 | Trilha de auditoria rastreável e preservada | #36 | Kauã | canônico, transversal | — (influencia RF29/US-033 sem ser segunda origem) |
+| RNF | Título | Status | User Story de origem |
+|---|---|---|---|
+| [RNF01](#rnf01--controle-de-acesso-a-dados-pessoais-e-de-saúde) | Controle de acesso a dados pessoais e de saúde | `canonical` | US-035 |
+| [RNF02](#rnf02--imutabilidade-e-correção-versionada) | Imutabilidade e correção versionada | `canonical` | US-034 |
+| [RNF03](#rnf03--trilha-de-auditoria-rastreável-e-preservada) | Trilha de auditoria rastreável e preservada | `canonical_transversal` | — (transversal) |
+
+#### RNF01 — Controle de acesso a dados pessoais e de saúde
+
+- **Descrição:** Garantir acesso a informações pessoais e de saúde somente por usuários autorizados; tentativas não autorizadas devem ser bloqueadas e registradas.
+- **Issue de origem:** #35
+- **Responsável registrado:** Kauã
+- **User Stories vinculadas:** [US-035](#us-035--bloquear-e-registrar-acesso-não-autorizado)
+- **Status canônico:** `canonical`
+
+#### RNF02 — Imutabilidade e correção versionada
+
+- **Descrição:** Registros de cuidado não são sobrescritos nem apagados; correções geram novo registro vinculado ao original, preservando autoria, data/hora e histórico.
+- **Issue de origem:** #82
+- **Responsável registrado:** Kauã
+- **User Stories vinculadas:** [US-034](#us-034--corrigir-registro-sem-apagar-original)
+- **Status canônico:** `canonical`
+
+#### RNF03 — Trilha de auditoria rastreável e preservada
+
+- **Descrição:** Operações relevantes produzem trilha de auditoria preservada e rastreável; influencia RF29/US-033 sem se tornar segunda origem.
+- **Issue de origem:** #36
+- **Responsável registrado:** Kauã
+- **User Stories vinculadas:** — (requisito transversal, sem US própria)
+- **Status canônico:** `canonical_transversal`
+- **Caráter transversal:** RNF03 influencia outras histórias e critérios, mas **não** é origem de nenhuma US.
 
 Detalhamento complementar do RNF02: [RNF02_IMUTABILIDADE_E_CORRECAO.md](../../docs/01_REQUIREMENTS/RNF02_IMUTABILIDADE_E_CORRECAO.md).
 
 ## 13. User Stories
 
-Panorama conforme [USER_STORIES_INDEX.yaml](../../docs/01_REQUIREMENTS/USER_STORIES_INDEX.yaml). Cada US tem exatamente um requisito de origem. Os critérios de aceite individuais de US-001–US-036 foram aprovados por decisão humana explícita registrada no GitHub em 2026-09-15 (P01/#73) e estão em [ACCEPTANCE_CRITERIA.yaml](../../docs/01_REQUIREMENTS/ACCEPTANCE_CRITERIA.yaml). A transcrição das histórias e dos critérios fica para uma rodada específica.
+Transcrição fiel das 36 User Stories de [USER_STORIES_INDEX.yaml](../../docs/01_REQUIREMENTS/USER_STORIES_INDEX.yaml) e de seus critérios de aceite. Cada US tem **exatamente um requisito de origem** (`origin_requirement`).
 
-| US | Título | Origem | Issue | Responsável | Telas |
+**Critérios de aceite:**
+
+- [ACCEPTANCE_CRITERIA.yaml](../../docs/01_REQUIREMENTS/ACCEPTANCE_CRITERIA.yaml) registra a aprovação: `status: canonical_approved`, `approval: explicit_human_project_approval`, P01/#73, de 2026-09-15.
+- Ele define que os critérios aprovados são exatamente os de US-001–US-036 do snapshot [ACCEPTANCE_CRITERIA_DRAFT.yaml](../../docs/01_REQUIREMENTS/ACCEPTANCE_CRITERIA_DRAFT.yaml) no commit `8cdb03f`.
+- O nome "DRAFT" e o `status: pending_human_review` do arquivo são históricos.
+- **Conferência desta rodada:** os critérios do arquivo atual são idênticos aos do snapshot `8cdb03f`, nas 36 US.
+- Os critérios abaixo foram copiados literalmente, de forma automatizada, sem alteração de redação.
+
+**Referências citadas no snapshot:** o campo `source` de cada US no snapshot lista primeiro a origem e depois as regras e requisitos transversais em que os critérios se apoiam (RN, RNF, N, RF13). Essas referências são reproduzidas como estão e **não** constituem segunda origem.
+
+**Telas:** reproduzidas do campo `screens` do índice. US-012 e US-013 não têm telas registradas, e nenhuma tela foi inferida.
+
+### 13.1 Visão geral
+
+| US | Título | Origem | Responsável | Telas | Critérios |
 |---|---|---|---|---|---|
-| US-001 | Cadastrar conta | RF01 | #37 | David | T02 |
-| US-002 | Entrar | RF02 | #38 | David | T01 |
-| US-003 | Cadastrar pessoa idosa | RF03 | #39 | David | T12 |
-| US-004 | Atualizar perfil | RF03 | #40 | David | T12 |
-| US-005 | Vincular membro | RF04 | #41 | David | T13 |
-| US-006 | Desvincular membro | RF04 | #42 | David | T13 |
-| US-007 | Gerenciar papéis acumuláveis | RF05 | #43 | David | T13 |
-| US-008 | Criar/alterar/cancelar plantão | RF06 | #44 | Ruan | T04 |
-| US-009 | Consultar escala calendário | RF07 | #45 | Ruan | T04, T03 |
-| US-010 | Consultar detalhes/histórico de um dia | RF07 | #46 | Henrique | T05 |
-| US-011 | Atribuir plantonista | RF08 | #47 | Ruan | T04, T13 |
-| US-012 | Solicitar troca | RF09 | #48 | Ruan | — |
-| US-013 | Responder troca | RF09 | #49 | Ruan | — |
-| US-014 | Receber avisos de mudanças no plantão | RF10 | #50 | Ruan | T04 |
-| US-015 | Registrar ocorrência no diário | RF11 | #51 | Kauã | T06 |
-| US-016 | Consultar histórico | RF12 | #52 | Henrique | T07 |
-| US-017 | Cadastrar medicamento | RF14 | #53 | Henrique | T08 |
-| US-018 | Registrar posologia/horários | RF15 | #54 | Henrique | T08 |
-| US-019 | Registrar administração de medicamento | RF16 | #55 | Henrique | T08, T05 |
-| US-020 | Receber lembrete obrigatório | RF17 | #56 | Henrique | T03, T08, T09 |
-| US-021 | Registrar sintoma/intercorrência | RF18 | #57 | Henrique | T06, T05 |
-| US-022 | Registrar consulta/recomendação | RF19 | #58 | Henrique | T10 |
-| US-023 | Registrar compromisso | RF20 | #59 | Ruan | T11, T05 |
-| US-024 | Criar/atribuir tarefa | RF21 | #60 | Ruan | T09 |
-| US-025 | Concluir tarefa | RF21 | #61 | Ruan | T09, T05 |
-| US-026 | Manter contatos importantes | RF22 | #62 | David | T14 |
-| US-027 | Anexar documento/imagem | RF23 | #63 | Henrique | T06, T10 |
-| US-028 | Consultar informações de emergência | RF24 | #64 | David | T15 |
-| US-029 | Receber notificação de cuidado realizado | RF25 | #65 | Kauã | T03 |
-| US-030 | Receber alerta de atraso após 15 min | RF26 | #66 | Kauã | T03, T05, T09 |
-| US-031 | Configurar notificações opcionais | RF27 | #67 | Kauã | T16 |
-| US-032 | Exportar históricos CSV | RF28 | #68 | Kauã | T07 |
-| US-033 | Consultar log de auditoria | RF29 | #69 | Kauã | T17 |
-| US-034 | Corrigir registro sem apagar original | RNF02 | #70 | Kauã | T06, T07 |
-| US-035 | Bloquear e registrar acesso não autorizado | RNF01 | #71 | Kauã | T17 |
-| US-036 | Acessar informações do próprio cuidado | RF30 | #72 | David | T01, T02, T12 |
+| [US-001](#us-001--cadastrar-conta) | Cadastrar conta | RF01 | David | T02 | 3 |
+| [US-002](#us-002--entrar) | Entrar | RF02 | David | T01 | 3 |
+| [US-003](#us-003--cadastrar-pessoa-idosa) | Cadastrar pessoa idosa | RF03 | David | T12 | 3 |
+| [US-004](#us-004--atualizar-perfil) | Atualizar perfil | RF03 | David | T12 | 3 |
+| [US-005](#us-005--vincular-membro) | Vincular membro | RF04 | David | T13 | 3 |
+| [US-006](#us-006--desvincular-membro) | Desvincular membro | RF04 | David | T13 | 3 |
+| [US-007](#us-007--gerenciar-papéis-acumuláveis) | Gerenciar papéis acumuláveis | RF05 | David | T13 | 4 |
+| [US-008](#us-008--criaralterarcancelar-plantão) | Criar/alterar/cancelar plantão | RF06 | Ruan | T04 | 4 |
+| [US-009](#us-009--consultar-escala-calendário) | Consultar escala calendário | RF07 | Ruan | T04, T03 | 3 |
+| [US-010](#us-010--consultar-detalheshistórico-de-um-dia) | Consultar detalhes/histórico de um dia | RF07 | Henrique | T05 | 3 |
+| [US-011](#us-011--atribuir-plantonista) | Atribuir plantonista | RF08 | Ruan | T04, T13 | 4 |
+| [US-012](#us-012--solicitar-troca) | Solicitar troca | RF09 | Ruan | — | 3 |
+| [US-013](#us-013--responder-troca) | Responder troca | RF09 | Ruan | — | 3 |
+| [US-014](#us-014--receber-avisos-de-mudanças-no-plantão) | Receber avisos de mudanças no plantão | RF10 | Ruan | T04 | 4 |
+| [US-015](#us-015--registrar-ocorrência-no-diário) | Registrar ocorrência no diário | RF11 | Kauã | T06 | 4 |
+| [US-016](#us-016--consultar-histórico) | Consultar histórico | RF12 | Henrique | T07 | 3 |
+| [US-017](#us-017--cadastrar-medicamento) | Cadastrar medicamento | RF14 | Henrique | T08 | 3 |
+| [US-018](#us-018--registrar-posologiahorários) | Registrar posologia/horários | RF15 | Henrique | T08 | 3 |
+| [US-019](#us-019--registrar-administração-de-medicamento) | Registrar administração de medicamento | RF16 | Henrique | T08, T05 | 4 |
+| [US-020](#us-020--receber-lembrete-obrigatório) | Receber lembrete obrigatório | RF17 | Henrique | T03, T08, T09 | 4 |
+| [US-021](#us-021--registrar-sintomaintercorrência) | Registrar sintoma/intercorrência | RF18 | Henrique | T06, T05 | 4 |
+| [US-022](#us-022--registrar-consultarecomendação) | Registrar consulta/recomendação | RF19 | Henrique | T10 | 3 |
+| [US-023](#us-023--registrar-compromisso) | Registrar compromisso | RF20 | Ruan | T11, T05 | 3 |
+| [US-024](#us-024--criaratribuir-tarefa) | Criar/atribuir tarefa | RF21 | Ruan | T09 | 4 |
+| [US-025](#us-025--concluir-tarefa) | Concluir tarefa | RF21 | Ruan | T09, T05 | 3 |
+| [US-026](#us-026--manter-contatos-importantes) | Manter contatos importantes | RF22 | David | T14 | 3 |
+| [US-027](#us-027--anexar-documentoimagem) | Anexar documento/imagem | RF23 | Henrique | T06, T10 | 3 |
+| [US-028](#us-028--consultar-informações-de-emergência) | Consultar informações de emergência | RF24 | David | T15 | 3 |
+| [US-029](#us-029--receber-notificação-de-cuidado-realizado) | Receber notificação de cuidado realizado | RF25 | Kauã | T03 | 4 |
+| [US-030](#us-030--receber-alerta-de-atraso-após-15-min) | Receber alerta de atraso após 15 min | RF26 | Kauã | T03, T05, T09 | 4 |
+| [US-031](#us-031--configurar-notificações-opcionais) | Configurar notificações opcionais | RF27 | Kauã | T16 | 3 |
+| [US-032](#us-032--exportar-históricos-csv) | Exportar históricos CSV | RF28 | Kauã | T07 | 4 |
+| [US-033](#us-033--consultar-log-de-auditoria) | Consultar log de auditoria | RF29 | Kauã | T17 | 4 |
+| [US-034](#us-034--corrigir-registro-sem-apagar-original) | Corrigir registro sem apagar original | RNF02 | Kauã | T06, T07 | 4 |
+| [US-035](#us-035--bloquear-e-registrar-acesso-não-autorizado) | Bloquear e registrar acesso não autorizado | RNF01 | Kauã | T17 | 4 |
+| [US-036](#us-036--acessar-informações-do-próprio-cuidado) | Acessar informações do próprio cuidado | RF30 | David | T01, T02, T12 | 5 |
 
-Observações:
+Total: 36 User Stories e 125 critérios de aceite aprovados.
 
-- **Distribuição por responsável:** David 10, Ruan 9, Henrique 9, Kauã 8 (total 36).
-- **Origens:** 34 US têm origem em RF, e duas (US-034 e US-035) têm origem em RNF.
-- **Sem tela registrada:** US-012 e US-013 têm o campo de telas vazio no índice. A verificação de onde essas histórias aparecem no protótipo fica para o [capítulo 22](#22-matrizes-de-rastreabilidade).
+### 13.2 Especificação
+
+#### US-001 — Cadastrar conta
+
+- **Ator:** usuário autorizado
+- **Enunciado:** Como usuário autorizado, quero cadastrar uma conta de acesso para utilizar o aplicativo conforme minhas permissões.
+- **Requisito de origem (único):** RF01 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RNF01
+- **Issue:** #37
+- **Responsável registrado:** David
+- **Telas registradas:** T02
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Um usuário autorizado consegue cadastrar uma conta de acesso por T02.
+2. A conta criada passa a utilizar a autenticação comum do aplicativo e não recebe acesso além das permissões atribuídas ao usuário.
+3. O cadastro da conta não pode, por si só, conceder papel ou permissão não autorizada.
+
+#### US-002 — Entrar
+
+- **Ator:** usuário cadastrado
+- **Enunciado:** Como usuário cadastrado, quero entrar no aplicativo para acessar os recursos permitidos da rede de cuidado.
+- **Requisito de origem (único):** RF02 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RNF01
+- **Issue:** #38
+- **Responsável registrado:** David
+- **Telas registradas:** T01
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Um usuário cadastrado consegue autenticar-se por T01.
+2. Após autenticação válida, o usuário acessa somente os recursos permitidos para sua categoria, papéis e contexto.
+3. Uma autenticação inválida ou sem autorização não concede acesso aos recursos protegidos.
+
+#### US-003 — Cadastrar pessoa idosa
+
+- **Ator:** Familiar Principal
+- **Enunciado:** Como Familiar Principal, quero cadastrar a pessoa idosa para criar o contexto de cuidado da rede.
+- **Requisito de origem (único):** RF03 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RN-001
+- **Issue:** #39
+- **Responsável registrado:** David
+- **Telas registradas:** T12
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. O Familiar Principal consegue cadastrar a Pessoa Idosa em T12.
+2. O perfil cadastrado passa a representar o contexto de cuidado ao qual a rede será vinculada.
+3. A operação respeita a regra de existir exatamente um Familiar Principal ativo por rede.
+
+#### US-004 — Atualizar perfil
+
+- **Ator:** Familiar Principal
+- **Enunciado:** Como Familiar Principal, quero atualizar o perfil da pessoa idosa para manter seus dados atuais.
+- **Requisito de origem (único):** RF03 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RNF01
+- **Issue:** #40
+- **Responsável registrado:** David
+- **Telas registradas:** T12
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. O Familiar Principal consegue atualizar os dados do perfil da Pessoa Idosa em T12.
+2. Após a atualização, as consultas ao perfil refletem os dados atuais autorizados.
+3. A atualização permanece sujeita ao controle de acesso do perfil correspondente.
+
+#### US-005 — Vincular membro
+
+- **Ator:** Familiar Principal
+- **Enunciado:** Como Familiar Principal, quero vincular um membro à rede para que ele participe do cuidado conforme suas permissões.
+- **Requisito de origem (único):** RF04 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RN-001, RN-002, RN-004
+- **Issue:** #41
+- **Responsável registrado:** David
+- **Telas registradas:** T13
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. O Familiar Principal consegue vincular um membro à rede em T13.
+2. O membro vinculado passa a integrar a rede com as permissões decorrentes de sua categoria/papéis e das restrições aplicáveis.
+3. A vinculação não pode violar a existência de exatamente um Familiar Principal ativo nem misturar Profissional da Saúde com papéis familiares.
+
+#### US-006 — Desvincular membro
+
+- **Ator:** Familiar Principal
+- **Enunciado:** Como Familiar Principal, quero desvincular um membro para retirar seu acesso futuro sem apagar seu histórico anterior.
+- **Requisito de origem (único):** RF04 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RNF01, RN-008
+- **Issue:** #42
+- **Responsável registrado:** David
+- **Telas registradas:** T13
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. O Familiar Principal consegue desvincular um membro da rede em T13.
+2. Após o desvínculo, o membro deixa de possuir acesso futuro derivado daquele vínculo.
+3. O desvínculo não apaga o histórico anterior de operações/registros associados ao membro.
+
+#### US-007 — Gerenciar papéis acumuláveis
+
+- **Ator:** Familiar Principal
+- **Enunciado:** Como Familiar Principal, quero gerenciar os papéis familiares para controlar responsabilidades e permissões.
+- **Requisito de origem (único):** RF05 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RN-001, RN-002
+- **Issue:** #43
+- **Responsável registrado:** David
+- **Telas registradas:** T13
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. O Familiar Principal consegue gerenciar os papéis familiares acumuláveis em T13.
+2. A permissão efetiva de papéis acumulados corresponde à união das permissões positivas, preservadas as restrições explícitas e condições contextuais.
+3. Deve permanecer exatamente um Familiar Principal ativo; transferência de Principal é atômica.
+4. Papéis acumulados não geram notificações duplicadas para a mesma pessoa pelo mesmo evento.
+
+#### US-008 — Criar/alterar/cancelar plantão
+
+- **Ator:** usuário autorizado
+- **Enunciado:** Como usuário autorizado, quero criar, alterar ou cancelar um plantão para manter a escala atualizada.
+- **Requisito de origem (único):** RF06 (`origin_status: confirmed`)
+- **Issue:** #44
+- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Telas registradas:** T04
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Um usuário autorizado consegue criar um plantão em T04.
+2. Um usuário autorizado consegue alterar um plantão existente em T04.
+3. Um usuário autorizado consegue cancelar um plantão em T04.
+4. A escala consultada passa a refletir a operação realizada.
+
+#### US-009 — Consultar escala calendário
+
+- **Ator:** usuário autorizado
+- **Enunciado:** Como usuário autorizado, quero consultar a escala por calendário para visualizar os responsáveis por período.
+- **Requisito de origem (único):** RF07 (`origin_status: confirmed`)
+- **Issue:** #45
+- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Telas registradas:** T04, T03
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Um usuário autorizado consegue consultar a escala em visualização de calendário.
+2. A consulta permite identificar os responsáveis pelos períodos apresentados.
+3. A visualização respeita somente os dados de cuidado aos quais o usuário possui acesso.
+
+#### US-010 — Consultar detalhes/histórico de um dia
+
+- **Ator:** usuário autorizado
+- **Enunciado:** Como usuário autorizado, quero consultar os detalhes de um dia para verificar plantões, cuidados planejados e execuções.
+- **Requisito de origem (único):** RF07 (`origin_status: confirmed`)
+- **Issue:** #46
+- **Responsável registrado:** Henrique
+- **Telas registradas:** T05
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Um usuário autorizado consegue abrir o detalhamento de um dia em T05.
+2. O dia consultado apresenta os plantões, cuidados planejados e execuções correspondentes que estejam autorizados ao usuário.
+3. A consulta não concede permissão de escrita além daquela definida pelas regras de negócio.
+
+#### US-011 — Atribuir plantonista
+
+- **Ator:** usuário autorizado
+- **Enunciado:** Como usuário autorizado, quero atribuir um responsável a um plantão para definir quem ficará responsável naquele intervalo.
+- **Requisito de origem (único):** RF08 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RN-003, RN-004
+- **Issue:** #47
+- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Telas registradas:** T04, T13
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Um usuário autorizado consegue atribuir um responsável a um plantão.
+2. A atribuição fica associada ao intervalo do plantão correspondente.
+3. Quando o intervalo estiver ativo, o responsável elegível ocupa temporariamente a condição de Plantonista Atual; a condição termina com o intervalo.
+4. Profissional da Saúde permanece categoria independente de papéis familiares mesmo quando ocupa a condição de Plantonista Atual.
+
+#### US-012 — Solicitar troca
+
+- **Ator:** usuário vinculado
+- **Enunciado:** Como usuário vinculado, quero solicitar uma troca de plantão para reorganizar uma responsabilidade atribuída.
+- **Requisito de origem (único):** RF09 (`origin_status: confirmed`)
+- **Issue:** #48
+- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Telas registradas:** — (nenhuma tela registrada na fonte)
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Um usuário vinculado consegue solicitar troca de uma responsabilidade de plantão.
+2. A solicitação permanece vinculada ao plantão/responsabilidade que se pretende reorganizar.
+3. A solicitação pode ser posteriormente respondida pelo fluxo da US-013.
+
+#### US-013 — Responder troca
+
+- **Ator:** usuário envolvido
+- **Enunciado:** Como usuário envolvido, quero aceitar ou recusar uma troca para confirmar a nova organização do plantão.
+- **Requisito de origem (único):** RF09 (`origin_status: confirmed`)
+- **Issue:** #49
+- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Telas registradas:** — (nenhuma tela registrada na fonte)
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Um usuário envolvido consegue aceitar uma solicitação de troca.
+2. Um usuário envolvido consegue recusar uma solicitação de troca.
+3. Quando aceita, a organização do plantão passa a refletir a troca; quando recusada, a troca solicitada não é aplicada.
+
+#### US-014 — Receber avisos de mudanças no plantão
+
+- **Ator:** usuário afetado
+- **Enunciado:** Como usuário afetado, quero ser avisado de mudanças no plantão para saber que minha escala foi alterada.
+- **Requisito de origem (único):** RF10 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** N01
+- **Issue:** #50
+- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Telas registradas:** T04
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Atribuição, alteração, cancelamento ou troca de plantão dispara N01.
+2. O usuário afetado e o Familiar Principal recebem N01 obrigatoriamente.
+3. A notificação usa feedback transitório global no AppShell, sem criar Central de Notificações.
+4. Quando houver ação de navegação, ela abre T04 no contexto correspondente.
+
+#### US-015 — Registrar ocorrência no diário
+
+- **Ator:** usuário autorizado
+- **Enunciado:** Como usuário autorizado, quero registrar uma ocorrência no Diário de Cuidados para compartilhar informação relevante com a rede.
+- **Requisito de origem (único):** RF11 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RF13, RN-005, RN-010
+- **Issue:** #51
+- **Responsável registrado:** Kauã
+- **Telas registradas:** T06
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Um usuário com permissão efetiva de escrita consegue registrar uma ocorrência em T06.
+2. O registro preserva autoria e data/hora.
+3. Após criado, o registro não é apagado, sobrescrito nem alterado diretamente para correção.
+4. Correções posteriores, quando permitidas, seguem RN-006/US-034.
+
+#### US-016 — Consultar histórico
+
+- **Ator:** usuário autorizado
+- **Enunciado:** Como usuário autorizado, quero consultar o histórico de cuidados para acompanhar os registros ao longo do tempo.
+- **Requisito de origem (único):** RF12 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RN-005, RN-006
+- **Issue:** #52
+- **Responsável registrado:** Henrique
+- **Telas registradas:** T07
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Um usuário autorizado consegue consultar o histórico de cuidados em T07.
+2. A consulta apresenta registros autorizados ao longo do tempo sem alterar o conteúdo histórico.
+3. Quando houver correção versionada, o original permanece preservado e a correção vinculada pode ser identificada no histórico.
+
+#### US-017 — Cadastrar medicamento
+
+- **Ator:** usuário autorizado
+- **Enunciado:** Como usuário autorizado, quero cadastrar um medicamento para incluí-lo na rotina de cuidado.
+- **Requisito de origem (único):** RF14 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RN-010
+- **Issue:** #53
+- **Responsável registrado:** Henrique
+- **Telas registradas:** T08
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Um usuário com permissão efetiva consegue cadastrar um medicamento em T08.
+2. O medicamento cadastrado passa a integrar a informação de medicação do cuidado correspondente.
+3. A operação permanece sujeita ao escopo de escrita autorizado para o usuário.
+
+#### US-018 — Registrar posologia/horários
+
+- **Ator:** usuário autorizado
+- **Enunciado:** Como usuário autorizado, quero registrar posologia e horários para planejar corretamente a administração do medicamento.
+- **Requisito de origem (único):** RF15 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RN-010
+- **Issue:** #54
+- **Responsável registrado:** Henrique
+- **Telas registradas:** T08
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Um usuário com permissão efetiva consegue registrar posologia de um medicamento.
+2. Um usuário com permissão efetiva consegue registrar os horários associados ao medicamento.
+3. Posologia e horários permanecem associados ao contexto do medicamento correspondente.
+
+#### US-019 — Registrar administração de medicamento
+
+- **Ator:** usuário autorizado
+- **Enunciado:** Como usuário autorizado, quero registrar uma administração de medicamento para manter o histórico real do cuidado.
+- **Requisito de origem (único):** RF16 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RF13, RN-005, RN-010
+- **Issue:** #55
+- **Responsável registrado:** Henrique
+- **Telas registradas:** T08, T05
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Um usuário com permissão efetiva consegue registrar uma administração de medicamento.
+2. O registro preserva autoria e data/hora.
+3. A administração registrada passa a compor o histórico autorizado do cuidado.
+4. O registro criado permanece imutável, admitindo somente correção versionada quando aplicável.
+
+#### US-020 — Receber lembrete obrigatório
+
+- **Ator:** usuário que ocupa a condição de Plantonista Atual
+- **Enunciado:** Como usuário que ocupa a condição de Plantonista Atual, quero receber lembrete de cuidado programado para realizá-lo no horário previsto.
+- **Requisito de origem (único):** RF17 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** N02, RN-003
+- **Issue:** #56
+- **Responsável registrado:** Henrique
+- **Telas registradas:** T03, T08, T09
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. N02 dispara no horário previsto do cuidado programado.
+2. Somente o usuário que estiver ocupando a condição de Plantonista Atual naquele momento recebe N02.
+3. N02 é obrigatória e não pode ser desativada.
+4. Quando houver ação de navegação, ela abre T05 no cuidado programado correspondente.
+
+#### US-021 — Registrar sintoma/intercorrência
+
+- **Ator:** usuário autorizado
+- **Enunciado:** Como usuário autorizado, quero registrar sintoma/intercorrência para manter a rede informada.
+- **Requisito de origem (único):** RF18 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RF13, RN-005
+- **Issue:** #57
+- **Responsável registrado:** Henrique
+- **Telas registradas:** T06, T05
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Um usuário com permissão efetiva consegue registrar sintoma/intercorrência.
+2. O registro preserva autoria e data/hora e passa a integrar o histórico autorizado do cuidado.
+3. Sintomas/intercorrências espontâneas não são classificados como atrasados apenas por não possuírem registro em horário programado.
+4. O registro permanece imutável após criação, sujeito a correção versionada quando aplicável.
+
+#### US-022 — Registrar consulta/recomendação
+
+- **Ator:** usuário autorizado
+- **Enunciado:** Como usuário autorizado, quero registrar consultas e recomendações para preservar orientações relevantes.
+- **Requisito de origem (único):** RF19 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RF13, RN-005
+- **Issue:** #58
+- **Responsável registrado:** Henrique
+- **Telas registradas:** T10
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Um usuário com permissão efetiva consegue registrar consulta ou recomendação em T10.
+2. O registro preserva autoria e data/hora.
+3. A consulta/recomendação registrada permanece disponível no histórico/contexto autorizado sem sobrescrita direta.
+
+#### US-023 — Registrar compromisso
+
+- **Ator:** usuário autorizado
+- **Enunciado:** Como usuário autorizado, quero registrar um compromisso para mantê-lo visível na rotina.
+- **Requisito de origem (único):** RF20 (`origin_status: confirmed`)
+- **Issue:** #59
+- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Telas registradas:** T11, T05
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Um usuário autorizado consegue registrar um compromisso.
+2. O compromisso registrado passa a ficar visível na rotina autorizada em T11 e nos contextos de dia aplicáveis.
+3. A operação não concede ao usuário permissões além das previstas para seu contexto.
+
+#### US-024 — Criar/atribuir tarefa
+
+- **Ator:** usuário autorizado
+- **Enunciado:** Como usuário autorizado, quero criar e atribuir uma tarefa para organizar ações de cuidado.
+- **Requisito de origem (único):** RF21 (`origin_status: confirmed`)
+- **Issue:** #60
+- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Telas registradas:** T09
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Um usuário autorizado consegue criar uma tarefa em T09.
+2. Um usuário autorizado consegue atribuir a tarefa a um responsável elegível.
+3. A tarefa criada passa a ficar visível na organização de cuidados com o responsável atribuído.
+4. A conclusão da tarefa é tratada separadamente pela US-025.
+
+#### US-025 — Concluir tarefa
+
+- **Ator:** usuário responsável
+- **Enunciado:** Como usuário responsável, quero registrar uma tarefa como concluída para atualizar o histórico.
+- **Requisito de origem (único):** RF21 (`origin_status: confirmed`)
+- **Issue:** #61
+- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Telas registradas:** T09, T05
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. O usuário responsável consegue registrar uma tarefa como concluída.
+2. Após a conclusão, o estado da tarefa reflete que ela foi concluída.
+3. A conclusão passa a compor o histórico/contexto de cuidado correspondente.
+
+#### US-026 — Manter contatos importantes
+
+- **Ator:** usuário autorizado
+- **Enunciado:** Como usuário autorizado, quero consultar e manter contatos importantes para encontrá-los rapidamente.
+- **Requisito de origem (único):** RF22 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RNF01
+- **Issue:** #62
+- **Responsável registrado:** David
+- **Telas registradas:** T14
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Um usuário autorizado consegue consultar contatos importantes em T14.
+2. Um usuário com permissão de manutenção consegue incluir/alterar contatos importantes conforme seu contexto autorizado.
+3. A consulta e manutenção permanecem restritas aos contatos da Pessoa Idosa/rede à qual o usuário possui acesso.
+
+#### US-027 — Anexar documento/imagem
+
+- **Ator:** usuário autorizado
+- **Enunciado:** Como usuário autorizado, quero anexar documento/imagem a um registro compatível para preservar informação contextual.
+- **Requisito de origem (único):** RF23 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RNF01
+- **Issue:** #63
+- **Responsável registrado:** Henrique
+- **Telas registradas:** T06, T10
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Um usuário com permissão efetiva consegue anexar documento ou imagem a um registro compatível.
+2. O anexo permanece associado ao registro ao qual foi incluído.
+3. O acesso ao anexo segue as mesmas restrições de autorização do registro/contexto correspondente.
+
+#### US-028 — Consultar informações de emergência
+
+- **Ator:** usuário autorizado
+- **Enunciado:** Como usuário autorizado, quero consultar informações de emergência para agir rapidamente quando necessário.
+- **Requisito de origem (único):** RF24 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RNF01
+- **Issue:** #64
+- **Responsável registrado:** David
+- **Telas registradas:** T15
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Um usuário autorizado consegue consultar as informações de emergência em T15.
+2. A consulta apresenta somente as informações de emergência autorizadas para a Pessoa Idosa correspondente.
+3. A consulta não amplia permissões de alteração ou administração.
+
+#### US-029 — Receber notificação de cuidado realizado
+
+- **Ator:** membro elegível
+- **Enunciado:** Como membro elegível, quero ser avisado quando um cuidado for registrado para acompanhar a execução da rotina.
+- **Requisito de origem (único):** RF25 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** N03
+- **Issue:** #65
+- **Responsável registrado:** Kauã
+- **Telas registradas:** T03
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Quando um cuidado é registrado como realizado, N03 é disparada.
+2. O Familiar Principal recebe N03 obrigatoriamente; demais usuários elegíveis recebem conforme configuração permitida.
+3. N03 usa feedback transitório global no AppShell, sem criar Central de Notificações.
+4. Quando houver ação de navegação, ela abre T05 ou T07 conforme o registro apresentado.
+
+#### US-030 — Receber alerta de atraso após 15 min
+
+- **Ator:** membro elegível
+- **Enunciado:** Como membro elegível, quero receber alerta quando um cuidado programado permanecer sem registro após 15 minutos para verificar a situação.
+- **Requisito de origem (único):** RF26 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** N04
+- **Issue:** #66
+- **Responsável registrado:** Kauã
+- **Telas registradas:** T03, T05, T09
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. N04 dispara quando uma ação programada com horário permanece sem registro após 15 minutos.
+2. O Familiar Principal recebe N04 obrigatoriamente; demais usuários elegíveis recebem conforme configuração permitida.
+3. Ausência de registro não é tratada como prova de que o cuidado não ocorreu e sintomas/intercorrências espontâneas não são classificados como atraso.
+4. N04 usa feedback transitório global e, quando acionável, abre T05; o atraso pode também aparecer como resumo operacional em T03.
+
+#### US-031 — Configurar notificações opcionais
+
+- **Ator:** usuário autorizado
+- **Enunciado:** Como usuário autorizado, quero configurar notificações opcionais para controlar alertas não obrigatórios.
+- **Requisito de origem (único):** RF27 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** N01, N02, N03, N04
+- **Issue:** #67
+- **Responsável registrado:** Kauã
+- **Telas registradas:** T16
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Um usuário autorizado consegue configurar em T16 apenas as notificações definidas como opcionais para seu contexto.
+2. A configuração não permite desativar entregas obrigatórias de N01-N04 aplicáveis ao usuário.
+3. Alterar uma preferência opcional não cria nova área de notificações nem histórico próprio de notificações.
+
+#### US-032 — Exportar históricos CSV
+
+- **Ator:** Familiar Principal
+- **Enunciado:** Como Familiar Principal, quero exportar um histórico autorizado em CSV para utilizar os dados permitidos fora do aplicativo.
+- **Requisito de origem (único):** RF28 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RN-008, RN-011
+- **Issue:** #68
+- **Responsável registrado:** Kauã
+- **Telas registradas:** T07
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Somente o Familiar Principal consegue iniciar exportação CSV na primeira versão.
+2. A exportação ocorre em T07 e contém somente o histórico autorizado da Pessoa Idosa selecionada.
+3. A operação de exportação é registrada na trilha de auditoria.
+4. Apoio, Emergência, Profissional da Saúde e Pessoa Idosa não recebem permissão de exportação CSV na primeira versão.
+
+#### US-033 — Consultar log de auditoria
+
+- **Ator:** Familiar Principal autorizado
+- **Enunciado:** Como Familiar Principal autorizado, quero consultar o log de auditoria para verificar operações realizadas na rede.
+- **Requisito de origem (único):** RF29 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RNF03, RN-008
+- **Issue:** #69
+- **Responsável registrado:** Kauã
+- **Telas registradas:** T17
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Um Familiar Principal autorizado consegue consultar o log de auditoria em T17.
+2. A consulta respeita o escopo de dados autorizado ao usuário.
+3. Eventos auditáveis registram, quando aplicável, usuário, categoria/papéis, Pessoa Idosa, data/hora, operação, recurso e resultado.
+4. Exportações CSV e tentativas de acesso negadas podem ser verificadas na trilha quando registradas conforme as regras canônicas.
+
+#### US-034 — Corrigir registro sem apagar original
+
+- **Ator:** usuário com permissão efetiva para o tipo de registro
+- **Enunciado:** Como usuário com permissão efetiva para o tipo de registro, quero registrar uma correção vinculada para corrigir informação sem apagar o original.
+- **Requisito de origem (único):** RNF02 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RN-005, RN-006
+- **Issue:** #70
+- **Responsável registrado:** Kauã
+- **Telas registradas:** T06, T07
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Somente usuário com permissão efetiva atual para produzir o mesmo tipo de registro consegue criar uma correção.
+2. A correção cria novo registro vinculado ao original e não apaga, sobrescreve ou altera diretamente o original.
+3. A correção preserva autoria, data/hora e histórico das versões.
+4. Permissão apenas de leitura não concede permissão de correção.
+
+#### US-035 — Bloquear e registrar acesso não autorizado
+
+- **Ator:** responsável pela segurança da rede
+- **Enunciado:** Como responsável pela segurança da rede, quero que acessos não autorizados sejam bloqueados e registrados para proteger os dados.
+- **Requisito de origem (único):** RNF01 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RNF03, RN-007, RN-008
+- **Issue:** #71
+- **Responsável registrado:** Kauã
+- **Telas registradas:** T17
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. Uma tentativa de acesso não autorizada é bloqueada antes de conceder acesso ao recurso protegido.
+2. A tentativa negada é registrada na trilha de auditoria.
+3. O evento de auditoria registra os campos aplicáveis definidos por RN-008, incluindo o resultado da operação.
+4. O bloqueio não expõe ao usuário não autorizado dados sensíveis do recurso protegido.
+
+#### US-036 — Acessar informações do próprio cuidado
+
+- **Ator:** Pessoa Idosa
+- **Enunciado:** Como Pessoa Idosa, quero acessar as informações relacionadas ao meu cuidado para acompanhar minha rotina e a rede responsável por mim sem alterar os registros existentes.
+- **Requisito de origem (único):** RF30 (`origin_status: confirmed`)
+- **Referências citadas no snapshot dos critérios (não são origem):** RNF01, RNF03, RN-009
+- **Issue:** #72
+- **Responsável registrado:** David
+- **Telas registradas:** T01, T02, T12
+- **Status:** conteúdo `complete`; critérios `approved`
+
+**Critérios de aceite aprovados (P01/#73):**
+
+1. A Pessoa Idosa utiliza a mesma autenticação do aplicativo com conta vinculada ao próprio perfil.
+2. Após autenticada, consegue consultar somente o próprio cuidado nas superfícies T03-T15 autorizadas; T16 e T17 não ficam disponíveis nesse modo.
+3. Ações de criação, correção, conclusão, edição, administração da rede/plantões/tarefas e exportação CSV permanecem indisponíveis.
+4. Tentativas diretas de atingir recurso/rota não autorizada são bloqueadas e registradas conforme RNF01/RNF03.
+5. A Pessoa Idosa não recebe papéis familiares, não é Plantonista Atual e não obtém acesso a dados de outra Pessoa Idosa por meio da própria conta.
 
 ## 14. Prototipagem
 
