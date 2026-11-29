@@ -24,6 +24,7 @@
 | [05-roteiros/](05-roteiros/README.md) | Decisão sobre o apresentador da M3, rascunho de fala e índice dos roteiros |
 | [06-fontes-academicas/](06-fontes-academicas/README.md) | Referências do AVA (sem cópias) |
 | [07-historico/](07-historico/README.md) | CL-03 original arquivado; índice das fontes históricas e PRs |
+| [08-metricas/](08-metricas/README.md) | Métricas consolidadas do semestre (M1–M3), versão sanitizada, sem dados brutos |
 
 ## Decisão registrada
 

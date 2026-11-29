@@ -13,8 +13,8 @@
   "new_files": [
     {
       "path": "acervo/01-apresentacoes/README.md",
-      "bytes": 1405,
-      "sha256": "e91a62a64e8bca3487ea1c5943bc734a8e194d3461f079f76f27439fd1b292c3"
+      "bytes": 1678,
+      "sha256": "e92b96592b74d028165fc3498e840e91e048c55f8a7aacde4be98967914520a8"
     },
     {
       "path": "acervo/01-apresentacoes/m2-complementar/M2C-01_capa_6103-3637.png",
@@ -404,6 +404,349 @@
       "sha256": "883718f395fce0eef4dbfd0de9609076b73da3ca705aabd69271566e9af9c656"
     },
     {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/TEXTOS_E_NOTAS.md",
+      "bytes": 20814,
+      "sha256": "64cd3824dd6bb3be461a5ee9c861e7ee1b9223541d2bedf026747c1a54db92f4"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-01_capa_13-4.png",
+      "bytes": 161151,
+      "sha256": "c57b471e219514ad9fa81f0f13dd5a103c2f399f41e03d1d3df8ac55e8c9e591",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:4",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-02_o-problema_13-14.png",
+      "bytes": 81358,
+      "sha256": "152940888c725d82fd4ee3f6c95bf69e68b1ad498a229b95706431751daac506",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:14",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-03_proposta_16-2.png",
+      "bytes": 109491,
+      "sha256": "cd8c487d56ab4624161c6618bbc5df2f5f66607aea3c51f52cc6740b2be8479c",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "16:2",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-05_atores_16-50.png",
+      "bytes": 106958,
+      "sha256": "80427cdeaa360615bf52d1e348c37f37596c0a7dcbc7cc92c215374bbb68f139",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "16:50",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-06_site-map_16-97.png",
+      "bytes": 120136,
+      "sha256": "7ad9879cae6f615f86012aee3e1425e25b48863f6b38b8d9de5519f4fb1ea8a7",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "16:97",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-07_demonstracao_16-156.png",
+      "bytes": 222129,
+      "sha256": "2d38fb2e8ac5c1a1e5f90395ebdc9596a0bc60c677cc15b0ebc00ba72d3d48fd",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "16:156",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-08_do-problema-ao-requisito_13-59.png",
+      "bytes": 132879,
+      "sha256": "87c393e0bba489f3116bdc6e8ea0423efbd22eac599c6d7dfa89425fa8092530",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:59",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-09_atividades-e-casos-de-uso_18-2.png",
+      "bytes": 173154,
+      "sha256": "100db01d0779d0f5c58def959b885075ec6d05108a765de660a172a317731136",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "18:2",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-10_classes_18-31.png",
+      "bytes": 189580,
+      "sha256": "ad9d4b10f9613b40e971dcea99f60f8a9bac1b5979f670f7bf4bb83ba632407c",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "18:31",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-11_sequencia_18-54.png",
+      "bytes": 191352,
+      "sha256": "f488c3c19c9599561efe33f7030a458ff4c319aaca6316b8d3605cab80302568",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "18:54",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-12_modelo-relacional_13-111.png",
+      "bytes": 264909,
+      "sha256": "ed32c2b8f6c051b8f030322df237ad63dfc1fb9edc112cb118450733c008c551",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:111",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-13_a-identidade-e-rede_13-144.png",
+      "bytes": 144386,
+      "sha256": "7efb464c07f795aaa6664bdfb38d83c7941b4a1a7428144b4b4c3356afc51bda",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:144",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-14_b-plantoes-e-trocas_13-192.png",
+      "bytes": 129428,
+      "sha256": "4e9972c7b854fb233411069a9a54a226007728f9a02644ebd57b9cd26f6c85e5",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:192",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-15_c1-medicacao_13-236.png",
+      "bytes": 153399,
+      "sha256": "11a9c70d64b253ebcc5b983334eb8a634b437bcb69a3e31b1ee9a9e585182241",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:236",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-16_c2-diario-consultas-anexos_13-300.png",
+      "bytes": 134819,
+      "sha256": "0090ba4015b0e40d2da3276515a5bfd55ffd43e223ea82f1c64752e1f76c13f6",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:300",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-17_d-governanca_13-351.png",
+      "bytes": 131645,
+      "sha256": "2fa08f84c8730fde089878920c16e1fd286f21e604dd70d831ca871292b99337",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:351",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-18_integridade-x-comportamento_13-422.png",
+      "bytes": 165894,
+      "sha256": "adefb2068f77aec88f478756e7a930b95b48c67c698d17e1dbc35c31cdda3514",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:422",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-19_tres-milestones_18-77.png",
+      "bytes": 114992,
+      "sha256": "a26fa41ec37cf166fcdd609ecc59e33380623defc1552627dcae7e8849c58334",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "18:77",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-20_quatro-metricas_18-133.png",
+      "bytes": 141310,
+      "sha256": "6e611a7e350728d2d81ac5b81727744b917153fc51e9e05a7daf888cf9757dcf",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "18:133",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-21_quadro-e-wip_18-199.png",
+      "bytes": 94672,
+      "sha256": "eb509da244b684740b8c379dd17841a9ac28871a90f557066abc5653bda2976b",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "18:199",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-22_dificuldades-e-aprendizados_13-451.png",
+      "bytes": 121606,
+      "sha256": "c943023ec88b778ca0492c6d17457f364eebac143afa8abd44f3d042a7d1e30a",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:451",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-23_o-que-entregamos_13-475.png",
+      "bytes": 79152,
+      "sha256": "99a048255475a75cb4df74e2e268161ee84a2732bfa3134025900a0d7df837dc",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:475",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/reserva/M3F-R12_metricas-detalhadas_22-2.png",
+      "bytes": 144352,
+      "sha256": "6db2fec7f8806c4b115f97eb03bff2706ba33867b1c7a1a66bf75fd8c083e38f",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "22:2",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/reserva/M3F-R13_contribuicoes-registradas_22-42.png",
+      "bytes": 150706,
+      "sha256": "18c713e5968e4c0ad4b5426c9d3667dfa5445c733813be7afa8acf04626f76fd",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "22:42",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/reserva/M3F-R14_catalogo-visual-diagramas_22-77.png",
+      "bytes": 453438,
+      "sha256": "640dc4ec9791d42bce39f67f1fd77d38d835ebf7f0a7ecb2376963c7effc9516",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "22:77",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/reserva/M3F-R15_capturas-demonstracao_22-89.png",
+      "bytes": 180580,
+      "sha256": "2bee41deb02a001b4a252d57670ba3f86abbab351f25f2a9f2263b5ae32fd475",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "22:89",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
       "path": "acervo/01-apresentacoes/m3-final/TEXTOS_E_NOTAS.md",
       "bytes": 33332,
       "sha256": "1c8437e96dd8dc896086ca7938cb4b2f7925af01d3d648d6fd1a095368f9e95b"
@@ -781,13 +1124,23 @@
     },
     {
       "path": "acervo/05-roteiros/README.md",
-      "bytes": 1692,
-      "sha256": "7ac606aa04d7c008318958f4e833b2e4ed3284797c9e0a37a63d558e05c7a2bc"
+      "bytes": 2092,
+      "sha256": "c5a085f22016428ddc42077e3f770529f323e9d8906d0cf33518cbe436a667b0"
     },
     {
       "path": "acervo/05-roteiros/ROTEIRO_FALA_M3_RASCUNHO_2026-11-29.md",
       "bytes": 11601,
       "sha256": "680fdf77d52edcb811db682f9750edeace2ab6e8afe220ee741cc8ee85b36d49"
+    },
+    {
+      "path": "acervo/05-roteiros/ROTEIRO_HENRIQUE_M3_FINAL.md",
+      "bytes": 17344,
+      "sha256": "14efa43e72dbe52f2a31af4632b810e4ee7c5ae67fca7bd77ca67c0ddc2335c4"
+    },
+    {
+      "path": "acervo/05-roteiros/STORYBOARD_APRESENTACAO_FINAL_M3.md",
+      "bytes": 30388,
+      "sha256": "3f47d85e7102be1668de00c4594a6ab1a0c5f594f0e5c7bab8f129c4136780d9"
     },
     {
       "path": "acervo/06-fontes-academicas/README.md",
@@ -813,9 +1166,24 @@
       "scale": "1x"
     },
     {
+      "path": "acervo/08-metricas/METRICAS_CONSOLIDADAS_SEMESTRE.json",
+      "bytes": 19558,
+      "sha256": "a5dc6aae0c1e88b7e05d41a404c64df8267c5b0635b6675960e62885022dfb20"
+    },
+    {
+      "path": "acervo/08-metricas/METRICAS_CONSOLIDADAS_SEMESTRE.md",
+      "bytes": 14752,
+      "sha256": "065b4f9b6e15692c8df073ea7a7cc505d3e452782c51ebdc4772391b6f57a7f4"
+    },
+    {
+      "path": "acervo/08-metricas/README.md",
+      "bytes": 868,
+      "sha256": "0ab02ad2ce89638cb3d997bfc100dc6ddb6ff3403bd4e017d4c7afecc777ac67"
+    },
+    {
       "path": "acervo/CATALOGO_APRESENTACOES.md",
-      "bytes": 9859,
-      "sha256": "a001b739977aff02f09f4a4e11834d90035acc37259effc0de05f82278770a3e"
+      "bytes": 10775,
+      "sha256": "1da912a3cc5080666faa9d575aa22044f388fd369dca6ec896e98f207f1eb12d"
     },
     {
       "path": "acervo/CATALOGO_DIAGRAMAS.md",
@@ -824,13 +1192,13 @@
     },
     {
       "path": "acervo/INDICE_PARA_AGENTES.md",
-      "bytes": 7457,
-      "sha256": "53512630ec18a0898ec9c4e54e6ac86c8e53cbb8af1d46b08089c0ceaea14d73"
+      "bytes": 7755,
+      "sha256": "b7c0ebcad5b6a667ff6059d7deed8aecd085d8eaf94f7ce6176a5eb353de2081"
     },
     {
       "path": "acervo/README.md",
-      "bytes": 6550,
-      "sha256": "64dfee74345d7f6a72665b5d6699e466e427cd214a914d73df613fc1afaf1591"
+      "bytes": 6677,
+      "sha256": "aa46080ce920a849b9489884003a2d079a5ba41d3cb693ff2d96535600137846"
     }
   ],
   "diagrams": [
@@ -1773,6 +2141,29 @@
   ],
   "presentations": [
     {
+      "id": "M3F",
+      "titulo": "Apresentação Final — M3 · Encerramento Consolidado",
+      "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+      "page": "13:2",
+      "reserva_page": "13:3",
+      "frames": 23,
+      "slides": 23,
+      "dimensoes": "1920x1080",
+      "classificacao": "NÃO HOMOLOGADO · CANDIDATO",
+      "exportado": true,
+      "png_novos": 22,
+      "reserva_png_novos": 4,
+      "nao_versionados": [
+        "13:35 (fotos)"
+      ],
+      "notas_ocultas": 23,
+      "duracao_planejada": "14:10 (não confirmada por ensaio)",
+      "apresentador": "Henrique Bonatto (único)",
+      "pasta": "acervo/01-apresentacoes/m3-final-consolidada",
+      "mission": "M3-FINAL-02",
+      "data": "2026-11-29"
+    },
+    {
       "id": "M1",
       "titulo": "Apresentação — Milestone 1",
       "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
@@ -1852,7 +2243,7 @@
       "frames": 15,
       "slides": 15,
       "dimensoes": "1920x1080",
-      "classificacao": "NÃO HOMOLOGADO · CANDIDATO",
+      "classificacao": "HISTÓRICO · NÃO HOMOLOGADO (versão v1 preservada)",
       "exportado": true,
       "png_novos": 14,
       "nao_versionados": [
@@ -1870,7 +2261,7 @@
       "frames": 11,
       "slides": 11,
       "dimensoes": "1920x1080",
-      "classificacao": "NÃO HOMOLOGADO · DIDÁTICO",
+      "classificacao": "HISTÓRICO · NÃO HOMOLOGADO (versão v1 preservada)",
       "exportado": true,
       "png_novos": 11,
       "notas_ocultas": 0,

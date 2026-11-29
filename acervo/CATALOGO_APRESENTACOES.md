@@ -7,6 +7,7 @@
 
 | ID | Apresentação | Onde está | Frames | Notas ocultas | Classificação | Exportação no acervo |
 |---|---|---|---|---|---|---|
+| **M3F** | **Apresentação Final — M3 · Encerramento Consolidado** (versão vigente de trabalho, 29/11/2026) | Figma [`Zd6KzeEU816Hubpjvr9nX3`](https://www.figma.com/design/Zd6KzeEU816Hubpjvr9nX3), página `13:2`; reserva `13:3` | 23 (1920×1080), 14:10 planejados + R01–R15 | 23 | NÃO HOMOLOGADO · CANDIDATO | [22 PNG + R12–R15 + notas](01-apresentacoes/m3-final-consolidada/TEXTOS_E_NOTAS.md); roteiro em [05-roteiros](05-roteiros/ROTEIRO_HENRIQUE_M3_FINAL.md) |
 | **M3** | Apresentação Final — Milestone 3 · 15 slides | Figma [`Zd6KzeEU816Hubpjvr9nX3`](https://www.figma.com/design/Zd6KzeEU816Hubpjvr9nX3), página `0:1` | 15 (1920×1080), 13:45 previstos | 15 | NÃO HOMOLOGADO · CANDIDATO | [14 PNG + textos e notas](01-apresentacoes/m3-final/TEXTOS_E_NOTAS.md) |
 | **M3-RES** | Reserva — perguntas do professor | mesmo arquivo, página `7:42` | 11 (1920×1080) | 0 | NÃO HOMOLOGADO · DIDÁTICO | [11 PNG](01-apresentacoes/m3-final/TEXTOS_E_NOTAS.md#reserva-página-742-fora-da-contagem-e-da-duração) |
 | **M3-HTML** | Rede de Apoio — Apresentação Final M3 (HTML) | [`entrega/m3-final-2026/APRESENTACAO_FINAL_M3.html`](../entrega/m3-final-2026/APRESENTACAO_FINAL_M3.html) | 12 seções | — | RASCUNHO · NÃO HOMOLOGADO (roteiro preliminar de 28/11, L29) | já versionado; não duplicado |
@@ -18,7 +19,11 @@
 
 **Sequência oficial:** só os 15 slides da página `0:1` compõem a sequência principal da M3. A reserva fica fora da contagem e da duração. Na M2C, o frame `6488:3484` está arquivado e fora da sequência; na M2N, não existe frame 17.
 
-## M3 — principal (`Zd6KzeEU816Hubpjvr9nX3`, página `0:1`)
+## M3F — Encerramento Consolidado (página `13:2`)
+
+Versão produzida na missão M3-FINAL-02 a partir do [storyboard](05-roteiros/STORYBOARD_APRESENTACAO_FINAL_M3.md). Ordem, nós, tempos, PNG e notas completas: [01-apresentacoes/m3-final-consolidada/TEXTOS_E_NOTAS.md](01-apresentacoes/m3-final-consolidada/TEXTOS_E_NOTAS.md). A versão de 15 slides abaixo (página `0:1`) passa a ser **HISTÓRICA** e foi preservada.
+
+## M3 v1 — principal (`Zd6KzeEU816Hubpjvr9nX3`, página `0:1`) — HISTÓRICO
 
 | Nº | Título | Nó | Tempo | PNG | Diagrama original referenciado |
 |---|---|---|---|---|---|

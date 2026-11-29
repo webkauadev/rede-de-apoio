@@ -29,10 +29,11 @@
 | **Diagramas completos** | EER nativos legíveis com zoom: `entrega/sql-eer/diagrama_*.svg`; pranchas UML: Figma `6430:3326` e `entrega/m3-final-2026/img/uml/` |
 | **Rastreabilidade** | [`MATRIZ_RASTREABILIDADE_TECNICA.md`](../entrega/m3-final-2026/MATRIZ_RASTREABILIDADE_TECNICA.md); `projeto.md` cap. 22; análise RN/RF/US × tabelas no PR #126 (não mesclado, ANALÍTICO) |
 | **Protótipo** | Figma `tcyj2fkTXei2CJbqaRxqCp`, página `Fluxo Final` (`5926:1014`); registries `docs/05_FIGMA/FIGMA_REGISTRY.yaml`, `docs/07_AI_CONTEXT/SCREEN_REGISTRY.yaml`, `STATE_MATRIX.yaml`; [04-prototipo](04-prototipo/README.md) |
-| **Apresentações** | [CATALOGO_APRESENTACOES.md](CATALOGO_APRESENTACOES.md); M3 no Figma `Zd6KzeEU816Hubpjvr9nX3` |
+| **Apresentações** | [CATALOGO_APRESENTACOES.md](CATALOGO_APRESENTACOES.md); versão de trabalho vigente: Figma `Zd6KzeEU816Hubpjvr9nX3`, página `13:2` (23 slides) — ver [m3-final-consolidada](01-apresentacoes/m3-final-consolidada/TEXTOS_E_NOTAS.md) |
 | **Notas dos apresentadores** | M3: [01-apresentacoes/m3-final/TEXTOS_E_NOTAS.md](01-apresentacoes/m3-final/TEXTOS_E_NOTAS.md); M2: [01-apresentacoes/m2-narrativa/TEXTOS_E_NOTAS.md](01-apresentacoes/m2-narrativa/TEXTOS_E_NOTAS.md) |
 | **Roteiros e apresentador** | [05-roteiros](05-roteiros/README.md) — Henrique Bonatto é o único apresentador da M3 (2026-11-29) |
 | **Exigências acadêmicas** | [`FONTES_ACADEMICAS_AVA_M3.md`](../entrega/m3-final-2026/FONTES_ACADEMICAS_AVA_M3.md) e [06-fontes-academicas](06-fontes-academicas/README.md) (R67 §8.3: apresentação de 10 a 15 min; pontuação da M3) |
+| **Métricas do semestre (M1–M3)** | [08-metricas/METRICAS_CONSOLIDADAS_SEMESTRE.md](08-metricas/METRICAS_CONSOLIDADAS_SEMESTRE.md) (seção 9 prevalece) |
 | **Processo e métricas (GitLab)** | [`RASTREABILIDADE_GITLAB_M3.md`](../entrega/m3-final-2026/RASTREABILIDADE_GITLAB_M3.md); `projeto.md` cap. 10 e 23. O GitLab é só consulta: nenhuma escrita é autorizada |
 | **Pendências** | [`PENDENCIAS_PARA_EQUIPE.md`](../entrega/m3-final-2026/PENDENCIAS_PARA_EQUIPE.md); `projeto.md` cap. 24 |
 
