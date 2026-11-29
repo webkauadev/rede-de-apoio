@@ -7,7 +7,7 @@
   "note": "Acervo técnico auxiliar; não substitui fontes canônicas nem a pasta de entrega acadêmica congelada.",
   "figma_files": {
     "tcyj2fkTXei2CJbqaRxqCp": "canônico (somente leitura)",
-    "ljFSoPfNcvDgZtdR2sHmti": "histórico de trabalho (somente leitura)",
+    "ljFSoPfNcvDgZtdR2sHmti": "histórico de trabalho (somente leitura, exceto as páginas isoladas da Rodada 4P: 8092:3326 e 8098:3326)",
     "Zd6KzeEU816Hubpjvr9nX3": "apresentação M3 (somente leitura nesta missão)"
   },
   "new_files": [
@@ -1187,13 +1187,13 @@
     },
     {
       "path": "acervo/CATALOGO_DIAGRAMAS.md",
-      "bytes": 29530,
-      "sha256": "e276eeb68d17d2ac0c33b55d82d894974a076ab7ddc17c6be66bbbfa37263d1d"
+      "bytes": 33302,
+      "sha256": "06057dad756100b981d1ab53164b0819d0978e680a91f52daa5209d922a3628a"
     },
     {
       "path": "acervo/INDICE_PARA_AGENTES.md",
-      "bytes": 7755,
-      "sha256": "b7c0ebcad5b6a667ff6059d7deed8aecd085d8eaf94f7ce6176a5eb353de2081"
+      "bytes": 8345,
+      "sha256": "ebf60f2a8e33eb07bf69417c3fe53254ee4f3b6600e05f166c637d32d4bf10d9"
     },
     {
       "path": "acervo/README.md",
@@ -2137,6 +2137,121 @@
       "png_hist": null,
       "figma": null,
       "pend": "—"
+    },
+    {
+      "id": "MT-01",
+      "grupo": "6",
+      "nome": "Solicitação de troca de plantão",
+      "tipo": "Máquina de estados",
+      "dom": "B",
+      "fin": "Complementação UML autorizada pelo usuário (D-01, D-06)",
+      "ver": "Rodada 4P",
+      "data": "2026-11-29",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Especificação final na revisão técnica §14; regras candidatas não integradas às fontes canônicas",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p/MT-01_8093-3326.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p/MT-01_8093-3326.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8093:3326"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`)",
+      "doc": "entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md",
+      "pend": "Integração coletiva das regras candidatas; leitura em projetor",
+      "png_hist": null
+    },
+    {
+      "id": "MT-02",
+      "grupo": "6",
+      "nome": "Tarefa",
+      "tipo": "Máquina de estados",
+      "dom": "B",
+      "fin": "Complementação UML autorizada pelo usuário (D-01, D-06)",
+      "ver": "Rodada 4P",
+      "data": "2026-11-29",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Especificação final na revisão técnica §14; regras candidatas não integradas às fontes canônicas",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p/MT-02_8094-3326.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p/MT-02_8094-3326.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8094:3326"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`)",
+      "doc": "entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md",
+      "pend": "Integração coletiva das regras candidatas; leitura em projetor",
+      "png_hist": null
+    },
+    {
+      "id": "MT-03",
+      "grupo": "6",
+      "nome": "Plantão",
+      "tipo": "Máquina de estados",
+      "dom": "B",
+      "fin": "Complementação UML autorizada pelo usuário (D-01, D-06)",
+      "ver": "Rodada 4P",
+      "data": "2026-11-29",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Especificação final na revisão técnica §14; regras candidatas não integradas às fontes canônicas",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p/MT-03_8095-3326.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p/MT-03_8095-3326.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8095:3326"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`)",
+      "doc": "entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md",
+      "pend": "Integração coletiva das regras candidatas; leitura em projetor",
+      "png_hist": null
+    },
+    {
+      "id": "MT-04",
+      "grupo": "6",
+      "nome": "Anexo (estado técnico)",
+      "tipo": "Máquina de estados",
+      "dom": "C",
+      "fin": "Complementação UML autorizada pelo usuário (D-01, D-06)",
+      "ver": "Rodada 4P",
+      "data": "2026-11-29",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Especificação final na revisão técnica §14; regras candidatas não integradas às fontes canônicas",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p/MT-04_8095-3364.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p/MT-04_8095-3364.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8095:3364"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`)",
+      "doc": "entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md",
+      "pend": "Integração coletiva das regras candidatas; leitura em projetor",
+      "png_hist": null
+    },
+    {
+      "id": "SQ-IDEM",
+      "grupo": "6",
+      "nome": "Conclusão idempotente de tarefa",
+      "tipo": "Sequência",
+      "dom": "B",
+      "fin": "Complementação UML autorizada pelo usuário (D-01, D-06)",
+      "ver": "Rodada 4P",
+      "data": "2026-11-29",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Especificação final na revisão técnica §14; regras candidatas não integradas às fontes canônicas",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p/SQ-IDEM_8096-3326.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p/SQ-IDEM_8096-3326.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8096:3326"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`)",
+      "doc": "entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md",
+      "pend": "Integração coletiva das regras candidatas; leitura em projetor",
+      "png_hist": null
     }
   ],
   "presentations": [

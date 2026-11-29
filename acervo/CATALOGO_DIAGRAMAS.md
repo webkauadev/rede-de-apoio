@@ -2,7 +2,7 @@
 
 > Ponto único de acesso aos diagramas do projeto. **Gerado em 2026-11-29** (missão ACERVO-01) sobre a baseline `9fb41a1` da branch `docs/m3-documentacao-base-20261128`.
 > O catálogo **aponta** para os arquivos onde já estão versionados e não os duplica. Exportar não promove um artefato a oficial: a coluna *Classificação* segue as regras do [README](README.md#classificações).
-> Hierarquia em caso de divergência: SQL V1 (`entrega/sql-eer/01_schema_completo_v1.sql`) e `.mwb` para o banco; Figma vigente para a UML; requisitos no GitHub. Ver [INDICE_PARA_AGENTES.md](INDICE_PARA_AGENTES.md#hierarquia).
+> Hierarquia em caso de divergência: SQL V1 (`entrega/sql-eer/01_schema_completo_v1.sql`) e `.mwb` para o banco; Figma vigente para a UML; requisitos no GitHub. Ver [INDICE_PARA_AGENTES.md](INDICE_PARA_AGENTES.md#4-hierarquia).
 
 ## Como localizar rapidamente
 
@@ -84,12 +84,22 @@ Documentação da validação dos 19 artefatos: [`MATRIZ-VALIDACAO-19-ARTEFATOS.
 | DB-REL-DOT | Relacionamentos de referência (Graphviz) | Grafo de relacionamentos (texto) | Geral | — | — | — | `entrega/sql-eer/03_relacionamentos_referencia.dot` | CANÔNICO (apoio técnico) | Gerado do SQL V1 (PR #125) | SQL V1 · — | [RELATORIO_FINAL.md](../entrega/sql-eer/RELATORIO_FINAL.md) | — |
 | CONCEITUAL-MMD | Diagrama conceitual (Mermaid) | Conceitual (rascunho) | Geral | — | — | — | `docs/09_BANCO_DE_DADOS/DIAGRAMA_CONCEITUAL_RASCUNHO.mmd` | RASCUNHO · HISTÓRICO | Rascunho de planejamento; superado pelo SQL V1 | Planejamento (PR #115) · — | [README.md](../docs/09_BANCO_DE_DADOS/README.md) | — |
 
+## 6. Complementação UML · Rodada 4P (5)
+
+| ID | Nome | Tipo | Domínio | PNG | SVG | Figma (nó) | Editável | Classificação | Estado de validação | Versão · data da exportação | Documentação | Pendências |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| MT-01 | Solicitação de troca de plantão | Máquina de estados | B | [PNG](../entrega/m3-final-2026/img/uml/m3-4p/MT-01_8093-3326.png) | [SVG](../entrega/m3-final-2026/img/uml/m3-4p/MT-01_8093-3326.svg) | [`8093:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8093-3326) (arquivo de trabalho) | Figma (frame, arquivo de trabalho) | CANDIDATO · NÃO HOMOLOGADO | Especificação final na revisão técnica §14; regras candidatas não integradas às fontes canônicas | Rodada 4P · 2026-11-29 | [REVISAO_TECNICA_UML_E_BANCO_M3.md](../entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md) | Integração coletiva das regras candidatas; leitura em projetor |
+| MT-02 | Tarefa | Máquina de estados | B | [PNG](../entrega/m3-final-2026/img/uml/m3-4p/MT-02_8094-3326.png) | [SVG](../entrega/m3-final-2026/img/uml/m3-4p/MT-02_8094-3326.svg) | [`8094:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8094-3326) (arquivo de trabalho) | Figma (frame, arquivo de trabalho) | CANDIDATO · NÃO HOMOLOGADO | Especificação final na revisão técnica §14; regras candidatas não integradas às fontes canônicas | Rodada 4P · 2026-11-29 | [REVISAO_TECNICA_UML_E_BANCO_M3.md](../entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md) | Integração coletiva das regras candidatas; leitura em projetor |
+| MT-03 | Plantão | Máquina de estados | B | [PNG](../entrega/m3-final-2026/img/uml/m3-4p/MT-03_8095-3326.png) | [SVG](../entrega/m3-final-2026/img/uml/m3-4p/MT-03_8095-3326.svg) | [`8095:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8095-3326) (arquivo de trabalho) | Figma (frame, arquivo de trabalho) | CANDIDATO · NÃO HOMOLOGADO | Especificação final na revisão técnica §14; regras candidatas não integradas às fontes canônicas | Rodada 4P · 2026-11-29 | [REVISAO_TECNICA_UML_E_BANCO_M3.md](../entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md) | Integração coletiva das regras candidatas; leitura em projetor |
+| MT-04 | Anexo (estado técnico) | Máquina de estados | C | [PNG](../entrega/m3-final-2026/img/uml/m3-4p/MT-04_8095-3364.png) | [SVG](../entrega/m3-final-2026/img/uml/m3-4p/MT-04_8095-3364.svg) | [`8095:3364`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8095-3364) (arquivo de trabalho) | Figma (frame, arquivo de trabalho) | CANDIDATO · NÃO HOMOLOGADO | Especificação final na revisão técnica §14; regras candidatas não integradas às fontes canônicas | Rodada 4P · 2026-11-29 | [REVISAO_TECNICA_UML_E_BANCO_M3.md](../entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md) | Integração coletiva das regras candidatas; leitura em projetor |
+| SQ-IDEM | Conclusão idempotente de tarefa | Sequência | B | [PNG](../entrega/m3-final-2026/img/uml/m3-4p/SQ-IDEM_8096-3326.png) | [SVG](../entrega/m3-final-2026/img/uml/m3-4p/SQ-IDEM_8096-3326.svg) | [`8096:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8096-3326) (arquivo de trabalho) | Figma (frame, arquivo de trabalho) | CANDIDATO · NÃO HOMOLOGADO | Especificação final na revisão técnica §14; regras candidatas não integradas às fontes canônicas | Rodada 4P · 2026-11-29 | [REVISAO_TECNICA_UML_E_BANCO_M3.md](../entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md) | Integração coletiva das regras candidatas; leitura em projetor |
+
 ## 6. Diagramas que não existem (não inventar)
 
-- **Diagramas de estados:** nenhum diagrama de máquina de estados foi produzido; o índice da M2 registra que não estavam previstos.
+- **Diagramas de estados:** não existiam até a Rodada 4P; as quatro máquinas MT-01 a MT-04 estão na seção 6. Não há máquina para `RedeCuidado` nem para `Auditoria` (ausência justificada).
 - **Atividades por domínio:** só existe a prancha geral AT-G; não há AT-01/02/03.
 - **UC/CL/SQ do domínio D:** a governança D é transversal e não gerou casos de uso, classes ou sequências próprios (há DB-D e EER-D).
-- **SVG das pranchas UML do Figma:** não exportados; o formato editável é o próprio frame do Figma (ver limitação L-03 no [README](README.md#limitações)).
+- **SVG das pranchas UML do Figma:** só as cinco pranchas da Rodada 4P têm SVG; para as demais, o formato editável é o próprio frame do Figma (ver limitação L-03 no [README](README.md#limitações)). PNG não é formato editável.
 
 ## 7. Outras fontes de diagramas (apoio)
 

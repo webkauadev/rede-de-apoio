@@ -1,6 +1,6 @@
 # Manifesto da entrega acadêmica — M3
 
-**Projeto:** Rede de Apoio a Cuidadores de Idosos · **Entrega:** Milestone 3 (Final), 2026 · **Rodada:** 4K (2026-11-28)
+**Projeto:** Rede de Apoio a Cuidadores de Idosos · **Entrega:** Milestone 3 (Final), 2026 · **Rodada:** 4K (2026-11-28); atualizado na Rodada 4P (2026-11-29)
 
 > Este manifesto lista cada arquivo do pacote acadêmico, sua origem, versão e estado. **Nenhuma fonte original foi movida, apagada ou alterada:** os arquivos copiados continuam em seus locais no repositório, e as cópias têm SHA-256 idêntico ao da fonte ([`arquivos/SHA256SUMS`](arquivos/SHA256SUMS)). As exportações do Figma foram feitas só por leitura; nenhum frame foi editado.
 
@@ -21,7 +21,8 @@ entrega/m3-final-2026/
 │   │   └── correcoes-auditoria/  4 variantes corrigidas da T04 e da T08 (evidência, não versão final)
 │   ├── sitemap/     1 PNG
 │   ├── uml/         6 pranchas gerais (AT-G, UC-G, SQ-G, CL-G, DB-G, EER-G)
-│   │   └── m2/      19 diagramas por domínio da M2
+│   │   ├── m2/      19 diagramas por domínio da M2
+│   │   └── m3-4p/   5 pranchas da Rodada 4P (MT-01–MT-04, SQ-IDEM) em PNG e SVG
 │   └── banco/       12 exportações nativas do Workbench (PNG e SVG)
 └── arquivos/
     ├── sql/         SQL consolidado V1
@@ -111,6 +112,23 @@ entrega/m3-final-2026/
 | DB-G — Modelo físico seletivo (DER) | PNG (5500×3780) | [`img/uml/DB-G_6435-3326.png`](img/uml/DB-G_6435-3326.png) | Figma, página `Modelagem Geral — Entrega Final` (`6430:3326`), frame [`6435:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6435-3326) | exportado em 2026-11-28 | Aceite documental com ressalvas (27/10/2026); não homologado | Figma (link) | L23 | PNG válido |
 | EER-G — Prancha-índice do EER | PNG (3600×2360) | [`img/uml/EER-G_6438-3326.png`](img/uml/EER-G_6438-3326.png) | Figma, página `Modelagem Geral — Entrega Final` (`6430:3326`), frame [`6438:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6438-3326) | exportado em 2026-11-28 | Aceite documental com ressalvas (27/10/2026); não homologado | Figma (link) | L20 | PNG válido |
 
+### Complementação UML · Rodada 4P
+
+PNG **não** é formato editável; o editável é o frame do Figma. O SVG é vetorial, com o texto convertido em contornos (D-16).
+
+| Nome | Tipo | Localização no pacote | Fonte original | Versão | Estado | Editável | Pendência | Verificação |
+|---|---|---|---|---|---|---|---|---|
+| MT-01 — Máquina de estados da solicitação de troca | PNG (3300×2560) | [`img/uml/m3-4p/MT-01_8093-3326.png`](img/uml/m3-4p/MT-01_8093-3326.png) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`), frame [`8093:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8093-3326) | exportado em 2026-11-29 (Rodada 4P) | Produzido por decisão do usuário (D-01, D-06); regras candidatas não integradas; não homologado | Figma (link) | — | PNG válido |
+| MT-01 — Máquina de estados da solicitação de troca | SVG (1.7 MB, texto em contornos) | [`img/uml/m3-4p/MT-01_8093-3326.svg`](img/uml/m3-4p/MT-01_8093-3326.svg) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`), frame [`8093:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8093-3326) | exportado em 2026-11-29 (Rodada 4P) | Produzido por decisão do usuário (D-01, D-06); regras candidatas não integradas; não homologado | Figma (link) | — | XML válido |
+| MT-02 — Máquina de estados da tarefa | PNG (3300×2320) | [`img/uml/m3-4p/MT-02_8094-3326.png`](img/uml/m3-4p/MT-02_8094-3326.png) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`), frame [`8094:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8094-3326) | exportado em 2026-11-29 (Rodada 4P) | Produzido por decisão do usuário (D-01, D-06); regras candidatas não integradas; não homologado | Figma (link) | — | PNG válido |
+| MT-02 — Máquina de estados da tarefa | SVG (1.3 MB, texto em contornos) | [`img/uml/m3-4p/MT-02_8094-3326.svg`](img/uml/m3-4p/MT-02_8094-3326.svg) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`), frame [`8094:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8094-3326) | exportado em 2026-11-29 (Rodada 4P) | Produzido por decisão do usuário (D-01, D-06); regras candidatas não integradas; não homologado | Figma (link) | — | XML válido |
+| MT-03 — Máquina de estados do plantão | PNG (3300×2180) | [`img/uml/m3-4p/MT-03_8095-3326.png`](img/uml/m3-4p/MT-03_8095-3326.png) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`), frame [`8095:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8095-3326) | exportado em 2026-11-29 (Rodada 4P) | Produzido por decisão do usuário (D-01, D-06); regras candidatas não integradas; não homologado | Figma (link) | — | PNG válido |
+| MT-03 — Máquina de estados do plantão | SVG (1.5 MB, texto em contornos) | [`img/uml/m3-4p/MT-03_8095-3326.svg`](img/uml/m3-4p/MT-03_8095-3326.svg) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`), frame [`8095:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8095-3326) | exportado em 2026-11-29 (Rodada 4P) | Produzido por decisão do usuário (D-01, D-06); regras candidatas não integradas; não homologado | Figma (link) | — | XML válido |
+| MT-04 — Máquina de estados do anexo | PNG (2900×2020) | [`img/uml/m3-4p/MT-04_8095-3364.png`](img/uml/m3-4p/MT-04_8095-3364.png) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`), frame [`8095:3364`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8095-3364) | exportado em 2026-11-29 (Rodada 4P) | Produzido por decisão do usuário (D-01, D-06); regras candidatas não integradas; não homologado | Figma (link) | — | PNG válido |
+| MT-04 — Máquina de estados do anexo | SVG (0.8 MB, texto em contornos) | [`img/uml/m3-4p/MT-04_8095-3364.svg`](img/uml/m3-4p/MT-04_8095-3364.svg) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`), frame [`8095:3364`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8095-3364) | exportado em 2026-11-29 (Rodada 4P) | Produzido por decisão do usuário (D-01, D-06); regras candidatas não integradas; não homologado | Figma (link) | — | XML válido |
+| SQ-IDEM — Sequência de conclusão idempotente | PNG (4096×3668) | [`img/uml/m3-4p/SQ-IDEM_8096-3326.png`](img/uml/m3-4p/SQ-IDEM_8096-3326.png) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`), frame [`8096:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8096-3326) | exportado em 2026-11-29 (Rodada 4P) | Produzido por decisão do usuário (D-01, D-06); regras candidatas não integradas; não homologado | Figma (link) | — | PNG válido (lado maior limitado a 4096 px pelo exportador; o SVG mantém a escala integral) |
+| SQ-IDEM — Sequência de conclusão idempotente | SVG (2.0 MB, texto em contornos) | [`img/uml/m3-4p/SQ-IDEM_8096-3326.svg`](img/uml/m3-4p/SQ-IDEM_8096-3326.svg) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`), frame [`8096:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8096-3326) | exportado em 2026-11-29 (Rodada 4P) | Produzido por decisão do usuário (D-01, D-06); regras candidatas não integradas; não homologado | Figma (link) | — | XML válido |
+
 ### Diagramas por domínio (M2)
 
 | Nome | Tipo | Localização no pacote | Fonte original | Versão | Estado | Editável | Pendência | Verificação |
@@ -191,7 +209,7 @@ Arquivo canônico: [`tcyj2fkTXei2CJbqaRxqCp`](https://www.figma.com/design/tcyj2
 
 ## 5. Totais
 
-- **Arquivos em `img/` e `arquivos/`:** 85 (mais o `SHA256SUMS`).
+- **Arquivos em `img/` e `arquivos/`:** 95 (mais o `SHA256SUMS`).
 - **Cópias de arquivos do repositório:** 40, todas com SHA-256 idêntico ao da fonte.
-- **Exportações do Figma:** 45 (6 pranchas gerais, 19 diagramas da M2, o Site Map e 19 frames do protótipo).
-- **Tamanho:** 11.8 MB.
+- **Exportações do Figma:** 55 (6 pranchas gerais, 19 diagramas da M2, o Site Map, 19 frames do protótipo e 5 pranchas da Rodada 4P em PNG e SVG).
+- **Tamanho:** 21.0 MB.
