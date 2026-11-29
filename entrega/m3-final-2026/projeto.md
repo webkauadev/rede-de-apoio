@@ -371,7 +371,7 @@ As evidências documentais mostram que o projeto tem uma **base documental estru
 
 ## 10. Metodologia Kanban
 
-**Situação: parcialmente documentado** (missão M3-GITLAB-01, coleta de 28/11/2026). A coleta das evidências foi concluída; a regularização acadêmica das tarefas continua pendente (L25). Detalhe por tarefa em [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md).
+**Situação: parcialmente documentado** (M3: missão M3-GITLAB-01, coleta de 28/11/2026, seções 10.1–10.5; semestre: coleta consolidada de 29/11/2026, seção 10.6, Rodada 4M). A coleta das evidências foi concluída; a regularização acadêmica das tarefas continua pendente (L25). Detalhe por tarefa da M3 em [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md).
 
 ### 10.1 Método e plataforma
 
@@ -417,6 +417,57 @@ Cada integrante atribuiu a si mesmo e movimentou **apenas as próprias tarefas**
 > **Critério de conclusão:** tarefas regularizadas e validadas, com fechamento nativo registrado.
 >
 > **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
+
+### 10.6 Processo do semestre (M1–M3) — coleta consolidada de 29/11/2026
+
+As seções 10.1–10.5 descrevem as 24 issues da M3 na coleta de 28/11/2026 e são mantidas como registro. Esta seção amplia a visão para o semestre inteiro.
+
+- **Coleta:** somente leitura, por GET autenticado na API do GitLab (projeto 492), com paginação completa, em **29/11/2026 às 15:34** (America/Porto_Velho, UTC−4). Foram lidos issues em todos os estados, eventos de label, de estado e de milestone e notas. A exportação bruta não é publicada; os agregados estão no [acervo de métricas](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/08-metricas/METRICAS_CONSOLIDADAS_SEMESTRE.md) ([JSON](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/08-metricas/METRICAS_CONSOLIDADAS_SEMESTRE.json)).
+- **População:** **190 issues** (#21–#278, com lacunas na numeração), todas vinculadas a uma das três milestones de grupo do projeto. Nenhuma issue sem milestone e nenhuma transferida entre milestones, o que afasta dupla contagem.
+
+| Milestone (GitLab) | Janela registrada | Issues | Cadastro | Label `workflow::Closed` em 29/11 | Fechadas nativamente em 29/11 |
+|---|---|---:|---|---:|---:|
+| Milestone 1 (id 33) | 21/07–15/09/2026 | 70 | 66 na semana de 24/08; 3 na semana seguinte; 1 em 09/09 | 70 | 0 |
+| Milestone 2 (id 34) | 16/09–20/10/2026 | 96 | 96 em 13/10 | 96 | 0 |
+| Milestone 3 (Final) (id 35) | 21/10–08/12/2026 | 24 | 24 em 11/11 | 20 | 0 |
+| **Semestre** | — | **190** | Cadastro em lote no início de cada ciclo | **186** | **0** |
+
+**Fechamento e reabertura:** houve um único evento de fechamento nativo no semestre: a #34 (M1) foi fechada em 09/09/2026 às 14:31:33 e reaberta 9 segundos depois pelo mesmo usuário. No momento da coleta, nenhuma issue estava fechada. O tratamento desse evento nas métricas está na [seção 23.7](#237-fechamento-nativo-reabertura-e-convenção-operacional).
+
+**Organização do trabalho:** desde a M1, a equipe divide o trabalho em quatro frentes por domínio: David (rede e apoio), Ruan (organização operacional), Henrique (registros e saúde) e Kauã (controle e rastreabilidade). A Monitoria 1 distribuiu 35 User Stories por afinidade funcional (8 para Kauã e 9 para cada um dos demais), conforme os slides da monitoria no Figma (`5496:542`, `5496:675`).
+
+**Dimensões da contribuição registrada** (contagens do GitLab, sem juízo de esforço):
+
+| Milestone | Autoria das issues | Assignee | Movimentações registradas (adições de `Doing` e `Closed`) |
+|---|---|---|---|
+| M1 | Kauã 19 · David 18 · Ruan 17 · Henrique 16 | Kauã 20 · David 17 · Ruan 17 · Henrique 16 | Ruan 30 · Kauã 28 · David 26 · Henrique 26 |
+| M2 | Kauã 96 | 24 por integrante | 44 por integrante |
+| M3 | Kauã 24 | David 6 · Henrique 6 · Ruan 6 · Kauã 1 · sem assignee 5 | David 12 · Henrique 12 · Ruan 12 · Kauã 5 |
+
+Essas colunas medem coisas diferentes e não se substituem:
+
+- **autoria** é quem criou a issue;
+- **atribuição** é o assignee;
+- **movimentação** é quem moveu a issue no board;
+- **conclusão pelo quadro** é a label `workflow::Closed` (aceite da equipe);
+- **contribuição técnica** são os artefatos e commits no GitHub, **não medidos por integrante** nesta coleta;
+- **validação acadêmica** é o fechamento nativo após validação, que **não ocorreu** em nenhuma issue.
+
+No semestre, as 1.273 notas das issues são todas notas de sistema; **não há comentários de usuário**. Há um único merge request (edição de README, aberto), sem relação com o fluxo do board.
+
+**Ponto de conformidade a esclarecer:** as Diretrizes dizem que "cada integrante é responsável por criar e movimentar suas próprias tarefas; não é permitido que apenas uma pessoa crie e mova todas as tarefas do grupo" (R67 §4; RFP §7). Na M1, a autoria está distribuída entre os quatro integrantes. Na M2 e na M3, **todas as issues foram criadas pela mesma conta**, enquanto a movimentação está distribuída. Na M3, a criação concentrada decorre de decisão operacional da equipe (seção 10.3). O fato é registrado como ponto a esclarecer com o professor (L25), **sem presumir irregularidade definitiva**.
+
+**Evolução do processo:**
+
+- Issues levadas a `Closed` sem passagem registrada por `Doing`: 32 de 70 na M1, 16 de 96 na M2 e 0 na M3. O uso da coluna `Doing` cresceu ao longo do semestre.
+- As conclusões pelo quadro concentram-se nas semanas que antecedem cada milestone (seção 23.9).
+- O WIP máximo foi 4 na M1 e na M2 e 5 na M3.
+
+**Atualização das issues #274 e #275 (coleta de 29/11/2026):** às 15:01, antes da coleta, a #274 recebeu `workflow::Closed` e saiu de `workflow::Doing` (manteve também `workflow::Backlog`), e a #275 entrou em `workflow::Doing` (também com `workflow::Backlog`). As #276–#278 continuavam só com `workflow::Backlog`. A tabela 10.4 reflete a coleta de 28/11 e não foi reescrita.
+
+**GitHub técnico × GitLab acadêmico:** o GitHub `webkauadev/rede-de-apoio` guarda requisitos, artefatos, PRs e a documentação; o GitLab `projeto6` é a plataforma acadêmica obrigatória do processo Kanban (R67 §4–§5). Commits e PRs do GitHub **não** foram usados como evidência do processo acadêmico nesta seção.
+
+**Limitações das evidências individuais:** a coleta mostra eventos registrados, não esforço nem qualidade; a contribuição técnica por integrante no GitHub não foi medida; a validação acadêmica das tarefas não está registrada. As métricas do processo estão nas [seções 23.6–23.10](#236-coleta-consolidada-do-semestre-29112026).
 
 ## 11. Requisitos funcionais
 
@@ -4325,7 +4376,7 @@ Totais conferidos: 34 tabelas (34 blocos `CREATE TABLE` no SQL = 34 do manifesto
 
 ## 23. Processos e métricas
 
-**Situação: parcialmente documentado** (coleta de 28/11/2026; revisão da Rodada 4I). O Throughput por fechamento nativo e o WIP foram calculados; Lead Time e Cycle Time aguardam fechamentos nativos (L26).
+**Situação: parcialmente documentado.** As seções 23.1–23.5 registram a coleta das 24 issues da M3 em 28/11/2026 (Rodada 4I) e são **preservadas como registro histórico**. As seções 23.6–23.10 trazem a coleta consolidada do semestre em 29/11/2026 (Rodada 4M), que **prevalece** para a M3 onde os números diferem. O Throughput por fechamentos definitivos e o WIP foram calculados; Lead Time e Cycle Time por fechamentos definitivos continuam indisponíveis (L26).
 
 ### 23.1 Fonte, período e população
 
@@ -4342,7 +4393,7 @@ As Diretrizes GERAIS tornam as quatro métricas obrigatórias na FS I (R67 §2),
 |---|---|---|
 | Throughput | Issues fechadas nativamente por período (semana) | R67 §6: "é esse fechamento — não a label — que deve ser usado para calcular o Throughput"; R70 §5 |
 | Lead Time | Fechamento nativo − criação da issue | R70 §5: "Data de criação até o fechamento" |
-| Cycle Time | Fechamento nativo − entrada em `workflow::Doing` | R70 §5: "Data em que entrou em workflow::Doing até o fechamento". Nenhuma issue entrou em `Doing` mais de uma vez, então não há ambiguidade de data. |
+| Cycle Time | Fechamento nativo − entrada em `workflow::Doing` | R70 §5: "Data em que entrou em workflow::Doing até o fechamento". Nenhuma das 24 issues da M3 entrou em `Doing` mais de uma vez, então não há ambiguidade de data. No semestre, uma issue da M1 entrou duas vezes (seção 23.8). |
 | WIP | Issues com `workflow::Doing` num dado momento | R67 §6 ("Doing — conta para o WIP"); R70 §5 |
 
 ### 23.3 Situação das issues no momento da coleta
@@ -4362,7 +4413,7 @@ Em 26/11/2026, às 23:59: 17 com `workflow::Closed`, 1 com `workflow::Doing` (#2
 
 | Métrica | População | Resultado | Limitação |
 |---|---|---|---|
-| **Throughput** | 24 | **0** no período; semana ISO 46: 0, 47: 0, 48 (parcial): 0 | Nenhuma issue foi fechada nativamente |
+| **Throughput** | 24 | **0** no período; semana ISO 46: 0, 47: 0, 48 (parcial): 0 | Nenhuma das 24 issues da M3 foi fechada nativamente (o único evento do semestre, revertido, é da M1; seção 23.7) |
 | **Lead Time** | Issues fechadas nativamente (0) | **Indisponível** | Depende de fechamento nativo |
 | **Cycle Time** | Issues fechadas nativamente (0) | **Indisponível** | Depende de fechamento nativo |
 | **WIP no momento da coleta** | 24 | **1** (#274) | Valor de 28/11 às 15:31, não de fim de dia; a #274 tem duas labels de workflow |
@@ -4385,9 +4436,95 @@ Medem o tempo até a **label** `workflow::Closed`, que **não** é fechamento na
 
 **Limitações:** a label pode ser aplicada sem que o checklist esteja completo (há 12 issues com label `Closed` e checklist 0/9). Os indicadores refletem movimentação no board, não a conclusão validada da tarefa.
 
+### 23.6 Coleta consolidada do semestre (29/11/2026)
+
+- **Fonte:** GitLab `projeto6` (id 492), por GET autenticado com paginação completa: issues em todos os estados, `resource_label_events`, `resource_state_events`, `resource_milestone_events` e notas. A exportação bruta não é publicada.
+- **Momento:** 29/11/2026, **15:34**, em America/Porto_Velho (UTC−4). Todas as datas e semanas ISO usam esse fuso, inclusive para a M1 e a M2.
+- **População:** 190 issues: M1 70, M2 96 e M3 24 (seção 10.6).
+- **Períodos:** as janelas das milestones no GitLab (M1 21/07–15/09, M2 16/09–20/10, M3 21/10–08/12/2026); a M3 está em andamento e foi medida até a coleta. O primeiro `workflow::Doing` do semestre é de 31/08/2026, 22:00.
+- **Agregados publicados:** [METRICAS_CONSOLIDADAS_SEMESTRE.md](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/08-metricas/METRICAS_CONSOLIDADAS_SEMESTRE.md) e [JSON](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/08-metricas/METRICAS_CONSOLIDADAS_SEMESTRE.json), no acervo do repositório; a seção 9 desse documento traz as correções de 29/11.
+
+### 23.7 Fechamento nativo, reabertura e convenção operacional
+
+| Grandeza | Valor | Evidência |
+|---|---:|---|
+| Issues fechadas nativamente no momento da coleta | **0** de 190 | Estado `opened` em todas; `closed_at` vazio |
+| Eventos históricos de fechamento nativo | **1** | #34 (M1), `closed` em 09/09/2026, 14:31:33 |
+| Fechamentos posteriormente revertidos | **1** | A mesma #34, `reopened` às 14:31:42 (9 s depois) |
+| Fechamentos definitivos elegíveis para cálculo | **0** | — |
+| Conclusões pelo quadro (label `workflow::Closed`) | **186** de 190 | Eventos de label |
+
+**Convenção operacional da equipe** (as fontes não tratam de reabertura; R67 §6 e R70 §5 falam só em "issues fechadas"; **não é determinação do professor**):
+
+- o Throughput oficial conta apenas fechamentos vigentes;
+- Lead Time e Cycle Time oficiais usariam o último fechamento vigente;
+- no quadro, cada issue conta uma vez, na última adição de `workflow::Closed`.
+
+Por essa convenção, o **Throughput por fechamentos definitivos é 0** no semestre, e **Lead Time e Cycle Time por fechamentos definitivos continuam indisponíveis**. Conclusão pelo quadro **não** é fechamento nativo.
+
+### 23.8 Métricas por milestone e do semestre
+
+| Indicador | M1 | M2 | M3 | Semestre |
+|---|---:|---:|---:|---:|
+| Issues | 70 | 96 | 24 | 190 |
+| Com label `Closed` | 70 | 96 | 20 | 186 |
+| Atualmente fechadas nativamente | 0 | 0 | 0 | 0 |
+| Throughput por fechamentos definitivos | 0 | 0 | 0 | 0 |
+| Lead Time e Cycle Time por fechamentos definitivos | indisponíveis | indisponíveis | indisponíveis | indisponíveis |
+| **Lead Time auxiliar** (criação → `Closed`), mediana | **14,6 d** | **3,2 d** | **8,3 d** | **5,2 d** |
+| Lead Time auxiliar: média · p25–p75 · máximo | 12,7 d · 7,7–15,8 d · 16,9 d | 3,6 d · 2,8–4,8 d · 6,1 d | 9,4 d · 5,9–13,7 d · 17,7 d | 7,6 d · 3,1–13,8 d · 17,7 d |
+| Denominador do Lead Time auxiliar | 70 | 96 | 20 | **186** |
+| **Cycle Time auxiliar** (`Doing` → `Closed`), mediana | **2,3 h** | **1,1 h** | **28,5 h** | **1,7 h** |
+| Cycle Time auxiliar: média · p25–p75 · máximo | 10,4 h · 1,4–5,4 h · 167 h | 3,9 h · 0,7–3,3 h · 53 h | 61,4 h · 24–77 h · 383 h | 14,1 h · 0,8–12,2 h · 383 h |
+| Denominador do Cycle Time auxiliar (elegíveis / com `Closed`) | 38 / 70 | 80 / 96 | 20 / 20 | **138 / 186** |
+| WIP máximo | 4 | 4 | 5 | 5 |
+| WIP médio ponderado no tempo | 0,29 | 0,37 | 1,29 | 0,90 |
+
+**Metodologia dos indicadores auxiliares:**
+
+- A conclusão é a **última** adição de `workflow::Closed` nas issues que ainda têm essa label. O início é a **primeira** entrada em `workflow::Doing` anterior a ela (uma issue da M1 entrou em `Doing` duas vezes).
+- As **48 issues** concluídas sem passagem registrada por `Doing` (32 da M1 e 16 da M2) **não têm duração auxiliar calculável** e ficam fora do Cycle Time; elas não recebem duração zero.
+- Os valores do semestre foram calculados sobre a população inteira, **não** como média das três milestones.
+- O WIP médio usa a janela de cada milestone; o do semestre vai do primeiro `Doing` (31/08) até a coleta. A janela da M1 começa em 21/07, antes do primeiro `Doing`, o que reduz a média, mas não o máximo.
+
+**Diferença em relação à seção 23.5:** a coleta de 28/11 usou a **primeira** adição da label e 19 issues; esta usa a **última** adição e 20 issues, com a mesma regra para as três milestones. Por isso a mediana do Lead Time auxiliar da M3 passa de 7,93 d para 8,3 d.
+
+### 23.9 Throughput semanal pelo quadro e evolução do WIP
+
+| Semana ISO (UTC−4) | S35 | S36 | S37 | S38 | S39 | S40 | S41 | S42 | S43 | S44 | S45 | S46 | S47 | S48* |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Conclusões pelo quadro | 0 | 16 | 54 | 0 | 0 | 0 | 0 | 87 | 9 | 0 | 0 | 3 | 9 | 8 |
+| WIP máximo no dia, maior valor da semana | 0 | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 3 | 0 | 0 | 5 | 5 | 3 |
+
+\* S48 parcial, até a coleta (29/11, 15:34). Zero significa semana sem evento; da S49 em diante não há dados.
+
+- **WIP:** máximo de **5**, atingido pela primeira vez em 12/11/2026 às 19:16; médio de **0,90** no semestre; **1** no momento da coleta (a #275).
+- **Teto da oficina:** a oficina sugere "1 a 2 itens por integrante em Doing; grupo de 4 → limite entre 4 e 6" (R70), o que é um **teto**. O WIP nunca passou de 6 e superou 4 apenas nas semanas S46 e S47; na maior parte do semestre ficou abaixo de 4.
+- **Comparação entre milestones:** a M1 e a M2 tiveram ciclos curtos e conclusões concentradas no fim do período, com muitas issues sem passagem por `Doing`. A M3 tem tarefas maiores de consolidação, Cycle Time mais longo e uso completo da coluna `Doing`.
+
+### 23.10 Comparação com as métricas apresentadas e limitações
+
+| Milestone | Apresentado na época | Recalculado em 29/11 | Situação |
+|---|---|---|---|
+| M1 (slide de métricas, Figma `6023:1166`) | 70 issues; Lead Time de 15 d; Cycle Time de 2 h (38/70); S36 16 e S37 54 | 70; 14,6 d; 2,3 h (38/70); 16 e 54 | Confere |
+| M2 (slide 18 da narrativa, `6330:3456`) | 96 issues; Lead Time de 3 d; Cycle Time de 1 h; S42 77 e S43 19 | 96; 3,2 d; 1,1 h; **S42 87 e S43 9** | Diverge só no Throughput semanal |
+| M3 (coleta de 28/11, seção 23.4) | 19 com `Closed`; WIP 1 (#274); máximo 5 | 20 com `Closed`; WIP 1 (#275); máximo 5 | Atualizado pela movimentação de 29/11, 15:01 |
+
+**Divergência da M2:** o slide da M2 agrupou as semanas em UTC. As 10 issues #170, #190–#193, #206, #207 e #232–#234 receberam `Closed` no domingo, 18/10, entre 20:13 e 23:21 (UTC−4), que já é segunda-feira, 19/10, em UTC. Em UTC−4, a contagem fica 87/9. Nenhuma conclusão da M1 ou da M3 muda de semana com o fuso. Além disso, os slides da M1 e da M2 chamavam de "concluídas" issues que só tinham a label.
+
+**Limitações:**
+
+1. Não há fechamento definitivo, então as métricas oficiais de tempo estão indisponíveis no semestre inteiro.
+2. Os indicadores pela label medem o aceite da equipe, não a validação acadêmica.
+3. O Cycle Time auxiliar cobre 138 das 186 issues concluídas pelo quadro.
+4. As issues foram cadastradas em lote; o Lead Time inclui o tempo em fila desde o cadastro.
+5. A M3 está em andamento.
+6. O WIP atual pode mudar até a apresentação.
+7. A coleta de 28/11 (seções 23.1–23.5) continua válida como registro do estado daquele dia.
+
 > 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L26**
 >
-> **Insumo necessário:** fechamentos nativos das tarefas validadas, para calcular Lead Time e Cycle Time oficiais e atualizar o Throughput.
+> **Insumo necessário:** fechamentos nativos definitivos das tarefas validadas, para calcular Lead Time e Cycle Time oficiais e atualizar o Throughput (seções 23.7–23.8).
 >
 > **Providência:** recalcular as métricas por nova coleta somente leitura depois dos fechamentos nativos.
 >
@@ -4412,7 +4549,7 @@ Colunas das tabelas:
 | L01 | **RESOLVIDA COM EVIDÊNCIA (Rodada 4H.1).** Critérios e pontuação da M3 conferidos nas Diretrizes GERAIS §9.1 (R67, cópia arquivada do AVA): Documentação do Projeto 40, Diagramas UML 20, Modelagem do Banco de Dados 10, Processos 5, Apresentação 15, Auto-avaliação 5, Nota do Cliente 5, total 100. Ressalva: a cópia arquivada pode não refletir alterações posteriores no AVA. | [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md); [README](README.md#objetivo-da-entrega-m3) | Todos os critérios | Conferência registrada em [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md) |
 | L02 | Datas conferidas no cronograma (R68): Monitoria 3 em 01/12/2026, Milestone 3 (Final) em 08/12/2026 e Avaliação da Fábrica em 15/12/2026. A própria fonte declara o calendário **não definitivo** ("Aguardando calendário definitivo"). | [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md); [README](README.md#situação-acadêmica) | Todos os critérios | Confirmação do calendário definitivo |
 | L03 | Não foi localizada, nas fontes consultadas, comprovação de homologação acadêmica. Documentação redigida, aceite documental do solicitante (27/10/2026) e encerramento operacional da M2 (PR #137, não mesclado) **não** equivalem a parecer ou nota do professor. | [Seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720); [README](README.md#situação-acadêmica) | Documentação, UML, Banco | Parecer ou nota do professor registrado |
-| L04 | O material de apresentação existente (índice e frames da M2) pertence à **M2**, e não à apresentação final da M3. | [Seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720); [capítulos 18–20](#18-diagramas-de-sequência) | Apresentação | Ver L29 |
+| L04 | O material de apresentação existente (índice e frames da M2) pertence à **M2**, e não à apresentação final da M3. **Rodada 4M:** a condição de fato foi superada, porque existe a apresentação consolidada da M3 (ver L29). Pelo critério original, a L04 é encerrada junto com a L29 e continua aberta. | [Seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720); [capítulos 18–20](#18-diagramas-de-sequência) | Apresentação | Ver L29 |
 | L05 | As diretrizes UML deste documento derivam de um PDF de aula (`diagramas/Aula_UML_60_Slides_Integral.pdf`) e de sua transcrição (`Aula_UML_Transcricao.md`), que **não estão versionados** no repositório; usa-se o resumo [`diretrizes-professor.md`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/diretrizes-professor.md). | [Capítulo 25](#25-referências) | UML | PDF original disponível ou resumo validado pela equipe |
 
 ### 24.2 Cliente e stakeholders
@@ -4458,8 +4595,8 @@ Colunas das tabelas:
 
 | ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
 |---|---|---|---|---|
-| L25 | **Coleta de evidências concluída** (M3-GITLAB-01, 28/11/2026): 24 issues criadas pela conta de Kauã (decisão operacional do Manual V2), 19 assignees definidos pelos próprios integrantes, cada um movimentando só as suas tarefas, 0 comentários e 0 fechamentos nativos. **Regularização acadêmica pendente:** comentários com links, pareceres dos revisores, checklists, atribuição das #274–#278 e esclarecimento do professor sobre a criação concentrada (RFP §7). | [Capítulo 10](#10-metodologia-kanban); [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md) | Processos | Tarefas regularizadas e validadas; criação concentrada esclarecida |
-| L26 | **Métricas disponíveis:** Throughput por fechamento nativo = 0; WIP atual 1; WIP máximo reconstruído 5; indicadores auxiliares pela label `Closed`. **Aguardam fechamento nativo:** Lead Time e Cycle Time oficiais. Nenhum valor foi inventado. | [Capítulo 23](#23-processos-e-métricas) | Processos | Métricas oficiais recalculadas após os fechamentos nativos |
+| L25 | **Coleta de evidências concluída** (M3-GITLAB-01, 28/11/2026): 24 issues criadas pela conta de Kauã (decisão operacional do Manual V2), 19 assignees definidos pelos próprios integrantes, cada um movimentando só as suas tarefas, 0 comentários e 0 fechamentos nativos. **Regularização acadêmica pendente:** comentários com links, pareceres dos revisores, checklists, atribuição das #274–#278 e esclarecimento do professor sobre a criação concentrada (RFP §7). **Rodada 4M:** no semestre, a autoria está distribuída na M1 e concentrada numa só conta na M2 e na M3, com movimentação distribuída; não há comentários de usuário em nenhuma das 190 issues (seção 10.6). | [Capítulo 10](#10-metodologia-kanban); [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md) | Processos | Tarefas regularizadas e validadas; criação concentrada esclarecida |
+| L26 | **Métricas do semestre (coleta de 29/11/2026, seções 23.6–23.10):** 190 issues, 186 com label `Closed`, 0 fechadas nativamente; 1 fechamento nativo revertido (#34); Throughput por fechamentos definitivos = 0 (convenção operacional da equipe); indicadores auxiliares com denominadores (Lead Time 186; Cycle Time 138 de 186); WIP máximo 5, médio 0,90, atual 1. **Aguardam fechamento definitivo:** Lead Time e Cycle Time oficiais. Nenhum valor foi inventado. | [Capítulo 23](#23-processos-e-métricas) | Processos | Métricas oficiais recalculadas após fechamentos nativos definitivos |
 
 ### 24.7 Entregáveis finais
 
@@ -4467,7 +4604,7 @@ Colunas das tabelas:
 |---|---|---|---|---|
 | L27 | Nenhum capítulo está sem redação. Os capítulos 6–10, 15–20, 22, 23 e 25 estão parcialmente documentados, e cada um tem suas pendências de origem. | [README](README.md#índice-e-situação-das-seções) | Documentação, UML, Banco, Processos | Pendências de origem encerradas |
 | L28 | As matrizes de rastreabilidade (capítulo 22) são parciais. | [Capítulo 22](#22-matrizes-de-rastreabilidade) | Documentação | Ver L24 |
-| L29 | **Apresentação final da M3:** existem o [roteiro](APRESENTACAO_FINAL_M3_ROTEIRO.md) (12 slides, 13:15) e uma [primeira versão em HTML](APRESENTACAO_FINAL_M3.html). Falta a versão definitiva, a ser reconstruída na identidade visual e na dinâmica da M2, com as métricas do capítulo 23, ensaio e aprovação da equipe. A exigência é a modelagem do banco de dados em 10 a 15 minutos, com descrição do produto, equipe, métricas, dificuldades e aprendizagem (R67 §8 e §8.3). | [README](README.md#itens-fora-do-projetomd-pendentes) | Apresentação | Slides definitivos vinculados |
+| L29 | **Apresentação final da M3 (Rodada 4M):** a apresentação consolidada foi construída no Figma ([`Zd6KzeEU816Hubpjvr9nX3`, página `13:2`](https://www.figma.com/design/Zd6KzeEU816Hubpjvr9nX3/?node-id=13-2); reserva [`13:3`](https://www.figma.com/design/Zd6KzeEU816Hubpjvr9nX3/?node-id=13-3)): 23 slides principais e 15 de reserva, na identidade visual da M2 e da M3, com duração planejada de 14:10 e Henrique Bonatto como apresentador único. Há roteiro integral sincronizado com as notas ([roteiro](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/05-roteiros/ROTEIRO_HENRIQUE_M3_FINAL.md)), métricas do semestre (seções 23.6–23.10), demonstração do protótipo preparada com plano B oral e auditorias visuais e técnicas realizadas ([slides e notas](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/01-apresentacoes/m3-final-consolidada/TEXTOS_E_NOTAS.md)). Há também uma ferramenta privada de ensaio em HTML, aprovada pelo ChatGPT para uso em computador e não publicada, porque contém fotos da equipe. **Limitações:** duração não comprovada por ensaio; navegação do protótipo conferida só estruturalmente; sem teste em projetor; aprendizados reais da equipe ausentes (slide 22); responsividade limitada da ferramenta em celulares; apresentação não homologada. O [roteiro](APRESENTACAO_FINAL_M3_ROTEIRO.md) de 12 slides e o [HTML](APRESENTACAO_FINAL_M3.html) desta pasta são **versões históricas**. A exigência é a modelagem do banco de dados em 10 a 15 minutos, com descrição do produto, equipe, métricas, dificuldades e aprendizagem (R67 §8 e §8.3). | [README](README.md#itens-fora-do-projetomd-pendentes) | Apresentação | Ensaio cronometrado dentro de 10–15 min, teste em projetor, aprendizados reais incorporados e aprovação da equipe registrados |
 | L30 | **Autoavaliação:** a exigência é uma autoavaliação/avaliação 360° **coletiva** por milestone, refletindo aprendizagem, dificuldades e participação de cada membro (R67 §9). Não foi localizada nas fontes consultadas. Nenhum texto foi redigido em nome da equipe. | [README](README.md#itens-fora-do-projetomd-pendentes) | Autoavaliação | Avaliação 360° coletiva preenchida pela equipe e vinculada |
 | L31 | **Avaliação da cliente:** ver L08. | [README](README.md#situação-acadêmica) | Cliente | Ver L08 |
 | L32 | **Materiais editáveis e imagens:** `img/` e `arquivos/` criados na Rodada 4K, com 66 arquivos (cópias íntegras e exportações atuais) e `SHA256SUMS`; ver [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md). Falta decidir o formato editável de entrega (D6): hoje, Figma (link) para protótipo e UML, e `.mwb` e SQL para o banco. | [README](README.md#itens-fora-do-projetomd-pendentes); [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720) | UML, Apresentação | Decisão sobre o formato registrada |
@@ -4488,7 +4625,7 @@ Colunas das tabelas:
 | Entregáveis finais | 9 | 9 | 0 |
 | **Total** | **35** | **31** | **4** |
 
-Os IDs são estáveis: L01, L14, L16 e L18 continuam registradas com a situação "resolvida com evidência". L21 e L34 estão abertas como acompanhamento, fora do escopo documental. O controle de cada pendência está em [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md). As decisões D1–D10 do planejamento estão no [PR #139](https://github.com/webkauadev/rede-de-apoio/blob/2936b8b347e3aa99403e2e6181840d9692e4eed1/docs/08_MILESTONE/M3_2026/DECISOES_E_BLOQUEIOS.md), ainda não mesclado.
+Os IDs são estáveis: L01, L14, L16 e L18 continuam registradas com a situação "resolvida com evidência". A classificação operacional de cada pendência (categorias A–G), com próxima ação, dependências e prioridade, está em [PENDENCIAS_PARA_EQUIPE.md, seção F](PENDENCIAS_PARA_EQUIPE.md#f-classificação-operacional-rodada-4m) (Rodada 4M). L21 e L34 estão abertas como acompanhamento, fora do escopo documental. O controle de cada pendência está em [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md). As decisões D1–D10 do planejamento estão no [PR #139](https://github.com/webkauadev/rede-de-apoio/blob/2936b8b347e3aa99403e2e6181840d9692e4eed1/docs/08_MILESTONE/M3_2026/DECISOES_E_BLOQUEIOS.md), ainda não mesclado.
 
 ## 25. Referências
 

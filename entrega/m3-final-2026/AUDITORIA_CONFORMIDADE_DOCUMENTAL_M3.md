@@ -1,7 +1,7 @@
 # Auditoria de conformidade documental — M3
 
 **Projeto:** Rede de Apoio a Cuidadores de Idosos · **Disciplina:** Fábrica de Software I — IFRO · **Entrega:** Milestone 3 (Final), 2026
-**Rodada:** 4I · **Data:** 2026-11-28 · **Base:** branch `docs/m3-documentacao-base-20261128` (PR #140, Draft)
+**Rodada:** 4I, atualizada na 4M · **Data:** 2026-11-28; atualização em 2026-11-29 · **Base:** branch `docs/m3-documentacao-base-20261128` (PR #140, Draft)
 
 > 🚧 **Esta auditoria não é homologação.** Ela confronta a documentação com o modelo de documentação da equipe e com as fontes do AVA em cópia arquivada. "Atendida com evidência" significa que o conteúdo exigido existe e tem fonte; **não** significa avaliação, nota ou aprovação do professor ou da cliente, que não foram localizadas (L03, L08). Controle das pendências: [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
@@ -51,10 +51,10 @@
 | Documentação do Projeto (40) | R67 §9.1 | Seção 2 desta auditoria | Parcial | Pendências da seção 2 |
 | Diagramas UML (20) | R67 §9.1 | Capítulos 17–21 | Parcial | L18–L20 |
 | Modelagem do Banco de Dados (10) | R67 §9.1 | Capítulo 16 | Parcial | L22, L23 |
-| Processos (5): GitLab obrigatório e contribuição individual | R67 §4, §5, §7, §9; R69 §7 | [Capítulo 10](projeto.md#10-metodologia-kanban); [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md) | **Parcial, com risco:** 24 issues criadas pela conta de Kauã; 0 comentários; contribuição individual comprovada só parcialmente (5 tarefas de Kauã) | Regularização e esclarecimento do professor (L25) |
-| Métricas Cycle Time, Lead Time, Throughput e WIP | R67 §2; R70 §5 | [Capítulo 23](projeto.md#23-processos-e-métricas) | **Parcial:** Throughput 0 e WIP calculados; Lead e Cycle Time indisponíveis sem fechamento nativo | Fechamentos nativos após validação (L26) |
+| Processos (5): GitLab obrigatório e contribuição individual | R67 §4, §5, §7, §9; R69 §7 | [Capítulo 10](projeto.md#10-metodologia-kanban) (seção 10.6, semestre); [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md) | **Parcial, com risco:** 190 issues no semestre; autoria distribuída na M1 e concentrada numa conta na M2 e na M3, com movimentação distribuída; nenhum comentário de usuário; nenhum fechamento definitivo | Regularização e esclarecimento com o professor (L25) |
+| Métricas Cycle Time, Lead Time, Throughput e WIP | R67 §2; R70 §5 | [Capítulo 23](projeto.md#23-processos-e-métricas), seções 23.6–23.10 (semestre, 29/11/2026) | **Parcial:** Throughput por fechamentos definitivos = 0 e WIP (máximo 5, médio 0,90, atual 1) calculados; indicadores auxiliares com denominadores; Lead Time e Cycle Time oficiais indisponíveis sem fechamento definitivo | Fechamentos nativos definitivos após a validação (L26) |
 | Fluxo mínimo do board | R67 §6 | Capítulo 10 | Atendida com evidência: labels Backlog, Opened, Doing e Closed em uso | — |
-| Apresentação (15): banco de dados, 10–15 min, produto, equipe, métricas, dificuldades e aprendizagem | R67 §8, §8.3 | [Roteiro](APRESENTACAO_FINAL_M3_ROTEIRO.md) (13:15) e [HTML](APRESENTACAO_FINAL_M3.html) | Parcial | Missão própria da apresentação (L29) |
+| Apresentação (15): banco de dados, 10–15 min, produto, equipe, métricas, dificuldades e aprendizagem | R67 §8, §8.3 | Apresentação consolidada no Figma (`Zd6KzeEU816Hubpjvr9nX3`, página `13:2`; 23 slides + 15 de reserva; 14:10 planejados); [roteiro integral](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/05-roteiros/ROTEIRO_HENRIQUE_M3_FINAL.md); [slides e notas](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/01-apresentacoes/m3-final-consolidada/TEXTOS_E_NOTAS.md) | **Produzida; validação pendente:** sem ensaio, sem teste em projetor, aprendizados reais ausentes, sem aprovação da equipe | Ensaio, projetor, aprendizados e aprovação (L29) |
 | Autoavaliação 360° coletiva (5) | R67 §9 | Não localizada | **Não atendida** | A equipe preenche (L30) |
 | Nota do Cliente (5) | R67 §9.1 | Não localizada | **Não atendida** | Avaliação da cliente (L08, L31) |
 | Calendário | R68 | Datas de 01/12, 08/12 e 15/12/2026 | Pendente de confirmação | L02 |
@@ -73,7 +73,8 @@
 | Critérios de aceite aprovados | 125 | 125 | Itens numerados após "Critérios de aceite aprovados" |
 | Casos de uso especificados | 32 | 32 | Blocos `#### U-xx` no capítulo 21 |
 | Issues da M3 no GitLab | 24 | 24 | #255–#278 únicas na matriz |
-| Pendências | 35 | 35 | L01–L35: 31 abertas e 4 resolvidas com evidência |
+| Pendências | 35 | 35 | L01–L35: 31 abertas e 4 resolvidas com evidência (Rodada 4M: classificação A–G em PENDENCIAS, seção F) |
+| Issues do semestre no GitLab | 190 | 190 | Coleta consolidada de 29/11/2026 (M1 70, M2 96, M3 24) |
 | Arquivos do pacote (`img/`, `arquivos/`) | — | 85 | Manifesto × arquivos e `SHA256SUMS` conferidos por script |
 | Tabelas no dicionário físico | 34 | 34 | Script sobre o SQL; FKs, CHECKs e índices conferidos contra `estrutura_fisica.json` |
 | PK / FK / CHECK / UNIQUE secundárias | 34 / 79 / 50 / 44 | 34 / 79 / 50 / 44 | Idem |
@@ -118,11 +119,33 @@
 - R59 corrigida (GitLab consultado); R71–R73 incluídas; nomes de exibição do GitLab registrados no README (L35 parcial).
 - O material "UML — Modelagem do Sistema" em HTML não foi localizado no repositório nem na cópia arquivada do AVA. O inventário de materiais registra só uma captura PNG dessa página, mantida fora do Git; a L05 continua aberta.
 
+## 5.4 Correções da Rodada 4M
+
+- Capítulo 10: seção 10.6 com o processo do semestre (três milestones, 190 issues, autoria × atribuição × movimentação, ponto de conformidade sobre a criação concentrada, GitHub × GitLab, atualização das #274 e #275).
+- Capítulo 23: seções 23.6–23.10 com a coleta consolidada de 29/11/2026. A coleta de 28/11 foi preservada como registro histórico. Inclui fechamento revertido da #34, convenção operacional de reabertura, denominadores, Throughput semanal pelo quadro, WIP e divergência da M2 por fuso.
+- Capítulo 24 e PENDENCIAS: L04, L25, L26 e L29 atualizadas; classificação operacional A–G; pauta do comitê e da Monitoria 3; delimitação das próximas rodadas técnicas.
+- README e manifesto: apresentação consolidada e acervo central vinculados por permalink; roteiro e HTML de 12 slides marcados como históricos.
+- Nenhuma pendência foi encerrada nesta rodada.
+
+## 5.5 Situação por critério da rubrica (Rodada 4M)
+
+Sem notas: a tabela distingue o que foi produzido, a evidência disponível, o nível de conformidade, o que depende de validação e o que está ausente.
+
+| Critério (peso) | Conteúdo produzido | Evidência disponível | Conformidade | Validação pendente | Entregável ausente |
+|---|---|---|---|---|---|
+| Documentação do Projeto (40) | 25 capítulos redigidos (11 documentados e 14 parciais); requisitos, US, casos de uso, dicionário e rastreabilidade com fonte | `projeto.md`, `caracteristicas_requisitos.md`, dicionário, matriz técnica e pacote `img/` e `arquivos/` | Parcial | Decisões da equipe (L09–L13, L15, L17, L22, L24), dados da cliente (L07, L11), identificação (L35) | `LICENSE` (L33, depende de decisão) |
+| Diagramas UML (20) | 6 pranchas gerais e 19 artefatos de modelagem da M2, exportados no estado atual | `img/uml/`; capítulos 17–21; [catálogo de diagramas](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/CATALOGO_DIAGRAMAS.md) | Parcial | Revisões declaradas (L20), decisão sobre estados (L19), formato editável (L32), fonte da aula (L05) | — |
+| Apresentação (15) | Apresentação consolidada: 23 slides, 15 de reserva, 14:10 planejados, roteiro integral, demonstração com plano B | Figma `13:2` e `13:3`; [slides e notas](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/01-apresentacoes/m3-final-consolidada/TEXTOS_E_NOTAS.md); roteiro no acervo | Produzida, não validada | Ensaio, projetor, aprendizados reais, versão do protótipo (L17), aprovação (L29) | — |
+| Modelagem do Banco de Dados (10) | SQL de 34 tabelas validado em MySQL 8.4.11, `.mwb` com 6 diagramas, dicionário físico | `arquivos/`, `img/banco/`, capítulo 16, dicionário | Parcial | Revalidação de cardinalidades (L23), decisão sobre o dicionário preliminar e o PR #126 (L22) | — |
+| Processos (5) | Kanban no GitLab nas três milestones; métricas do semestre | Capítulos 10 e 23; [métricas consolidadas](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/08-metricas/METRICAS_CONSOLIDADAS_SEMESTRE.md) | Parcial, com risco | Regularização e esclarecimento (L25); fechamentos definitivos (L26) | — |
+| Auto-avaliação (5) | — | Não localizada | Não atendida | — | Avaliação 360° coletiva (L30) |
+| Nota do Cliente (5) | — | Não localizada | Não atendida | — | Avaliação da cliente (L08, L31) |
+
 ## 6. Veredito
 
 A documentação está **estruturalmente completa e rastreável**, mas **não está pronta para a entrega definitiva**:
 
 - os 25 capítulos têm redação, e os conteúdos centrais (requisitos, User Stories, casos de uso e banco) estão transcritos ou especificados com fonte;
-- três itens da rubrica que somam 25 pontos dependem de trabalho fora da documentação: a apresentação definitiva (15), a autoavaliação 360° coletiva (5) e a nota da cliente (5);
-- o critério Processos tem risco de conformidade: criação concentrada das issues, ausência de comentários e de fechamentos nativos e contribuição individual não comprovada para 19 das 24 tarefas;
+- três itens da rubrica que somam 25 pontos dependem de trabalho fora da documentação: a validação da apresentação já construída (15; ensaio, projetor, aprendizados e aprovação), a autoavaliação 360° coletiva (5) e a nota da cliente (5);
+- o critério Processos tem risco de conformidade: criação concentrada das issues na M2 e na M3, nenhum comentário de usuário e nenhum fechamento definitivo no semestre (seções 10.6 e 23.7);
 - não há homologação acadêmica nem avaliação da cliente registradas.

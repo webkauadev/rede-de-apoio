@@ -186,7 +186,8 @@ Arquivo canônico: [`tcyj2fkTXei2CJbqaRxqCp`](https://www.figma.com/design/tcyj2
 | Arquivo editável `.fig` ou outro formato acordado | Só o link do Figma; o formato de entrega não foi decidido (D6) | L32 |
 | `LICENSE` | Não criado: depende de decisão da equipe | L33 |
 | PDF e transcrição da aula de UML | Não versionados nem localizados | L05 |
-| Apresentação final definitiva, autoavaliação 360° e avaliação da cliente | Fora do pacote de imagens | L29, L30, L08 |
+| Apresentação final consolidada | Fora do pacote: Figma `Zd6KzeEU816Hubpjvr9nX3` (`13:2`, 23 slides; `13:3`, reserva) e [exportações no acervo](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/01-apresentacoes/m3-final-consolidada/TEXTOS_E_NOTAS.md); validação pendente. O `APRESENTACAO_FINAL_M3_ROTEIRO.md` e o `APRESENTACAO_FINAL_M3.html` desta pasta são históricos | L29 |
+| Autoavaliação 360° e avaliação da cliente | Não localizadas | L30, L08 |
 
 ## 5. Totais
 

@@ -5,6 +5,8 @@
 
 > 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L25.** A coleta de evidências foi concluída; a **regularização acadêmica** (comentários, pareceres, checklists e fechamento nativo após validação) continua pendente e depende dos integrantes. Controle: [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
+> **Atualização (Rodada 4M, coleta consolidada de 29/11/2026, 15:34):** esta matriz reflete a coleta de 28/11 e não foi reescrita. Em 29/11, às 15:01, a #274 recebeu `workflow::Closed` e saiu de `Doing`, e a #275 entrou em `Doing`; a M3 passou a ter 20 issues com label `Closed` e WIP 1 (#275). Nenhuma issue estava fechada nativamente. O processo do semestre (M1–M3) está na [seção 10.6](projeto.md#106-processo-do-semestre-m1m3--coleta-consolidada-de-29112026) e as métricas nas [seções 23.6–23.10](projeto.md#236-coleta-consolidada-do-semestre-29112026). As tarefas "preparar apresentação" (#260, #266, #272, #278) citam o roteiro e o HTML de 12 slides, hoje históricos; a apresentação consolidada está registrada na L29.
+
 ## Como ler esta matriz
 
 Cada tarefa é avaliada em **quatro dimensões independentes**. Uma dimensão não decide a outra.

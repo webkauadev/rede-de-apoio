@@ -13,7 +13,7 @@
 | Processo acadêmico (Kanban) | GitLab institucional `fabrica-de-software-i-2026/projeto6` |
 | Cliente | Giulia — identificada na RFP da disciplina (cópia arquivada do AVA; ver [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md)) |
 | Base documental desta versão | `main` @ `51bb001d925aa1962a56772caf6618a6a05d48f1` |
-| Data desta versão | 2026-11-28 |
+| Data desta versão | 2026-11-28; atualizada na Rodada 4M em 2026-11-29 |
 
 ## Equipe
 
@@ -80,7 +80,7 @@ Legenda:
 | 7 | [Abrangência e sistemas similares](projeto.md#7-abrangência-e-sistemas-similares) | Parcialmente documentada (abrangência e comparação com 3 sistemas, todos com referência oficial; validação da equipe pendente; L15-A) |
 | 8 | [Suposições e dependências](projeto.md#8-suposições-e-dependências) | Parcialmente documentada (faltam as suposições de negócio) |
 | 9 | [Estudo de viabilidade](projeto.md#9-estudo-de-viabilidade) | Parcialmente documentada (técnica, operacional e legal documentadas; econômica sem dados; conclusão condicional; L15-B) |
-| 10 | [Metodologia Kanban](projeto.md#10-metodologia-kanban) | Parcialmente documentada (coleta do GitLab em 28/11/2026; regularização pendente, L25) |
+| 10 | [Metodologia Kanban](projeto.md#10-metodologia-kanban) | Parcialmente documentada (M3: coleta de 28/11/2026; semestre M1–M3: coleta de 29/11/2026, seção 10.6; regularização pendente, L25) |
 | 11 | [Requisitos funcionais](projeto.md#11-requisitos-funcionais) | Documentada (transcrição integral; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
 | 12 | [Requisitos não funcionais](projeto.md#12-requisitos-não-funcionais) | Documentada (transcrição integral; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
 | 13 | [User Stories](projeto.md#13-user-stories) | Documentada (transcrição integral de 36 US e 125 critérios aprovados; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
@@ -93,17 +93,30 @@ Legenda:
 | 20 | [Diagramas de casos de uso](projeto.md#20-diagramas-de-casos-de-uso) | Parcialmente documentada (UC-01/02/03 e UC-G exportados no estado atual em img/uml (Rodada 4K); validação pendente) |
 | 21 | [Especificação dos casos de uso](projeto.md#21-especificação-dos-casos-de-uso) | Documentada (inventário e matriz preliminar; **32 de 32 casos formalmente especificados**: domínio A 11, B 9, C 12; lacunas da seção 21.5 e pendências por caso em aberto) |
 | 22 | [Matrizes de rastreabilidade](projeto.md#22-matrizes-de-rastreabilidade) | Parcialmente documentada (requisito ↔ US ↔ tela/estado ↔ caso/nota; classes CL-G e banco documentados em 22.7–22.9; matriz técnica consolidada em MATRIZ_RASTREABILIDADE_TECNICA.md (Rodada 4J); aprovação dos vínculos e homologação pendentes) |
-| 23 | [Processos e métricas](projeto.md#23-processos-e-métricas) | Parcialmente documentada (coleta de 28/11/2026; Throughput 0 e WIP calculados com definições do AVA; Lead/Cycle Time aguardam fechamento nativo, L26) |
+| 23 | [Processos e métricas](projeto.md#23-processos-e-métricas) | Parcialmente documentada (coleta consolidada do semestre em 29/11/2026, seções 23.6–23.10; coleta de 28/11 preservada como histórico; Throughput por fechamentos definitivos 0, WIP e indicadores auxiliares com denominadores; Lead/Cycle Time oficiais aguardam fechamento definitivo, L26) |
 | 24 | [Limitações e pendências](projeto.md#24-limitações-e-pendências) | Documentada (registro de acompanhamento: 35 IDs L01–L35, 31 abertos e 4 resolvidos com evidência, L01, L14, L16 e L18; não substitui os capítulos incompletos) |
 | 25 | [Referências](projeto.md#25-referências) | Parcialmente documentada (73 referências: 55 do repositório, conferidas, e 18 externas ou não versionadas, incluindo 3 páginas de sistemas similares e 4 fontes do AVA em cópia arquivada; material de aula e padrão bibliográfico pendentes) |
 
 Resumo: **11** documentadas, **14** parcialmente documentadas e **0** sem redação.
 
-**Histórico das rodadas:** os capítulos 11–13 foram transcritos dos YAML canônicos na Rodada 3A e verificados automaticamente contra a fonte. Os capítulos 14–15 foram redigidos na Rodada 4A, os capítulos 17–20 na Rodada 4B e o capítulo 16 na Rodada 4C, sem criar nem redesenhar diagramas e sem alterar SQL ou `.mwb`. O capítulo 21 recebeu o inventário na Rodada 4D.1 e a especificação formal dos 32 casos nas Rodadas 4D.2-A a 4D.2-C2. O capítulo 22 foi redigido nas Rodadas 4E.1 e 4E.2. Os capítulos 24 e 25, na Rodada 4F.1; os capítulos 7 e 9, nas Rodadas 4G e 4G.1. A Rodada 4H.1 incorporou as fontes do AVA e criou o roteiro da apresentação, e a 4H.2, a primeira versão visual em HTML. As missões M3-GITLAB-01 e M3-GITLAB-02 coletaram os dados do GitLab (somente leitura) e preencheram os capítulos 10 e 23 e a matriz das 24 issues. A Rodada 4L tornou os links do pacote independentes da estrutura do repositório e conferiu o protótipo com o Figma atual (L16 resolvida). A Rodada 4K organizou o pacote acadêmico (`img/`, `arquivos/` e manifesto) e exportou do Figma, só por leitura, as pranchas UML e o Site Map. A Rodada 4J produziu o dicionário físico e a matriz técnica e corrigiu as seções 22.7 e 22.9. A Rodada 4I saneou avisos históricos, separou a matriz GitLab em quatro dimensões, ajustou as métricas às definições da oficina de Kanban do AVA e criou a auditoria de conformidade.
+**Histórico das rodadas:** os capítulos 11–13 foram transcritos dos YAML canônicos na Rodada 3A e verificados automaticamente contra a fonte. Os capítulos 14–15 foram redigidos na Rodada 4A, os capítulos 17–20 na Rodada 4B e o capítulo 16 na Rodada 4C, sem criar nem redesenhar diagramas e sem alterar SQL ou `.mwb`. O capítulo 21 recebeu o inventário na Rodada 4D.1 e a especificação formal dos 32 casos nas Rodadas 4D.2-A a 4D.2-C2. O capítulo 22 foi redigido nas Rodadas 4E.1 e 4E.2. Os capítulos 24 e 25, na Rodada 4F.1; os capítulos 7 e 9, nas Rodadas 4G e 4G.1. A Rodada 4H.1 incorporou as fontes do AVA e criou o roteiro da apresentação, e a 4H.2, a primeira versão visual em HTML. As missões M3-GITLAB-01 e M3-GITLAB-02 coletaram os dados do GitLab (somente leitura) e preencheram os capítulos 10 e 23 e a matriz das 24 issues. A Rodada 4L tornou os links do pacote independentes da estrutura do repositório e conferiu o protótipo com o Figma atual (L16 resolvida). A Rodada 4K organizou o pacote acadêmico (`img/`, `arquivos/` e manifesto) e exportou do Figma, só por leitura, as pranchas UML e o Site Map. A Rodada 4J produziu o dicionário físico e a matriz técnica e corrigiu as seções 22.7 e 22.9. A Rodada 4I saneou avisos históricos, separou a matriz GitLab em quatro dimensões, ajustou as métricas às definições da oficina de Kanban do AVA e criou a auditoria de conformidade. Na Rodada 4M, os capítulos 10 e 23 incorporaram o processo e as métricas do semestre (coleta de 29/11/2026), a apresentação consolidada foi registrada (L29) e as pendências receberam classificação operacional.
 
 ## Pacote acadêmico
 
 Segue o modelo da disciplina: `README.md`, `projeto.md`, `caracteristicas_requisitos.md`, [`img/`](img/) (protótipo, Site Map, diagramas UML e EER) e [`arquivos/`](arquivos/) (SQL e modelo Workbench, com [`SHA256SUMS`](arquivos/SHA256SUMS)). Os links locais funcionam numa cópia isolada da pasta (teste da Rodada 4L: 844 links locais, nenhum para fora do pacote). As fontes canônicas não duplicadas são citadas por permalink fixado em `main` @ `51bb001`, o que exige acesso online ao GitHub. A apresentação HTML ainda referencia 7 imagens de `../sql-eer/`, a tratar na reconstrução visual. **Nada foi publicado no GitLab**; a publicação depende de autorização expressa. Não há `LICENSE` (L33). Inventário completo em [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md).
+
+## Acervo central do projeto
+
+O diretório [`acervo/`](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/README.md) do repositório reúne e cataloga os artefatos de todo o semestre. É auxiliar: **não substitui** este pacote acadêmico nem as fontes canônicas, e os links abaixo são permalinks fixados no commit `0a1c33f`.
+
+| Recurso | Uso |
+|---|---|
+| [Índice para agentes](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/INDICE_PARA_AGENTES.md) | Ordem de leitura, localização de cada assunto e hierarquia das fontes |
+| [Catálogo de diagramas](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/CATALOGO_DIAGRAMAS.md) | Ponto único de acesso a UML, EER e recortes, com classificação e estado |
+| [Catálogo de apresentações](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/CATALOGO_APRESENTACOES.md) | M1, M2 e M3, com slides, nós do Figma e notas |
+| [Manifesto](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/MANIFESTO_ARTEFATOS.json) | Arquivos do acervo com origem e SHA-256 |
+| [Métricas do semestre](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/08-metricas/METRICAS_CONSOLIDADAS_SEMESTRE.md) | Base das seções 10.6 e 23.6–23.10 |
+| [Roteiro de Henrique](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/05-roteiros/ROTEIRO_HENRIQUE_M3_FINAL.md) · [storyboard](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/05-roteiros/STORYBOARD_APRESENTACAO_FINAL_M3.md) | Apresentação final consolidada |
 
 ## Artefatos complementares
 
@@ -116,8 +129,9 @@ Segue o modelo da disciplina: `README.md`, `projeto.md`, `caracteristicas_requis
 | [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md) | Estrutura do pacote acadêmico (`img/`, `arquivos/`), origem, versão, estado e integridade de cada arquivo; fontes Figma não incorporadas; materiais ausentes | Documentada (Rodada 4K) |
 | [DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md) | Dicionário físico das 34 tabelas do SQL V1 (colunas, tipos, nulidade, padrões, PK, FK, UNIQUE, CHECK, índices), responsabilidades fora do DDL e divergências com o dicionário preliminar | Documentada (Rodada 4J); gerada do SQL e conferida contra a extração do MySQL |
 | [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md) | Rastreabilidade técnica das 36 US: caso, classe, tabela e componente, com a natureza de cada vínculo | Documentada (Rodada 4J); vínculos não aprovados |
-| [APRESENTACAO_FINAL_M3_ROTEIRO.md](APRESENTACAO_FINAL_M3_ROTEIRO.md) | Roteiro preliminar da apresentação final (12 slides, cerca de 13 minutos, foco no banco de dados) | 🚧 EM CONSTRUÇÃO (L29): base para a versão definitiva |
-| [APRESENTACAO_FINAL_M3.html](APRESENTACAO_FINAL_M3.html) | Primeira versão visual da apresentação final (12 slides, 16:9, navegação por teclado e botões, tela cheia, notas do apresentador, impressão em PDF) | 🚧 EM CONSTRUÇÃO (L29): será reconstruída na identidade visual e na dinâmica da M2; slides 10–11 ainda sem as métricas do capítulo 23 |
+| [APRESENTACAO_FINAL_M3_ROTEIRO.md](APRESENTACAO_FINAL_M3_ROTEIRO.md) | Roteiro preliminar de 28/11/2026 (12 slides, cerca de 13 minutos, foco no banco de dados) | **HISTÓRICO**: substituído pela apresentação consolidada e pelo roteiro do acervo (ver abaixo); mantido sem alteração |
+| [APRESENTACAO_FINAL_M3.html](APRESENTACAO_FINAL_M3.html) | Primeira versão visual de 28/11/2026 (12 slides em HTML) | **HISTÓRICO**: substituída pela apresentação consolidada; mantida sem alteração |
+| Apresentação final consolidada (fora do pacote) | Figma [`Zd6KzeEU816Hubpjvr9nX3`, página `13:2`](https://www.figma.com/design/Zd6KzeEU816Hubpjvr9nX3/?node-id=13-2) (23 slides) e [reserva `13:3`](https://www.figma.com/design/Zd6KzeEU816Hubpjvr9nX3/?node-id=13-3) (15 slides); [exportações, textos e notas](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/01-apresentacoes/m3-final-consolidada/TEXTOS_E_NOTAS.md); [roteiro de Henrique Bonatto](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/05-roteiros/ROTEIRO_HENRIQUE_M3_FINAL.md) (14:10 planejados) | Produzida; validação pendente (L29). O slide da equipe e a ferramenta privada de ensaio não são publicados, porque contêm fotos |
 
 ## Controle de pendências e prontidão para entrega
 
@@ -129,7 +143,7 @@ Segue o modelo da disciplina: `README.md`, `projeto.md`, `caracteristicas_requis
 - **Bloqueadores de entregáveis obrigatórios (P0):**
   - calendário definitivo (L02); a rubrica foi conferida (L01 resolvida);
   - avaliação da cliente (L08, L31);
-  - versão definitiva da apresentação final (L29); o roteiro e a primeira versão em HTML existem;
+  - validação da apresentação final consolidada (L29): ensaio, teste em projetor, aprendizados reais e aprovação da equipe;
   - autoavaliação/avaliação 360° coletiva (L30);
   - versionamento da RFP, já localizada, e dados da cliente (L06, L07);
   - regularização acadêmica das issues no GitLab e esclarecimento sobre a criação concentrada (L25, risco de conformidade).
@@ -145,13 +159,13 @@ Entregáveis obrigatórios **incompletos ou não localizados** entre os arquivos
 
 > 🚧 **EM CONSTRUÇÃO — PENDÊNCIAS L29, L04**
 >
-> **Situação:** existem o [roteiro](APRESENTACAO_FINAL_M3_ROTEIRO.md) e uma [primeira versão em HTML](APRESENTACAO_FINAL_M3.html). O material anterior pertence à M2.
+> **Situação (Rodada 4M):** a apresentação consolidada foi **construída** no Figma (página `13:2`, 23 slides; reserva `13:3`, 15 slides), na identidade visual da M2 e da M3, com 14:10 planejados, Henrique Bonatto como apresentador único, [roteiro integral](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/05-roteiros/ROTEIRO_HENRIQUE_M3_FINAL.md), métricas do semestre e demonstração com plano B. O roteiro e o HTML de 12 slides desta pasta são históricos.
 >
-> **Insumo necessário:** versão definitiva, reconstruída na identidade visual e na dinâmica aprovadas na M2, com as métricas do capítulo 23.
+> **Insumo necessário:** ensaio cronometrado, teste em projetor, aprendizados reais da equipe (slide 22), decisão da versão do protótipo usada na demonstração (L17) e aprovação da equipe.
 >
-> **Providência:** missão própria da apresentação; ensaio e aprovação da equipe.
+> **Limitações registradas:** duração não comprovada; navegação do protótipo conferida só estruturalmente; ferramenta privada de ensaio com responsividade limitada em celulares; apresentação não homologada.
 >
-> **Critério de conclusão:** slides definitivos vinculados.
+> **Critério de conclusão:** ensaio dentro de 10–15 minutos, teste em projetor, aprendizados incorporados e aprovação da equipe registrados.
 >
 > **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
