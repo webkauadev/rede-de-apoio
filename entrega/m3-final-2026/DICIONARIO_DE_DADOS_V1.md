@@ -4,6 +4,8 @@
 
 > **Natureza:** documentação gerada do [SQL consolidado](arquivos/sql/01_schema_completo_v1.sql) (`main` @ `51bb001`; arquivo inalterado desde `a5ca4aa`, 13/10/2026). **Não** altera o SQL, o modelo Workbench nem o [dicionário preliminar](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/09_BANCO_DE_DADOS/03_DICIONARIO_DE_DADOS.md), que continua como registro histórico. A estrutura descrita é a do DDL; ela **não** comprova autorização, regras de negócio nem comportamento da aplicação ([seção 16.1](projeto.md#161-modelo-físico)).
 
+> **Referência atual (decisão D-14, Rodada 4P):** este dicionário físico é a referência do modelo físico atual. O dicionário preliminar (proposta de 2026-10-09) fica classificado como **histórico** e não deve ser atualizado.
+
 ## 1. Fontes e método
 
 | Fonte | Uso | Situação |

@@ -219,9 +219,23 @@ Os pontos abaixo foram levantados na Rodada 3B e reconciliados na Rodada 3B.1 co
 
 As duas atribuições estão registradas separadamente nas fontes e foram mantidas. Cabe à equipe confirmar se a divisão é intencional.
 
+### 7.3 Interpretações registradas (decisão D-10, Rodada 4P)
+
+O usuário autorizou **manter os enunciados aprovados** e registrar as interpretações abaixo ([DECISOES_E_REGRAS_CANDIDATAS_M3.md](DECISOES_E_REGRAS_CANDIDATAS_M3.md#2-decisões-d-01d-19)). Nenhum texto canônico foi alterado. Q02 (elegibilidade da troca) foi decidida por D-08 (regra candidata RC-07).
+
+| Ressalva | Interpretação registrada | Fundamento |
+|---|---|---|
+| Q01 (RF01) | A autorização para o cadastro vem dos fluxos de convite e habilitação definidos nas decisões V1 (DB-016, DB-017); RF01 não cria cadastro aberto | DB-016, DB-017; tabelas `convite_cadastro_cuidador` e `habilitacao_acesso_idoso` |
+| Q03 (RF13, RNF03) | "Relevante" corresponde às operações listadas nas regras de auditoria (RN-008) e às operações das US que citam RF13 e RNF03 | RN-008; `AUDIT_RULES.md`; DB-024, DB-038 |
+| Q04 (RF16) | O executor da administração é opcional (aplica-se quando quem administrou difere de quem registrou), e o horário real é `realizadaEm`, distinto de `registradaEm` | `fk_administracao_executor` anulável; CL-03 C-C07; DB-011 |
+| Q06 (RF24) | "Rapidamente" é diretriz de design (acesso direto a T15), não critério mensurável | US-028; T15 |
+| Q07 (RF25) | "Demais elegíveis" são os membros elegíveis definidos nas regras de notificação de N03, com Familiar Principal obrigatório | `NOTIFICATIONS_RULES.md` (N03) |
+| Q08 (RF29) | Na V1, só o Familiar Principal consulta T17; "conforme permissão" não amplia o acesso | US-033 (ator); matriz de permissões (T17); O-28 |
+| Q09 (US-020, US-029) | O campo `screens` lista as superfícies onde a história ocorre, não os destinos de navegação | Índice de US; regra de N03 |
+
 ## 8. Pendências de priorização e estabilidade
 
-**Pendência D8:** os requisitos canônicos não têm prioridade nem estabilidade atribuídas. **Nenhuma classificação foi atribuída nesta análise.** Ela depende de decisão expressa de Kauã, registrada no GitHub.
+**Pendência D8:** os requisitos canônicos não têm prioridade nem estabilidade atribuídas. A decisão de preparar a classificação (MoSCoW e estabilidade em dimensões separadas) foi tomada por Kauã na Rodada 4P (D-12). A classificação técnica preliminar está na [seção 8.1](#81-classificação-técnica-preliminar-decisão-d-12-rodada-4p); a validação continua pendente.
 
 **Escalas recomendadas pelo modelo acadêmico:**
 
@@ -244,6 +258,62 @@ As duas atribuições estão registradas separadamente nas fontes e foram mantid
 3. Classificar a estabilidade usando as ressalvas da [seção 7](#7-ressalvas-e-ambiguidades-identificadas) e as decisões ainda abertas: itens com ressalva tendem a ter estabilidade menor até serem esclarecidos.
 4. Registrar a decisão em issue do GitHub e, só depois, acrescentar os campos ao `REQUIREMENTS_INDEX.yaml` por PR próprio, com revisão humana.
 5. Propagar a classificação para o `projeto.md` a partir da fonte canônica.
+
+### 8.1 Classificação técnica preliminar (decisão D-12, Rodada 4P)
+
+> **Proposta técnica dos agentes, não acordada.** O usuário autorizou preparar a classificação (D-12). Ela **não** representa prioridade acordada pela equipe nem pela cliente, e a validação continua pendente (L11). Os índices canônicos não foram alterados.
+
+**Critérios:**
+- **Prioridade (MoSCoW):**
+  - **Must** = pré-requisito funcional, núcleo do cuidado compartilhado ou exigência de segurança e privacidade;
+  - **Should** = valor relevante, mas com alternativa ou dependência de outro requisito;
+  - **Could** = conveniência ou complemento;
+  - **Won't** = nenhum, porque todos os 33 estão aprovados para a V1.
+  - Correspondência com a escala acima: Must ≈ Essencial, Should ≈ Condicional, Could ≈ Opcional.
+- **Estabilidade:**
+  - **Alta** = sem ressalva aberta e sustentada por decisão homologada;
+  - **Média** = interpretação registrada ou permissão pendente;
+  - **Baixa** = regras ou critérios candidatos ainda não integrados.
+
+| ID | Requisito | Prioridade proposta | Justificativa | Estabilidade proposta | Justificativa |
+|---|---|---|---|---|---|
+| RF01 | Cadastrar conta de acesso | Must | Pré-requisito de qualquer uso autenticado | Média | Q01 (interpretação registrada) |
+| RF02 | Autenticar-se | Must | Pré-requisito de acesso e de RNF01 | Alta | Sem ressalva; DB-016 |
+| RF03 | Manter perfil da pessoa idosa | Must | A rede existe em torno do perfil (DB-001, DB-002) | Alta | Decisões homologadas |
+| RF04 | Vincular/desvincular membros | Must | Núcleo do cuidado compartilhado | Alta | DB-003, DB-027, DB-028 |
+| RF05 | Gerenciar papéis acumuláveis e permissões | Must | Define o acesso efetivo (RN-001, RN-002) | Média | Matriz por operação candidata (D-07; DC-02, DC-03) |
+| RF06 | Gerenciar plantões | Must | Núcleo da organização do cuidado | Média | DC-01 (operações sobre plantão encerrado) pendente |
+| RF07 | Consultar calendário e histórico diário | Must | Superfície principal de acompanhamento (T04, T05) | Alta | Sem ressalva |
+| RF08 | Atribuir plantonista | Must | Define o Plantonista Atual | Alta | US-011 CA3–CA4 |
+| RF09 | Solicitar/registrar troca de plantão | Should | Há alternativa (reatribuição pelo Principal, RF08) | Baixa | Critérios candidatos CC-01 a CC-03 e MIG-01 não integrados |
+| RF10 | Notificar eventos de plantão | Should | Complementa RF06/RF08; feedback transitório | Alta | DB-014 |
+| RF11 | Registrar diário | Must | Registro central do cuidado | Média | DC-02 (Profissional e DIARIO) |
+| RF12 | Consultar histórico | Must | Acompanhamento e continuidade do cuidado | Alta | Sem ressalva |
+| RF13 | Identificar autoria e data/hora | Must | Integridade e rastreabilidade (RNF02, RNF03) | Média | Q03 (interpretação registrada) |
+| RF14 | Cadastrar medicamentos | Must | Base da administração de medicamentos | Média | DC-03 (Apoio/Emergência) |
+| RF15 | Registrar posologia e horários | Should | A administração avulsa funciona sem regime (DB-021) | Média | DC-03; DB-033 (DST) |
+| RF16 | Registrar administração de medicamento | Must | Fato de cuidado de maior risco clínico | Média | Q04 (interpretação registrada) |
+| RF17 | Lembrete obrigatório ao plantonista | Should | Depende de RF15 e da programação | Média | Q09; DB-030 |
+| RF18 | Registrar sintomas e intercorrências | Should | Coberto em parte pelo diário; tipos próprios no domínio | Alta | Sem ressalva |
+| RF19 | Registrar consultas e recomendações | Should | Complementa o acompanhamento de saúde | Alta | DB-009 |
+| RF20 | Registrar compromissos | Should | Planejamento; não bloqueia o registro do cuidado | Média | DC-02 (Profissional) |
+| RF21 | Gerenciar tarefas | Should | Organização complementar aos plantões | Alta | DB-007, DB-028, RC-05 |
+| RF22 | Manter contatos importantes | Could | Informação de apoio | Alta | Sem ressalva |
+| RF23 | Anexar documentos e imagens | Could | Complementa registros existentes | Alta | DB-013, DB-037 |
+| RF24 | Consultar informações de emergência | Should | Segurança da pessoa idosa | Média | Q06 (interpretação registrada) |
+| RF25 | Notificar registros/ações realizados | Could | Notificação configurável | Média | Q07, Q09 (interpretações registradas) |
+| RF26 | Alertar atraso após 15 minutos | Should | Reduz risco de omissão percebida, sem comprová-la (DB-031) | Alta | DB-031 |
+| RF27 | Preferências de notificações opcionais | Could | Conveniência; obrigatórias não desligam | Alta | Sem ressalva |
+| RF28 | Exportar históricos em CSV | Could | Exportação contextual, exclusiva do Principal | Alta | RN-011 |
+| RF29 | Consultar log de auditoria | Should | A trilha (RNF03) é obrigatória; a consulta complementa | Média | Q08 (interpretação registrada) |
+| RF30 | Acesso de consulta à Pessoa Idosa | Should | Aprovado canonicamente; não bloqueia o núcleo dos cuidadores | Alta | RF30/US-036; DB-017 |
+| RNF01 | Controle de acesso a dados pessoais e de saúde | Must | Dados sensíveis (RN-007) | Alta | Regra fundamental |
+| RNF02 | Imutabilidade e correção versionada | Must | Integridade do histórico clínico | Alta | DB-008, DB-034–DB-036 |
+| RNF03 | Trilha de auditoria rastreável e preservada | Must | Obrigatória para dados de saúde | Média | Q03 (interpretação registrada) |
+
+**Totais:**
+- **Prioridade:** Must 16 · Should 12 · Could 5 · Won't 0.
+- **Estabilidade:** Alta 18 · Média 14 · Baixa 1.
 
 ## 9. Recomendações de revisão humana
 

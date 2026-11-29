@@ -478,13 +478,17 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 - **Responsável:** a fonte grafa "Rhuan"; aqui se exibe a grafia correta, Ruan, com a forma original indicada.
 - **Status `canonical_transversal`:** o requisito não tem User Story própria e não pode ser usado como segunda origem de uma US.
 
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIAS L09, L10, L11**
+**Rodada 4P:**
+- Ressalvas decididas: Q02 por D-08; Q01, Q03, Q04, Q06, Q07, Q08 e Q09 com interpretações registradas por D-10, sem alterar enunciados ([`caracteristicas_requisitos.md`, seção 7.3](caracteristicas_requisitos.md#73-interpretações-registradas-decisão-d-10-rodada-4p)).
+- Classificação técnica preliminar de prioridade (MoSCoW) e estabilidade preparada por D-12, sem validação ([seção 8.1](caracteristicas_requisitos.md#81-classificação-técnica-preliminar-decisão-d-12-rodada-4p)).
+
+> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L11**
 >
-> **Insumo necessário:** decisões sobre as ressalvas Q01–Q09 em aberto, decisão de Kauã sobre prioridade e estabilidade (D8) e validação dos requisitos com a cliente.
+> **Insumo necessário:** validação do conjunto RF/RNF e da classificação preliminar com a cliente.
 >
-> **Providência:** registrar as decisões no GitHub e a validação com a cliente.
+> **Providência:** registrar a validação, com data e forma.
 >
-> **Critério de conclusão:** decisões e validação registradas. Nenhuma prioridade é atribuída antes disso.
+> **Critério de conclusão:** validação registrada. Nenhuma prioridade é apresentada como acordada antes disso.
 >
 > **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
@@ -1792,15 +1796,56 @@ O [arquivo de integridade](https://github.com/webkauadev/rede-de-apoio/blob/51bb
 | 5 | Figma atual e versões | Conferido na Rodada 4L (seção 14.7) | Snapshot e Fluxo Final atual coincidem salvo fotos ilustrativas. Coexistem três versões (A, B e C); E06/E07 (T04) e E16 (T08) só aparecem na versão B, e o registro da `main` ainda diz que o AUD-M2-013 não foi implementado no protótipo. **Escolher a versão definitiva é decisão da equipe.** |
 | 6 | Rótulo "TARGET" | O Site Map associa TARGET à "revisão Material 3" | Reproduzido sem reinterpretação como meta da Milestone 3. |
 
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L17**
+> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L17 (parcial)**
 >
-> **Insumo necessário:** decisões sobre a versão definitiva do protótipo (A, B ou C, seção 14.7), o destino de N03, as telas de US-012/US-013 e as entradas E06/E07/E16, a tabela de `SCREEN_STATES.md`, as transições e o rótulo "TARGET".
+> **Decidido na Rodada 4P (D-13):** versão B como candidata; destino de N03 já definido pela regra canônica; superfícies de US-012/US-013 em T04, E06 e E07; correções R4O-01 a R4O-10 no protótipo candidato ([seção 15.7](#157-protótipo-candidato--rodada-4p)).
 >
-> **Providência:** a equipe decide cada divergência; correções de fonte por PR próprio.
+> **Insumo necessário:** revisão e teste do protótipo candidato antes de oficializá-lo; atualização do `SCREEN_STATES.md` por PR próprio.
 >
-> **Critério de conclusão:** divergências decididas e registradas.
+> **Critério de conclusão:** divergências decididas e registradas, com a versão definitiva oficializada.
 >
 > **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
+
+### 15.7 Protótipo candidato — Rodada 4P
+
+Decisões D-09 e D-13, autorizadas pelo usuário. A versão B foi adotada como **candidata** à versão definitiva, **não oficial** até a revisão e o teste. Os PRs #127 e #137 não foram mesclados.
+
+- **Onde:** arquivo Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página [`M3 — Protótipo Candidato · Rodada 4P` (`8098:3326`)](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8098-3326).
+- **Origem:** página `Fluxo Final — CORREÇÕES AUDITORIA` desse arquivo (`6223:6270`), **preservada sem alteração**: os textos e as reações dos originais foram conferidos depois das edições.
+- **O que não foi tocado:** o arquivo protegido `tcyj2fkTXei2CJbqaRxqCp`, inclusive o `Fluxo Final` canônico e a seção `6495:9547` (E06-P, E07-409, E16 do PR #137).
+- **Escopo:** só as telas e estados necessários; 26 frames clonados e 2 estados novos; as 17 telas não foram redesenhadas.
+
+| Achado | Correção executada (frame candidato) | Regra representada |
+|---|---|---|
+| R4O-01 | T06 (`8098:4621`): as categorias Mobilidade, Alimentação, Hidratação e Descanso passaram a "Diário". Formulário (`8098:4948`, `8098:5055`): "Tipo de registro" com Diário, Sintoma ou Intercorrência. T07 (`8098:5162`): "Medicação" deixou de ser registro de diário, com exemplo e correção reescritos | `ck_registro_tipo`; DB-011 (administração é `AdministracaoMedicamento`) |
+| R4O-02 | T08 (`8098:5329`): selo "Uso contínuo" removido. Cadastro (`8098:5459`, `8098:5501`): campo "Observação" removido; "Apresentação · concentração" e "Apresentação · forma" formam o único atributo `apresentacao` | CL-03 C-C03; SQL `medicamento` sem atributo novo |
+| R4O-03 | **Sem correção necessária.** A versão B já tem os estados `T08 — Posologia e horário / Medicamento A–C` e o overlay `T08 / E15 — Posologia e horário` (US-018). A ausência apontada na 4O vinha das exportações usadas, que não incluíam esses estados | US-018; `RegimeMedicamento`, `HorarioRegime` |
+| R4O-04 | Nova tarefa (`8098:5731`, `8098:5794`): campo "Data prevista (opcional)". Novo compromisso (`8098:5976`, `8098:6064`): campo "Local (opcional)" | `Tarefa.previstoEm`; `Compromisso.local` |
+| R4O-05 | Nova tarefa: "Responsável (opcional)" | DB-007; CL02-R04 `0..1` |
+| R4O-06 | T10 (`8098:6153`): item identificado como "Recomendação". Formulários separados: "Registrar consulta" (`8098:6266`), com "Data e hora da consulta *", e "Registrar recomendação" (`8098:6299`), com ligação "pode existir sem consulta" | CL-03 C-C08/C-C09; DB-009 |
+| R4O-07 | T15 (`8098:6332`): rótulos "Orientações" e "Observações", com o conteúdo em texto (alergias e tipo sanguíneo como texto informado) | SQL `informacao_emergencia.orientacoes`, `observacoes` |
+| R4O-08 | T17 (`8098:6381`): categoria e papel do ator em cada evento (ex.: "Marina Souza · Familiar (Apoio)") | RF29; DB-024 (snapshot de categoria e papéis) |
+| R4O-09 | E06 (`8098:3592`): campo "Justificativa (opcional)"; "Solicitante (responsável designado)", também no E07. O 409 aparece **só** como "Resultado da operação: conflito (409)", nunca como estado | SQL `justificativa`; RC-07; SQ-02 |
+| R4O-10 | Estado "solicitação pendente" (`8098:3702`): ação "Cancelar solicitação" leva a "Solicitação cancelada pelo solicitante" (`8099:4437`), estado CANCELADA, sem N01. E07 (`8098:4105`): "Simular: plantão alterado antes da resposta" leva a "Resposta rejeitada: solicitação invalidada" (`8099:4571`), com resultado 409 e estado CANCELADA (invalidada) | RC-01, RC-02; MT-01 TR-4/TR-5 |
+
+**Outros alinhamentos:**
+- **N03:** o destino segue a regra canônica (T05 ou T07, conforme o registro); não houve mudança de tela.
+- **US-012/US-013:** superfícies T04, E06 e E07 (versão B).
+- **Catálogo de estados:** 28 frames na página, com nomes prefixados "[CANDIDATO 4P]".
+- **Pontos de partida:** nove fluxos ("4P · Troca — solicitante", "4P · Troca — destinatária", Diário, Medicamentos, Tarefas, Compromissos, Consultas, Emergência e Auditoria).
+
+**Testes (estruturais, por leitura das reações no Figma em 29/11/2026):**
+- **Rotas:** 93 rotas internas, **0 destino quebrado**, nenhum frame inalcançável. T15 só tem "voltar", como no original.
+- **Fluxo de troca:** troca recebida → E07 → aceitar, recusar ou simular invalidação → estado correspondente; solicitação → cancelar → CANCELADA.
+- **Formulários:** salvar volta à tela base.
+- **Alterações de rota:** 35 rotas para frames fora da página (barra de navegação, estados de sucesso não copiados) foram removidas; o "aceitar" passou a ir direto ao estado "Troca aceita", porque o estado de N01 da versão B não foi copiado.
+- **Permissões e dados:** os formulários mostram só atributos existentes no CL e no SQL; as ações seguem a matriz O-01 a O-29 nos exemplos (solicitante = responsável designado; resposta pela destinatária).
+- **Navegação ao vivo não executada:** não houve clique em modo de apresentação. Os testes são estruturais, não de uso.
+
+**Limitações:**
+- Os dados de pessoas, medicamentos e eventos são fictícios de demonstração; os papéis exibidos em T17 também.
+- Os frames E06-P, E07-409 e E16 do PR #137 não existem no arquivo de trabalho e não foram copiados do arquivo protegido.
+- A versão candidata depende de revisão e teste antes de ser oficializada (L17).
 
 ## 16. Modelo lógico e físico do banco de dados
 
@@ -1967,20 +2012,15 @@ Os domínios A, B e C são os mesmos dos capítulos 18–20. O domínio D reúne
 
 - Homologação acadêmica do modelo de dados: **não localizada** nas fontes consultadas.
 - Revalidação das cardinalidades: **feita pelos agentes na Rodada 4N** ([revisão técnica, seção 5](REVISAO_TECNICA_UML_E_BANCO_M3.md#5-revalidação-das-79-chaves-estrangeiras-l23)). As 79 FKs têm SQL = `.mwb`, sem divergência nos recortes DB da M2, nos slides 13–17 e nas multiplicidades dos CL. Em `fk_conclusao_tarefa`, o Workbench mostra 0..*, mas a cardinalidade efetiva é 0..1 (`uq_conclusao_ciclo` + `ck_conclusao_ciclo`). Não é revisão docente.
-- **Dicionário de dados:** a conferência contra o SQL V1 foi concluída na Rodada 4J em [DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md). Divergências com o dicionário preliminar (proposta de 2026-10-09): 26 de 27 entidades com tabela de mesmo nome; a D18 com correspondência candidata nas três correções tipadas; 8 tabelas do SQL sem entidade de mesmo nome; 1 PK com nome diferente (C01); e identificadores do texto sem coluna de mesma grafia em 19 das 26 entidades com tabela. **Pendente:** decidir se o dicionário preliminar será atualizado ou aposentado, e se a análise do PR #126 será aceita.
+- **Dicionário de dados (decisão D-14, Rodada 4P):** o dicionário preliminar fica classificado como **histórico**, e a referência do modelo físico atual é [DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md). A conferência contra o SQL V1 foi concluída na Rodada 4J em [DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md). Divergências com o dicionário preliminar (proposta de 2026-10-09): 26 de 27 entidades com tabela de mesmo nome; a D18 com correspondência candidata nas três correções tipadas; 8 tabelas do SQL sem entidade de mesmo nome; 1 PK com nome diferente (C01); e identificadores do texto sem coluna de mesma grafia em 19 das 26 entidades com tabela. **Pendente:** decidir se o dicionário preliminar será atualizado ou aposentado, e se a análise do PR #126 será aceita.
 - Vínculo RN/RF/US ↔ tabelas: análise do PR #126 conferida e reaproveitada em [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md); não é fonte canônica enquanto o PR não for decidido.
 - Leitura dos diagramas panorâmicos em projetor: não verificada.
 - As evidências de execução são de 2026-10-13 (MySQL) e 2026-10-16 (Workbench) e não foram reexecutadas nesta documentação. Apenas as contagens textuais foram reconferidas em 2026-11-28.
 
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIAS L22, L23**
->
-> **Insumo necessário:** decisão sobre o dicionário preliminar e sobre o PR #126 (a conferência contra o SQL foi feita na Rodada 4J) e revisão independente das cardinalidades.
->
-> **Providência:** registrar a conferência, a decisão e a revisão.
->
-> **Critério de conclusão:** registros vinculados a este capítulo.
->
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
+> ✅ **PENDÊNCIAS L22 e L23 — RESOLVIDAS COM EVIDÊNCIA (Rodada 4P):**
+> - **L22:** dicionário preliminar classificado como histórico; `DICIONARIO_DE_DADOS_V1.md` é a referência física atual; PR #126 como fonte analítica, sem merge (D-14).
+> - **L23:** cardinalidades revalidadas na Rodada 4N (79 FKs, auditadas pelo ChatGPT). A estrutura física não mudou desde então; o delta MIG-01 é só proposta.
+> - A leitura em projetor fica na L29.
 
 ## 17. Diagramas de atividades
 
@@ -2020,21 +2060,13 @@ O termo de 27/10/2026 declara expressamente que o aceite "não equivale a nota, 
 | Prancha de apresentação | 19 frames da M2 e EER-G | Organizam os diagramas para exibição |
 | Exportação de evidência | Capturas históricas de 16/10/2026 (`docs/uml/auditoria-final/evidencias/`) | Registro da auditoria, não versão atual |
 
-A L18 resolveu a recuperação das exportações; isso **não** é homologação dos diagramas, e as revisões de cardinalidade (L23) e as pendências UML (L20) continuam abertas.
+A L18 resolveu a recuperação das exportações; isso **não** é homologação dos diagramas. As revisões de cardinalidade (L23) e das pendências UML (L20) foram registradas nas Rodadas 4N–4P e encerradas na 4P; a leitura em projetor ficou com a L29.
 
 **Natureza da UML nesta disciplina:** segundo o material de aula "UML — Modelagem do Sistema" (HTML fornecido pela equipe ao ChatGPT, não versionado neste repositório), a UML é usada como **esboço seletivo para comunicação**: um diagrama incompleto não é necessariamente defeituoso, desde que o conteúdo apresentado esteja correto e cumpra sua finalidade. Por isso, nenhuma classe foi criada só para representar tabelas do SQL, e ausência de classe de domínio não significa ausência de tabela física. O PDF e a transcrição da aula de UML continuam não localizados (L05).
 
 **Revisão técnica da Rodada 4N:** UC-G, CL-G, SQ-G, AT-G e AUD-M2-013 foram revisados em [REVISAO_TECNICA_UML_E_BANCO_M3.md](REVISAO_TECNICA_UML_E_BANCO_M3.md#3-revisão-uml-l20). Não há erro no que está desenhado. Lacunas: máquinas de estados (L19), cenário de replay idempotente sem sequência e conferência tela → atributo.
 
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIAS L20, L32**
->
-> **Insumo necessário:** decisão sobre o formato editável de entrega (D6) e revisão das pendências declaradas pelas fontes UML. As exportações do estado atual foram feitas na Rodada 4K (L18 resolvida).
->
-> **Providência:** decidir o formato e registrar a revisão.
->
-> **Critério de conclusão:** formato decidido e revisão registrada.
->
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
+> ✅ **PENDÊNCIAS L20 e L32 — RESOLVIDAS COM EVIDÊNCIA (Rodada 4P):** a revisão das pendências UML está registrada (revisão técnica, seções 3, 9 e 14), e o formato editável foi decidido em D-16 (SQL, `.mwb`, PNG, links editáveis do Figma e SVG das pranchas da 4P; PNG não é editável). A confirmação do formato pelo professor é a pergunta P-05, e a leitura em projetor fica na L29.
 
 ### 17.2 AT-G — Atividades gerais do cuidado colaborativo
 
@@ -2069,20 +2101,23 @@ A L18 resolveu a recuperação das exportações; isso **não** é homologação
 ### 17.3 Outros diagramas de atividades e máquinas de estados
 
 - **Atividades:** o AT-G é o único diagrama de atividades do acervo. Entre os 19 artefatos da M2 não há diagrama de atividades, e o [índice da M2](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/implementacao-figma/INDICE-APRESENTACAO-MILESTONE-2.md) registra que "nenhum novo diagrama de atividades ou máquinas de estados está previsto".
-- **Máquinas de estados:** nenhuma existe. O AT-G **não** é uma máquina de estados, e nenhuma foi criada nesta documentação.
-- **Decisão pendente:** se a M3 exigirá máquina de estados ou se o item será registrado como não aplicável com justificativa (decisão D2 do planejamento no PR #139, não mesclado).
+- **Máquinas de estados (Rodada 4P, decisão D-01):** quatro máquinas produzidas no Figma de trabalho, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`), conforme as especificações finais da [revisão técnica §14](REVISAO_TECNICA_UML_E_BANCO_M3.md#14-especificações-finais-da-rodada-4p). O AT-G continua **não** sendo uma máquina de estados.
+
+| Máquina | Classe · atributo | Estados representados | Frame | Exportações |
+|---|---|---|---|---|
+| MT-01 | `SolicitacaoTrocaPlantao.status` | PENDENTE, ACEITA, RECUSADA, CANCELADA (cancelamento manual e invalidação automática, RC-01/RC-02) | [`8093:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8093-3326) | [PNG](img/uml/m3-4p/MT-01_8093-3326.png) · [SVG](img/uml/m3-4p/MT-01_8093-3326.svg) |
+| MT-02 | `Tarefa.status` | PENDENTE, CONCLUIDA, CANCELADA (só no contexto de DB-028) | [`8094:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8094-3326) | [PNG](img/uml/m3-4p/MT-02_8094-3326.png) · [SVG](img/uml/m3-4p/MT-02_8094-3326.svg) |
+| MT-03 | `Plantao.situacao` | AGENDADO, CANCELADO; "encerrado" como condição derivada; CONCLUIDO reservado, não desenhado | [`8095:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8095-3326) | [PNG](img/uml/m3-4p/MT-03_8095-3326.png) · [SVG](img/uml/m3-4p/MT-03_8095-3326.svg) |
+| MT-04 | `Anexo.estadoTecnico` | PENDENTE, VALIDADO, REJEITADO (estado técnico) | [`8095:3364`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8095-3364) | [PNG](img/uml/m3-4p/MT-04_8095-3364.png) · [SVG](img/uml/m3-4p/MT-04_8095-3364.svg) |
+
+- **Ausências justificadas:** `RedeCuidado` tem um único estado alcançável na V1, porque ENCERRADA está reservado e fora do escopo (D-04). `Auditoria.resultado` classifica um evento imutável, sem transições.
+- **Notação:** cada seta tem evento, guarda e efeito; operações rejeitadas (409, 403, replay) ficam em nota, não como transições; não há estados inalcançáveis.
+- **Natureza:** as regras candidatas estão em [DECISOES_E_REGRAS_CANDIDATAS_M3.md](DECISOES_E_REGRAS_CANDIDATAS_M3.md), aprovadas pelo usuário e não integradas às fontes canônicas. Os diagramas não são homologados.
+- **Decisão tomada (Rodada 4P, D-01):** produzir as máquinas de troca, tarefa, plantão e anexo, em vez de registrar "não aplicável" (a antiga decisão D2 do PR #139, não mesclado, fica superada).
 - **Fundamentação (Rodada 4N):** pela regra da aula (procurar `status`, `situacao` ou `estado`), seis classes têm atributo de ciclo de vida. A recomendação é produzir as máquinas de `SolicitacaoTrocaPlantao` e `Tarefa`, e a de `Plantao` depois que a equipe decidir o evento de CONCLUIDO, além de justificar `RedeCuidado`, `Anexo` e `Auditoria`. Detalhes em [REVISAO_TECNICA_UML_E_BANCO_M3.md](REVISAO_TECNICA_UML_E_BANCO_M3.md#4-máquinas-de-estados-l19); nenhum diagrama foi criado.
 - **Especificações preliminares (Rodada 4O):** estados, eventos, guardas, efeitos, autorização e origem de cada transição de troca (MT-01), tarefa (MT-02), plantão (MT-03, depois da decisão sobre CONCLUIDO) e anexo (MT-04), com a justificativa para rede e auditoria, em [REVISAO_TECNICA_UML_E_BANCO_M3.md](REVISAO_TECNICA_UML_E_BANCO_M3.md#10-especificações-preliminares-das-máquinas-de-estados). Um 409 é tratado como operação rejeitada, sem transição. As decisões estão na pauta D-01 a D-05 de [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#g1-decisões-da-equipe).
 
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L19**
->
-> **Insumo necessário:** decisão sobre a máquina de estados (D2), confrontada com o AVA.
->
-> **Providência:** a equipe registra a decisão; nenhum diagrama é criado por suposição.
->
-> **Critério de conclusão:** decisão registrada.
->
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
+> ✅ **PENDÊNCIA L19 — RESOLVIDA COM EVIDÊNCIA (Rodada 4P):** decisão D-01 registrada e máquinas MT-01 a MT-04 produzidas, com ausências justificadas. Leitura em projetor: L29.
 
 ## 18. Diagramas de sequência
 
@@ -2160,6 +2195,21 @@ Quatro diagramas de sequência: três por domínio, da M2, e um geral, da Modela
 - **Replay idempotente (Rodada 4O):** especificação preliminar das alternativas (primeira execução, repetição, payload diferente, conflito e negação), com os limites das restrições SQL, em [REVISAO_TECNICA_UML_E_BANCO_M3.md](REVISAO_TECNICA_UML_E_BANCO_M3.md#12-especificação-preliminar--sequência-de-replay-idempotente-e-conflito-de-payload). O diagrama depende da decisão D-06.
 - A leitura em projetor não foi testada.
 - Não há PNG versionado.
+
+### 18.5 SQ-IDEM — Conclusão idempotente de tarefa (Rodada 4P)
+
+- **Modelo editável:** Figma de trabalho, frame [`8096:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8096-3326), página `M3 — Complementação UML · Rodada 4P`.
+- **Exportações:** [`img/uml/m3-4p/SQ-IDEM_8096-3326.png`](img/uml/m3-4p/SQ-IDEM_8096-3326.png) (4096 px no lado maior, limite do exportador) e [SVG](img/uml/m3-4p/SQ-IDEM_8096-3326.svg).
+- **Especificação:** [revisão técnica §14.6](REVISAO_TECNICA_UML_E_BANCO_M3.md#146-sq-idem--conclusão-idempotente-de-tarefa); ordem harmonizada RC-06 (decisão D-06).
+- **Estrutura:**
+  - 7 participantes; Serviço de Tarefas como inferência; registro de idempotência como estrutura técnica.
+  - 18 mensagens e três fragmentos `alt` aninhados: negação; replay legítimo; chave reutilizada; chave nova, com já concluída, conflito de versão e primeira execução.
+- **Regras representadas:**
+  - a autorização vigente é revalidada **antes** de revelar o resultado armazenado;
+  - o replay legítimo é detectado **antes** da rejeição por versão;
+  - N03 só depois da confirmação;
+  - negação auditada em transação separada (DB-038).
+- **Limitações:** EM_ANDAMENTO concorrente, FALHOU, expiração e canonicalização do payload não são especificados, e o diagrama não inventa esse tratamento. HTTP e nomes de resposta são recomendações do doc. 33. Não homologado.
 
 ## 19. Diagramas de classes
 
@@ -2492,7 +2542,7 @@ O título do contrato do UC-03 é "Registros, Acompanhamento e Governança"; o �
 
 ### 21.5 Lacunas a esclarecer antes da especificação completa
 
-Lacunas registradas na Rodada 4D.1, **antes** da especificação formal. A especificação dos 32 casos foi concluída nas seções 21.6–21.9; a lacuna 8 foi tratada nelas, e as lacunas 1–7 continuam abertas para decisão da equipe (L12).
+Lacunas registradas na Rodada 4D.1, **antes** da especificação formal. A especificação dos 32 casos foi concluída nas seções 21.6–21.9; a lacuna 8 foi tratada nelas, e as lacunas 1–7 foram **decididas na Rodada 4P** (decisão D-11; tabela abaixo).
 
 | # | Lacuna | Evidência | O que esclarecer |
 |---|---|---|---|
@@ -2505,15 +2555,19 @@ Lacunas registradas na Rodada 4D.1, **antes** da especificação formal. A espec
 | 7 | Correspondência UC-G ↔ U-XX | O `UC-G.md` não registra IDs. A matriz de 27/10 documenta a correspondência dos 16 objetivos ([seção 22.4](#224-casos-de-uso-e-notas)), com ressalvas: não prova cobertura integral nem homologação, e suas "lacunas conscientes" não coincidem com os casos sem objetivo pelo próprio mapeamento (divergência 7 da [seção 22.6](#226-lacunas-e-cobertura)). | Validar a correspondência documentada e a lista de lacunas conscientes, sem adicionar casos ao UC-G. |
 | 8 | Fluxos, alternativas, exceções e pós-condições | Os contratos trazem objetivo e regras, não fluxos completos | **Tratada** nas seções 21.6–21.9 (Rodadas 4D.2-A a 4D.2-C2), a partir dos critérios aprovados e sem acrescentar comportamento. |
 
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L12**
->
-> **Insumo necessário:** decisões sobre as lacunas desta seção e sobre as pendências registradas em cada caso (seções 21.6–21.9).
->
-> **Providência:** a equipe decide cada lacuna; mudanças de fonte por PR próprio.
->
-> **Critério de conclusão:** lacunas decididas e registradas.
->
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
+**Decisões D-11 (Rodada 4P, autorizadas pelo usuário):**
+
+| # | Decisão | Efeito |
+|---|---|---|
+| 1 | U-18, U-27, U-31 e U-32 são **IDs retirados** e não devem ser reutilizados | A numeração de U-01 a U-36 tem lacunas intencionais; os 32 casos especificados continuam 32 |
+| 2 | Convenção de notas por domínio: `UC-02/NT-01` ≡ **NT-B01** (N01); `UC-03/NT-01` ≡ **NT-C01** (N02); `UC-03/NT-02` ≡ NT-C02 (N03); `UC-03/NT-03` ≡ NT-C03 (N04); `UC-03/NT-04` ≡ NT-C04 (bloqueio auditado) | Elimina a colisão sem reescrever as fontes da M2; os identificadores antigos continuam válidos como aliases |
+| 3 | U-08 (Transferir Familiar Principal) rastreado a **RF05** via US-007 | A rastreabilidade de U-08 fica explícita |
+| 4 | As US-014, US-020, US-029, US-030 e US-035 continuam cobertas **por notas sistêmicas**, sem caso de uso artificial | Cobertura: 31 US com caso de uso e 5 só com nota |
+| 5 | RF13 e RNF03 continuam **transversais**, sem caso próprio | Conforme o índice canônico |
+| 6 | **Sem** padronização retroativa de códigos de ator | Os nomes de ator de UC-02 e UC-03 continuam como estão |
+| 7 | A correspondência UC-G ↔ U-XX da matriz de 27/10 é **aceita com as ressalvas** já registradas (seção 22.4 e divergência 7 da seção 22.6) | Não prova cobertura integral nem homologação |
+
+> ✅ **PENDÊNCIA L12 — RESOLVIDA COM EVIDÊNCIA (Rodada 4P):** lacunas 1–7 decididas (D-11). Nenhuma fonte canônica foi alterada.
 
 ### 21.6 Especificação formal — domínio A (Pessoas, Identidade e Rede)
 
@@ -3290,13 +3344,13 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 
 **Pendência comum do domínio B:** a [matriz de permissões](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/02_BUSINESS_RULES/PERMISSIONS_MATRIX.md) não atribui explicitamente as operações de gerenciar plantões, atribuir responsável, registrar compromisso e criar tarefa a categorias ou papéis. Os atores do UC-02 são rótulos e **não** foram convertidos em autorização universal.
 
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L13**
+**Rodada 4P (decisão D-07):** matriz de permissões por operação (O-01 a O-29) em [DECISOES_E_REGRAS_CANDIDATAS_M3.md, seção 4](DECISOES_E_REGRAS_CANDIDATAS_M3.md#4-matriz-de-permissões-por-operação-d-07). Os rótulos "Usuário Autorizado" deste capítulo correspondem às operações O-02 a O-17.
+
+> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L13 (parcial)**
 >
-> **Insumo necessário:** regra de permissão para plantões, tarefas, compromissos, medicamentos, consultas e preferências (T16).
+> **Insumo necessário:** decisões DC-02 (Profissional da Saúde: entrada do tipo `DIARIO` e compromissos) e DC-03 (Familiar de Apoio ou de Emergência: cadastro de medicamento e posologia), não concedidas até a decisão; integração da matriz candidata à matriz canônica por PR próprio.
 >
-> **Providência:** registrar a regra no GitHub.
->
-> **Critério de conclusão:** regra registrada e referenciada nos casos.
+> **Critério de conclusão:** regra registrada e referenciada nos casos, sem operação sensível pendente.
 >
 > **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
@@ -4361,15 +4415,10 @@ Totais conferidos: 34 tabelas (34 blocos `CREATE TABLE` no SQL = 34 do manifesto
 - As relações CL-G e DB-G são recortes documentados e **não** provam cobertura integral nem homologação acadêmica.
 - A matriz do capítulo 22 continua **parcial**.
 
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIAS L24, L28**
->
-> **Insumo necessário:** aprovação dos vínculos consolidados em [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md) (por grupo, documentados e analíticos), decisão sobre o PR #126 e sobre as 4 tabelas sem classe.
->
-> **Providência:** produzir ou aprovar a matriz, com fonte explícita para cada vínculo.
->
-> **Critério de conclusão:** vínculos com fonte; nenhum vínculo por semelhança de nome.
->
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
+> ✅ **PENDÊNCIAS L24 e L28 — RESOLVIDAS COM EVIDÊNCIA (Rodada 4P):**
+> - **Estrutura aprovada pelo usuário (D-15):** matriz por grupo, com justificativa individual das 4 tabelas sem classe e sem correspondência artificial classe ↔ tabela.
+> - **Vínculos com fonte explícita:** FK ↔ associação (24/24) e tela → atributo (17/17 telas).
+> - **Limites:** a aceitação da estrutura **não** homologa cada vínculo e não é aprovação coletiva da equipe.
 
 ### 22.10 Matriz técnica consolidada (Rodada 4J)
 
@@ -4378,6 +4427,19 @@ Totais conferidos: 34 tabelas (34 blocos `CREATE TABLE` no SQL = 34 do manifesto
 - **Tabelas sem classe:** a UML da disciplina é esboço seletivo (ver [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)); as quatro tabelas sem classe não recebem correspondência inventada.
 - **Correção desta rodada:** as seções 22.7.1 e 22.9 diziam que não havia vínculo documentado caso → classe nem classe → tabela. A especificação UML da M2 (`docs/uml/especificacao-para-figma/`) os registra: por grupo, na matriz de elementos, e por classe, na coluna "Evidência" dos CL-01/02/03. Esses arquivos estão "prontos para validação", não homologados.
 - **Cobertura:** US → caso de uso ou nota sistêmica 36/36, sendo **31 com caso de uso e 5 só com nota sistêmica** (US-014, US-020, US-029, US-030, US-035; redação corrigida na Rodada 4O); tela → atributo 17/17 telas (49 informações classificadas, [matriz técnica, seção 9](MATRIZ_RASTREABILIDADE_TECNICA.md#9-tela--atributo-rodada-4o)); US → classe 36/36 por grupo; tabela → classe 23/34, com 7 não aplicáveis e 4 lacunas; tela → componente 17/17.
+
+### 22.11 Rastreabilidade dos artefatos da Rodada 4P
+
+| Artefato | Requisitos e US | Casos de uso | Regras e decisões | SQL | Telas (protótipo candidato) |
+|---|---|---|---|---|---|
+| MT-01 · troca | RF09, RF10 · US-012, US-013 (+ CC-01 a CC-03 candidatos) | U-16, U-17 | DB-006, DB-022; RC-01, RC-02, RC-07 | `solicitacao_troca_plantao`, `ck_troca_status`; MIG-01 proposto | T04, E06, E07, solicitação cancelada, resposta invalidada |
+| MT-02 · tarefa | RF21 · US-024, US-025, US-006 | U-20, U-21, U-06 | DB-007, DB-028, DB-032; RC-05 | `tarefa`, `conclusao_tarefa`, `ck_tarefa_status` | T09, nova tarefa |
+| MT-03 · plantão | RF06, RF08, RF10 · US-008, US-011, US-013 | U-12, U-15, U-17 | DB-005, DB-011, DB-022; RC-03; DC-01 | `plantao`, `historico_plantao`, `ck_plantao_situacao` | T04 |
+| MT-04 · anexo | RF23 · US-027 | U-30 | DB-013, DB-037 | `anexo`, `ck_anexo_estado`, `ck_anexo_pai` | T10, registrar consulta |
+| SQ-IDEM | RF21 · US-025 | U-21 | DB-021, DB-032, DB-038; RC-06 | `idempotencia_comando`, `uq_conclusao_ciclo`, `uq_conclusao_comando` | T09 |
+| Matriz O-01 a O-29 | RF05 e as US das operações | U-01 a U-36 (rótulos de ator) | RN-001–RN-011; D-05, D-07, D-08; DC-02, DC-03 | — | Superfícies da matriz canônica |
+
+**Contagens:** baseline de 125 critérios aprovados (36 US), inalterada; 3 critérios candidatos (CC-01 a CC-03) contados à parte; 32 casos de uso especificados; 31 US com caso de uso e 5 com nota sistêmica.
 
 ## 23. Processos e métricas
 
@@ -4569,11 +4631,11 @@ Colunas das tabelas:
 
 | ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
 |---|---|---|---|---|
-| L09 | Ressalvas documentais **em aberto:** Q01, Q02 (elegibilidade da troca), Q03, Q04, Q06, Q07, Q08 e Q09. A Q05 e a natureza da troca (Q02-N) já foram esclarecidas por DB-030 e DB-006. | [caracteristicas_requisitos.md, seção 7](caracteristicas_requisitos.md#7-ressalvas-e-ambiguidades-identificadas) | Documentação | Decisão registrada no GitHub para cada ressalva, mantendo ou alterando o texto aprovado por PR próprio |
-| L10 | Prioridade e estabilidade não estão atribuídas (D8). Nenhuma classificação foi criada. | [caracteristicas_requisitos.md, seção 8](caracteristicas_requisitos.md#8-pendências-de-priorização-e-estabilidade) | Documentação | Decisão expressa de Kauã registrada no GitHub |
+| L09 | Ressalvas documentais **em aberto:** Q01, Q02 (elegibilidade da troca), Q03, Q04, Q06, Q07, Q08 e Q09. A Q05 e a natureza da troca (Q02-N) já foram esclarecidas por DB-030 e DB-006. **Resolvida na Rodada 4P:** Q02 decidida por D-08 e as demais com interpretação registrada por D-10. | [caracteristicas_requisitos.md, seção 7](caracteristicas_requisitos.md#7-ressalvas-e-ambiguidades-identificadas) | Documentação | Decisão registrada no GitHub para cada ressalva, mantendo ou alterando o texto aprovado por PR próprio |
+| L10 | Prioridade e estabilidade não estão atribuídas (D8). Nenhuma classificação foi criada. **Resolvida na Rodada 4P:** decisão D-12 registrada e classificação preliminar preparada; a validação continua com a L11. | [caracteristicas_requisitos.md, seção 8](caracteristicas_requisitos.md#8-pendências-de-priorização-e-estabilidade) | Documentação | Decisão expressa de Kauã registrada no GitHub |
 | L11 | A **correção** dos requisitos (aderência à necessidade da cliente) não pode ser comprovada documentalmente. | [caracteristicas_requisitos.md, seção 5](caracteristicas_requisitos.md#5-matriz-de-qualidade-dos-30-rf-e-3-rnf) | Documentação, Cliente | Validação dos requisitos com a cliente, registrada |
-| L12 | Restam 8 lacunas do inventário de casos de uso e as pendências registradas em cada especificação. Entre elas: IDs ausentes (U-18, U-27, U-31, U-32), colisão de `NT-01`, RF não identificado da U-08, cinco US só em notas, RF13 e RNF03 sem linha própria, códigos de ator e fluxos sem resultado de interface. | [Seção 21.5](#215-lacunas-a-esclarecer-antes-da-especificação-completa); [seções 21.6–21.9](#216-especificação-formal--domínio-a-pessoas-identidade-e-rede) | Documentação, UML | Decisão da equipe sobre cada lacuna; as que exigirem mudança de fonte, por PR próprio |
-| L13 | A matriz de permissões não atribui explicitamente as operações de plantões, tarefas, compromissos, medicamentos, consultas e preferências (T16) a categorias ou papéis. | [Seção 21.7](#217-especificação-formal--domínio-b-organização-dos-cuidados); [seções 21.8–21.9](#218-especificação-formal--domínio-c-parte-1-diário-histórico-e-medicamentos) | Documentação | Regra de permissão registrada no GitHub |
+| L12 | Restam 8 lacunas do inventário de casos de uso e as pendências registradas em cada especificação. Entre elas: IDs ausentes (U-18, U-27, U-31, U-32), colisão de `NT-01`, RF não identificado da U-08, cinco US só em notas, RF13 e RNF03 sem linha própria, códigos de ator e fluxos sem resultado de interface. **Resolvida na Rodada 4P:** lacunas 1–7 decididas (D-11, seção 21.5). | [Seção 21.5](#215-lacunas-a-esclarecer-antes-da-especificação-completa); [seções 21.6–21.9](#216-especificação-formal--domínio-a-pessoas-identidade-e-rede) | Documentação, UML | Decisão da equipe sobre cada lacuna; as que exigirem mudança de fonte, por PR próprio |
+| L13 | A matriz de permissões não atribui explicitamente as operações de plantões, tarefas, compromissos, medicamentos, consultas e preferências (T16) a categorias ou papéis. Rodada 4P: matriz O-01 a O-29 registrada como candidata (D-07); DC-02 e DC-03 pendentes. | [Seção 21.7](#217-especificação-formal--domínio-b-organização-dos-cuidados); [seções 21.8–21.9](#218-especificação-formal--domínio-c-parte-1-diário-histórico-e-medicamentos) | Documentação | Regra de permissão registrada no GitHub |
 | L14 | **RESOLVIDA COM EVIDÊNCIA (Rodada 4F.2).** A U-02 e a U-08 citavam `US-036 CA2` e `US-007 CA1` sem declará-los no campo "Critérios utilizados"; os dois campos da [seção 21.6](#216-especificação-formal--domínio-a-pessoas-identidade-e-rede) passaram a declará-los, sem alterar critérios nem fluxos. | Relatório da Rodada 4D.2-C2 (PR #140) | Documentação | Verificação automática: todos os critérios citados nos 32 casos estão declarados |
 | L15 | Sistemas similares, viabilidade e suposições de negócio, em três subitens. **L15-A (sistemas similares):** três sistemas comparados com fontes oficiais (Lotsa Helping Hands, Caring Village e CaringBridge), aguardando validação da equipe. **L15-B (viabilidade):** parcial; partes técnica, operacional e legal documentadas, econômica sem dados. **L15-C (suposições de negócio):** aberta. | [Capítulo 7](#7-abrangência-e-sistemas-similares); [capítulo 8](#8-suposições-e-dependências); [capítulo 9](#9-estudo-de-viabilidade) | Documentação | Os três subitens encerrados com fontes e validação da equipe |
 
@@ -4582,19 +4644,19 @@ Colunas das tabelas:
 | ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
 |---|---|---|---|---|
 | L16 | **Resolvida com evidência (Rodada 4L):** os 26 frames do snapshot foram conferidos pixel a pixel com o Figma atual; 11 iguais e 15 só com fotos ilustrativas trocadas. Versões atuais exportadas. | [Seção 14.7](#147-conferência-do-protótipo-com-o-figma-atual-rodada-4l) | Documentação | Conferência registrada e vinculada |
-| L17 | Divergências do protótipo: **versão definitiva entre A, B e C (seção 14.7)**; destino de N03; telas de US-012/US-013; tabela desatualizada em `SCREEN_STATES.md`; transições não comprovadas; rótulo "TARGET". | [Seção 15.6](#156-limitações-e-divergências) | Documentação | Decisão e correção das fontes por PR próprio |
+| L17 | Divergências do protótipo: **versão definitiva entre A, B e C (seção 14.7)**; destino de N03; telas de US-012/US-013; tabela desatualizada em `SCREEN_STATES.md`; transições não comprovadas; rótulo "TARGET". Rodada 4P: versão B como candidata e correções no protótipo candidato (seção 15.7); oficialização pendente. | [Seção 15.6](#156-limitações-e-divergências) | Documentação | Decisão e correção das fontes por PR próprio |
 | L18 | **Resolvida com evidência (Rodada 4K):** as 6 pranchas gerais e os 19 diagramas por domínio foram exportados do Figma no estado atual (28/11/2026) para `img/uml/`, com node, data e verificação no [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md). As capturas de 16/10/2026 continuam como registro histórico. | [Seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720) | UML | Evidência atual vinculada |
-| L19 | Não há máquina de estados. A decisão D2 (escopo de atividades e estados) está pendente. A fundamentação técnica da Rodada 4N ([revisão técnica, seção 4](REVISAO_TECNICA_UML_E_BANCO_M3.md#4-máquinas-de-estados-l19)) identifica 6 classes com atributo de status, situação ou estado e recomenda máquinas para troca, tarefa e plantão. Rodada 4O: especificações preliminares MT-01 a MT-04 ([seção 10](REVISAO_TECNICA_UML_E_BANCO_M3.md#10-especificações-preliminares-das-máquinas-de-estados)); decisões D-01 a D-05. | [Seção 17.3](#173-outros-diagramas-de-atividades-e-máquinas-de-estados) | UML | Decisão registrada, confrontada com o AVA |
-| L20 | Pendências declaradas pelas fontes UML: leitura em projetor; cobertura RF/US do UC-G; cenários 409 e de idempotência no SQ-G; classes omitidas do CL-G; fluxos navegáveis de troca e administração (AUD-M2-013). Revisão técnica registrada na Rodada 4N ([seção 3](REVISAO_TECNICA_UML_E_BANCO_M3.md#3-revisão-uml-l20)): sem erro no que está desenhado; faltam projetor e validação. Rodada 4O: tela → atributo concluído (R4N-08) e SQ-IDEM especificado; falta a leitura em projetor. | [Capítulos 17–20](#17-diagramas-de-atividades) | UML, Apresentação | Revisão independente e validação da equipe ou do professor |
+| L19 | Não há máquina de estados. A decisão D2 (escopo de atividades e estados) está pendente. A fundamentação técnica da Rodada 4N ([revisão técnica, seção 4](REVISAO_TECNICA_UML_E_BANCO_M3.md#4-máquinas-de-estados-l19)) identifica 6 classes com atributo de status, situação ou estado e recomenda máquinas para troca, tarefa e plantão. Rodada 4O: especificações preliminares MT-01 a MT-04 ([seção 10](REVISAO_TECNICA_UML_E_BANCO_M3.md#10-especificações-preliminares-das-máquinas-de-estados)); decisões D-01 a D-05. **Resolvida na Rodada 4P:** D-01 registrada e MT-01 a MT-04 produzidas (seção 17.3). | [Seção 17.3](#173-outros-diagramas-de-atividades-e-máquinas-de-estados) | UML | Decisão registrada, confrontada com o AVA |
+| L20 | Pendências declaradas pelas fontes UML: leitura em projetor; cobertura RF/US do UC-G; cenários 409 e de idempotência no SQ-G; classes omitidas do CL-G; fluxos navegáveis de troca e administração (AUD-M2-013). Revisão técnica registrada na Rodada 4N ([seção 3](REVISAO_TECNICA_UML_E_BANCO_M3.md#3-revisão-uml-l20)): sem erro no que está desenhado; faltam projetor e validação. Rodada 4O: tela → atributo concluído (R4N-08) e SQ-IDEM especificado; falta a leitura em projetor. **Resolvida na Rodada 4P:** revisão registrada (4N/4O/4P) e SQ-IDEM produzido; leitura em projetor na L29. | [Capítulos 17–20](#17-diagramas-de-atividades) | UML, Apresentação | Revisão independente e validação da equipe ou do professor |
 
 ### 24.5 Banco de dados
 
 | ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
 |---|---|---|---|---|
 | L21 | Existem o SQL consolidado (34 tabelas, 79 FKs) e o modelo Workbench (6 diagramas). A integridade estrutural, porém, **não** comprova regras de negócio, autorização, segurança nem comportamento da aplicação. | [Seção 16.1](#161-modelo-físico); [seção 16.2](#162-modelo-eer-editável) | Banco | Fora do escopo documental; exige testes de aplicação |
-| L22 | Dicionário físico das 34 tabelas produzido e conferido contra o SQL ([DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md), Rodada 4J), com as divergências do dicionário preliminar registradas. Falta decidir se o dicionário preliminar será atualizado ou aposentado e se a análise do PR #126 (Draft) será aceita. | [Seção 16.5](#165-limitações-e-pendências) | Banco | Decisão sobre o dicionário preliminar e o PR #126 registrada |
-| L23 | Revalidação independente das cardinalidades e leitura dos diagramas em projetor não foram localizadas nas fontes consultadas, nem comprovação de homologação acadêmica do modelo de dados. Rodada 4N: as 79 FKs foram revalidadas pelos agentes, sem divergência ([seção 5](REVISAO_TECNICA_UML_E_BANCO_M3.md#5-revalidação-das-79-chaves-estrangeiras-l23)); a leitura em projetor e a homologação continuam pendentes. | [Seção 16.5](#165-limitações-e-pendências) | Banco | Revisão independente ou parecer docente |
-| L24 | Vínculos consolidados em [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md): US → caso de uso ou nota sistêmica (36/36), US → classe por grupo (36/36), classe → tabela documentada na especificação CL-0x, US → tabela analítica (PR #126) e tela → componente (17/17). Faltam aprovação, vínculo caso → classe item a item e decisão sobre 4 tabelas sem classe. Rodada 4O: tela → atributo acrescentado ([matriz técnica, seção 9](MATRIZ_RASTREABILIDADE_TECNICA.md#9-tela--atributo-rodada-4o)); decisão D-15. | [Seção 22.9](#229-cobertura-e-lacunas-ponta-a-ponta); [seção 22.10](#2210-matriz-técnica-consolidada-rodada-4j) | Documentação, UML, Banco | Matriz aprovada pela equipe, com decisão sobre o PR #126 |
+| L22 | Dicionário físico das 34 tabelas produzido e conferido contra o SQL ([DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md), Rodada 4J), com as divergências do dicionário preliminar registradas. Falta decidir se o dicionário preliminar será atualizado ou aposentado e se a análise do PR #126 (Draft) será aceita. **Resolvida na Rodada 4P:** D-14 (dicionário preliminar histórico; PR #126 como fonte analítica). | [Seção 16.5](#165-limitações-e-pendências) | Banco | Decisão sobre o dicionário preliminar e o PR #126 registrada |
+| L23 | Revalidação independente das cardinalidades e leitura dos diagramas em projetor não foram localizadas nas fontes consultadas, nem comprovação de homologação acadêmica do modelo de dados. Rodada 4N: as 79 FKs foram revalidadas pelos agentes, sem divergência ([seção 5](REVISAO_TECNICA_UML_E_BANCO_M3.md#5-revalidação-das-79-chaves-estrangeiras-l23)); a leitura em projetor e a homologação continuam pendentes. **Resolvida na Rodada 4P:** revisão das 79 FKs registrada e auditada; leitura em projetor na L29. | [Seção 16.5](#165-limitações-e-pendências) | Banco | Revisão independente ou parecer docente |
+| L24 | Vínculos consolidados em [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md): US → caso de uso ou nota sistêmica (36/36), US → classe por grupo (36/36), classe → tabela documentada na especificação CL-0x, US → tabela analítica (PR #126) e tela → componente (17/17). Faltam aprovação, vínculo caso → classe item a item e decisão sobre 4 tabelas sem classe. Rodada 4O: tela → atributo acrescentado ([matriz técnica, seção 9](MATRIZ_RASTREABILIDADE_TECNICA.md#9-tela--atributo-rodada-4o)); decisão D-15. **Resolvida na Rodada 4P:** estrutura aprovada pelo usuário (D-15), sem homologação de cada vínculo. | [Seção 22.9](#229-cobertura-e-lacunas-ponta-a-ponta); [seção 22.10](#2210-matriz-técnica-consolidada-rodada-4j) | Documentação, UML, Banco | Matriz aprovada pela equipe, com decisão sobre o PR #126 |
 
 ### 24.6 Processos e métricas
 
@@ -4608,11 +4670,11 @@ Colunas das tabelas:
 | ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
 |---|---|---|---|---|
 | L27 | Nenhum capítulo está sem redação. Os capítulos 6–10, 15–20, 22, 23 e 25 estão parcialmente documentados, e cada um tem suas pendências de origem. | [README](README.md#índice-e-situação-das-seções) | Documentação, UML, Banco, Processos | Pendências de origem encerradas |
-| L28 | As matrizes de rastreabilidade (capítulo 22) são parciais. | [Capítulo 22](#22-matrizes-de-rastreabilidade) | Documentação | Ver L24 |
+| L28 | As matrizes de rastreabilidade (capítulo 22) são parciais. **Resolvida na Rodada 4P:** junto com a L24. | [Capítulo 22](#22-matrizes-de-rastreabilidade) | Documentação | Ver L24 |
 | L29 | **Apresentação final da M3 (Rodada 4M):** a apresentação consolidada foi construída no Figma ([`Zd6KzeEU816Hubpjvr9nX3`, página `13:2`](https://www.figma.com/design/Zd6KzeEU816Hubpjvr9nX3/?node-id=13-2); reserva [`13:3`](https://www.figma.com/design/Zd6KzeEU816Hubpjvr9nX3/?node-id=13-3)): 23 slides principais e 15 de reserva, na identidade visual da M2 e da M3, com duração planejada de 14:10 e Henrique Bonatto como apresentador único. Há roteiro integral sincronizado com as notas ([roteiro](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/05-roteiros/ROTEIRO_HENRIQUE_M3_FINAL.md)), métricas do semestre (seções 23.6–23.10), demonstração do protótipo preparada com plano B oral e auditorias visuais e técnicas realizadas ([slides e notas](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/01-apresentacoes/m3-final-consolidada/TEXTOS_E_NOTAS.md)). Há também uma ferramenta privada de ensaio em HTML, aprovada pelo ChatGPT para uso em computador e não publicada, porque contém fotos da equipe. **Limitações:** duração não comprovada por ensaio; navegação do protótipo conferida só estruturalmente; sem teste em projetor; aprendizados reais da equipe ausentes (slide 22); responsividade limitada da ferramenta em celulares; apresentação não homologada. O [roteiro](APRESENTACAO_FINAL_M3_ROTEIRO.md) de 12 slides e o [HTML](APRESENTACAO_FINAL_M3.html) desta pasta são **versões históricas**. A exigência é a modelagem do banco de dados em 10 a 15 minutos, com descrição do produto, equipe, métricas, dificuldades e aprendizagem (R67 §8 e §8.3). | [README](README.md#itens-fora-do-projetomd-pendentes) | Apresentação | Ensaio cronometrado dentro de 10–15 min, teste em projetor, aprendizados reais incorporados e aprovação da equipe registrados |
 | L30 | **Autoavaliação:** a exigência é uma autoavaliação/avaliação 360° **coletiva** por milestone, refletindo aprendizagem, dificuldades e participação de cada membro (R67 §9). Não foi localizada nas fontes consultadas. Nenhum texto foi redigido em nome da equipe. | [README](README.md#itens-fora-do-projetomd-pendentes) | Autoavaliação | Avaliação 360° coletiva preenchida pela equipe e vinculada |
 | L31 | **Avaliação da cliente:** ver L08. | [README](README.md#situação-acadêmica) | Cliente | Ver L08 |
-| L32 | **Materiais editáveis e imagens:** `img/` e `arquivos/` criados na Rodada 4K, com 66 arquivos (cópias íntegras e exportações atuais) e `SHA256SUMS`; ver [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md). Falta decidir o formato editável de entrega (D6): hoje, Figma (link) para protótipo e UML, e `.mwb` e SQL para o banco. | [README](README.md#itens-fora-do-projetomd-pendentes); [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720) | UML, Apresentação | Decisão sobre o formato registrada |
+| L32 | **Materiais editáveis e imagens:** `img/` e `arquivos/` criados na Rodada 4K, com 66 arquivos (cópias íntegras e exportações atuais) e `SHA256SUMS`; ver [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md). Falta decidir o formato editável de entrega (D6): hoje, Figma (link) para protótipo e UML, e `.mwb` e SQL para o banco. **Resolvida na Rodada 4P:** formato decidido (D-16); confirmação docente em P-05. | [README](README.md#itens-fora-do-projetomd-pendentes); [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720) | UML, Apresentação | Decisão sobre o formato registrada |
 | L33 | **Licença:** indefinida. Não há `LICENSE`, e a licença MIT do modelo DoaÍ **não** se aplica a este projeto (D10). | [README](README.md#itens-fora-do-projetomd-pendentes) | Documentação | Decisão da equipe registrada |
 | L34 | **Issue #135** (vulnerabilidades na CI do aplicativo) está aberta. É limitação fora do escopo documental. | Issue #135 no GitHub | — | Fora do escopo desta entrega |
 | L35 | **Identificação da equipe:** nomes de exibição no GitLab institucional (David Balbino, Ruan Nogueira, Henrique Bonatto e Kauã Fernandes) registrados a partir dos dados de membros do projeto (coleta de 28/11/2026). Não foi confirmado que sejam os nomes completos; matrícula e contato não foram buscados nem inventados. | [README](README.md#equipe) | Documentação | Nomes completos confirmados pelos próprios integrantes |
@@ -4623,14 +4685,14 @@ Colunas das tabelas:
 |---|---:|---:|---:|
 | Fontes acadêmicas | 5 | 4 | 1 (L01) |
 | Cliente e stakeholders | 3 | 3 | 0 |
-| Requisitos e casos de uso | 7 | 6 | 1 (L14) |
-| Protótipo e UML | 5 | 3 | 2 (L16, L18) |
-| Banco de dados | 4 | 4 | 0 |
+| Requisitos e casos de uso | 7 | 3 | 4 (L09, L10, L12, L14) |
+| Protótipo e UML | 5 | 1 | 4 (L16, L18, L19, L20) |
+| Banco de dados | 4 | 1 | 3 (L22, L23, L24) |
 | Processos e métricas | 2 | 2 | 0 |
-| Entregáveis finais | 9 | 9 | 0 |
-| **Total** | **35** | **31** | **4** |
+| Entregáveis finais | 9 | 7 | 2 (L28, L32) |
+| **Total** | **35** | **21** | **14** |
 
-Os IDs são estáveis: L01, L14, L16 e L18 continuam registradas com a situação "resolvida com evidência". A classificação operacional de cada pendência (categorias A–G), com próxima ação, dependências e prioridade, está em [PENDENCIAS_PARA_EQUIPE.md, seção F](PENDENCIAS_PARA_EQUIPE.md#f-classificação-operacional-rodada-4m) (Rodada 4M). L21 e L34 estão abertas como acompanhamento, fora do escopo documental. O controle de cada pendência está em [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md). As decisões D1–D10 do planejamento estão no [PR #139](https://github.com/webkauadev/rede-de-apoio/blob/2936b8b347e3aa99403e2e6181840d9692e4eed1/docs/08_MILESTONE/M3_2026/DECISOES_E_BLOQUEIOS.md), ainda não mesclado.
+Os IDs são estáveis: L01, L14, L16 e L18, mais L09, L10, L12, L19, L20, L22, L23, L24, L28 e L32 (Rodada 4P, com antes, depois e evidência em [PENDENCIAS_PARA_EQUIPE.md, seção H.3](PENDENCIAS_PARA_EQUIPE.md#h3-resultado-da-rodada-4p-29112026)), estão registradas com a situação "resolvida com evidência". A classificação operacional de cada pendência (categorias A–G), com próxima ação, dependências e prioridade, está em [PENDENCIAS_PARA_EQUIPE.md, seção F](PENDENCIAS_PARA_EQUIPE.md#f-classificação-operacional-rodada-4m) (Rodada 4M). L21 e L34 estão abertas como acompanhamento, fora do escopo documental. O controle de cada pendência está em [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md). As decisões D1–D10 do planejamento estão no [PR #139](https://github.com/webkauadev/rede-de-apoio/blob/2936b8b347e3aa99403e2e6181840d9692e4eed1/docs/08_MILESTONE/M3_2026/DECISOES_E_BLOQUEIOS.md), ainda não mesclado.
 
 ## 25. Referências
 

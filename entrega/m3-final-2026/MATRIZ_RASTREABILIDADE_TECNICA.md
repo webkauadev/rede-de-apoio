@@ -124,6 +124,8 @@ A UML desta disciplina é esboço seletivo para comunicação (material "UML —
 | `idempotencia_comando` | NÃO APLICÁVEL | CL-02 não mostra idempotência |
 | `login_rate_limit` | NÃO APLICÁVEL | rate limit fora do CL-01 |
 | `preferencia_notificacao` | LACUNA | Preferências N03/N04 (US-031); nenhuma classe a cita |
+
+**Situação (D-15, Rodada 4P):** as quatro lacunas acima são **aceitas como omissões do esboço seletivo**, com a justificativa individual da coluna "Motivo". Nenhuma classe foi criada para cobrir o SQL.
 | `sessao_usuario` | NÃO APLICÁVEL | CL-01 não reproduz sessão |
 
 ## 5. Tabela → requisitos (reversa, ANALÍTICA)
@@ -221,6 +223,11 @@ A coluna "Constraints citadas" lista os nomes que o PR #126 cita como garantia; 
 | Componente → classe ou tabela | — | LACUNA: nenhuma fonte liga componentes de interface a classes ou tabelas; a FS I não avalia implementação |
 
 **O que continua dependendo de decisão humana:** aprovar ou não a matriz analítica do PR #126 como fonte (L22, L24); decidir se os vínculos por grupo bastam ou se haverá vínculo item a item; decidir as quatro tabelas sem classe (lacunas acima). Nenhum desses vínculos foi promovido nesta rodada.
+
+**Decisões da Rodada 4P (autorizadas pelo usuário):**
+- **D-14:** o PR #126 é usado como **fonte analítica**, sem merge.
+- **D-15:** a estrutura por grupo está aceita, com a justificativa individual das 4 tabelas sem classe da seção 4 (`correcao_administracao_medicamento`, `correcao_consulta`, `habilitacao_acesso_idoso`, `preferencia_notificacao`, mantidas como lacunas aceitas do esboço seletivo) e sem vínculo caso → classe item a item.
+- **Limites:** a aceitação da estrutura **não** homologa cada vínculo e não é aprovação coletiva. Rastreabilidade dos artefatos da 4P: [`projeto.md`, seção 22.11](projeto.md#2211-rastreabilidade-dos-artefatos-da-rodada-4p).
 
 ## 9. Tela → atributo (Rodada 4O)
 
