@@ -29,38 +29,38 @@ Tipos usados: EQUIPE, CLIENTE, PROFESSOR/AVA, PESQUISA, REVISÃO TÉCNICA e ACOM
 | ID | Item pendente | O que precisa ser feito ou fornecido | Tipo | Evidência necessária | Onde inserir | Situação | Critério de conclusão |
 |---|---|---|---|---|---|---|---|
 | L01 | Critérios e pontuação oficiais da M3 | Conferir a rubrica oficial | PROFESSOR/AVA | Diretrizes GERAIS §9.1, cópia arquivada (R67) | README, "Objetivo da entrega M3"; [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md) | **RESOLVIDA COM EVIDÊNCIA** (Rodada 4H.1), com a ressalva de que a cópia arquivada pode não refletir alterações posteriores no AVA | Pontuação conferida e registrada com procedência |
-| L02 | Datas de monitoria, entrega e avaliação | Confirmar o calendário definitivo | PROFESSOR/AVA | Cronograma (R68): 01/12/2026, 08/12/2026 e 15/12/2026, declarado "não definitivo" | README, "Situação acadêmica"; [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md) | ABERTA — datas conferidas na cópia arquivada; calendário definitivo pendente | Calendário definitivo confirmado no AVA |
-| L03 | Homologação acadêmica | Informar se já houve parecer ou nota do professor e apresentar o registro | PROFESSOR/AVA | Parecer, nota ou registro oficial | README, "Situação acadêmica"; [seção 17.1](projeto.md#171-como-ler-as-evidências-uml-capítulos-1720) | ABERTA — comprovação não localizada nas fontes consultadas | Registro oficial vinculado |
+| L02 | Datas de monitoria, entrega e avaliação | Confirmar o calendário definitivo | PROFESSOR/AVA | Cronograma (R68): 01/12/2026, 08/12/2026 e 15/12/2026, declarado "não definitivo" | README, "Situação acadêmica"; [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md) | ABERTA — datas conferidas na cópia arquivada; calendário definitivo pendente; pauta P-01 (Rodada 4O) | Calendário definitivo confirmado no AVA |
+| L03 | Homologação acadêmica | Informar se já houve parecer ou nota do professor e apresentar o registro | PROFESSOR/AVA | Parecer, nota ou registro oficial | README, "Situação acadêmica"; [seção 17.1](projeto.md#171-como-ler-as-evidências-uml-capítulos-1720) | ABERTA — comprovação não localizada nas fontes consultadas; pauta P-02 (Rodada 4O) | Registro oficial vinculado |
 | L04 | Material de apresentação anterior pertence à M2 | Ver L29: o roteiro e a primeira versão em HTML da M3 já existem | EQUIPE | Ver L29 | Ver L29 | ABERTA — **condição de fato superada** (Rodada 4M): já existe a apresentação consolidada da M3 (ver L29); pelo critério original, encerra junto com a L29 | Encerrada junto com a L29 |
-| L05 | PDF e transcrição da aula de UML não versionados | Fornecer o PDF e a transcrição, ou validar o resumo `diretrizes-professor.md` | EQUIPE | Arquivos versionados ou validação registrada | [Capítulo 25](projeto.md#25-referências); [revisão técnica, seção 1](REVISAO_TECNICA_UML_E_BANCO_M3.md#1-fontes-e-orientação-acadêmica-l05) | ABERTA — **parcialmente atendida** (Rodada 4N): a fonte original, "UML — Modelagem do Sistema" (Unidade 4, IFRO 2026/2), foi recuperada pelo ChatGPT, que verificou as seções 1, 5.5, 6.2 e 7; continua indisponível no ambiente local dos agentes e não versionada; divergências com o resumo registradas | Fonte disponível ou validação registrada |
-| L06 | RFP da cliente | Decidir se uma cópia da RFP será versionada no repositório e confirmar a correspondência com o AVA vigente | EQUIPE | RFP localizada na cópia arquivada (R69) | [Capítulo 6](projeto.md#6-usuários-papéis-e-stakeholders); [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md) | ABERTA — RFP **localizada** e registrada; versionamento e confirmação pendentes | Decisão registrada e correspondência confirmada |
-| L07 | Dados da cliente e demais stakeholders | Fornecer os dados autorizados da cliente e a lista de stakeholders. A RFP identifica apenas Giulia e o contexto dos cuidadores | CLIENTE | Informação validada com a cliente | [Capítulo 6](projeto.md#6-usuários-papéis-e-stakeholders) | ABERTA | Dados inseridos com fonte; nada presumido |
-| L08 | Avaliação da cliente | Informar se a avaliação já ocorreu e apresentar o registro, ou providenciar sua realização | CLIENTE | Registro da avaliação, com data e autoria | README, "Itens fora do `projeto.md`" e "Situação acadêmica" | ABERTA — evidência não localizada nas fontes consultadas | Registro real vinculado |
-| L09 | Ressalvas Q01, Q02, Q03, Q04, Q06, Q07, Q08 e Q09 | Decidir cada ressalva, mantendo ou alterando o texto aprovado | EQUIPE | Decisão registrada no GitHub | [Capítulo 11](projeto.md#11-requisitos-funcionais); `caracteristicas_requisitos.md`, seção 7 | ABERTA | Decisão registrada para cada ressalva |
-| L10 | Prioridade e estabilidade dos requisitos (D8) | Decidir se haverá classificação e qual critério usar | EQUIPE | Decisão expressa de Kauã registrada no GitHub | [Capítulo 11](projeto.md#11-requisitos-funcionais); `caracteristicas_requisitos.md`, seção 8 | ABERTA | Decisão registrada; classificação só depois dela |
-| L11 | Correção dos requisitos (aderência à necessidade da cliente) | Validar o conjunto RF/RNF com a cliente | CLIENTE | Registro da validação, com data | [Capítulo 11](projeto.md#11-requisitos-funcionais) | ABERTA | Validação registrada |
-| L12 | Lacunas do inventário e pendências dos casos de uso | Decidir cada lacuna da seção 21.5 e as pendências por caso | EQUIPE | Decisões registradas | [Seção 21.5](projeto.md#215-lacunas-a-esclarecer-antes-da-especificação-completa) | ABERTA | Lacunas decididas; mudanças de fonte por PR próprio |
-| L13 | Permissões de operações não explícitas na matriz | Definir quem pode operar plantões, tarefas, compromissos, medicamentos, consultas e T16 | EQUIPE | Regra registrada no GitHub | [Seção 21.7](projeto.md#217-especificação-formal--domínio-b-organização-dos-cuidados) | ABERTA | Regra de permissão registrada |
+| L05 | PDF e transcrição da aula de UML não versionados | Fornecer o PDF e a transcrição, ou validar o resumo `diretrizes-professor.md` | EQUIPE | Arquivos versionados ou validação registrada | [Capítulo 25](projeto.md#25-referências); [revisão técnica, seção 1](REVISAO_TECNICA_UML_E_BANCO_M3.md#1-fontes-e-orientação-acadêmica-l05) | ABERTA — **parcialmente atendida** (Rodada 4N): a fonte original, "UML — Modelagem do Sistema" (Unidade 4, IFRO 2026/2), foi recuperada pelo ChatGPT, que verificou as seções 1, 5.5, 6.2 e 7; continua indisponível no ambiente local dos agentes e não versionada; divergências com o resumo registradas; pauta P-10 (Rodada 4O) | Fonte disponível ou validação registrada |
+| L06 | RFP da cliente | Decidir se uma cópia da RFP será versionada no repositório e confirmar a correspondência com o AVA vigente | EQUIPE | RFP localizada na cópia arquivada (R69) | [Capítulo 6](projeto.md#6-usuários-papéis-e-stakeholders); [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md) | ABERTA — RFP **localizada** e registrada; versionamento e confirmação pendentes; pauta D-18 e P-06 (Rodada 4O) | Decisão registrada e correspondência confirmada |
+| L07 | Dados da cliente e demais stakeholders | Fornecer os dados autorizados da cliente e a lista de stakeholders. A RFP identifica apenas Giulia e o contexto dos cuidadores | CLIENTE | Informação validada com a cliente | [Capítulo 6](projeto.md#6-usuários-papéis-e-stakeholders) | ABERTA; pauta C-01 (Rodada 4O) | Dados inseridos com fonte; nada presumido |
+| L08 | Avaliação da cliente | Informar se a avaliação já ocorreu e apresentar o registro, ou providenciar sua realização | CLIENTE | Registro da avaliação, com data e autoria | README, "Itens fora do `projeto.md`" e "Situação acadêmica" | ABERTA — evidência não localizada nas fontes consultadas; pauta C-02 (Rodada 4O) | Registro real vinculado |
+| L09 | Ressalvas Q01, Q02, Q03, Q04, Q06, Q07, Q08 e Q09 | Decidir cada ressalva, mantendo ou alterando o texto aprovado | EQUIPE | Decisão registrada no GitHub | [Capítulo 11](projeto.md#11-requisitos-funcionais); `caracteristicas_requisitos.md`, seção 7 | ABERTA; pauta D-08 (Q02) e D-10 (demais ressalvas) (Rodada 4O) | Decisão registrada para cada ressalva |
+| L10 | Prioridade e estabilidade dos requisitos (D8) | Decidir se haverá classificação e qual critério usar | EQUIPE | Decisão expressa de Kauã registrada no GitHub | [Capítulo 11](projeto.md#11-requisitos-funcionais); `caracteristicas_requisitos.md`, seção 8 | ABERTA; pauta D-12 (Rodada 4O) | Decisão registrada; classificação só depois dela |
+| L11 | Correção dos requisitos (aderência à necessidade da cliente) | Validar o conjunto RF/RNF com a cliente | CLIENTE | Registro da validação, com data | [Capítulo 11](projeto.md#11-requisitos-funcionais) | ABERTA; pauta C-03 (Rodada 4O) | Validação registrada |
+| L12 | Lacunas do inventário e pendências dos casos de uso | Decidir cada lacuna da seção 21.5 e as pendências por caso | EQUIPE | Decisões registradas | [Seção 21.5](projeto.md#215-lacunas-a-esclarecer-antes-da-especificação-completa) | ABERTA; pauta D-11; a lacuna 4 foi respondida tecnicamente pela correção de linguagem 31 + 5 (Rodada 4O) | Lacunas decididas; mudanças de fonte por PR próprio |
+| L13 | Permissões de operações não explícitas na matriz | Definir quem pode operar plantões, tarefas, compromissos, medicamentos, consultas e T16 | EQUIPE | Regra registrada no GitHub | [Seção 21.7](projeto.md#217-especificação-formal--domínio-b-organização-dos-cuidados) | ABERTA; pauta D-07 (Rodada 4O) | Regra de permissão registrada |
 | L14 | Critérios não declarados na U-02 e na U-08 | Declarar `US-036 CA2` (U-02) e `US-007 CA1` (U-08) no campo "Critérios utilizados" | REVISÃO TÉCNICA | Alteração da seção 21.6 na Rodada 4F.2 (PR #140) | [Seção 21.6](projeto.md#216-especificação-formal--domínio-a-pessoas-identidade-e-rede) | **RESOLVIDA COM EVIDÊNCIA** | Os dois campos declaram todos os critérios citados (verificação automática) |
-| L15 | Sistemas similares, viabilidade e suposições de negócio. Subitens: **L15-A** sistemas similares; **L15-B** estudo de viabilidade; **L15-C** suposições de negócio | **L15-A:** validar a comparação com os três sistemas. **L15-B:** fornecer dados econômicos reais ou decidir pelo tratamento qualitativo; revisão de segurança e LGPD; validar o estudo. **L15-C:** fornecer as suposições de negócio e de operação | PESQUISA | Fontes oficiais legíveis; dados econômicos com fonte; decisões e validação da equipe | [Capítulos 7](projeto.md#7-abrangência-e-sistemas-similares), [8](projeto.md#8-suposições-e-dependências) e [9](projeto.md#9-estudo-de-viabilidade) | ABERTA — **L15-A parcial** (3 de 3 sistemas comparados com fonte oficial; aguarda validação da equipe); **L15-B parcial** (técnica, operacional e legal documentadas; econômica sem dados); **L15-C aberta** | Os três subitens encerrados com fontes e validação; a L15 só é resolvida quando todos estiverem resolvidos |
+| L15 | Sistemas similares, viabilidade e suposições de negócio. Subitens: **L15-A** sistemas similares; **L15-B** estudo de viabilidade; **L15-C** suposições de negócio | **L15-A:** validar a comparação com os três sistemas. **L15-B:** fornecer dados econômicos reais ou decidir pelo tratamento qualitativo; revisão de segurança e LGPD; validar o estudo. **L15-C:** fornecer as suposições de negócio e de operação | PESQUISA | Fontes oficiais legíveis; dados econômicos com fonte; decisões e validação da equipe | [Capítulos 7](projeto.md#7-abrangência-e-sistemas-similares), [8](projeto.md#8-suposições-e-dependências) e [9](projeto.md#9-estudo-de-viabilidade) | ABERTA — **L15-A parcial** (3 de 3 sistemas comparados com fonte oficial; aguarda validação da equipe); **L15-B parcial** (técnica, operacional e legal documentadas; econômica sem dados); **L15-C aberta**; pauta D-19 (Rodada 4O) | Os três subitens encerrados com fontes e validação; a L15 só é resolvida quando todos estiverem resolvidos |
 | L16 | Conferência do Figma atual | Conferir o snapshot de 09/10/2026 contra o Figma atual, inclusive após o PR #127 | REVISÃO TÉCNICA | Registro da conferência ou nova exportação datada | [Seção 14.7](projeto.md#147-conferência-do-protótipo-com-o-figma-atual-rodada-4l) | **RESOLVIDA COM EVIDÊNCIA** (Rodada 4L): 26 frames conferidos pixel a pixel; 15 versões atuais exportadas | Conferência registrada |
-| L17 | Divergências do protótipo | Decidir a versão definitiva do protótipo (A, B ou C, seção 14.7), N03, telas de US-012/US-013, `SCREEN_STATES.md`, transições e "TARGET" | REVISÃO TÉCNICA | Decisões registradas | [Seção 15.6](projeto.md#156-limitações-e-divergências) | ABERTA | Divergências decididas |
+| L17 | Divergências do protótipo | Decidir a versão definitiva do protótipo (A, B ou C, seção 14.7), N03, telas de US-012/US-013, `SCREEN_STATES.md`, transições e "TARGET" | REVISÃO TÉCNICA | Decisões registradas | [Seção 15.6](projeto.md#156-limitações-e-divergências) | ABERTA; pauta D-13; o destino de N03 já está definido pela regra canônica; achados R4O-03, 04, 08 e 09 (Rodada 4O) | Divergências decididas |
 | L18 | Capturas UML históricas | Gerar capturas ou exportações do estado atual dos diagramas | REVISÃO TÉCNICA | Imagens datadas do estado atual | [Seção 17.1](projeto.md#171-como-ler-as-evidências-uml-capítulos-1720); [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md) | **RESOLVIDA COM EVIDÊNCIA** (Rodada 4K): 6 pranchas gerais e 19 diagramas da M2 exportados do Figma em 28/11/2026, em `img/uml/` | Evidência atual vinculada |
-| L19 | Máquina de estados (D2) | Decidir se será criada ou registrada como não aplicável | EQUIPE | Decisão registrada, confrontada com o AVA | [Seção 17.3](projeto.md#173-outros-diagramas-de-atividades-e-máquinas-de-estados); [revisão técnica, seção 4](REVISAO_TECNICA_UML_E_BANCO_M3.md#4-máquinas-de-estados-l19) | ABERTA — **fundamentação concluída** (Rodada 4N): 6 classes com atributo de status, situação ou estado; recomendação de máquinas para troca e tarefa e, após decisão do evento CONCLUIDO, plantão; "não aplicável" genérico não recomendado; decisão da equipe pendente | Decisão registrada |
-| L20 | Pendências declaradas pelas fontes UML | Revisar projetor, cobertura do UC-G, 409/idempotência, classes omitidas e AUD-M2-013 | REVISÃO TÉCNICA | Revisão registrada | [Seção 17.1](projeto.md#171-como-ler-as-evidências-uml-capítulos-1720); [revisão técnica, seção 3](REVISAO_TECNICA_UML_E_BANCO_M3.md#3-revisão-uml-l20) | ABERTA — **revisão técnica registrada** (Rodada 4N): UC-G, CL-G, SQ-G e AT-G sem erro no que está desenhado; lacunas R4N-05, R4N-06 e R4N-08; AUD-M2-013 configurado, mas sem navegação testada; faltam leitura em projetor e validação da equipe | Revisão registrada |
+| L19 | Máquina de estados (D2) | Decidir se será criada ou registrada como não aplicável | EQUIPE | Decisão registrada, confrontada com o AVA | [Seção 17.3](projeto.md#173-outros-diagramas-de-atividades-e-máquinas-de-estados); [revisão técnica, seção 4](REVISAO_TECNICA_UML_E_BANCO_M3.md#4-máquinas-de-estados-l19) | ABERTA — **fundamentação concluída** (Rodada 4N): 6 classes com atributo de status, situação ou estado; recomendação de máquinas para troca e tarefa e, após decisão do evento CONCLUIDO, plantão; "não aplicável" genérico não recomendado; decisão da equipe pendente; **especificações preliminares prontas** (Rodada 4O, revisão técnica, seção 10): troca, tarefa e anexo prontas para desenho; plantão depende de D-03; rede não desenhada; auditoria justificada; pauta D-01 a D-05 | Decisão registrada |
+| L20 | Pendências declaradas pelas fontes UML | Revisar projetor, cobertura do UC-G, 409/idempotência, classes omitidas e AUD-M2-013 | REVISÃO TÉCNICA | Revisão registrada | [Seção 17.1](projeto.md#171-como-ler-as-evidências-uml-capítulos-1720); [revisão técnica, seção 3](REVISAO_TECNICA_UML_E_BANCO_M3.md#3-revisão-uml-l20) | ABERTA — **revisão técnica registrada** (Rodada 4N): UC-G, CL-G, SQ-G e AT-G sem erro no que está desenhado; lacunas R4N-05, R4N-06 e R4N-08; AUD-M2-013 configurado, mas sem navegação testada; faltam leitura em projetor e validação da equipe; **R4N-08 resolvido tecnicamente** (matriz tela → atributo, Rodada 4O); especificação do SQ-IDEM pronta (D-06); revisão técnica concluída; falta só a leitura em projetor | Revisão registrada |
 | L21 | Integridade estrutural não comprova comportamento | Registrar apenas; exige testes de aplicação, fora do escopo documental | ACOMPANHAMENTO | — | [Seção 16.1](projeto.md#161-modelo-físico) | ABERTA (acompanhamento) | Fora do escopo desta entrega |
-| L22 | Dicionário de dados e PR #126 | Decidir se o dicionário preliminar será atualizado ou aposentado; decidir sobre o PR #126 | EQUIPE | Decisões registradas | [Seção 16.5](projeto.md#165-limitações-e-pendências); [DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md) | ABERTA — **conferência contra o SQL concluída** (Rodada 4J: dicionário físico das 34 tabelas e divergências registradas); decisões pendentes; insumo da Rodada 4N na [seção 7 da revisão técnica](REVISAO_TECNICA_UML_E_BANCO_M3.md#7-insumos-novos-para-decisões) | Decisões registradas |
+| L22 | Dicionário de dados e PR #126 | Decidir se o dicionário preliminar será atualizado ou aposentado; decidir sobre o PR #126 | EQUIPE | Decisões registradas | [Seção 16.5](projeto.md#165-limitações-e-pendências); [DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md) | ABERTA — **conferência contra o SQL concluída** (Rodada 4J: dicionário físico das 34 tabelas e divergências registradas); decisões pendentes; insumo da Rodada 4N na [seção 7 da revisão técnica](REVISAO_TECNICA_UML_E_BANCO_M3.md#7-insumos-novos-para-decisões); pauta D-14 (Rodada 4O) | Decisões registradas |
 | L23 | Revalidação das cardinalidades e projetor | Revisar as cardinalidades e a leitura dos diagramas | REVISÃO TÉCNICA | Revisão independente ou parecer docente | [Seção 16.5](projeto.md#165-limitações-e-pendências); [revisão técnica, seção 5](REVISAO_TECNICA_UML_E_BANCO_M3.md#5-revalidação-das-79-chaves-estrangeiras-l23) | ABERTA — **revalidação das cardinalidades concluída** (Rodada 4N): 79/79 FKs SQL = `.mwb`; 44 conformes, 35 omissões didáticas justificadas, 0 divergência, 0 erro de modelagem; falta a leitura dos diagramas em projetor | Revisão registrada |
-| L24 | Rastreabilidade classe, tabela e componente | Aprovar os vínculos consolidados; decidir o vínculo caso → classe item a item, o PR #126 e as 4 tabelas sem classe | EQUIPE | Matriz aprovada com fontes | [Seção 22.9](projeto.md#229-cobertura-e-lacunas-ponta-a-ponta); [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md) | ABERTA — **vínculos consolidados com fonte** (Rodada 4J); aprovação pendente; correspondência FK ↔ associação (24/24) na [revisão técnica](REVISAO_TECNICA_UML_E_BANCO_M3.md#7-insumos-novos-para-decisões) | Vínculos aprovados com fonte explícita |
+| L24 | Rastreabilidade classe, tabela e componente | Aprovar os vínculos consolidados; decidir o vínculo caso → classe item a item, o PR #126 e as 4 tabelas sem classe | EQUIPE | Matriz aprovada com fontes | [Seção 22.9](projeto.md#229-cobertura-e-lacunas-ponta-a-ponta); [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md) | ABERTA — **vínculos consolidados com fonte** (Rodada 4J); aprovação pendente; correspondência FK ↔ associação (24/24) na [revisão técnica](REVISAO_TECNICA_UML_E_BANCO_M3.md#7-insumos-novos-para-decisões); tela → atributo acrescentado à matriz técnica (seção 9, Rodada 4O); pauta D-15 | Vínculos aprovados com fonte explícita |
 | L25 | Regularização acadêmica das 24 issues no GitLab | **Coleta concluída** (M3-GITLAB-01, 28/11/2026; ver [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md)). **Regularização pendente:** cada integrante publica comentários com links das entregas, obtém o parecer do revisor e completa os checklists; Kauã atribui e movimenta as #274–#278; a equipe pede ao professor esclarecimento sobre a criação concentrada pela conta de Kauã (decisão operacional do Manual V2 × RFP §7). Não alterar autoria nem inventar movimentações | EQUIPE / PROFESSOR/AVA | Comentários, pareceres e checklists no GitLab; esclarecimento do professor | [Capítulo 10](projeto.md#10-metodologia-kanban); [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md) | ABERTA — **coleta de evidências concluída**; regularização acadêmica pendente. Rodada 4M: visão do semestre na seção 10.6 (autoria distribuída na M1 e concentrada numa conta na M2 e na M3; nenhum comentário de usuário nas 190 issues) | Tarefas regularizadas e validadas; criação concentrada esclarecida |
 | L26 | Métricas oficiais que dependem de fechamento nativo | **Disponíveis (coleta consolidada de 29/11/2026, capítulo 23, seções 23.6–23.10):** 190 issues, 186 com label `Closed`, 0 fechadas; 1 fechamento revertido (#34); Throughput por fechamentos definitivos = 0 (convenção operacional da equipe, não determinada pelo professor); indicadores auxiliares com denominadores (Lead Time 186; Cycle Time 138 de 186); WIP máximo 5, médio 0,90, atual 1. **Aguardam fechamento definitivo:** Lead Time e Cycle Time oficiais | EQUIPE / PROFESSOR/AVA | Fechamentos nativos definitivos das tarefas validadas | [Capítulo 23](projeto.md#23-processos-e-métricas) | ABERTA — **métricas do semestre calculadas**; Lead Time e Cycle Time oficiais aguardam fechamento definitivo | Métricas oficiais recalculadas com fonte e data |
 | L27 | Capítulos pendentes ou parciais | Encerrar as pendências de origem (L06, L07, L15, L24, L25, L26 e as do capítulo 25) | ACOMPANHAMENTO | Ver as pendências de origem | [README](README.md#índice-e-situação-das-seções) | ABERTA | Capítulos atualizados com fontes |
-| L28 | Matrizes de rastreabilidade parciais | Ver L24 | ACOMPANHAMENTO | Ver L24 | [Capítulo 22](projeto.md#22-matrizes-de-rastreabilidade) | ABERTA — avança com a L24 (matriz técnica, Rodada 4J) | Encerrada junto com a L24 |
+| L28 | Matrizes de rastreabilidade parciais | Ver L24 | ACOMPANHAMENTO | Ver L24 | [Capítulo 22](projeto.md#22-matrizes-de-rastreabilidade) | ABERTA — avança com a L24 (matriz técnica, Rodada 4J); pauta D-15 (Rodada 4O) | Encerrada junto com a L24 |
 | L29 | Apresentação final da M3 | Validar a apresentação consolidada: ensaio cronometrado, teste em projetor, aprendizados reais da equipe no slide 22, decisão da versão do protótipo usada na demonstração (L17) e aprovação da equipe. Formato exigido: modelagem do banco de dados, 10 a 15 minutos, com descrição do produto, equipe, métricas, dificuldades e aprendizagem (R67 §8 e §8.3) | EQUIPE | Registro do ensaio (tempo), do teste em projetor e da aprovação; aprendizados fornecidos pelos integrantes | README, "Itens fora do `projeto.md`"; [slides e notas](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/01-apresentacoes/m3-final-consolidada/TEXTOS_E_NOTAS.md) | ABERTA — **apresentação consolidada construída** (Rodada 4M): Figma [`Zd6KzeEU816Hubpjvr9nX3`, página `13:2`](https://www.figma.com/design/Zd6KzeEU816Hubpjvr9nX3/?node-id=13-2), 23 slides e 15 de reserva, 14:10 planejados, apresentador único Henrique Bonatto, [roteiro integral](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/05-roteiros/ROTEIRO_HENRIQUE_M3_FINAL.md), métricas do semestre e demonstração com plano B. Ferramenta privada de ensaio aprovada pelo ChatGPT para computador (não publicada, porque contém fotos). Limitações: sem ensaio, sem teste em projetor, navegação do protótipo conferida só estruturalmente, aprendizados ausentes, responsividade limitada em celulares, sem homologação. O roteiro e o HTML de 12 slides desta pasta são históricos | Ensaio dentro de 10–15 min, teste em projetor, aprendizados incorporados e aprovação da equipe registrados |
 | L30 | Autoavaliação/avaliação 360° coletiva | A equipe preenche a autoavaliação/avaliação 360° **coletiva** da M3, refletindo aprendizagem, dificuldades e participação de cada membro (R67 §9) | EQUIPE | Avaliação 360° coletiva preenchida | README, "Itens fora do `projeto.md`" | ABERTA — não localizada nas fontes consultadas | Avaliação 360° coletiva vinculada |
 | L31 | Avaliação da cliente (entregável) | Ver L08 | CLIENTE | Ver L08 | Ver L08 | ABERTA | Encerrada junto com a L08 |
-| L32 | Materiais editáveis e imagens | Decidir o formato editável de entrega (D6) | EQUIPE | Decisão registrada | README, "Itens fora do `projeto.md`"; [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md) | ABERTA — **`img/` e `arquivos/` criados** (Rodada 4K, 66 arquivos com SHA-256); decisão D6 pendente; insumo da Rodada 4N na [revisão técnica](REVISAO_TECNICA_UML_E_BANCO_M3.md#7-insumos-novos-para-decisões) | Arquivos versionados no formato decidido |
-| L33 | Licença do projeto (D10) | Decidir a licença, os titulares e o ano, ou registrar que não haverá licença aberta | EQUIPE | Decisão registrada | README, "Itens fora do `projeto.md`" | ABERTA | Decisão registrada; `LICENSE` só depois dela |
+| L32 | Materiais editáveis e imagens | Decidir o formato editável de entrega (D6) | EQUIPE | Decisão registrada | README, "Itens fora do `projeto.md`"; [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md) | ABERTA — **`img/` e `arquivos/` criados** (Rodada 4K, 66 arquivos com SHA-256); decisão D6 pendente; insumo da Rodada 4N na [revisão técnica](REVISAO_TECNICA_UML_E_BANCO_M3.md#7-insumos-novos-para-decisões); pauta D-16 e P-05 (Rodada 4O) | Arquivos versionados no formato decidido |
+| L33 | Licença do projeto (D10) | Decidir a licença, os titulares e o ano, ou registrar que não haverá licença aberta | EQUIPE | Decisão registrada | README, "Itens fora do `projeto.md`" | ABERTA; pauta D-17 (Rodada 4O) | Decisão registrada; `LICENSE` só depois dela |
 | L34 | Issue #135 (vulnerabilidades na CI) | Acompanhar; fora do escopo documental | ACOMPANHAMENTO | — | — | ABERTA (acompanhamento) | Fora do escopo desta entrega |
 | L35 | Identificação completa da equipe | Cada integrante confirma o próprio nome completo; os nomes de exibição do GitLab já estão no README | EQUIPE | Confirmação dos próprios integrantes | [README](README.md#equipe); [projeto.md](projeto.md) (cabeçalho) | ABERTA — nomes de exibição do GitLab registrados (Rodada 4J); confirmação pendente | Nomes completos confirmados |
 
@@ -108,7 +108,7 @@ Os checkboxes começam desmarcados e só são marcados com comprovação real. "
 | L02 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | L03 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | L04 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| L05 | [x] (orientações verificadas pelo ChatGPT) | [ ] (original fora do ambiente local) | [x] (revisão técnica, seção 1) | [ ] | [ ] | [ ] |
+| L05 | [x] (orientações verificadas pelo ChatGPT) | [ ] (original fora do ambiente local) | [x] (revisão técnica, seção 1) | [ ] | [ ] | [x] (Rodada 4N auditada) |
 | L06 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | L07 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | L08 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
@@ -122,11 +122,11 @@ Os checkboxes começam desmarcados e só são marcados com comprovação real. "
 | L16 | [x] (exportação de leitura do Figma, 28/11/2026) | [x] | [x] (seção 14.7) | [x] (`img/prototipo/atual-2026-11-28/`) | [ ] (aguarda auditoria) | [ ] |
 | L17 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | L18 | [x] (exportação de leitura do Figma, 28/11/2026) | [x] | [x] (seção 17.1; manifesto) | [x] (`img/uml/`) | [ ] (aguarda auditoria) | [ ] |
-| L19 | [x] (CHECKs do SQL, CL-0x, decisões DB) | [x] | [x] (revisão técnica, seção 4) | [x] | [ ] (decisão da equipe) | [ ] |
-| L20 | [x] (Figma lido em 29/11; especificações) | [x] | [x] (revisão técnica, seção 3) | [x] | [ ] (projetor; equipe) | [ ] |
+| L19 | [x] (CHECKs do SQL, CL-0x, decisões DB) | [x] | [x] (revisão técnica, seção 4) | [x] | [ ] (decisão da equipe) | [x] (Rodada 4N auditada) |
+| L20 | [x] (Figma lido em 29/11; especificações) | [x] | [x] (revisão técnica, seção 3) | [x] | [ ] (projetor; equipe) | [x] (Rodada 4N auditada) |
 | L21 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | L22 | [x] (SQL e extração do MySQL) | [x] | [x] (DICIONARIO_DE_DADOS_V1.md; seção 16.5) | [x] | [ ] (decisões da equipe) | [ ] |
-| L23 | [x] (SQL, `.mwb`, recortes DB, slides, CL) | [x] | [x] (revisão técnica, seção 5) | [x] | [ ] (projetor) | [ ] |
+| L23 | [x] (SQL, `.mwb`, recortes DB, slides, CL) | [x] | [x] (revisão técnica, seção 5) | [x] | [ ] (projetor) | [x] (Rodada 4N auditada) |
 | L24 | [x] (especificação UML, PR #126, COMPONENT_MAP) | [x] | [x] (MATRIZ_RASTREABILIDADE_TECNICA.md; seção 22.10) | [x] | [ ] (aprovação da equipe) | [ ] |
 | L25 | [x] (coleta GET, 28/11/2026) | [x] | [x] (capítulo 10; RASTREABILIDADE_GITLAB_M3.md) | [x] (links das issues) | [ ] (regularização pela equipe) | [ ] |
 | L26 | [x] (coleta GET, 28/11/2026) | [x] | [x] (capítulo 23) | [x] (eventos de label e de estado) | [ ] (aguarda fechamentos nativos) | [ ] |
@@ -245,37 +245,260 @@ L19, L22, L24 e L32 também têm parte B, que os agentes podem preparar.
 
 ### G.1 Decisões da equipe
 
-| Tema (IDs) | Contexto | Alternativas | Recomendação técnica | Consequência de não resolver |
-|---|---|---|---|---|
-| Versão definitiva do protótipo (L17) | Coexistem três versões (seção 14.7). A demonstração da M3 usa a página `Fluxo Final — CORREÇÕES AUDITORIA` (PR #127/#137, não mesclados) | A: canônica (`5926:1014`), sem E06/E07/E16; B: página de correções; C: outra combinação registrada | Decidir antes do ensaio. B é a única com os fluxos de troca e administração já usados e verificados estruturalmente | Demonstração apoiada em versão não oficializada; L17 aberta |
-| Decisões funcionais (L09, L12, L13) | Ressalvas Q01–Q09, 8 lacunas de casos de uso e permissões não explícitas | Decidir agora ou registrar como limitação conhecida da V1 | Registrar ao menos a posição da equipe (manter, alterar ou limitação conhecida) | Documentação com ressalvas abertas |
-| Qualidade dos requisitos (L10, L11) | Prioridade e estabilidade não classificadas (D8); correção sem validação da cliente | Classificar (por exemplo, MoSCoW) ou registrar que não haverá classificação | Decisão expressa de Kauã (D8), registrada | Características de qualidade parcialmente atendidas |
-| Formatos editáveis (L32, D6) | Hoje: Figma por link (protótipo e UML) e `.mwb`/SQL (banco) | Só links; exportar PDF/SVG das pranchas; arquivo `.fig` | Manter `.mwb`/SQL e acrescentar exportações das pranchas, se a disciplina pedir arquivo | Item "arquivos editáveis" parcial |
-| Licença (L33, D10) | Não há `LICENSE`; o MIT do modelo DoaÍ não se aplica | Licença aberta (titulares e ano) ou nenhuma licença | Decisão expressa; nenhum arquivo é criado sem ela | Item de licenciamento não atendido |
-| Identificação da equipe (L35) | O README usa os nomes de exibição do GitLab | Publicar nomes completos ou manter os de exibição | Cada integrante confirma o que deseja publicar | Identificação parcial |
-| Contribuições individuais e regularização das issues (L25, L26) | Autoria concentrada na M2 e na M3; nenhum comentário de usuário; 0 fechamentos definitivos (seções 10.6 e 23.7) | Regularizar antes da monitoria ou esclarecer primeiro com o professor | Regularizar comentários e checklists das tarefas já feitas e levar o esclarecimento à monitoria; não alterar autoria | Risco no critério Processos (5) |
-| Autoavaliação 360° (L30) | Exigida por milestone (R67 §9) | Preencher no meio exigido pelo AVA | Preencher antes da entrega | Critério Autoavaliação (5) sem evidência |
-| Avaliação da cliente (L08, L31, L07, L11) | Nenhum registro localizado | Apresentar o registro existente ou realizar a avaliação | Verificar se já ocorreu; se não, agendar com a cliente | Critério Nota do Cliente (5) sem evidência |
-| Aprendizados reais (L29) | O slide 22 tem espaço reservado | Cada integrante relata; Henrique apresenta em nome da equipe | Coletar antes do ensaio | Item obrigatório "aprendizagem" incompleto (R67 §8) |
-| Ensaio e projetor (L29) | Duração planejada de 14:10, não ensaiada | Ensaio com a ferramenta privada e teste no equipamento da sala | Ensaiar pelo menos uma vez cronometrado e testar o link do protótipo | Risco de estourar 15 min ou falhar a demonstração |
+Pauta reorganizada na Rodada 4O em perguntas numeradas e respondíveis. Cada uma traz contexto, alternativas, recomendação técnica (**não** é decisão), consequência e artefatos afetados. A equipe responde citando o ID (ex.: "D-03: a"). Mudanças em requisito, regra, SQL, Figma ou protótipo seguem por PR próprio e revisão humana. Fundamentação técnica: [REVISAO_TECNICA_UML_E_BANCO_M3.md](REVISAO_TECNICA_UML_E_BANCO_M3.md).
+
+Assuntos já resolvidos pelas fontes **não** entram na pauta:
+- natureza da troca (DB-006, Q02-N);
+- destinatário de N02 (DB-030, Q05);
+- conclusão única da tarefa sem reabertura (DB-007);
+- uma rede histórica por pessoa idosa (DB-001);
+- critérios de aceite (P01/#73).
+
+#### Grupo A — Ciclo de vida e modelagem UML (L19, L20)
+
+**D-01 — Quais máquinas de estados a equipe produz para a M3?** (L19)
+- *Contexto:* seis classes têm atributo de status, situação ou estado. As especificações preliminares estão prontas (revisão técnica, seção 10).
+- *Alternativas:*
+  - (a) troca, tarefa e anexo agora; plantão depois de D-03;
+  - (b) só troca e tarefa;
+  - (c) nenhuma, registrando "não aplicável".
+- *Recomendação:* **(a)**. A alternativa (c) contraria a regra da aula (seção 6.2 do material).
+- *Consequência:* (a) ou (b) atendem à pergunta 4 da revisão cruzada; (c) deixa o critério UML exposto na monitoria.
+- *Artefatos:* Figma (nova prancha, após autorização); `projeto.md` 17.3; revisão técnica, seção 10.
+
+**D-02 — Como sai do estado PENDENTE uma troca que não foi respondida?** (L19; R4O-10)
+- *Contexto:* aceite e recusa exigem versão válida (SQ-02). Se o plantão muda, a troca fica PENDENTE para sempre. O SQL já prevê CANCELADA, mas sem evento.
+- *Alternativas:*
+  - (a) o solicitante cancela enquanto a troca está pendente, sem guarda de versão (proposta do ChatGPT);
+  - (b) o sistema cancela ou invalida a troca quando o plantão é alterado, reatribuído ou cancelado;
+  - (c) (a) + (b);
+  - (d) nada na V1, registrando como limitação conhecida.
+- *Recomendação:* **(b) como mínimo**, porque é a única que elimina o estado sem saída. (c) se a equipe também quiser a ação manual.
+- *Consequência:* (a), (b) e (c) exigem novo critério na US-012 ou na US-013 (aprovação no GitHub) e definição de autoria e instante do cancelamento. (a) exige um delta na tela E06-P. (d) mantém a lacuna na máquina de estados.
+- *Artefatos:* US-012/US-013 (critério); SQ-02 (nota); SQL (semântica de `respondido_por` ou novas colunas, em PR próprio); E06-P; MT-01.
+
+**D-03 — Como o plantão chega a CONCLUIDO?** (L19; R4O-11)
+- *Contexto:* CONCLUIDO existe no SQL sem evento; `historico_plantao` não tem esse tipo de evento; a T04 já mostra "Encerrado" pelo horário.
+- *Alternativas:*
+  - (a) condição **derivada** do horário, sem transição persistida; CONCLUIDO fica reservado;
+  - (b) transição persistida por rotina temporal (proposta do ChatGPT), com mudança no histórico do SQL;
+  - (c) conclusão explícita por um usuário (funcionalidade nova).
+- *Recomendação:* **(a)**. É coerente com US-011 CA3 e DB-011 e não exige mudança estrutural.
+- *Consequência:* (a) MT-03 = AGENDADO → CANCELADO, com nota. (b) exige rotina agendada e PR no SQL. (c) exige RF/US novos.
+- *Artefatos:* MT-03; SQL (só em b); capítulo 16 (nota).
+
+**D-04 — O encerramento da rede entra na V1?** (L19)
+- *Contexto:* nenhum RF ou US trata do encerramento. Com DB-001 (A1), encerrar seria definitivo para a pessoa idosa. Leitura pós-encerramento, CSV e acesso da Pessoa Idosa estão indefinidos.
+- *Alternativas:*
+  - (a) ENCERRADA como estado reservado, fora da V1;
+  - (b) definir a regra (quem encerra, leitura posterior, reativação) com RF/US novos.
+- *Recomendação:* **(a)**.
+- *Consequência:* (a) não há máquina de rede; justificativa no capítulo 17. (b) envolve requisito, permissões, SQL (`encerrada_em`) e telas.
+- *Artefatos:* `projeto.md` 17.3; requisitos (só em b).
+
+**D-05 — O cancelamento de tarefa precisa de US própria?** (R4O-12)
+- *Contexto:* CANCELADA tem origem só em DB-028 (desligamento de membro); RF21 não prevê cancelar.
+- *Alternativas:*
+  - (a) manter só a via de DB-028, com nota na máquina;
+  - (b) critério ou US de cancelamento de tarefa.
+- *Recomendação:* **(a)**.
+- *Consequência:* (b) amplia o escopo da V1.
+- *Artefatos:* MT-02; RF21/US-024 (só em b).
+
+**D-06 — A equipe produz o diagrama de sequência do replay idempotente?** (L20; R4N-06)
+- *Contexto:* a especificação preliminar (revisão técnica, seção 12) é suficiente sem inventar contrato.
+- *Alternativas:*
+  - (a) produzir o SQ-IDEM;
+  - (b) registrar justificativa no capítulo 18 (o material não exige um diagrama por cenário).
+- *Recomendação:* **(a)**, porque a ordem das mensagens não é óbvia (seção 5.5 do material).
+- *Consequência:* (b) deixa o cenário só em texto.
+- *Artefatos:* Figma; `projeto.md` 18.
+
+#### Grupo B — Requisitos, permissões e dados de tela (L09, L10, L12, L13)
+
+**D-07 — Quem pode operar plantões, tarefas, compromissos, medicamentos, consultas e preferências (T16)?** (L13)
+- *Contexto:* a matriz de permissões não atribui essas operações. Os casos U-12–U-30 usam "usuário autorizado".
+- *Alternativas:*
+  - (a) adotar a regra proposta abaixo;
+  - (b) registrar como limitação da V1.
+
+  Regra proposta em (a), a partir das colunas já existentes na matriz:
+  - Familiar Principal administra plantões e tarefas;
+  - Apoio e Emergência executam ou registram quando são Plantonista Atual ou têm responsabilidade atribuída;
+  - Profissional da Saúde atua em medicamentos e consultas no seu domínio autorizado;
+  - T16 vale para cada usuário sobre as próprias preferências;
+  - Pessoa Idosa só lê.
+- *Recomendação:* **(a)**, registrada no GitHub.
+- *Consequência:* (a) fecha as guardas de autorização das máquinas (L13 nas seções 10.1–10.3). (b) mantém "usuário autorizado" genérico.
+- *Artefatos:* matriz de permissões (PR próprio); `projeto.md` 21.7–21.9.
+
+**D-08 — Quem pode solicitar uma troca e quem pode ser destinatário?** (L09, Q02)
+- *Alternativas:*
+  - (a) solicita o responsável atual do plantão; destinatário é membro com vínculo ativo, Familiar ou Profissional;
+  - (b) qualquer membro vinculado solicita.
+- *Recomendação:* **(a)**. A US-012 fala em "responsabilidade atribuída", e o E06 mostra o responsável atual como solicitante.
+- *Consequência:* define a guarda de TR-1.
+- *Artefatos:* RF09/US-012 (nota ou critério); MT-01.
+
+**D-09 — Como tratar as divergências entre telas e atributos?** (R4O-01, 02, 05, 06, 07)
+- *Alternativas por item:*
+  - (a) ajustar o protótipo ao modelo;
+  - (b) ajustar o modelo (CL/SQL) ao protótipo;
+  - (c) registrar como limitação do protótipo.
+- *Recomendação:*
+  - R4O-01 (categorias do diário): (a), usando os três tipos do domínio;
+  - R4O-02 (observação do medicamento): (c);
+  - R4O-05 (responsável obrigatório): (a);
+  - R4O-06 (consulta × recomendação): (a);
+  - R4O-07 (ficha de emergência): (c).
+- *Consequência:* (b) mexe no SQL e no CL; (a) mexe no Figma (L17).
+- *Artefatos:* Figma (T06, T07, T08, T09, T10, T15); CL-03; SQL (só em b).
+
+**D-10 — Qual a posição da equipe sobre as ressalvas Q01, Q03, Q04, Q06, Q07, Q08 e Q09?** (L09)
+- *Alternativas:* (a) manter o texto aprovado e registrar a interpretação; (b) alterar o texto por PR.
+- *Recomendação:* **(a)** para todas, com estas interpretações:
+  - Q01: referência à decisão sobre convites (DB-017);
+  - Q03: "relevante" conforme as regras de auditoria;
+  - Q04: executor opcional, já anulável no SQL;
+  - Q06: "rapidamente" como diretriz de design;
+  - Q07: elegíveis segundo as regras de notificação;
+  - Q08: T17 só para o Familiar Principal (US-033);
+  - Q09: `screens` lista as superfícies, não os destinos.
+- *Consequência:* encerra a L09 sem mudar requisito.
+- *Artefatos:* `caracteristicas_requisitos.md`, seção 7; capítulo 11.
+
+**D-11 — O que fazer com as lacunas 1–3 e 5–7 da seção 21.5?** (L12)
+- *Recomendação (a lacuna 4 é respondida pela correção de linguagem 31 + 5):*
+  - 1: U-18, U-27, U-31 e U-32 registrados como IDs retirados;
+  - 2: renomear as notas como NT-B01 e NT-C01, só na documentação;
+  - 3: rastrear U-08 até RF05 via US-007;
+  - 5: manter RF13 e RNF03 como transversais;
+  - 6: não padronizar códigos de ator;
+  - 7: aceitar a correspondência UC-G ↔ U-XX de 27/10, com ressalvas.
+- *Alternativas:* aceitar a recomendação por item ou indicar outra solução.
+- *Consequência:* encerra a L12.
+- *Artefatos:* `projeto.md` 21.5 e 22.
+
+**D-12 — Haverá classificação de prioridade e estabilidade dos requisitos (D8)?** (L10)
+- *Alternativas:*
+  - (a) MoSCoW, decidida por Kauã;
+  - (b) nenhuma classificação, com justificativa (escopo único da V1).
+- *Recomendação:* **(a)**, registrada no GitHub.
+- *Consequência:* (b) deixa as características "priorizado" e "estável" parciais.
+- *Artefatos:* `caracteristicas_requisitos.md`, seção 8; capítulo 11.
+
+#### Grupo C — Protótipo (L17)
+
+**D-13 — Qual é a versão definitiva do protótipo e como resolver as divergências da seção 15.6?** (L17)
+- *Itens:*
+  - (a) versão: A (canônica), B (página de correções) ou C;
+  - (b) destino de N03: **já definido pela fonte** (regra de N03: "T05 ou T07, conforme o registro apresentado"); falta só alinhar o catálogo e a integridade, por PR;
+  - (c) telas de US-012/US-013: T04, com E06/E07;
+  - (d) atualizar o `SCREEN_STATES.md`;
+  - (e) rótulo "TARGET";
+  - (f) achados R4O-03, 04, 08 e 09.
+- *Recomendação:*
+  - (a) **B**, a única com os fluxos de troca e administração verificados, mesclando os PR #127/#137 depois de revisão;
+  - (b) não exige decisão, só o alinhamento documental;
+  - (c) T04;
+  - (d) atualizar por PR;
+  - (e) manter;
+  - (f) registrar como limitações do protótipo.
+- *Consequência:* sem (a), a demonstração continua apoiada numa versão não oficializada.
+- *Artefatos:* Figma; PRs #127/#137; `projeto.md` 14.7 e 15.6.
+
+#### Grupo D — Documentação e entrega (L06, L15, L22, L24, L28, L32, L33)
+
+**D-14 — Destino do dicionário preliminar e do PR #126?** (L22)
+- *Alternativas:*
+  - dicionário: (a) marcar como histórico, com remissão ao dicionário físico, ou (b) atualizar;
+  - PR #126: (c) usar como fonte analítica sem merge, (d) mesclar ou (e) fechar.
+- *Recomendação:* **(a) + (c)**.
+- *Consequência:* encerra a L22.
+- *Artefatos:* `DICIONARIO_DE_DADOS_V1.md`; PR #126.
+
+**D-15 — A equipe aprova a matriz de rastreabilidade técnica como está?** (L24, L28)
+- *Contexto:* vínculos por grupo, FK ↔ associação (24/24), tela → atributo (seção 9) e 4 tabelas sem classe.
+- *Alternativas:* (a) aprovar por grupo, sem vínculo caso → classe item a item, e classificar as 4 tabelas como lacunas aceitas do esboço seletivo; (b) exigir vínculo item a item.
+- *Recomendação:* **(a)**.
+- *Consequência:* (a) encerra L24 e L28; (b) abre uma nova rodada técnica.
+- *Artefatos:* `MATRIZ_RASTREABILIDADE_TECNICA.md`; capítulo 22.
+
+**D-16 — Formato editável da entrega (D6)?** (L32)
+- *Alternativas:* (a) SQL + `.mwb` + PNG atuais + links do Figma; (b) também PDF ou SVG das pranchas; (c) arquivo `.fig`.
+- *Recomendação:* **(a)**, e (b) se o professor pedir arquivo (ver P-05).
+- *Consequência:* encerra a L32.
+- *Artefatos:* `img/`, `arquivos/`, `MANIFESTO_ENTREGA_ACADEMICA.md`.
+
+**D-17 — Licença do projeto (D10)?** (L33)
+- *Alternativas:* (a) licença aberta, com nome da licença, titulares e ano; (b) nenhuma licença aberta (todos os direitos reservados).
+- *Recomendação:* decisão expressa; nenhum `LICENSE` é criado sem ela.
+- *Consequência:* encerra a L33.
+- *Artefatos:* README; `LICENSE` (só em a).
+
+**D-18 — Uma cópia da RFP será versionada?** (L06)
+- *Alternativas:* (a) versionar a cópia arquivada, se houver autorização; (b) manter só a referência à cópia do AVA (R69).
+- *Recomendação:* **(b)**, por não haver autorização para publicar material acadêmico integral. A correspondência com o AVA vigente fica com o professor (P-06).
+- *Consequência:* encerra a parte da L06 que cabe à equipe.
+- *Artefatos:* `FONTES_ACADEMICAS_AVA_M3.md`; capítulo 6.
+
+**D-19 — Como tratar sistemas similares, viabilidade e suposições de negócio?** (L15)
+- *Alternativas:*
+  - L15-A: (a) validar a comparação existente;
+  - L15-B: (b) tratamento qualitativo, sem dados econômicos, com revisão de segurança e LGPD declarada como pendente (DB-018);
+  - L15-C: (c) a equipe fornece as suposições.
+- *Recomendação:* (a) + (b) + (c).
+- *Consequência:* encerra a L15 sem inventar números.
+- *Artefatos:* capítulos 7 (sistemas similares), 8 (suposições) e 9 (viabilidade) do `projeto.md`.
+
+#### G.1.1 Ações de execução da equipe (sem decisão técnica)
+
+| ID | Ação |
+|---|---|
+| L25 | Comentários com links das entregas, parecer do revisor e checklists nas issues da M3; atribuição e movimentação das #274–#278 (feitos pelas pessoas, não pelos agentes) |
+| L29 | Ensaio cronometrado, teste em projetor, aprendizados do slide 22, aprovação da equipe |
+| L30 | Avaliação 360° coletiva |
+| L35 | Cada integrante confirma o próprio nome completo |
+| L20, L23 | Leitura das pranchas e dos recortes DB em projetor (a revisão técnica está concluída) |
 
 ### G.2 Questões para o professor ou o AVA
 
-1. Confirmação do calendário (L02).
-2. Criação concentrada das issues numa só conta na M2 e na M3, com movimentação distribuída: como deve ser regularizada (L25; R67 §4; RFP §7)?
-3. Fechamento nativo: deve ocorrer na monitoria ou após ela? Como tratar o fechamento revertido da #34 (convenção operacional da equipe, seção 23.7)?
-4. Divergência entre fontes: a oficina atribui pontos de métricas diferentes da rubrica da M3, que dá 5 a Processos (R67 §9.1 × R70).
-5. Escopo esperado de diagramas de atividades e de estados (L19). Com base na fundamentação da Rodada 4N: bastam as máquinas das classes cujo estado governa regras (troca, tarefa, plantão), com justificativa para as demais?
-8. A revisão cruzada (seção 7 do material) exige conferência tela → atributo para todas as 17 telas ou um recorte é aceito (R4N-08)?
-9. Estados presentes no SQL, mas sem evento documentado (CANCELADA na troca, CONCLUIDO no plantão, ENCERRADA na rede), devem aparecer na máquina de estados com nota ou ser omitidos até a decisão?
-6. Formato editável esperado para a entrega (L32).
-7. Se há exigência de participação oral de todos os integrantes. Nenhuma foi localizada nas fontes consultadas; a equipe decidiu por apresentador único.
+| ID | Pergunta | Pendência |
+|---|---|---|
+| P-01 | O calendário (monitoria 01/12, entrega 08/12, avaliação 15/12) é definitivo? | L02 |
+| P-02 | Houve ou haverá parecer formal sobre os modelos (UML e banco)? | L03 |
+| P-03 | Como regularizar a criação concentrada das issues numa só conta na M2 e na M3? O fechamento nativo deve ocorrer na monitoria ou depois dela, e como tratar o fechamento revertido da #34? | L25, L26 |
+| P-04 | Para a pergunta 4 da revisão cruzada, bastam as máquinas das classes cujo estado governa regras (troca, tarefa, anexo e, depois de decidido, plantão), com justificativa para rede e auditoria? Estados sem evento documentado podem ficar fora do diagrama, com nota? | L19 |
+| P-05 | Qual formato editável é esperado na entrega? | L32 |
+| P-06 | A RFP da cópia arquivada (R69) corresponde à versão vigente no AVA? | L06 |
+| P-07 | Para a pergunta 1, as 5 US cobertas por notas sistêmicas (notificações e bloqueio auditado) são aceitas sem caso de uso próprio? Para a pergunta 2, a classificação tela → atributo (persistido, derivado, contextual, interface) é aceita? | L20, L24 |
+| P-08 | Qual regra de pontuação vale para Processos: a da oficina ou a da rubrica (R67 §9.1 × R70)? | L26 |
+| P-09 | Há exigência de participação oral de todos os integrantes? A equipe escolheu apresentador único | L29 |
+| P-10 | O resumo `diretrizes-professor.md` pode ser usado como referência, dado que diverge do HTML da Unidade 4 (PDF como fonte; cinco perguntas × quatro)? | L05 |
 
 ### G.3 Prioridades para a monitoria
 
-1. **P0:** L29/L04 (validar a apresentação), L17 (versão do protótipo), L25 (regularização e esclarecimento), L30 (360°), L08/L31 (cliente), L02 (calendário).
-2. **P1:** L26 (fechamentos após a validação), L35, L06/L07/L11, L09/L10/L12/L13, L15, L19, L20, L22, L23, L24/L28, L32.
-3. **P2:** L03, L05, L27, L33, L21, L34.
+**Perguntas indispensáveis para a Monitoria 3 (01/12/2026)**, em ordem:
+
+1. **P-04:** escopo das máquinas de estados e tratamento dos estados sem evento.
+2. **P-07:** aceitação das notas sistêmicas e da classificação tela → atributo.
+3. **P-03:** regularização das issues e momento do fechamento nativo.
+4. **P-05:** formato editável esperado.
+5. **P-01:** confirmação do calendário.
+6. **P-09:** participação oral.
+
+**Prioridades das pendências:**
+1. **P0:** L29/L04 (validar a apresentação), L17 (D-13), L25 (regularização e P-03), L30 (360°), L08/L31 (cliente, C-02), L02 (P-01).
+2. **P1:** L19 (D-01–D-05), L13 (D-07), L09 (D-08, D-10), L12 (D-11), L10 (D-12), L22 (D-14), L24/L28 (D-15), L32 (D-16), L26, L35, L06/L07/L11, L15, L20, L23.
+3. **P2:** L03, L05, L27, L33 (D-17), L21, L34.
+
+### G.4 Questões para a cliente
+
+| ID | Pergunta | Pendência |
+|---|---|---|
+| C-01 | Quais dados da cliente e de outros stakeholders podem ser publicados na documentação? | L07 |
+| C-02 | A avaliação da cliente já ocorreu? Se não, quando pode ser feita, e com que registro (data e autoria)? | L08, L31 |
+| C-03 | O conjunto de RF e RNF atende à necessidade da cliente? Validação registrada com data | L11 |
 
 <a id="h-delimitação-das-próximas-rodadas-técnicas"></a>
 
@@ -306,3 +529,19 @@ Relatório: [REVISAO_TECNICA_UML_E_BANCO_M3.md](REVISAO_TECNICA_UML_E_BANCO_M3.m
 | L23 | Concluída: 79 FKs, sem divergência | Pendente | Ciência | Opcional |
 
 Achados R4N-01 a R4N-09: [seção 6 do relatório](REVISAO_TECNICA_UML_E_BANCO_M3.md#6-achados). Próximas rodadas executáveis pelos agentes, sem decisão prévia: R4N-08 (tela → atributo). As demais dependem de decisão ou autorização para editar o Figma.
+
+### H.2 Resultado da Rodada 4O (29/11/2026)
+
+A revisão técnica foi concluída, e o que resta depende de pessoas. **Nenhuma pendência foi encerrada**: os 35 IDs foram preservados, e os critérios originais dependem de decisão, projetor ou validação. A conclusão documental **não** fica condicionada à homologação docente; as validações docentes são opcionais, salvo quando o próprio critério as exige.
+
+| Pendência | Revisão técnica (agentes) | Validação humana pendente |
+|---|---|---|
+| L19 | Concluída: fundamentação (4N) e especificações preliminares MT-01 a MT-04 (4O) | Decisões D-01 a D-05; autorização para desenhar |
+| L20 | Concluída: pranchas (4N), tela → atributo e SQ-IDEM especificado (4O) | Leitura em projetor; D-06; D-09 |
+| L23 | Concluída (4N) | Leitura em projetor |
+| L24/L28 | Vínculos, FK ↔ associação e tela → atributo documentados | D-15 |
+| L09, L10, L12, L13, L17, L22, L32, L33, L06, L15 | Perguntas objetivas com alternativas e recomendação (G.1) | Respostas da equipe |
+| L02, L03, L05 e questões UML | Perguntas ao professor (G.2); lista curta para 01/12 (G.3) | Monitoria 3 |
+| L07, L08/L31, L11 | Perguntas à cliente (G.4) | Cliente |
+
+Achados novos R4O-01 a R4O-14: [revisão técnica, seção 13](REVISAO_TECNICA_UML_E_BANCO_M3.md#13-achados-da-rodada-4o). **Próximas rodadas técnicas só depois das respostas:** desenhar as máquinas e o SQ-IDEM e aplicar as correções de protótipo e de documentação que forem decididas.

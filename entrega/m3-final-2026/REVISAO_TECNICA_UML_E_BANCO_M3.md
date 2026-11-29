@@ -44,7 +44,7 @@ Fontes: frames do Figma lidos em 29/11/2026 (UC-G `6432:3326`, CL-G `6434:3326`,
 ### 3.1 UC-G — casos de uso essenciais
 
 - **Conteúdo conferido:** 4 atores (Familiar Principal; Familiar de Apoio / Emergência; Profissional da Saúde; Pessoa Idosa), 16 objetivos e a nota "RECORTE SELETIVO: 16 objetivos exemplificados, não todas as US. Login (U-02) e outros casos não aparecem".
-- **Cobertura de requisitos e US:** a cobertura completa não é papel do UC-G. Ela está nos UC-01–UC-03 e nos 32 casos especificados no capítulo 21: **36/36 US têm caso de uso ou nota sistêmica** (matriz técnica, seção 22.2). As notificações N01–N04 aparecem como consequência, não como caso espontâneo, o que é comportamento sistêmico documentado e não funcionalidade sem modelagem.
+- **Cobertura de requisitos e US:** a cobertura completa não é papel do UC-G. Ela está nos UC-01–UC-03 e nos 32 casos especificados no capítulo 21: **36/36 US têm caso de uso ou nota sistêmica**: 31 com caso de uso e 5 só com nota sistêmica (US-014, US-020, US-029, US-030, US-035; correção de linguagem da Rodada 4O, [matriz técnica, seção 9.3](MATRIZ_RASTREABILIDADE_TECNICA.md#93-cobertura-de-casos-de-uso-linguagem-corrigida)). As notificações N01–N04 aparecem como consequência, não como caso espontâneo, o que é comportamento sistêmico documentado e não funcionalidade sem modelagem.
 - **Atores:** Plantonista Atual não é ator (condição, não papel); Pessoa Idosa só com objetivos de leitura (RF30/US-036); "Exportar histórico CSV" só com o Familiar Principal. Todos estão conformes com as regras.
 - **Resultado:** **conforme como esboço seletivo.** Nenhum erro no que está desenhado. Omissão aceitável: "Responder troca" e outros objetivos estão nos UC por domínio.
 
@@ -94,8 +94,8 @@ Fontes: frames do Figma lidos em 29/11/2026 (UC-G `6432:3326`, CL-G `6434:3326`,
 
 | Pergunta | Resposta | Evidência |
 |---|---|---|
-| 1. Toda US tem caso de uso? | Sim: 36/36 com caso de uso ou nota sistêmica | Matriz técnica; capítulo 21 |
-| 2. Todo dado do wireframe é atributo? | **Não verificado sistematicamente.** Os CL são seletivos e o vínculo tela → componente (17/17) não é tela → atributo | Achado R4N-08 |
+| 1. Toda US tem caso de uso? | **Não estritamente**: 31/36 com caso de uso; as 5 restantes (notificações N01–N04 e bloqueio auditado) estão cobertas por notas sistêmicas, sem caso de uso próprio (redação corrigida na Rodada 4O) | Matriz técnica, seção 9.3; capítulo 21; lacuna 4 da seção 21.5 |
+| 2. Todo dado do wireframe é atributo? | **Verificado na Rodada 4O:** das 49 informações das 17 telas, 33 correspondem diretamente; as demais são omissões didáticas, lacunas já registradas, correspondências parciais, quatro divergências (R4O-01 em duas telas, R4O-05 e R4O-09) e um dado sem atributo (R4O-02) | [Matriz técnica, seção 9](MATRIZ_RASTREABILIDADE_TECNICA.md#9-tela--atributo-rodada-4o) |
 | 3. Todo cenário principal tem sequência? | Sim para os cenários principais (autenticação, troca, administração, fluxo integrado); falta o replay idempotente | Seção 3.3; R4N-06 |
 | 4. Toda classe com status tem máquina? | **Não.** Seis classes com atributo de status, situação ou estado e nenhuma máquina | Seção 4; R4N-05 |
 | Classes e casos sem correspondência justificados? | Parcial: as omissões dos CL estão declaradas; as quatro tabelas sem classe aguardam decisão (L24) | Seções 17.1 e 22.9 do `projeto.md` |
@@ -276,7 +276,7 @@ Legenda: "Colunas anuláveis" lista as colunas da FK que aceitam nulo. A cardina
 | R4N-05 | UML (pergunta 4 da revisão cruzada) | Seis classes com status, situação ou estado e nenhuma máquina de estados | Acadêmico: critério UML (20) | Média | Produzir as máquinas de `SolicitacaoTrocaPlantao` e `Tarefa`; `Plantao` depois de R4N-03; justificar `RedeCuidado`, `Anexo` e `Auditoria` | Decisão da equipe (L19); autorização para editar o Figma |
 | R4N-06 | UML (sequência) | Replay idempotente e conflito de payload sem diagrama; especificados em DB-021 e DB-032 e no SQL | Acadêmico, baixo (seção 5.5 não exige todos os cenários) | Baixa | Opcional: um SQ curto do replay ou justificativa no capítulo 18 | Equipe |
 | R4N-07 | Leitura da cardinalidade de `conclusao_tarefa` | Workbench 0..* × DB-B e CL-02 0..1 | Documental: pode confundir na defesa | Baixa | Explicação registrada na matriz e no capítulo 16 (feito nesta rodada) | — |
-| R4N-08 | Revisão cruzada (pergunta 2) | Nenhuma conferência sistemática tela → atributo | Acadêmico | Média | Rodada técnica: listar os dados exibidos nas 17 telas e mapear para atributos dos CL ou declarar omissão | Executável pelos agentes |
+| R4N-08 | Revisão cruzada (pergunta 2) | Nenhuma conferência sistemática tela → atributo | Acadêmico | Média | Rodada técnica: listar os dados exibidos nas 17 telas e mapear para atributos dos CL ou declarar omissão | Executável pelos agentes. **Resolvido tecnicamente na Rodada 4O** ([seção 9](#9-tela--atributo)) |
 | R4N-09 | Fonte da aula (L05) | HTML original fora do ambiente local e não versionado; resumo baseado em outra fonte (PDF) | Acadêmico: rastreabilidade das diretrizes | Baixa | Disponibilizar o HTML localmente (sem publicar) e registrar a validação do resumo | Equipe; autorização para versionar |
 
 ## 7. Insumos novos para decisões
@@ -287,3 +287,267 @@ Legenda: "Colunas anuláveis" lista as colunas da FK que aceitam nulo. A cardina
   - A ligação caso → classe item a item continua sem fonte.
   - **Recomendação técnica:** aprovar a matriz por grupo, como está, e acrescentar como evidência a correspondência FK ↔ associação desta revisão.
 - **L32 — formatos editáveis:** a leitura direta do `.mwb` e do SQL bastou para revalidar toda a modelagem física; para o banco, o par SQL + `.mwb` é o formato editável completo. As 4 máquinas ou SQs eventualmente produzidos entrariam no Figma junto das demais pranchas, e a decisão D6 afeta só a exportação das pranchas.
+
+---
+
+# Rodada 4O — fechamento das lacunas técnicas (29/11/2026)
+
+> A Rodada 4N foi auditada pelo ChatGPT e aprovada como **revisão técnica, sem homologação acadêmica**. As seções abaixo são **especificações preliminares e análises**: nenhum diagrama foi desenhado no Figma, nenhuma decisão funcional foi tomada e nenhuma fonte canônica, SQL ou protótipo foi alterado.
+
+## 8. Resumo da Rodada 4O
+
+| Item | Resultado |
+|---|---|
+| R4N-08 (tela → atributo) | **Resolvido tecnicamente**: 17/17 telas e 49 informações classificadas ([matriz técnica, seção 9](MATRIZ_RASTREABILIDADE_TECNICA.md#9-tela--atributo-rodada-4o)); falta validação humana |
+| Cobertura de casos de uso | Linguagem corrigida: 31 US com caso de uso e 5 só com nota sistêmica |
+| Máquinas de estados | Especificações preliminares: troca, tarefa e anexo prontas para desenho; plantão só depois da decisão D-03; rede não desenhada; auditoria justificada |
+| Propostas de decisão | Três propostas do ChatGPT analisadas, **não aprovadas**: nenhuma contradiz regra canônica, mas a da troca e a da rede exigem critério ou requisito novo; a do plantão é compatível se tratada como derivação temporal |
+| Idempotência | Especificação preliminar suficiente para um diagrama das cinco alternativas, com lacunas registradas como nota |
+| Achados novos | R4O-01 a R4O-14 ([seção 13](#13-achados-da-rodada-4o)) |
+
+## 9. Tela × atributo
+
+Matriz completa em [MATRIZ_RASTREABILIDADE_TECNICA.md, seção 9](MATRIZ_RASTREABILIDADE_TECNICA.md#9-tela--atributo-rodada-4o).
+
+- **Resposta à pergunta 2 da revisão cruzada:** os dados persistidos exibidos têm atributo de classe na maior parte (33 de 49 informações correspondem diretamente). Elementos de interface, derivados e contextuais foram separados e **não** exigem atributo.
+- **Divergências reais:**
+  - categorias do diário fora de `TipoRegistro` (R4O-01);
+  - observação do medicamento sem atributo (R4O-02);
+  - posologia e horários sem tela (R4O-03);
+  - campo único de consulta e recomendação (R4O-06).
+
+## 10. Especificações preliminares das máquinas de estados
+
+**Convenções:**
+- Estados e valores vêm dos CHECKs do SQL V1; o estado inicial é o valor padrão da coluna.
+- Transições usam a forma da aula: `evento [guarda] / efeito`.
+- "Autorização" cita a fonte; quando a matriz de permissões não define a operação, aparece "L13".
+- **Operação rejeitada ≠ transição:** um 409, um 403 ou um replay não mudam o estado; o objeto permanece no estado **efetivamente existente**, que não é necessariamente o inicial.
+- Estados sem evento documentado **não** são desenhados.
+
+### 10.1 MT-01 — `SolicitacaoTrocaPlantao.status` (produzir)
+
+**Estados a desenhar:** `PENDENTE` (inicial), `ACEITA` (final), `RECUSADA` (final). **`CANCELADA` não é desenhado** enquanto a decisão D-02 estiver aberta: está no CHECK, mas não tem evento documentado.
+
+| ID | Transição | Evento | Guarda | Efeito | Autorização | Origem |
+|---|---|---|---|---|---|---|
+| TR-1 | ● → PENDENTE | `solicitar(plantao, destinatario, justificativa?)` | Solicitante vinculado; plantão existe na rede; destinatário com vínculo aplicável | Grava `versaoPlantaoEsperada = plantao.versao` e `solicitadaEm`; plantão inalterado | "Usuário vinculado" (US-012); elegibilidade **indefinida** (Q02) | US-012 CA1–CA3; SQ-02 M-01–M-06; DB-006 |
+| TR-2 | PENDENTE → ACEITA | `aceitar()` | Respondente = destinatário elegível ∧ `status = PENDENTE` ∧ `versaoPlantaoEsperada = plantao.versao` ∧ contexto autorizado, revalidados atomicamente | Plantão recebe o destinatário como responsável; `plantao.versao + 1`; `historico_plantao` (`TROCA_ACEITA`); respondente e `respondidaEm`; auditoria; N01 **após** o COMMIT | "Usuário envolvido" (US-013) | US-013 CA1 e CA3; SQ-02 F-01; DB-006; DB-022; DEC-S03 (doc. 33, §3) |
+| TR-3 | PENDENTE → RECUSADA | `recusar()` | A mesma guarda de TR-2 (o SQ-02 exige versão válida também na recusa) | Plantão inalterado; respondente e `respondidaEm`; **sem** N01 | US-013 | US-013 CA2 e CA3; SQ-02 F-01 |
+
+**Operações rejeitadas (sem transição):**
+
+| Caso | Resultado | Estado após a operação | Origem |
+|---|---|---|---|
+| Resposta com versão obsoleta ou contexto inválido | Conflito 409; nada é aplicado, sem N01 | O estado existente **não muda**. Se a troca ainda estava PENDENTE, continua PENDENTE, porque o conflito veio de outra alteração do plantão | SQ-02 F-01 e nota sobre a versão |
+| Duas respostas concorrentes à mesma troca | Uma confirma; a outra recebe conflito | A troca está **ACEITA** (ou RECUSADA), não PENDENTE | Doc. 34 C-T09; doc. 33 CI03 |
+| Resposta a troca já ACEITA ou RECUSADA | Rejeitada, sem efeito | Inalterado (final) | Doc. 34 C-T14 e C-T15 |
+| Repetição exata (mesma chave e payload) | Resultado anterior, sem N01 duplicado | Inalterado | Doc. 34 C-T11 |
+| Mesma chave com destinatário diferente | Erro de reutilização | Inalterado | Doc. 34 C-T12 |
+| Respondente fora do escopo | Negado e auditado em transação separada | Inalterado | Doc. 34 C-T16; DB-038 |
+
+**Lacunas:**
+- **L-TR1 (crítica, R4O-10):** se o plantão muda de versão depois do pedido (alteração, nova atribuição ou cancelamento), a troca PENDENTE **nunca mais pode ser aceita nem recusada**, porque as duas operações exigem versão válida. Ela fica num estado sem saída. A máquina de estados expõe essa não terminação. Quem resolve é a decisão D-02.
+- **L-TR2:** os documentos de planejamento chamam o estado inicial de SOLICITADA ou SOLICITADO; o SQL usa PENDENTE. Prevalece o nome do SQL.
+- **L-TR3:** a elegibilidade de solicitante e destinatário não está definida (Q02).
+- **Interface:** o estado E07-409 mostra "Status · 409", o que confunde o resultado da operação com o estado da troca (R4O-09).
+
+### 10.2 MT-02 — `Tarefa.status` (produzir)
+
+**Estados:** `PENDENTE` (inicial), `CONCLUIDA` (final), `CANCELADA` (final; origem só em DB-028).
+
+| ID | Transição | Evento | Guarda | Efeito | Autorização | Origem |
+|---|---|---|---|---|---|---|
+| TA-1 | ● → PENDENTE | `criar(titulo, …, responsavel?)` | Contexto autorizado; responsável opcional | Tarefa no ciclo 1, `versao = 1` | "Usuário autorizado" (US-024); operação não explícita na matriz (L13) | US-024 CA1; DB-007; `ck_tarefa_ciclo` |
+| TA-i | PENDENTE → PENDENTE (transição interna) | `atribuirResponsavel(membro)` | Responsável elegível | Responsável definido; o estado **não** muda | US-024 CA2; L13 | US-024 CA2 e CA3; CL02-R04 |
+| TA-2 | PENDENTE → CONCLUIDA | `concluir()` | Usuário responsável ou autorizado ∧ `status = PENDENTE` ∧ sem conclusão no ciclo 1 ∧ versão esperada confere | Insere **uma** `ConclusaoTarefa` (`concluidaEm`, executor CL02-R06, autor); `versao + 1`; auditoria; N03 **após** o COMMIT | "Usuário responsável" (US-025); L13 | US-025 CA1–CA3; DB-007; DB-032; doc. 33 §4 |
+| TA-3 | PENDENTE → CANCELADA | Cancelamento explícito | Membro responsável será desligado (único contexto documentado) | Tarefa não é mais concluível; histórico preservado | **Não definida** | DB-028 ("tarefas futuras devem ser reatribuídas ou canceladas explicitamente antes do desligamento") |
+
+**Operações rejeitadas:**
+- `concluir()` de tarefa já CONCLUIDA retorna JA_CONCLUIDA ou 409, sem segunda gravação e sem segundo N03 (DB-032; doc. 33 §4.6; C-T22).
+- Repetição exata devolve o resultado original.
+- Mesma chave com payload diferente é erro.
+- Reabertura é **proibida na V1** (DB-007; `ck_tarefa_ciclo`; `ck_conclusao_ciclo`).
+
+**Lacunas:**
+- **R4O-12:** CANCELADA tem origem só em decisão homologada. Não há RF (RF21 cobre criar, atribuir e concluir), US, critério nem tela de cancelamento de tarefa. Também não está documentado o que acontece ao concluir uma tarefa CANCELADA ou ao cancelar uma CONCLUIDA; o mais provável é rejeição, mas isso não está escrito. Recomendação: desenhar TA-3 com uma nota "origem DB-028; sem US".
+
+### 10.3 MT-03 — `Plantao.situacao` (produzir após D-03)
+
+| ID | Transição | Evento | Guarda | Efeito | Autorização | Origem |
+|---|---|---|---|---|---|---|
+| PL-1 | ● → AGENDADO | `criar(inicio, fim)` | `inicio < fim` (`ck_plantao_periodo`); plantões podem coincidir (DB-005) | `versao = 1`; histórico `CRIADO` | "Usuário autorizado" (US-008); L13 | US-008 CA1; DB-022 |
+| PL-i1 | AGENDADO → AGENDADO (interna) | `alterar(...)` | Versão esperada confere | `versao + 1`; histórico `ALTERADO`; N01 | US-008; L13 | US-008 CA2; DEC-S03 |
+| PL-i2 | AGENDADO → AGENDADO (interna) | `atribuirResponsavel(membro)` | Versão confere; membro elegível | `versao + 1`; histórico `ATRIBUIDO`; N01 | US-011; L13 | US-011 CA1–CA2 |
+| PL-i3 | AGENDADO → AGENDADO (interna) | Troca aceita (TR-2) | Versão confere | Novo responsável; `versao + 1`; histórico `TROCA_ACEITA`; N01 | US-013 | SQ-02 |
+| PL-2 | AGENDADO → CANCELADO | `cancelar()` | Versão confere | `versao + 1`; histórico `CANCELADO`; N01; deixa de existir Plantonista Atual por esse plantão | US-008; L13 | US-008 CA3; RF10; doc. 26 L-T04 |
+
+**Rejeitadas:** comando baseado em versão antiga retorna conflito 409, e o plantão continua no estado existente (C-T10, C-T18). Permuta bilateral não existe na V1 (DB-006).
+
+**Lacunas:**
+- **R4O-11:** `CONCLUIDO` está no CHECK, mas não tem evento documentado. `historico_plantao.tipo_evento` não inclui CONCLUIDO, e `ck_historico_plantao_versao` exige versão incrementada a cada evento.
+- O efeito do cancelamento ou da alteração sobre as trocas pendentes não está documentado (L-TR1).
+- Alterar ou cancelar um plantão que já terminou também não está documentado.
+- O rótulo "Encerrado" da T04 é derivado do horário, não da `situacao`.
+
+### 10.4 Rede (`RedeCuidado.situacao`) — não desenhar
+
+- **Estados no SQL:** `OPERACIONAL`, que é inicial: DB-002 diz que a rede nasce operacional, e `ativada_em` registra a ativação. `ENCERRADA` não tem evento.
+- **O que falta:** nenhum RF, US, critério ou tela trata de encerrar a rede. O SQL não tem coluna `encerrada_em`.
+- **Conclusão:** uma máquina hoje teria um único estado alcançável. Depende da decisão D-04.
+
+### 10.5 MT-04 — `Anexo.estadoTecnico` (máquina mínima)
+
+Um estado técnico também tem ciclo de vida. A máquina é pequena, mas tem guardas documentadas.
+
+| ID | Transição | Evento | Guarda | Efeito | Autorização | Origem |
+|---|---|---|---|---|---|---|
+| AN-1 | ● → PENDENTE | `anexar(arquivo)` | Permissão efetiva sobre o original compatível; exatamente um pai (`ck_anexo_pai`); não anexar a versões | Metadados gravados (`nomeSanitizado`, `mimeValidado`, `tamanhoBytes`, checksum) | US-027 CA1 e CA3 | US-027; DB-013 |
+| AN-2 | PENDENTE → VALIDADO | Validação técnica aprovada | Tipo validado no conteúdo, tamanho, verificação de malware | Arquivo acessível conforme a permissão atual do registro pai | Sistema (sem ator humano) | DB-037; doc. 10 (uploads); doc. 31 (ACL exige arquivo validado) |
+| AN-3 | PENDENTE → REJEITADO | Validação técnica reprovada | Arquivo inválido | Arquivo não disponibilizado | Sistema | DB-037 ("rejeição de arquivos inválidos") |
+
+**Lacunas:**
+- Não está documentado se a validação é síncrona; nesse caso, PENDENTE seria transitório e talvez nem fosse persistido.
+- Também não se sabe se REJEITADO fica gravado ou se o arquivo é descartado.
+- Nenhuma tela mostra o estado.
+- A revisão de anexo está fora da V1 (DB-037).
+
+Recomendação: desenhar com a nota "estado técnico; sem estado de interface".
+
+### 10.6 `Auditoria.resultado` — justificar a ausência
+
+- **O que o atributo é:** `PERMITIDO`, `NEGADO` e `ERRO` classificam um **evento** no momento em que ele é gravado. O registro é evidência imutável (RNF03; DB-038), então não existe evento que mude o resultado depois.
+- **Por que não há máquina:** sem transições, não há ciclo de vida. Pela seção 6.2 do material, essa é uma exceção justificada.
+- **Texto proposto para o capítulo 17:** "`Auditoria.resultado` registra o desfecho de uma operação e não sofre transições; por isso não tem máquina de estados."
+
+### 10.7 Lista de verificação para o desenho futuro
+
+1. Desenhar MT-01, MT-02 e MT-04; desenhar MT-03 depois de D-03.
+2. Cada seta com evento; guardas entre colchetes; efeitos depois de `/`.
+3. Transições internas (atribuir, alterar) como transições internas, não como setas para outro estado.
+4. Operações rejeitadas (409, 403, replay) **não** viram setas: vão para nota ou tabela de transições.
+5. Não desenhar CANCELADA (troca), CONCLUIDO (plantão) nem ENCERRADA (rede) sem decisão.
+6. Estados finais marcados; L-TR1 como nota até D-02.
+
+## 11. Análise das propostas de decisão funcional (não aprovadas)
+
+As três propostas são do ChatGPT. Esta seção as confronta com as fontes. **Nenhuma foi registrada como decisão**; quem decide é a equipe (pauta D-02 a D-04 em [PENDENCIAS_PARA_EQUIPE.md, seção G.1](PENDENCIAS_PARA_EQUIPE.md#g1-decisões-da-equipe)).
+
+### 11.1 Troca CANCELADA: cancelamento pelo solicitante enquanto pendente, mediante autorização
+
+| Fonte | Confronto |
+|---|---|
+| RF09 | "Solicitar, aceitar/recusar e registrar a troca": o cancelamento **não** está no texto |
+| US-012 e US-013 | Critérios aprovados não preveem cancelamento → seria critério novo, aprovado no GitHub. O CLAUDE.md proíbe inventar funcionalidade fora do escopo |
+| Permissões | A matriz não trata troca. A elegibilidade (Q02) está aberta |
+| SQL | CHECK já admite CANCELADA. Não há colunas para quem cancelou nem quando; reutilizar `respondido_por_membro_id` e `respondida_em` mistura cancelamento com resposta. A auditoria cobre a autoria |
+| Protótipo | E06-P (troca solicitada) só oferece "Fechar" e "Ver solicitações": faltaria um delta de tela |
+| Notificações | RF10 notifica mudanças de plantão. Cancelar o pedido não muda o plantão, então N01 não se aplica, salvo decisão em contrário |
+| Concorrência | O cancelamento não altera o plantão, logo **não** precisa da guarda de versão. Precisa de `status = PENDENTE` revalidado atomicamente, para não competir com um aceite (como em C-T09) |
+
+- **Contradições:** nenhuma com regra canônica, mas a proposta amplia o comportamento aprovado.
+- **Impacto principal:** sozinha, **não resolve L-TR1**. Uma troca que ficou obsoleta porque o plantão mudou continuaria PENDENTE até o solicitante agir.
+- **Alternativa complementar a considerar:** o sistema cancela ou invalida automaticamente as trocas pendentes quando o plantão é alterado ou cancelado.
+
+### 11.2 Plantão CONCLUIDO: conclusão temporal ao término do período, sem comprovação automática dos cuidados
+
+| Fonte | Confronto |
+|---|---|
+| RF06, US-008 | Criar, alterar e cancelar; nada sobre concluir. Uma conclusão **explícita** seria funcionalidade nova; uma conclusão **temporal** não acrescenta ação de usuário |
+| US-011 CA3 | "A condição [de Plantonista Atual] termina com o intervalo": a regra já é temporal e derivada, coerente com a proposta |
+| DB-011 | "Ausência de registro ≠ não execução": a parte "sem comprovação automática" é coerente |
+| SQL | CONCLUIDO existe no CHECK, mas **não há** `tipo_evento` CONCLUIDO em `historico_plantao`, e `ck_historico_plantao_versao` exige versão incrementada por evento. Persistir a transição exigiria uma rotina agendada (não especificada) e mudança no histórico ou aceitar uma transição sem histórico |
+| Protótipo | A T04 já mostra "Encerrado" como rótulo derivado do horário |
+
+- **Contradições:** nenhuma.
+- **Alternativa sem impacto estrutural:** tratar "concluído" como **condição derivada** (`fim_em < agora ∧ situacao = AGENDADO`), sem transição persistida. MT-03 ficaria com AGENDADO → CANCELADO e uma nota sobre o encerramento temporal. O valor CONCLUIDO do SQL passaria a ser reservado ou não usado, e retirá-lo exigiria um PR próprio.
+- **Impactos comuns às duas alternativas:**
+  - definir se um plantão encerrado ainda pode ser alterado ou cancelado;
+  - definir o destino das trocas pendentes ao fim do período (L-TR1).
+
+### 11.3 Rede ENCERRADA: preservação do histórico e bloqueio de novas operações de cuidado
+
+| Fonte | Confronto |
+|---|---|
+| RF03, RF04 | Nenhum requisito trata de encerrar a rede → exigiria **RF e US novos**; enquanto não existirem, `migration_required` |
+| DB-001 (A1) | Uma rede histórica por pessoa idosa, sem R2 para o mesmo perfil. Encerrar seria **definitivo** para aquela pessoa, salvo uma reativação, que também não está definida (doc. 42, questão 5) |
+| DB-018 | Sem exclusão automática de dado clínico: "preservar histórico" é coerente |
+| DB-028 | Proíbe a saída do último Principal ou Profissional. O encerramento seria a única via para uma rede sem esses mínimos e precisa de regra própria |
+| RF30 e regra do CSV | Indefinidos após o encerramento: leitura pela Pessoa Idosa, exportação CSV pelo Principal e consulta da auditoria |
+| SQL | ENCERRADA existe no CHECK; **não há** `encerrada_em` nem autor do encerramento (só `ativada_em`) |
+| Protótipo | Nenhuma tela ou ação |
+
+- **Contradições:** nenhuma, mas há forte interação com DB-001 e DB-028.
+- **Impacto:** é a proposta de maior alcance: requisito novo, permissões, leitura pós-encerramento, SQL e telas.
+- **Alternativa mínima:** registrar ENCERRADA como **estado reservado, fora do escopo da V1**, sem transição e sem máquina.
+
+## 12. Especificação preliminar — sequência de replay idempotente e conflito de payload
+
+**Cenário escolhido:** concluir tarefa (US-025). É o comando com a idempotência mais documentada: DB-032; doc. 33 §2, §4 e §5; doc. 34 C-T11, C-T12 e C-T22; e o exemplo de execução da US-025. A administração de medicamento (DB-021, `uq_administracao_comando`) segue o mesmo padrão e pode ser citada em nota.
+
+**Participantes:**
+- **Já existentes no SQ-G:** «actor» Responsável autorizado; «boundary» Interface (T09); Autorização Contextual; «entity» `ConclusaoTarefa`/`Tarefa`; Serviço de Auditoria.
+- **Serviço de Tarefas:** controlador, inferência arquitetural; marcar como `[INFERÊNCIA]`, como no SQ-G.
+- **Registro de idempotência:** tabela `idempotencia_comando`. Não é classe dos CL (omissão declarada em `00-mapeamento-eer.md`); usar o estereótipo «entity» com a nota "estrutura técnica".
+
+**Contrato existente (sem acréscimos):**
+- **Comando:** `CONCLUIR_TAREFA` com identidade derivada da sessão, rede e recurso validados pelo servidor, `versao_esperada` e `idempotency_key` (doc. 33 §2).
+- **Respostas de domínio:** OK, REPLAY_OK, CONFLITO_DESATUALIZADO/409, JA_CONCLUIDA/409, CHAVE_REUTILIZADA_INDEVIDAMENTE, FORBIDDEN/403 e ERRO_TRANSITORIO (doc. 33 §5).
+- **Ressalva do próprio documento:** "Status HTTP e mensagens são recomendações de implementação, não novos critérios aprovados."
+
+**Ordem obrigatória (doc. 33 §3, passos 1–4):**
+1. Autenticar e conferir rede, autor e escopo.
+2. Abrir transação e bloquear o recurso.
+3. Revalidar a autorização **vigente** e comparar a versão.
+4. Só então verificar a repetição.
+
+Consequência: um usuário que perdeu o acesso **não** recebe replay; recebe FORBIDDEN.
+
+| Alternativa (`alt`) | Guarda | Mensagens e efeito | Origem |
+|---|---|---|---|
+| A — primeira execução | Autorizado ∧ chave nova para (rede, ator) ∧ tarefa PENDENTE no ciclo 1 ∧ versão confere | Registrar comando (`EM_ANDAMENTO`, `payload_sha256`); inserir `ConclusaoTarefa`; tarefa CONCLUIDA, `versao + 1`; comando `CONCLUIDO` com `resultado_minimo`; auditoria; COMMIT; N03 só depois da confirmação | DB-032; doc. 33 §4 passos 2–5; SQL `idempotencia_comando` |
+| B — repetição do mesmo comando | Autorizado ∧ mesma chave ∧ mesmo `payload_sha256` ∧ comando `CONCLUIDO` | Retorna o **resultado previamente registrado** (`resultado_minimo`): REPLAY_OK. Sem nova conclusão, sem N03, sem repetir a animação | Doc. 33 §4.7 e §5; C-T11; CI05; exemplo US-025 ("mesmo resultado lógico, sem nova conclusão") |
+| C — mesma chave, payload diferente | Autorizado ∧ mesma chave ∧ `payload_sha256` diferente | CHAVE_REUTILIZADA_INDEVIDAMENTE; nada é alterado; o resultado anterior **não** é reutilizado | Doc. 33 §2 e §5; C-T12; CI06; exemplo US-025 |
+| D — outro comando sobre tarefa já concluída | Autorizado ∧ chave nova ∧ tarefa já CONCLUIDA | JA_CONCLUIDA/409 com dados mínimos atuais; sem segunda gravação nem N03. **Isto é concorrência, não idempotência** | Doc. 33 §4.6; C-T22; `uq_conclusao_ciclo` |
+| E — sem autorização vigente | Autorização negada | FORBIDDEN/403; auditoria em transação separada; nenhum dado protegido exposto; sem replay | Doc. 33 §5; DB-038 |
+
+**Limites das restrições SQL:**
+
+| Restrição | O que garante | O que **não** garante |
+|---|---|---|
+| `uq_idempotencia_ator_chave` (rede, ator, chave) | Uma linha por chave de cada ator | Não compara payloads; não devolve o resultado anterior |
+| `payload_sha256` NOT NULL | Que o hash seja gravado | A comparação e a canonicalização do payload são da aplicação |
+| `uq_conclusao_comando` (rede, autor, `chave_idempotencia`) | Uma conclusão por chave | `chave_idempotencia` é **anulável**: com NULL, a UNIQUE não restringe |
+| `uq_conclusao_ciclo` + `ck_conclusao_ciclo` | Uma conclusão por tarefa na V1, mesmo com chaves diferentes | Não diferencia replay (B) de conflito (D); quem distingue é a aplicação |
+| `ck_idempotencia_estado` | Estados `EM_ANDAMENTO`, `CONCLUIDO`, `FALHOU` | Não define as transições entre eles |
+| Todas | Integridade estrutural | Não garantem a ordem autorização → replay nem a emissão única de N03 (L21) |
+
+**Lacunas (vão como nota no diagrama; R4O-13):**
+- repetição concorrente enquanto o comando está `EM_ANDAMENTO`;
+- se uma chave em `FALHOU` pode ser reutilizada;
+- expiração ou retenção das chaves;
+- regra de canonicalização do payload;
+- relação entre `idempotencia_comando` e as colunas `chave_idempotencia` das tabelas de domínio (dois mecanismos coexistem sem documento que os relacione).
+
+**Suficiência:** a especificação existente basta para desenhar as alternativas A a E sem inventar contrato. **Recomendação:** produzir o diagrama ("SQ-IDEM"), com as lacunas em nota, quando a equipe autorizar a edição do Figma.
+
+## 13. Achados da Rodada 4O
+
+Correções que envolvem requisito, regra, diagrama, protótipo ou SQL são **propostas**; nenhuma foi executada.
+
+| ID | Artefato | Evidência | Impacto | Gravidade | Correção recomendada | Dependências |
+|---|---|---|---|---|---|---|
+| R4O-01 | Protótipo T06/T07 × `RegistroCuidado.tipo` | Categorias "Mobilidade", "Alimentação", "Hidratação", "Descanso" e "Medicação" × `ck_registro_tipo` (`DIARIO`, `SINTOMA`, `INTERCORRENCIA`); medicação é `AdministracaoMedicamento` (DB-011) | Dado de tela sem domínio correspondente; "Medicação" no diário confunde dois fatos | Média | Escolher: (a) protótipo usa os três tipos do domínio; (b) categoria vira atributo novo (CL e SQL); (c) rótulos tratados como texto livre, não persistidos | D-09; PR de protótipo ou SQL |
+| R4O-02 | T08 × `Medicamento` | "Observação/Uso contínuo" sem atributo; "Concentração" e "Forma" num único `apresentacao` | Dado digitado sem destino no modelo | Baixa | Retirar o campo da tela ou acrescentar atributo; documentar que `apresentacao` reúne concentração e forma | D-09 |
+| R4O-03 | US-018 × telas | Nenhuma exportação mostra posologia ou horários (`RegimeMedicamento`, `HorarioRegime`); o SQ-03 os abstrai | US sem evidência de tela para o que define | Média | Verificar se existe estado de T08 com posologia; se não, registrar como lacuna do protótipo | D-13 (L17) |
+| R4O-04 | T09, T11 | Agrupamento por data sem campo de data no formulário de tarefa; `local` do compromisso exibido em T05 sem campo em T11 | Dados exibidos sem entrada correspondente | Baixa | Registrar como simplificação do protótipo ou acrescentar campos | D-13 (L17) |
+| R4O-05 | T09 × DB-007 | "Responsável *" obrigatório × responsável opcional (DB-007; CL02-R04 `0..1`) | Interface mais restritiva que a regra | Baixa | Tornar o campo opcional ou registrar a restrição de interface | D-09 |
+| R4O-06 | T10 × CL-03 | Campo único "Consulta ou recomendação"; `Consulta.realizadaEm` não capturado; lista com textos genéricos | Não distingue duas classes nem captura a data da consulta | Média | Separar consulta de recomendação no formulário ou documentar a convenção | D-09; D-13 (L17) |
+| R4O-07 | T15 × `InformacaoEmergencia` | Campos estruturados na tela × um texto no CL (`informacao`) e dois no SQL (`orientacoes`, `observacoes`) | Correspondência parcial; nomes divergentes entre CL e SQL | Baixa | Declarar que os rótulos formatam o conteúdo textual, ou estruturar | D-09 |
+| R4O-08 | T17 × RF29 | Categoria e papéis do ator exigidos por RF29 não aparecem em T17 nem no CL-03 (existem no SQL) | Requisito parcialmente visível | Baixa | Acrescentar à T17 ou registrar limitação | D-13 (L17) |
+| R4O-09 | E06/E07-409 × CL-02 | "Motivo (opcional)" corresponde a `justificativa` (SQL), ausente no CL-02; E07-409 mostra "Status 409" | Omissão de atributo; rótulo mistura resultado da operação com estado | Baixa | Nota no CL-02; rótulo "Resultado: conflito 409" | D-13 (L17) |
+| R4O-10 | Regra da troca (SQ-02 × DB-006) | Aceite e recusa exigem versão válida; com o plantão em `v+1`, a troca PENDENTE não tem saída | Estado sem terminação; pedidos obsoletos acumulados | **Alta** | Decidir o cancelamento ou a invalidação (D-02) | D-02 |
+| R4O-11 | Plantão × SQL | CONCLUIDO sem evento; `historico_plantao` sem `tipo_evento` CONCLUIDO | Estado inalcançável no desenho atual | Média | D-03: derivado (recomendado) ou persistido com mudança no SQL | D-03 |
+| R4O-12 | Tarefa CANCELADA | Origem só em DB-028; sem RF, US, critério nem tela | Transição sem superfície | Baixa | Nota na máquina; decidir se exige US | D-05 |
+| R4O-13 | Idempotência | Lacunas de EM_ANDAMENTO, FALHOU, expiração, canonicalização e relação entre os dois mecanismos | Diagrama precisa de nota | Baixa | Registrar no SQ-IDEM; decidir na implementação | — |
+| R4O-14 | Linguagem de cobertura | "36/36 com caso de uso ou nota" podia ser lido como 36 casos de uso | Leitura imprecisa na monitoria | Baixa | **Corrigido nesta rodada** (31 + 5) | — |

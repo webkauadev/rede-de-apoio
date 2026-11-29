@@ -127,6 +127,14 @@
 - README e manifesto: apresentação consolidada e acervo central vinculados por permalink; roteiro e HTML de 12 slides marcados como históricos.
 - Nenhuma pendência foi encerrada nesta rodada.
 
+## 5.7 Correções da Rodada 4O
+
+- Matriz tela → atributo das 17 telas em `MATRIZ_RASTREABILIDADE_TECNICA.md`, seção 9 (R4N-08 resolvido tecnicamente), com a correspondência inversa classes × telas e sequências.
+- Linguagem de cobertura corrigida: 31 US com caso de uso e 5 só com nota sistêmica (matriz técnica, capítulo 22, revisão técnica).
+- Revisão técnica, seções 8–13: especificações preliminares das máquinas de estados, análise das três propostas funcionais do ChatGPT (não aprovadas), especificação preliminar do replay idempotente e achados R4O-01 a R4O-14.
+- PENDENCIAS: pauta G reorganizada em perguntas numeradas (D-01 a D-19 para a equipe, P-01 a P-10 para o professor, C-01 a C-03 para a cliente), lista curta para a Monitoria 3 e seção H.2.
+- Nenhuma pendência foi encerrada; nenhum requisito, regra, SQL, Workbench, Figma ou protótipo foi alterado.
+
 ## 5.6 Correções da Rodada 4N
 
 - Novo [REVISAO_TECNICA_UML_E_BANCO_M3.md](REVISAO_TECNICA_UML_E_BANCO_M3.md): revisão técnica das pranchas UML (L20), fundamentação das máquinas de estados (L19), confronto das orientações da aula com o resumo (L05, parcial) e matriz das 79 FKs (L23: 44 conformes, 35 omissões didáticas justificadas, 0 divergência).

@@ -210,13 +210,137 @@ A coluna "Constraints citadas" lista os nomes que o PR #126 cita como garantia; 
 | Elo | Cobertura | Classificação |
 |---|---|---|
 | US → requisito de origem | 36/36 | Canônica |
-| US → caso de uso ou nota sistêmica | 36/36 | DOCUMENTADA (seção 22.2) |
+| US → caso de uso ou nota sistêmica | 36/36: **31 com caso de uso** e **5 só com nota sistêmica** (US-014, US-020, US-029, US-030, US-035) | DOCUMENTADA (seção 22.2); ver [9.3](#93-cobertura-de-casos-de-uso-linguagem-corrigida) |
 | US → classe | 36/36 por grupo | DOCUMENTADA POR GRUPO; não há vínculo item a item |
 | Classe → tabela | 23/24 entradas de classe (23 classes distintas; `MembroRede` aparece em CL-01 e CL-02) | DOCUMENTADA |
 | Tabela → classe | 23/34 com classe; 7 não aplicáveis; 4 lacunas | DOCUMENTADA / NÃO APLICÁVEL / LACUNA |
 | Requisito/US → tabela | 33/33 requisitos com tabela (RF13 e RNF03 como transversais); 36/36 US pelo requisito de origem | ANALÍTICA |
 | Tela → componente | 17/17 telas | DOCUMENTADA (semântica) |
 | Caso de uso → classe item a item | — | LACUNA: a fonte só agrupa |
+| Tela → atributo | 17/17 telas; 49 informações: 33 correspondem, 2 omissões didáticas, 2 lacunas registradas, 6 parciais, 4 divergências, 1 sem correspondência e 1 sem tela | TÉCNICA (Rodada 4O, [seção 9](#9-tela--atributo-rodada-4o)); sem validação humana |
 | Componente → classe ou tabela | — | LACUNA: nenhuma fonte liga componentes de interface a classes ou tabelas; a FS I não avalia implementação |
 
 **O que continua dependendo de decisão humana:** aprovar ou não a matriz analítica do PR #126 como fonte (L22, L24); decidir se os vínculos por grupo bastam ou se haverá vínculo item a item; decidir as quatro tabelas sem classe (lacunas acima). Nenhum desses vínculos foi promovido nesta rodada.
+
+## 9. Tela → atributo (Rodada 4O)
+
+Responde à pergunta 2 da revisão cruzada do material de aula ("todo dado do wireframe existe como atributo de alguma classe?") e resolve tecnicamente o achado R4N-08 da [revisão técnica](REVISAO_TECNICA_UML_E_BANCO_M3.md#6-achados).
+
+**Fontes:**
+
+- **Telas:** os 17 frames base do Figma `Fluxo Final` (`5926:1014`), lidos em 29/11/2026, sem edição, e conferidos com as exportações do pacote. 13 telas estão em [`img/prototipo/atual-2026-11-28/`](img/prototipo/atual-2026-11-28/T03.png); T01, T02, T05 e T16 não mudaram desde o snapshot de [`img/prototipo/`](img/prototipo/T01.png).
+- **Formulários:** os estados de formulário T06, T08, T09, T10 e T11 do snapshot.
+- **Fluxos de troca e administração:** os estados E06/E07/E16 da página de correções (versão B).
+- **Classes:** catálogos de classes do CL-01, CL-02, CL-03 e do CL-G. As colunas SQL são citadas só como evidência complementar.
+- **Requisitos e US:** campo `screens` do índice canônico de User Stories.
+
+**Natureza da informação.** Só o atributo persistido exige atributo de classe:
+
+| Natureza | Significado | Exige atributo? |
+|---|---|---|
+| Persistido | Valor gravado e exibido | Sim |
+| Derivado | Calculado a partir de atributos ou associações (contagem, rótulo temporal, condição) | Não; exige os atributos de origem |
+| Contextual | Identifica o contexto (pessoa idosa, rede, usuário) | Não; vem de associação |
+| Interface | Navegação, ação, ajuda, rótulo fixo, credencial digitada | Não |
+| Fictício | Valor de demonstração (nomes de pessoas, "Medicamento A", "arquivo.pdf") | O valor, não; o campo, sim |
+
+**Situação:** `Corresponde`; `Omissão didática` (o atributo ou associação existe no SQL, mas o recorte do CL não o desenha); `Lacuna registrada` (tabela sem classe já registrada na seção 4); `Parcial`; `Divergência`; `Sem correspondência`.
+
+### 9.1 Matriz
+
+| Tela (US) | Informação exibida | Natureza | Classe · atributo | Fonte | Situação |
+|---|---|---|---|---|---|
+| T01 (US-002, US-036) | E-mail | Persistido | `Usuario.email` | CL-01 C-A01; `usuario.email_normalizado` | Corresponde |
+| T01 | Senha | Interface (credencial) | — (autenticação em serviço) | CL-01 C-A01: "sem operação de autenticação na entidade"; `usuario.senha_hash` | Corresponde: segredo fora do modelo de domínio |
+| T02 (US-001, US-036) | Nome completo; e-mail | Persistido | `Usuario.nome`; `Usuario.email` | CL-01 C-A01 | Corresponde |
+| T02 | Senha; confirmar senha | Interface | — | CL-01 C-A01 | Corresponde |
+| T03, T05–T15 | "Clodoaldo Oliveira" no cabeçalho | Contextual | `PessoaIdosa.nome` | CL-01 C-A02 | Corresponde |
+| T03 (US-009, US-020, US-029, US-030) | "Plantonista atual · Juliana Ferreira · 10:00–14:00" | Derivado (condição temporária) | `Plantao.inicioEm`, `fimEm` + responsável (CL02-R01) + `Usuario.nome` | CL-02 C-B01; US-011 CA3 | Corresponde: Plantonista Atual não é atributo, como manda a regra |
+| T03, T05 | "Próximo cuidado · Hidratação · 12:00 · Programado"; "Aferir pressão arterial · horário previsto 12:00" | Derivado | `OcorrenciaProgramada.previstoEm` + origem `Tarefa.titulo` | CL-03 C-C06; CL-02 C-B03; DB-029 | Corresponde: "Programado" indica ocorrência futura, não status clínico (DB-011) |
+| T03, T05, T09 | Tarefa "Separar documentos…", "Pendente", "Responsável: Rafael Lima" | Persistido | `Tarefa.titulo`, `Tarefa.status`; responsável (CL02-R04) | CL-02 C-B03 | Corresponde |
+| T03, T05, T11 | Compromisso, data e hora; "Clínica São Lucas" | Persistido | `Compromisso.titulo`, `inicioEm`, `local` | CL-02 C-B05 | Corresponde |
+| T03, T05, T06 | Registro "Bebeu um copo de água", hora | Persistido | `RegistroCuidado.descricaoOriginal`, `ocorridoEm` | CL-03 C-C01 | Corresponde |
+| T03, T05, T06, T07, T17 | Nome de quem registrou | Persistido (associação) | Autoria → `Usuario.nome` | RF13; FKs `fk_*_autor` (omissões didáticas da revisão das 79 FKs) | Omissão didática |
+| T04 (US-008, US-009, US-011, US-014) | Intervalos "06:00–10:00" etc. e responsável | Persistido | `Plantao.inicioEm`, `fimEm`; responsável (CL02-R01) | CL-02 C-B01 | Corresponde |
+| T04, T13 | "Familiar Principal", "Familiar de Apoio", "Profissional da Saúde" | Persistido (associação) | `MembroRede.categoria`; `AtribuicaoPapelFamiliar.papel` | CL-01 C-A04/C-A05 | Corresponde |
+| T04 | "Encerrado", "PLANTONISTA ATUAL · até 14:00", "Próximo" | Derivado (horário) | `Plantao.inicioEm`, `fimEm` | — | Corresponde: rótulo temporal, **não** `Plantao.situacao` (ver análise da decisão sobre plantão CONCLUIDO na revisão técnica) |
+| T04 | Dias da semana, "Hoje", seletor Dia/Semana | Interface | — | — | Corresponde |
+| T05 (US-010, US-019, US-021, US-023, US-025, US-030) | "08:05 · Medicação · Concluído · Losartana 50 mg · Administração registrada por Marina Souza · 08:07" | Persistido + derivado | `AdministracaoMedicamento.realizadaEm` (08:05), `registradaEm` (08:07); `Medicamento.nome`, `apresentacao`; "Concluído" deriva da administração vinculada à ocorrência | CL-03 C-C07, C-C03, CL03-R04 | Corresponde: o rótulo não é status clínico (DB-011) |
+| T05 | "Sintoma · Relatou leve tontura…" | Persistido | `RegistroCuidado.tipo = SINTOMA`, `descricaoOriginal` | CL-03 C-C01; `ck_registro_tipo` | Corresponde |
+| T06 (US-015, US-021, US-027, US-034) | Categorias "Mobilidade", "Alimentação", "Hidratação", "Descanso" | Persistido (esperado) | `RegistroCuidado.tipo: TipoRegistro` | `ck_registro_tipo`: `DIARIO`, `SINTOMA`, `INTERCORRENCIA` | **Divergência** (R4O-01): os rótulos não pertencem ao domínio do atributo |
+| T06 | "Hoje · 4 registros", agrupamento por dia | Derivado | `RegistroCuidado.ocorridoEm` | — | Corresponde |
+| T06 (formulário) | Categoria; Descrição; Data; Hora | Persistido | `tipo`; `descricaoOriginal`; `ocorridoEm` | CL-03 C-C01 | Corresponde, salvo os valores da categoria (R4O-01) |
+| T06, T07 | Aviso "Registros não podem ser editados ou excluídos…", ação "Corrigir" | Interface | Operação `criarCorrecao()` | CL-03 C-C01; RNF02 | Corresponde |
+| T07 (US-016, US-032, US-034) | Categoria "Medicação" num registro do diário | Persistido (esperado) | `RegistroCuidado.tipo` | `ck_registro_tipo`; DB-011 (administração é `AdministracaoMedicamento`) | **Divergência** (R4O-01) |
+| T07 | "Corrigido", "Ver correção das 11:20" | Derivado | Existência de `CorrecaoRegistro` (CL03-R05) | CL-03 C-C02 | Corresponde |
+| T07 | Texto e hora da correção | Persistido | `CorrecaoRegistro.descricaoCorrigida`, `corrigidoEm` | CL-03 C-C02 | Corresponde |
+| T07 | "Exportar histórico em CSV" | Interface (ação) | — (exportação auditada → `Auditoria`) | RF26/US-032; regra do CSV | Corresponde |
+| T08 (US-017, US-018, US-019, US-020) | "Medicamento A/B/C" | Persistido · fictício | `Medicamento.nome` | CL-03 C-C03 | Corresponde |
+| T08 | "Comprimido", "Cápsula"; no formulário, "Concentração 50 mg" e "Forma" | Persistido | `Medicamento.apresentacao` (um único atributo) | CL-03 C-C03; `medicamento.apresentacao` | Parcial (R4O-02): dois campos de tela para um atributo |
+| T08 | "Uso contínuo" (campo "Observação" do formulário) | Persistido (esperado) | — | CL-03 C-C03 e SQL `medicamento` sem observação | **Sem correspondência** (R4O-02) |
+| T08 | Posologia e horários (US-018) | Persistido (esperado) | `RegimeMedicamento.posologiaTextual`; `HorarioRegime.horaLocal` | CL-03 C-C04/C-C05 | **Sem tela** (R4O-03): nenhuma exportação mostra posologia ou horários |
+| T09 (US-020, US-024, US-025, US-030) | "Concluído · concluída às 09:10" | Persistido | `Tarefa.status = CONCLUIDA`; `ConclusaoTarefa.concluidaEm` | CL-02 C-B03/C-B04 | Corresponde |
+| T09 | Grupos "Hoje" e "Amanhã" | Derivado | `Tarefa.previstoEm` ou `prazoEm` | CL-02 C-B03 | Parcial (R4O-04): o formulário não captura data |
+| T09 (formulário) | "Tarefa *"; "Responsável *" | Persistido | `Tarefa.titulo`; responsável (CL02-R04 `0..1`) | CL-02; DB-007 ("responsável opcional antes da atribuição") | Divergência leve (R4O-05): a tela torna obrigatório o que a regra permite omitir |
+| T10 (US-022, US-027) | "Registro", "Orientação registrada.", "Registrado recentemente" | Fictício genérico | `Consulta.observacaoOriginal` ou `Recomendacao.descricao`; `registradaEm` | CL-03 C-C08/C-C09 | Parcial (R4O-06): a tela não distingue consulta de recomendação |
+| T10 | "arquivo.pdf · Documento" | Persistido · fictício | `Anexo.nomeSanitizado`; tipo derivado de `mimeValidado` | CL-03 C-C10 | Corresponde |
+| T10 (formulário) | Campo único "Consulta ou recomendação"; "Autoria e data/hora serão registradas automaticamente"; "Anexar documento/imagem" | Persistido | `Consulta`/`Recomendacao`; `registradaEm`; `Anexo` | CL-03 | Parcial (R4O-06): não captura `Consulta.realizadaEm` |
+| T11 (formulário) | "Compromisso *"; "Data *"; "Horário *" | Persistido | `Compromisso.titulo`; `inicioEm` | CL-02 C-B05 | Corresponde; `local`, exibido em T05, não tem campo (R4O-04) |
+| T12 (US-003, US-004, US-036) | Nome completo; data de nascimento | Persistido | `PessoaIdosa.nome`, `dataNascimento` | CL-01 C-A02 | Corresponde |
+| T12 | "Acesso ao aplicativo · Configurar acesso somente leitura" | Persistido (esperado) | — | `habilitacao_acesso_idoso` (SQL); RF30 | Lacuna registrada (tabela sem classe, seção 4) |
+| T13 (US-005, US-006, US-007, US-011) | Membros por categoria; papéis Principal, Apoio, Emergência; ações Vincular, Desvincular, Gerenciar | Persistido; interface | `MembroRede.categoria`; `AtribuicaoPapelFamiliar.papel`; operações `vincularMembro()`, `desvincularMembro()`, `revogar()` | CL-01 | Corresponde |
+| T14 (US-026) | Nome; "Filha", "Médico"; telefone | Persistido | `ContatoImportante.nome`, `tipo`, `telefone` | CL-01 C-A06 (no SQL, `relacao`) | Corresponde (nome do atributo diverge entre CL e SQL) |
+| T15 (US-028) | "Alergias: Penicilina, Amendoim"; "Tipo sanguíneo: O Positivo" | Persistido · fictício | `InformacaoEmergencia.informacao: String` | CL-01 C-A07; SQL `orientacoes`, `observacoes` | Parcial (R4O-07): a tela é estruturada, o modelo é textual |
+| T16 (US-031) | Notificações obrigatórias (mudanças de plantão; lembretes no plantão) | Interface (regra fixa) | — | RF27: obrigatórias não podem ser desligadas | Corresponde |
+| T16 | Notificações opcionais (cuidados registrados; cuidados em atraso) e "Salvar preferências" | Persistido | — | `preferencia_notificacao.tipo_evento` (`N03`, `N04`), `receber` | Lacuna registrada (tabela sem classe, seção 4) |
+| T17 (US-033, US-035) | "8 set · 14:32"; "Realizada" ou "Acesso negado"; "Registro criado", "Tarefa concluída", "Acesso bloqueado"; "Diário de Cuidados" | Persistido | `Auditoria.dataHora`, `resultado` (PERMITIDO/NEGADO), `operacao`, `recurso` | CL-03 C-C11 | Corresponde |
+| T17 | Categoria e papéis do ator (exigidos por RF29) | Persistido (esperado) | — | SQL `categoria_snapshot`, `papeis_snapshot`; CL-03 não os desenha | Parcial (R4O-08): não exibidos e não desenhados |
+| E06 (versão B) | "Motivo (opcional)" | Persistido | — | SQL `solicitacao_troca_plantao.justificativa`; CL-02 C-B02 sem o atributo | Omissão didática (R4O-09) |
+| E07, E07-A/D | "#TR-001 · PENDENTE"; "versão v4"; solicitante; destinatário | Persistido | `SolicitacaoTrocaPlantao.status`, `versaoPlantaoEsperada`; CL02-R03a/b | CL-02 C-B02 | Corresponde |
+| E07-409 | "Status · 409 · versão obsoleta" | Interface | — | SQ-02 F-01: o 409 é resultado da operação | Divergência de rótulo (R4O-09): mistura resultado com estado |
+| E16, E16-S | Medicamento; ocorrência prevista; realizada em; autoria | Persistido | `Medicamento.nome`; `OcorrenciaProgramada.previstoEm`; `AdministracaoMedicamento.realizadaEm`; autoria | CL-03 | Corresponde |
+
+**Totais das 49 linhas:**
+- 33 Corresponde;
+- 2 Omissão didática;
+- 2 Lacuna registrada (já registradas na seção 4);
+- 6 Parcial;
+- 4 Divergência, das quais 1 leve e 1 de rótulo;
+- 1 Sem correspondência;
+- 1 Sem tela.
+
+As 17 telas foram conferidas. Os achados R4O-01 a R4O-09 estão na [revisão técnica](REVISAO_TECNICA_UML_E_BANCO_M3.md#13-achados-da-rodada-4o).
+
+### 9.2 Correspondência inversa: classes × telas e sequências
+
+| Classe | Telas (17 base e estados) | Sequências | Avaliação |
+|---|---|---|---|
+| `Usuario` | T01, T02 e nomes em várias telas | SQ-01 | Exibida |
+| `PessoaIdosa` | T12 e cabeçalhos | — | Exibida |
+| `RedeCuidado` | T13 (contexto); `situacao` e `versao` não exibidos | — | Exibida como contexto; atributos de controle internos (justificado) |
+| `MembroRede`, `AtribuicaoPapelFamiliar` | T13, T04 | SQ-02 (vínculo) | Exibidas |
+| `ContatoImportante` | T14 | — | Exibida |
+| `InformacaoEmergencia` | T15 | — | Exibida (parcial, R4O-07) |
+| `Plantao` | T03, T04, T05 | SQ-02 | Exibida |
+| `SolicitacaoTrocaPlantao` | Fora das 17 telas base; E06/E07 (versão B) | SQ-02 | Exibida só na versão B (L17) |
+| `Tarefa`, `ConclusaoTarefa` | T03, T05, T09 | — | Exibidas |
+| `Compromisso` | T03, T05, T11 | — | Exibida |
+| `RegistroCuidado`, `CorrecaoRegistro` | T03, T05, T06, T07 | — | Exibidas |
+| `Medicamento` | T05, T08, E16 | SQ-03 | Exibida |
+| `RegimeMedicamento`, `HorarioRegime` | **Nenhuma** | SQ-03 as abstrai deliberadamente ("não recebem linhas de vida") | Não é estrutura interna: a US-018 prevê posologia e horários em T08. Lacuna de tela (R4O-03) |
+| `OcorrenciaProgramada` | T03, T05, E16 (como "programado"/"previsto") | SQ-G (`obterDia`); abstraída no SQ-03 | Exibida (derivada); gerada pelo sistema (DB-029) |
+| `AdministracaoMedicamento` | T05, E16 | SQ-03, SQ-G | Exibida |
+| `Consulta`, `Recomendacao` | T10 (genérico) | — | Exibidas sem distinção (R4O-06) |
+| `Anexo` | T10 | — | Exibida; `estadoTecnico` interno (justificado) |
+| `Auditoria` | T17 | SQ-G | Exibida |
+
+**Conclusão:** nenhuma classe dos CL é puramente interna sem justificativa. A exceção é o par `RegimeMedicamento`/`HorarioRegime`, que tem US própria (US-018), mas não aparece em nenhuma tela exportada.
+
+### 9.3 Cobertura de casos de uso: linguagem corrigida
+
+| Vínculo | US | Quantidade |
+|---|---|---|
+| Caso de uso (U-XX) | US-001–US-013, US-015–US-019, US-021–US-028, US-031–US-034, US-036 | **31** |
+| Apenas nota sistêmica | US-014 (N01), US-020 (N02), US-029 (N03), US-030 (N04), US-035 (bloqueio e auditoria, RNF01) | **5** |
+
+A forma "36/36 com caso de uso ou nota sistêmica" está correta, mas **não** responde "sim" à pergunta "toda US tem caso de uso?". As 5 US cobertas por nota descrevem consequências ou restrições do sistema, sem objetivo iniciado por ator (lacuna 4 da [seção 21.5](projeto.md#215-lacunas-a-esclarecer-antes-da-especificação-completa)). Nenhum caso de uso foi criado.
