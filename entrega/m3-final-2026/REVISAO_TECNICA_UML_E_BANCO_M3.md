@@ -495,7 +495,9 @@ As três propostas são do ChatGPT. Esta seção as confronta com as fontes. **N
 - **Respostas de domínio:** OK, REPLAY_OK, CONFLITO_DESATUALIZADO/409, JA_CONCLUIDA/409, CHAVE_REUTILIZADA_INDEVIDAMENTE, FORBIDDEN/403 e ERRO_TRANSITORIO (doc. 33 §5).
 - **Ressalva do próprio documento:** "Status HTTP e mensagens são recomendações de implementação, não novos critérios aprovados."
 
-**Ordem obrigatória (doc. 33 §3, passos 1–4):**
+> **Substituído na Rodada 4P:** a ordem abaixo foi harmonizada em RC-06 (seção 14.6). O replay legítimo é detectado **antes** da rejeição por versão, depois de revalidar a autorização vigente.
+
+**Ordem registrada na Rodada 4O (histórica; doc. 33 §3, passos 1–4):**
 1. Autenticar e conferir rede, autor e escopo.
 2. Abrir transação e bloquear o recurso.
 3. Revalidar a autorização **vigente** e comparar a versão.
@@ -551,3 +553,107 @@ Correções que envolvem requisito, regra, diagrama, protótipo ou SQL são **pr
 | R4O-12 | Tarefa CANCELADA | Origem só em DB-028; sem RF, US, critério nem tela | Transição sem superfície | Baixa | Nota na máquina; decidir se exige US | D-05 |
 | R4O-13 | Idempotência | Lacunas de EM_ANDAMENTO, FALHOU, expiração, canonicalização e relação entre os dois mecanismos | Diagrama precisa de nota | Baixa | Registrar no SQ-IDEM; decidir na implementação | — |
 | R4O-14 | Linguagem de cobertura | "36/36 com caso de uso ou nota" podia ser lido como 36 casos de uso | Leitura imprecisa na monitoria | Baixa | **Corrigido nesta rodada** (31 + 5) | — |
+
+---
+
+# Rodada 4P — execução das decisões autorizadas
+
+## 14. Especificações finais da Rodada 4P
+
+Derivadas das decisões D-01 a D-08 autorizadas pelo usuário e das regras candidatas RC-01 a RC-07 ([DECISOES_E_REGRAS_CANDIDATAS_M3.md](DECISOES_E_REGRAS_CANDIDATAS_M3.md)). **Estas especificações substituem as das seções 10 e 12** onde forem diferentes; as seções anteriores ficam como registro histórico. Os diagramas da seção 15 seguem esta seção literalmente.
+
+### 14.1 MT-01 — `SolicitacaoTrocaPlantao.status`
+
+| ID | Transição | Evento [guarda] / efeito | Origem |
+|---|---|---|---|
+| TR-1 | ● → PENDENTE | `solicitar(destinatario, justificativa?)` [solicitante = responsável designado ∧ destinatário com vínculo ativo na mesma rede ∧ plantão AGENDADO e não encerrado] / grava `versaoPlantaoEsperada`, `solicitadaEm` | US-012; RC-07; SQ-02 |
+| TR-2 | PENDENTE → ACEITA | `aceitar()` [respondente = destinatário ∧ PENDENTE ∧ versão esperada = versão atual] / plantão recebe novo responsável e `versao + 1`; histórico `TROCA_ACEITA`; outras pendentes invalidadas (TR-5); N01 após o COMMIT | US-013 CA1/CA3; DB-006; DB-022; RC-02 |
+| TR-3 | PENDENTE → RECUSADA | `recusar()` [respondente = destinatário ∧ PENDENTE ∧ versão esperada = versão atual] / plantão inalterado; sem N01 | US-013 CA2/CA3; SQ-02 |
+| TR-4 | PENDENTE → CANCELADA | `cancelar()` [ator = solicitante ∧ PENDENTE] / motivo "cancelada pelo solicitante", autor e instante; plantão inalterado; sem N01 | RC-01 (D-02) |
+| TR-5 | PENDENTE → CANCELADA | `plantaoAlterado` (sistema) [versão esperada ≠ nova versão do plantão] / motivo "invalidada por alteração" ou "por cancelamento"; mesma transação da alteração; sem N01 próprio | RC-02 (D-02) |
+
+- **Operações rejeitadas (sem transição; ficam em nota):** resposta ou cancelamento sobre estado final; resposta perdedora numa disputa concorrente (C-T09); replay (resultado anterior); chave reutilizada com outro payload; ator sem autorização (403 auditado).
+- **O que é o 409:** o **resultado da operação rejeitada**. O objeto continua no estado efetivamente existente.
+- **Lacuna em nota:** DC-01 (solicitação pendente de plantão encerrado pelo horário).
+
+### 14.2 MT-02 — `Tarefa.status`
+
+| ID | Transição | Evento [guarda] / efeito | Origem |
+|---|---|---|---|
+| TA-1 | ● → PENDENTE | `criar(titulo, responsavel?)` [ator = Familiar Principal] / ciclo 1, `versao = 1` | US-024; DB-007; O-08 |
+| TA-i | interna em PENDENTE | `atribuirResponsavel(m)` [m com vínculo ativo] / responsável definido; o estado não muda | US-024 CA2 |
+| TA-2 | PENDENTE → CONCLUIDA | `concluir()` [ator = Familiar Principal ou responsável atribuído ∧ sem conclusão no ciclo 1 ∧ versão confere] / uma `ConclusaoTarefa`; `versao + 1`; auditoria; N03 após o COMMIT | US-025; DB-007; DB-032; O-09 |
+| TA-3 | PENDENTE → CANCELADA | `cancelarNoDesligamento()` [dentro da transação de US-006 ∧ tarefa futura do membro desligado não reatribuída ∧ ator = Familiar Principal] / tarefa encerrada; histórico preservado | DB-028; RC-05; O-10 |
+
+**Em nota:** reabertura proibida (ciclo único, `ck_tarefa_ciclo`); segunda conclusão retorna JA_CONCLUIDA/409, sem segunda gravação; operações sobre estado final são rejeitadas.
+
+### 14.3 MT-03 — `Plantao.situacao`
+
+| ID | Transição | Evento [guarda] / efeito | Origem |
+|---|---|---|---|
+| PL-1 | ● → AGENDADO | `criar(inicio, fim)` [ator = Familiar Principal ∧ inicio < fim] / `versao = 1`; histórico `CRIADO` | US-008 CA1; O-02 |
+| PL-i1 | interna | `alterar()` [versão confere] / `versao + 1`; histórico `ALTERADO`; invalida pendentes (RC-02); N01 | US-008 CA2 |
+| PL-i2 | interna | `atribuirResponsavel(m)` [versão confere ∧ m elegível] / `versao + 1`; histórico `ATRIBUIDO`; invalida pendentes; N01 | US-011 |
+| PL-i3 | interna | `trocaAceita` [TR-2] / novo responsável; `versao + 1`; histórico `TROCA_ACEITA`; N01 | US-013 |
+| PL-2 | AGENDADO → CANCELADO (final) | `cancelar()` [versão confere] / `versao + 1`; histórico `CANCELADO`; invalida pendentes; N01; deixa de existir Plantonista Atual por esse plantão | US-008 CA3; RF10 |
+
+**Em nota:**
+- "Encerrado" é condição **derivada** (`fim_em ≤ agora ∧ AGENDADO`), não estado persistido.
+- CONCLUIDO é valor físico reservado, sem transição na V1 (RC-03).
+- O encerramento não comprova cuidados (DB-011).
+- Operações sobre plantão encerrado: DC-01.
+- Comando com versão antiga retorna conflito, sem transição.
+
+### 14.4 MT-04 — `Anexo.estadoTecnico`
+
+| ID | Transição | Evento [guarda] / efeito | Origem |
+|---|---|---|---|
+| AN-1 | ● → PENDENTE | `anexar(arquivo)` [permissão efetiva sobre o original ∧ exatamente um pai] / metadados gravados | US-027; DB-013; O-18 |
+| AN-2 | PENDENTE → VALIDADO | `validacaoAprovada` (sistema) [tipo validado no conteúdo ∧ tamanho ∧ verificação de malware] / arquivo disponível, acesso herdado do registro pai | DB-037; US-027 CA3 |
+| AN-3 | PENDENTE → REJEITADO | `validacaoReprovada` (sistema) [arquivo inválido] / arquivo não disponibilizado | DB-037 |
+
+**Lacunas em nota:** não se sabe se a validação é síncrona ou assíncrona, nem se REJEITADO é gravado. Nenhuma tela mostra o estado técnico.
+
+### 14.5 Ausências justificadas
+
+- **`RedeCuidado`:** um único estado alcançável na V1 (OPERACIONAL); ENCERRADA está reservado e fora do escopo (RC-04, D-04).
+- **`Auditoria.resultado`:** classifica um evento imutável, sem transições.
+
+### 14.6 SQ-IDEM — conclusão idempotente de tarefa
+
+**Participantes:**
+- «actor» Responsável autorizado;
+- «boundary» Interface de Tarefas (T09);
+- «control» Serviço de Tarefas `[INFERÊNCIA]`;
+- «control» Autorização Contextual;
+- «entity» Registro de idempotência (`idempotencia_comando`, estrutura técnica);
+- «entity» Tarefa / ConclusaoTarefa;
+- «control» Serviço de Auditoria.
+
+**Mensagens comuns:**
+1. `concluirTarefa(tarefaId, versaoEsperada, chave)`.
+2. `CONCLUIR_TAREFA(sessão, rede, tarefaId, versaoEsperada, chave, payload)`.
+3. `verificarAutorizacaoVigente(ator, rede, tarefa)`.
+
+**Fragmento `alt` externo:**
+- **[negada]:** `registrarEvento(NEGADO)` em transação separada → `FORBIDDEN (403)`. Nenhum resultado armazenado é revelado.
+- **[autorizada]:** `buscarComando(rede, ator, chave)`, seguido do `alt` interno.
+
+**`alt` interno:**
+
+| Operando | Guarda | Mensagens |
+|---|---|---|
+| A — replay legítimo | chave existe ∧ mesmo `payload_sha256` ∧ CONCLUIDO | `resultadoArmazenado` → `REPLAY_OK`; sem nova conclusão, sem N03 |
+| B — chave reutilizada | chave existe ∧ hash diferente | `CHAVE_REUTILIZADA_INDEVIDAMENTE`; nada é alterado |
+| C — chave nova | — | `registrarComando(EM_ANDAMENTO, hash)`, `bloquearTarefa()`, `validarEstadoEVersao()` e o `alt` C1–C3 |
+
+**`alt` C1–C3:**
+- **C1 [tarefa já CONCLUIDA]:** `JA_CONCLUIDA (409)`.
+- **C2 [versão esperada ≠ atual]:** `CONFLITO_DESATUALIZADO (409)`.
+- **C3 [PENDENTE ∧ versão confere]:** `inserirConclusao()`, `tarefa → CONCLUIDA, versao + 1`, `comando → CONCLUIDO (resultado_minimo)`, `registrarEvento(PERMITIDO)`, COMMIT → `OK`, com a nota "N03 só depois da confirmação".
+
+**Notas:**
+- **Restrições físicas** (`uq_idempotencia_ator_chave`, `uq_conclusao_ciclo`, `ck_conclusao_ciclo`, `uq_conclusao_comando` com chave anulável) × **garantias do serviço** (comparação do hash, ordem autorização → replay, emissão única de N03).
+- HTTP e nomes de resposta vêm do doc. 33 §5 e são **recomendações**.
+- Não especificados: EM_ANDAMENTO concorrente, FALHOU, expiração e canonicalização.
+- O que diverge da seção 12: a seção 12 colocava o replay **depois** da comparação de versão; prevalece a ordem harmonizada de RC-06.
