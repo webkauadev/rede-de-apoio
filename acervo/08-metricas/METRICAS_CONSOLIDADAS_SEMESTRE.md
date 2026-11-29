@@ -104,7 +104,7 @@ Mesma metodologia nas três milestones. Para cada issue que hoje tem `workflow::
 
 ## 7. Limitações
 
-1. Nenhum fechamento nativo: as métricas oficiais de tempo estão indisponíveis no semestre inteiro.
+1. Nenhum fechamento definitivo: houve um único fechamento nativo (#34, M1, em 09/09/2026 14:31:33), revertido 9 segundos depois, e hoje nenhuma issue está fechada. Por isso as métricas oficiais de tempo estão indisponíveis no semestre inteiro (ver §9).
 2. Os indicadores pela label são operacionais: medem o aceite da equipe, não a validação.
 3. Na M1 e na M2, 48 issues não têm evento de `Doing` (Cycle Time parcial).
 4. As issues foram criadas em lote. O Lead Time mede o tempo em fila desde o cadastro, não desde a necessidade real.

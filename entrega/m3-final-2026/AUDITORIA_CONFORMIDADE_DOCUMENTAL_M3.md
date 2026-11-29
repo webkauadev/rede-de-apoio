@@ -127,6 +127,13 @@
 - README e manifesto: apresentação consolidada e acervo central vinculados por permalink; roteiro e HTML de 12 slides marcados como históricos.
 - Nenhuma pendência foi encerrada nesta rodada.
 
+## 5.6 Correções da Rodada 4N
+
+- Novo [REVISAO_TECNICA_UML_E_BANCO_M3.md](REVISAO_TECNICA_UML_E_BANCO_M3.md): revisão técnica das pranchas UML (L20), fundamentação das máquinas de estados (L19), confronto das orientações da aula com o resumo (L05, parcial) e matriz das 79 FKs (L23: 44 conformes, 35 omissões didáticas justificadas, 0 divergência).
+- Capítulos 16, 17 e 24, README e PENDENCIAS atualizados com remissões ao relatório; achados R4N-01 a R4N-09 registrados como propostas, sem alterar requisitos, regras, diagramas, protótipo, SQL nem Workbench.
+- Métricas consolidadas do acervo: a frase "nenhum fechamento nativo" da seção 7 foi corrigida para "nenhum fechamento definitivo" (fechamento revertido da #34); o manifesto do acervo foi atualizado (checksum).
+- Nenhuma pendência foi encerrada nesta rodada.
+
 ## 5.5 Situação por critério da rubrica (Rodada 4M)
 
 Sem notas: a tabela distingue o que foi produzido, a evidência disponível, o nível de conformidade, o que depende de validação e o que está ausente.
