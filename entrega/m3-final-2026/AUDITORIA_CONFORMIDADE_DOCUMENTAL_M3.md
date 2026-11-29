@@ -49,8 +49,8 @@
 |---|---|---|---|---|
 | Rubrica da M3 (100 pontos) | R67 §9.1 | [FONTES §1.1](FONTES_ACADEMICAS_AVA_M3.md#11-pontuação-da-m3--fs-i-r67-91) | Conferida (L01 resolvida) | — |
 | Documentação do Projeto (40) | R67 §9.1 | Seção 2 desta auditoria | Parcial | Pendências da seção 2 |
-| Diagramas UML (20) | R67 §9.1 | Capítulos 17–21 | Parcial | L18–L20 |
-| Modelagem do Banco de Dados (10) | R67 §9.1 | Capítulo 16 | Parcial | L22, L23 |
+| Diagramas UML (20) | R67 §9.1 | Capítulos 17–21 | Atendida tecnicamente (Rodada 4P), sem homologação | L05; leitura em projetor (L29) |
+| Modelagem do Banco de Dados (10) | R67 §9.1 | Capítulo 16 | Atendida tecnicamente (Rodada 4P), sem homologação | Leitura em projetor (L29); MIG-01 proposto |
 | Processos (5): GitLab obrigatório e contribuição individual | R67 §4, §5, §7, §9; R69 §7 | [Capítulo 10](projeto.md#10-metodologia-kanban) (seção 10.6, semestre); [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md) | **Parcial, com risco:** 190 issues no semestre; autoria distribuída na M1 e concentrada numa conta na M2 e na M3, com movimentação distribuída; nenhum comentário de usuário; nenhum fechamento definitivo | Regularização e esclarecimento com o professor (L25) |
 | Métricas Cycle Time, Lead Time, Throughput e WIP | R67 §2; R70 §5 | [Capítulo 23](projeto.md#23-processos-e-métricas), seções 23.6–23.10 (semestre, 29/11/2026) | **Parcial:** Throughput por fechamentos definitivos = 0 e WIP (máximo 5, médio 0,90, atual 1) calculados; indicadores auxiliares com denominadores; Lead Time e Cycle Time oficiais indisponíveis sem fechamento definitivo | Fechamentos nativos definitivos após a validação (L26) |
 | Fluxo mínimo do board | R67 §6 | Capítulo 10 | Atendida com evidência: labels Backlog, Opened, Doing e Closed em uso | — |
@@ -73,7 +73,7 @@
 | Critérios de aceite aprovados | 125 | 125 | Itens numerados após "Critérios de aceite aprovados" |
 | Casos de uso especificados | 32 | 32 | Blocos `#### U-xx` no capítulo 21 |
 | Issues da M3 no GitLab | 24 | 24 | #255–#278 únicas na matriz |
-| Pendências | 35 | 35 | L01–L35: 31 abertas e 4 resolvidas com evidência (Rodada 4M: classificação A–G em PENDENCIAS, seção F) |
+| Pendências | 35 | 35 | L01–L35: 21 abertas e 14 resolvidas com evidência (Rodada 4P; antes, depois e evidência em PENDENCIAS, seção H.3) |
 | Issues do semestre no GitLab | 190 | 190 | Coleta consolidada de 29/11/2026 (M1 70, M2 96, M3 24) |
 | Arquivos do pacote (`img/`, `arquivos/`) | — | 85 | Manifesto × arquivos e `SHA256SUMS` conferidos por script |
 | Tabelas no dicionário físico | 34 | 34 | Script sobre o SQL; FKs, CHECKs e índices conferidos contra `estrutura_fisica.json` |
@@ -127,6 +127,14 @@
 - README e manifesto: apresentação consolidada e acervo central vinculados por permalink; roteiro e HTML de 12 slides marcados como históricos.
 - Nenhuma pendência foi encerrada nesta rodada.
 
+## 5.8 Correções da Rodada 4P
+
+- **Decisões e regras:** novo `DECISOES_E_REGRAS_CANDIDATAS_M3.md`, com a autorização do usuário (sem aprovação coletiva), D-01 a D-19, DC-01 a DC-03, RC-01 a RC-07, CC-01 a CC-03 (baseline de 125 critérios mantida), matriz O-01 a O-29 e MIG-01 (proposta; SQL e `.mwb` inalterados).
+- **Diagramas:** MT-01 a MT-04 e SQ-IDEM produzidos no Figma de trabalho (página `8092:3326`), conforme a revisão técnica §14, e exportados em PNG e SVG (`img/uml/m3-4p/`, com SHA-256).
+- **Protótipo:** protótipo candidato na página `8098:3326`, cópia isolada da versão B, com correções R4O-01 a R4O-10 e rotas verificadas estruturalmente (93 rotas, 0 destino quebrado); navegação ao vivo não executada; originais preservados.
+- **Documentação:** capítulos 11, 15, 16, 17, 18, 21, 22 e 24, `caracteristicas_requisitos.md` §7.3 e §8.1, matriz técnica, dicionário, manifesto, README, acervo (catálogo, índice e manifesto) e PENDENCIAS (B, C, D, E, G e H.3).
+- **Pendências:** 10 encerradas com evidência (L09, L10, L12, L19, L20, L22, L23, L24, L28, L32); 35 IDs preservados.
+
 ## 5.7 Correções da Rodada 4O
 
 - Matriz tela → atributo das 17 telas em `MATRIZ_RASTREABILIDADE_TECNICA.md`, seção 9 (R4N-08 resolvido tecnicamente), com a correspondência inversa classes × telas e sequências.
@@ -149,9 +157,9 @@ Sem notas: a tabela distingue o que foi produzido, a evidência disponível, o n
 | Critério (peso) | Conteúdo produzido | Evidência disponível | Conformidade | Validação pendente | Entregável ausente |
 |---|---|---|---|---|---|
 | Documentação do Projeto (40) | 25 capítulos redigidos (11 documentados e 14 parciais); requisitos, US, casos de uso, dicionário e rastreabilidade com fonte | `projeto.md`, `caracteristicas_requisitos.md`, dicionário, matriz técnica e pacote `img/` e `arquivos/` | Parcial | Decisões da equipe (L09–L13, L15, L17, L22, L24), dados da cliente (L07, L11), identificação (L35) | `LICENSE` (L33, depende de decisão) |
-| Diagramas UML (20) | 6 pranchas gerais e 19 artefatos de modelagem da M2, exportados no estado atual | `img/uml/`; capítulos 17–21; [catálogo de diagramas](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/CATALOGO_DIAGRAMAS.md) | Parcial | Revisões declaradas (L20), decisão sobre estados (L19), formato editável (L32), fonte da aula (L05) | — |
+| Diagramas UML (20) | 6 pranchas gerais, 19 artefatos da M2 e 5 pranchas da Rodada 4P (MT-01 a MT-04, SQ-IDEM), exportados no estado atual | `img/uml/`; capítulos 17–21; [catálogo de diagramas](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/CATALOGO_DIAGRAMAS.md) | Atendida tecnicamente, sem homologação | Fonte da aula (L05); leitura em projetor (L29); integração coletiva das regras candidatas | — |
 | Apresentação (15) | Apresentação consolidada: 23 slides, 15 de reserva, 14:10 planejados, roteiro integral, demonstração com plano B | Figma `13:2` e `13:3`; [slides e notas](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/01-apresentacoes/m3-final-consolidada/TEXTOS_E_NOTAS.md); roteiro no acervo | Produzida, não validada | Ensaio, projetor, aprendizados reais, versão do protótipo (L17), aprovação (L29) | — |
-| Modelagem do Banco de Dados (10) | SQL de 34 tabelas validado em MySQL 8.4.11, `.mwb` com 6 diagramas, dicionário físico | `arquivos/`, `img/banco/`, capítulo 16, dicionário | Parcial | Revalidação de cardinalidades (L23), decisão sobre o dicionário preliminar e o PR #126 (L22) | — |
+| Modelagem do Banco de Dados (10) | SQL de 34 tabelas validado em MySQL 8.4.11, `.mwb` com 6 diagramas, dicionário físico | `arquivos/`, `img/banco/`, capítulo 16, dicionário | Atendida tecnicamente, sem homologação | Leitura em projetor (L29); delta MIG-01 só proposto | — |
 | Processos (5) | Kanban no GitLab nas três milestones; métricas do semestre | Capítulos 10 e 23; [métricas consolidadas](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/08-metricas/METRICAS_CONSOLIDADAS_SEMESTRE.md) | Parcial, com risco | Regularização e esclarecimento (L25); fechamentos definitivos (L26) | — |
 | Auto-avaliação (5) | — | Não localizada | Não atendida | — | Avaliação 360° coletiva (L30) |
 | Nota do Cliente (5) | — | Não localizada | Não atendida | — | Avaliação da cliente (L08, L31) |
