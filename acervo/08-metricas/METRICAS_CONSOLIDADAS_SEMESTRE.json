@@ -43,8 +43,8 @@
       "label_closed_removida_alguma_vez": 1,
       "oficial": {
         "throughput_fechamento_nativo": 0,
-        "lead_time": "indisponível — nenhuma issue fechada nativamente",
-        "cycle_time": "indisponível — nenhuma issue fechada nativamente"
+        "lead_time": "indisponível — nenhum fechamento definitivo (1 fechamento revertido na #34, M1; convenção operacional da equipe)",
+        "cycle_time": "indisponível — nenhum fechamento definitivo (1 fechamento revertido na #34, M1; convenção operacional da equipe)"
       },
       "quadro_label": {
         "lead_time": {
@@ -128,8 +128,8 @@
       "label_closed_removida_alguma_vez": 0,
       "oficial": {
         "throughput_fechamento_nativo": 0,
-        "lead_time": "indisponível — nenhuma issue fechada nativamente",
-        "cycle_time": "indisponível — nenhuma issue fechada nativamente"
+        "lead_time": "indisponível — nenhum fechamento definitivo (1 fechamento revertido na #34, M1; convenção operacional da equipe)",
+        "cycle_time": "indisponível — nenhum fechamento definitivo (1 fechamento revertido na #34, M1; convenção operacional da equipe)"
       },
       "quadro_label": {
         "lead_time": {
@@ -205,8 +205,8 @@
       "label_closed_removida_alguma_vez": 0,
       "oficial": {
         "throughput_fechamento_nativo": 0,
-        "lead_time": "indisponível — nenhuma issue fechada nativamente",
-        "cycle_time": "indisponível — nenhuma issue fechada nativamente"
+        "lead_time": "indisponível — nenhum fechamento definitivo (1 fechamento revertido na #34, M1; convenção operacional da equipe)",
+        "cycle_time": "indisponível — nenhum fechamento definitivo (1 fechamento revertido na #34, M1; convenção operacional da equipe)"
       },
       "quadro_label": {
         "lead_time": {
@@ -287,8 +287,8 @@
     "label_closed_removida_alguma_vez": 1,
     "oficial": {
       "throughput_fechamento_nativo": 0,
-      "lead_time": "indisponível — nenhuma issue fechada nativamente",
-      "cycle_time": "indisponível — nenhuma issue fechada nativamente"
+      "lead_time": "indisponível — nenhum fechamento definitivo (1 fechamento revertido na #34, M1; convenção operacional da equipe)",
+      "cycle_time": "indisponível — nenhum fechamento definitivo (1 fechamento revertido na #34, M1; convenção operacional da equipe)"
     },
     "quadro_label": {
       "lead_time": {
@@ -765,5 +765,17 @@
       "2026-S48": 3
     },
     "observacao_series": "S48 parcial até 2026-11-29 15:34 UTC-4; S49+ sem dados"
+  },
+  "correcoes_m3_final_03": {
+    "cycle_time_denominador": {
+      "M1": "38/70",
+      "M2": "80/96",
+      "M3": "20/20",
+      "semestre": "138/186",
+      "populacao_total": 190,
+      "definicao": "elegíveis (com passagem por Doing) / issues com label workflow::Closed"
+    },
+    "throughput_oficial": "0 por fechamentos definitivos, segundo convenção operacional da equipe (reabertura não conta); não é determinação explícita do professor",
+    "fechamento_nativo": "1 evento histórico (#34), revertido; 0 issues fechadas atualmente"
   }
 }

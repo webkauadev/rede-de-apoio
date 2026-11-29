@@ -32,21 +32,21 @@
 
 Quatro marcos diferentes, que **não** se confundem:
 
-1. **Fechamento nativo** (estado `closed` no GitLab): o único válido para as métricas oficiais. Não ocorreu em nenhuma issue (a #34 foi reaberta 9 s depois).
+1. **Fechamento nativo** (estado `closed` no GitLab): o único válido para as métricas oficiais. Houve um único evento (#34, fechada e reaberta 9 s depois); hoje nenhuma issue está fechada e não há fechamento definitivo.
 2. **Label `workflow::Closed`**: "o item foi concluído e aceito pela equipe" (R67 §6). Usada aqui só como **indicador operacional do quadro**, sempre identificado como tal.
 3. **Aceite da equipe**: registrado pela label e, na M2, pelo aceite operacional do PR #137 (GitHub, não mesclado).
 4. **Validação acadêmica**: monitoria ou avaliação. O fechamento nativo deve ocorrer só depois dela (R67 §6).
 
 ## 3. Métricas oficiais (fechamento nativo)
 
-| Milestone | Issues | Fechadas nativamente | Throughput oficial | Lead Time oficial | Cycle Time oficial |
+| Milestone | Issues | Fechadas atualmente (definitivas) | Throughput oficial | Lead Time oficial | Cycle Time oficial |
 |---|---:|---:|---|---|---|
 | M1 | 70 | 0 | 0 por semana | indisponível | indisponível |
 | M2 | 96 | 0 | 0 por semana | indisponível | indisponível |
 | M3 | 24 | 0 | 0 por semana | indisponível | indisponível |
 | **Semestre** | **190** | **0** | **0** | **indisponível** | **indisponível** |
 
-Lead Time e Cycle Time **não são zero**: são indisponíveis, porque não existe data de fechamento. O Throughput oficial é zero porque nenhuma issue foi fechada, o que, isoladamente, **não prova irregularidade**: as Diretrizes mandam fechar só após validação.
+Lead Time e Cycle Time **não são zero**: são indisponíveis, porque não existe data de fechamento. O Throughput oficial é zero porque não há fechamento definitivo (o único evento, na #34 da M1, foi revertido; a regra de não contar reabertura é convenção operacional da equipe, ver §9.1), o que, isoladamente, **não prova irregularidade**: as Diretrizes mandam fechar só após validação.
 
 ## 4. Indicadores operacionais do quadro (label `workflow::Closed`)
 
@@ -63,7 +63,7 @@ Mesma metodologia nas três milestones. Para cada issue que hoje tem `workflow::
 | Denominador do Lead Time | 70/70 | 96/96 | 20/24 | 186/190 |
 | **Cycle Time** (`Doing` → `Closed`): mediana | **2,3 h** | **1,1 h** | **28,5 h (1,2 d)** | **1,7 h** |
 | Cycle Time: média · p25–p75 · máx. | 10,4 h · 1,4–5,4 h · 167 h | 3,9 h · 0,7–3,3 h · 53 h | 61,4 h · 24–77 h · 383 h | 14,1 h · 0,8–12,2 h · 383 h |
-| Denominador do Cycle Time | **38/70** | **80/96** | 20/24 | **138/190** |
+| Denominador do Cycle Time (elegíveis / com label `Closed`) | **38/70** | **80/96** | 20/20 | **138/186** (população total: 190) |
 | Issues que foram a `Closed` sem passar por `Doing` | 32 | 16 | 0 | 48 |
 | **Throughput do quadro** (por semana) | S36: 16 · S37: 54 | S42: 87 · S43: 9 | S46: 3 · S47: 9 · S48: 8 | ver série |
 | WIP médio ponderado no tempo (janela da milestone) | 0,29 | 0,37 | 1,29 | **0,90** (31/08 → coleta) |
@@ -74,7 +74,7 @@ Mesma metodologia nas três milestones. Para cada issue que hoje tem `workflow::
 
 **Criação de issues por semana:** S35 66 · S36 3 · S37 1 · S42 96 · S46 24. As issues de cada milestone foram cadastradas em lote, no início do ciclo.
 
-**WIP máximo diário por semana:** S36 4 · S37 4 · S38–S41 0 · S42 4 · S43 3 · S44–S45 0 · S46 5 · S47 5 · S48 3. O máximo do semestre (5) foi atingido pela primeira vez em 12/11/2026 às 19:16. O limite de referência da oficina para um grupo de quatro pessoas é de 4 a 6 itens em `Doing`, e o WIP nunca passou dele.
+**WIP máximo diário por semana:** S36 4 · S37 4 · S38–S41 0 · S42 4 · S43 3 · S44–S45 0 · S46 5 · S47 5 · S48 3. O máximo do semestre (5) foi atingido pela primeira vez em 12/11/2026 às 19:16. A oficina sugere, para um grupo de quatro, um teto de 4 a 6 itens em `Doing`; o WIP nunca passou de 5 (abaixo do teto de 6) e só superou 4 em S46–S47.
 
 ### Consolidação correta
 
@@ -119,7 +119,7 @@ Mesma metodologia nas três milestones. Para cada issue que hoje tem `workflow::
 | **Linha do semestre:** colunas semanais de conclusões no quadro (S35–S48), com faixas M1/M2/M3 e marcos de monitoria e apresentação (15/09, 20/10, 01/12, 08/12) | `semestre.quadro_label.throughput_semanal` | "Entregas em ondas, concentradas antes de cada milestone" |
 | **Três cartões por milestone:** issues · com `Closed` · Lead Time mediano · Cycle Time mediano | `por_milestone.*` | Comparação direta |
 | **Faixa "oficial × quadro":** dois blocos lado a lado — Fechamento nativo: 0 · Label `Closed`: 186/190 | `fechadas_nativamente`, `com_label_closed` | Distinção acadêmica correta |
-| **WIP no tempo:** área em degraus com o máximo diário (S36–S48) e a faixa de referência de 4–6 | `wip.maximo_diario` | "WIP sempre dentro do limite" |
+| **WIP no tempo:** área em degraus com o máximo diário (S36–S48) e a faixa de referência de 4–6 | `wip.maximo_diario` | "WIP máximo 5, abaixo do teto de 6 sugerido" |
 | **Síntese das 4 métricas:** quatro indicadores com valor do semestre e legenda de origem | `semestre` + `wip` | Requisito R67 §2 atendido visualmente |
 
 ## 9. Correções da revisão (M3-FINAL-02, 29/11/2026) — prevalecem sobre as seções anteriores
