@@ -1,0 +1,3403 @@
+{
+  "schema": "acervo-manifesto/1",
+  "generated": "2026-11-29",
+  "mission": "ACERVO-01",
+  "branch": "docs/m3-documentacao-base-20261128",
+  "baseline_commit": "9fb41a164badf525a3537adc15cf06276227f6bc",
+  "note": "Acervo técnico auxiliar; não substitui fontes canônicas nem a pasta de entrega acadêmica congelada.",
+  "figma_files": {
+    "tcyj2fkTXei2CJbqaRxqCp": "canônico (somente leitura)",
+    "ljFSoPfNcvDgZtdR2sHmti": "histórico de trabalho (somente leitura, exceto as páginas isoladas da Rodada 4P: 8092:3326 e 8098:3326)",
+    "Zd6KzeEU816Hubpjvr9nX3": "apresentação M3 (somente leitura nesta missão)"
+  },
+  "new_files": [
+    {
+      "path": "acervo/01-apresentacoes/README.md",
+      "bytes": 1961,
+      "sha256": "95a5cc384e27eed75f486c99e54b3b2c06f0cfdb734ff0a0d893cb3cce02db9b"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-complementar/M2C-01_capa_6103-3637.png",
+      "bytes": 213228,
+      "sha256": "73f937a311c0bcdac21d7b43104eff302feef62a783df4741da56df636a32d04",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6103:3637",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-complementar/M2C-03_problema-e-modelagem_6103-3698.png",
+      "bytes": 104272,
+      "sha256": "64ecf838e34ca8a19efe323ed9a52ec23160d35ecc40f068c2226409261a4adf",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6103:3698",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-complementar/M2C-04_demonstracao_6103-3699.png",
+      "bytes": 95606,
+      "sha256": "af0582b4fc3861f6ef1f77371762e4d349c6bdbddcae4f4651d77cba8f477446",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6103:3699",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-complementar/M2C-05_telas-e-dados_6103-3720.png",
+      "bytes": 94991,
+      "sha256": "b6e65229108b8ec9cd8176899e8077fbbe54c70bd50095a544df7eed40390238",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6103:3720",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-complementar/M2C-06_visao-conceitual_6103-3721.png",
+      "bytes": 88385,
+      "sha256": "9a7aaac1e0ae32f3c383d4f96b40c3eddfa22c53cf18fddcbf1a94662920f555",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6103:3721",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-complementar/M2C-07_rede-e-papeis_6103-3722.png",
+      "bytes": 97374,
+      "sha256": "19154d9a4242dda4e2cd87130a6500fd144407187f2c44d722a4d4870a8c9210",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6103:3722",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-complementar/M2C-08_plantoes-e-tarefas_6103-3723.png",
+      "bytes": 76759,
+      "sha256": "b545e735b55f18e554f6fde2a32984476b1360e3ad3289b070b17f54d080447f",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6103:3723",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-complementar/M2C-09_medicamentos_6103-3724.png",
+      "bytes": 100219,
+      "sha256": "281f1cba1d7ebd7288324d7411c71a747c651c4ec732b3a06c275fe4de77ad60",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6103:3724",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-complementar/M2C-10_historico-e-correcoes_6103-3725.png",
+      "bytes": 89605,
+      "sha256": "a7138fd874b6a73fc4b67e280d79a3752136b294520259c7451ad149212a17ca",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6103:3725",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-complementar/M2C-11_integridade-e-validacao_6103-3726.png",
+      "bytes": 107270,
+      "sha256": "01a08bc430d92ca1e12e265e1b12fccb9eac4ceac423bf048c414db4d3c56539",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6103:3726",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-complementar/M2C-12_aprendizados_6103-3727.png",
+      "bytes": 99337,
+      "sha256": "8d2dc081d6374df81de30453cdaf4d174162cea11c049cfc77182666f410853a",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6103:3727",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-complementar/TEXTOS_E_NOTAS.md",
+      "bytes": 6293,
+      "sha256": "254f87309be891f1093f87c000f2c1a72485aa5563530b0a9068d537fa715142"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-narrativa/M2N-01_capa_6330-3327.png",
+      "bytes": 53632,
+      "sha256": "ebd83affeceb4d15492ea83edc80ce4d58af8289606ff1ced0be430de92d0c3d",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6330:3327",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-narrativa/M2N-03_contexto-do-problema_6330-3336.png",
+      "bytes": 83671,
+      "sha256": "fb2ba50dca5f8e587350680f5391d4ac79595af82b6d541fa222a8cbb0766956",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6330:3336",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-narrativa/M2N-04_atores-do-sistema_6330-3346.png",
+      "bytes": 79898,
+      "sha256": "9683fbe591419c41c83b77f09ade200bdfb582d1b3e9dd551541d6e7763bfce5",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6330:3346",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-narrativa/M2N-05_dominios-do-sistema_6330-3356.png",
+      "bytes": 79203,
+      "sha256": "1d70267b2a6a7fb6d2d1507e7331129892f0e2671c318b71cb272c51667ffd41",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6330:3356",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-narrativa/M2N-06_sitemap_6330-3366.png",
+      "bytes": 91499,
+      "sha256": "3a2fb4be08d4c09ebbca8986c6e0339f098ab613af22b2a3ea951a991b6c587c",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6330:3366",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-narrativa/M2N-07_uc-02-organizacao-dos-cuidados_6330-3376.png",
+      "bytes": 149540,
+      "sha256": "61a341c82b12e5f6aebd7eb7326ddf1af5bf50bdea0fe1175840cb760f40b9ee",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6330:3376",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-narrativa/M2N-08_fluxo-principal_6330-3386.png",
+      "bytes": 58154,
+      "sha256": "37a2330f3bf7b7e6760e88615cbe3d0e398b6109d678bccd7d116a0377ea48da",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6330:3386",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-narrativa/M2N-09_cl-02-plantao-e-troca_6330-3396.png",
+      "bytes": 123477,
+      "sha256": "43f7462855186f03f2c5dafb8b1b2333bedbde092520633de511a88f88216838",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6330:3396",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-narrativa/M2N-10_cl-02-tarefas-e-compromissos_6353-3449.png",
+      "bytes": 109037,
+      "sha256": "002728d7d46fc85d49c31d4f31ba1ff9543806b359c6e8c021e9c38042c9fcf3",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6353:3449",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-narrativa/M2N-11_sq-02-solicitacao-de-troca_6330-3406.png",
+      "bytes": 86493,
+      "sha256": "e5f94b8e2ba95ed693a61754aabf83a8a7cf05bd08872853e42acebe078ecf0f",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6330:3406",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-narrativa/M2N-12_sq-02-resposta_6353-3456.png",
+      "bytes": 122119,
+      "sha256": "985bd25e41799fe5c380782a77583c0f3761c2382efe3ef3c152c31d9e021f30",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6353:3456",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-narrativa/M2N-13_db-b-organizacao_6330-3416.png",
+      "bytes": 139959,
+      "sha256": "1e6c95b01ec09b97d982f74f83bcb482546babac692eceff08764aeefe7a0729",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6330:3416",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-narrativa/M2N-14_eer-b-plantoes-e-trocas_6330-3426.png",
+      "bytes": 106775,
+      "sha256": "00ef7a52b8b65de2e19aef85b10aa55e7c36eff2fe5d8fc774cdc9ae177961bd",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6330:3426",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-narrativa/M2N-15_eer-b-tarefas-e-compromissos_6353-3463.png",
+      "bytes": 104542,
+      "sha256": "531887752c72af4249e06845f745ce6a5ac79793380f127bf9ffd07ba4ca0a93",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6353:3463",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-narrativa/M2N-16_modelo-relacional-completo_6330-3436.png",
+      "bytes": 195381,
+      "sha256": "725f1e0cba78bde3cbf2f05977d8e1fa177a6e35d320cda4cf7c5f1a8433f82b",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6330:3436",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-narrativa/M2N-18_metricas_6330-3456.png",
+      "bytes": 77770,
+      "sha256": "0c1ed64c3830df30cdcce7c3d87cf47df2e9862d5bad24ac901345df0a3a2bc1",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6330:3456",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-narrativa/M2N-19_desafios-e-aprendizados_6330-3466.png",
+      "bytes": 98945,
+      "sha256": "c6751d2457f35da1c7d0eed5fa06be2a43abcaac767893a0dfcc9ba26f962485",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6330:3466",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-narrativa/M2N-20_encerramento_6330-3476.png",
+      "bytes": 47944,
+      "sha256": "fd215e647da1fd5090b9d432b578f6ad9fe5d138fb2d8d6977143ca075dd706a",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6330:3476",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m2-narrativa/TEXTOS_E_NOTAS.md",
+      "bytes": 13500,
+      "sha256": "883718f395fce0eef4dbfd0de9609076b73da3ca705aabd69271566e9af9c656"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/TEXTOS_E_NOTAS.md",
+      "bytes": 26902,
+      "sha256": "2049114987c5e6e14ed1a3878fe33d3c7ca22b4e40bfb2a8285cb684a4b3f397"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-01_rede-de-apoio-a-cuidadores-de-idosos_13-4.png",
+      "bytes": 168728,
+      "sha256": "b6116a7523ac2cb2e05d3fb107d06e1687e823fd4b1a763198d9cb1433e4a4f5",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:4",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-02_o-problema_13-14.png",
+      "bytes": 81340,
+      "sha256": "bb9149d3d5f45503f8b0ca15e0993c6d3f6cbe01f5877eec0957a56c3a96d333",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:14",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-03_uma-rede-unica-para-o-cuidado-compartilh_16-2.png",
+      "bytes": 108200,
+      "sha256": "598fcd5e758fac964833edb09111ec7b27a03e9592b1ececa2ede8fcacf90801",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "16:2",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-05_quem-usa-o-rede-de-apoio_16-50.png",
+      "bytes": 106173,
+      "sha256": "18bce2f5b8f6a4783b6f4f2939e34b327106982d2dad51ea089ca1ac1b00546e",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "16:50",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-06_site-map-17-telas-uma-jornada_16-97.png",
+      "bytes": 119587,
+      "sha256": "845ced7db5a0ff370419e3457f6e0804ca29d472f41b852c1411af6f04c73328",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "16:97",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-07_pedir-responder-assumir-registrar_16-156.png",
+      "bytes": 257978,
+      "sha256": "feeb947ac155a63abaa4d0b3d8361f062d3f1c32b048bb2e3d37708c5aaf63ab",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "16:156",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-08_do-problema-ao-requisito_13-59.png",
+      "bytes": 133112,
+      "sha256": "7379b63434512e7ad947e8e0cdda4c9babceb0058a2773e688ef4d2ddba8ce82",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:59",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-09_da-jornada-aos-casos-de-uso_18-2.png",
+      "bytes": 255782,
+      "sha256": "3ba60b33590582543a5021d1dbed4027ab26bfaa0e0c89cfe77df85f1f8d419c",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "18:2",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-10_os-conceitos-por-tras-da-troca_18-31.png",
+      "bytes": 140698,
+      "sha256": "c5be86dbf0de2c0b8d723f26e2e93ff0e96ed3bac133d40a163d1850508aa570",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "18:31",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-11_aceitar-recusar-ou-rejeitar-409_18-54.png",
+      "bytes": 161644,
+      "sha256": "7ab0173e17bb064b5522a4dff92e4e2a1e4d022ac7ff14dd2a266771450def87",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "18:54",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-12_estados-e-idempotencia-o-que-a-m3-acresc_37-6.png",
+      "bytes": 235368,
+      "sha256": "2360a20d853b79278f2d111b4840843aaa6bc7babc8afc7e22e36e6190beffad",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "37:6",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-13_modelo-relacional-completo_13-111.png",
+      "bytes": 266241,
+      "sha256": "633a1035fba8a526c98a008f09197e474a50666066b655634cad389e98e9db52",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:111",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-14_a-identidade-e-rede_13-144.png",
+      "bytes": 141792,
+      "sha256": "a39c772647ee75d8e6d920daebb656c9467a1677f7068b093c77f8cbf80376b3",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:144",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-15_b-plantoes-e-trocas_13-192.png",
+      "bytes": 162130,
+      "sha256": "5320e48d287331575841a12b659ff6725ae862fa9bc9281d027dbc8c86440f56",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:192",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-16_c1-medicacao-e-programacao_13-236.png",
+      "bytes": 166208,
+      "sha256": "a4e29e7dd74a6bb0a2b3a005329952571f5bbad8bfa70fbadcec3007245fd397",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:236",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-17_c2-diario-consultas-e-anexos_13-300.png",
+      "bytes": 143607,
+      "sha256": "fb465b7460e6e5f6cce6b5fe7840b1a8323ffa67c417ac1812bab51e12abf21d",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:300",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-18_d-governanca-e-rastreabilidade_13-351.png",
+      "bytes": 135107,
+      "sha256": "5c347b0f78a74507d51d4061f6aad9fde9d419f624c05ef6973994e56a53be0c",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:351",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-19_integridade-estrutural-comportamento_13-422.png",
+      "bytes": 141082,
+      "sha256": "6fdd500f0d7c633ab0c5f7cc325a21841287f3830fb7af15091b9b941151acc3",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:422",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-20_tres-milestones-um-produto_18-77.png",
+      "bytes": 117581,
+      "sha256": "d72931caa94f88137160989736a46faeca24c13be057e67cf66dcad3a6478c6a",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "18:77",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-21_as-quatro-metricas-do-kanban_18-133.png",
+      "bytes": 148896,
+      "sha256": "f193db258c53ac1fe543d92f180e9598b7ad1f4ba01f76f982dcb268b2634ed6",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "18:133",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-22_ritmo-de-entregas-e-trabalho-em-andament_18-199.png",
+      "bytes": 93521,
+      "sha256": "1485342e0903eec8bbfdbb3700c2b5e453af2da4126edcd3f314399279cb483b",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "18:199",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-23_dificuldades-e-aprendizados_13-451.png",
+      "bytes": 119167,
+      "sha256": "bdd8e3db12f2d5eb7eff2610801889e60153576564cb46492e822658c9c7ca6e",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:451",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/principal/M3F2-24_o-que-entregamos_13-475.png",
+      "bytes": 96990,
+      "sha256": "e182c896498a0dd9f4591de96e3834532cb54f7517784e7584fe4a1504353ef1",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:475",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/reserva/M3F2-R01_eer-geral-v1-historica_13-486.png",
+      "bytes": 229410,
+      "sha256": "8dbc022e9478e628de54ce23aeac96222a048d45c36cbd83ee7f1c80e750a38a",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:486",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/reserva/M3F2-R15_plano-alternativo-da-demonstracao-14-cap_22-89.png",
+      "bytes": 255470,
+      "sha256": "3adb1aad21fb620a4746673cc5f16f4689010c3b8f30071c286de0e9f4480362",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "22:89",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/reserva/M3F2-R16_mt-01-solicitacao-de-troca_37-30.png",
+      "bytes": 215838,
+      "sha256": "83c10a60c1e783cd30e66f82dc0857f52dde2dc457e37a6be810063d6f0ec200",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "37:30",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/reserva/M3F2-R17_mt-02-tarefa_37-40.png",
+      "bytes": 179007,
+      "sha256": "1e19a83eac886c3984f2a0fec6f2d486ab82c7ea0099df4d067fd5b094832f9c",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "37:40",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/reserva/M3F2-R18_mt-03-plantao_37-50.png",
+      "bytes": 223799,
+      "sha256": "dac2fa4df793219a7a015c725661e86116a5706591cb56a98f7b9c74ecbeb183",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "37:50",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/reserva/M3F2-R19_mt-04-anexo_37-60.png",
+      "bytes": 161958,
+      "sha256": "f5126b0898488fb6c3c8afe14d4ef281284a64ed91d3b0cb0c428c108c433a6c",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "37:60",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/reserva/M3F2-R20_sq-idem-conclusao-idempotente_37-70.png",
+      "bytes": 184973,
+      "sha256": "de778a3f6f9547d7668621aa8a6ae0213d579f9947867d851f8d5e60c9bca729",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "37:70",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/reserva/M3F2-R21_eer-v1-1-geral_37-80.png",
+      "bytes": 220656,
+      "sha256": "2033206a69a67f4c34385006fd97dc0c2f06f192faf5b9c645949b0ce0874178",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "37:80",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/reserva/M3F2-R22_eer-v1-1-identidade-e-rede_37-90.png",
+      "bytes": 217424,
+      "sha256": "b349132a45cd5c22c5262e7a5bed64f780ba802f500064c274b5d33ba7a8a097",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "37:90",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/reserva/M3F2-R23_eer-v1-1-agenda-e-tarefas_37-100.png",
+      "bytes": 250663,
+      "sha256": "d88e9a08de87e46fb100307c910c037299da06eb3d116d39fdc708a36185f38e",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "37:100",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/reserva/M3F2-R24_eer-v1-1-medicacao_37-110.png",
+      "bytes": 202703,
+      "sha256": "6a81e19c5a3fcd0b3d38b0267a713dfe5d67f65fcb5f9021c9196fe6336dbd00",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "37:110",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/reserva/M3F2-R25_eer-v1-1-diario-e-consultas_37-120.png",
+      "bytes": 211679,
+      "sha256": "8e9ded0a4cd13581058dc3a867c4950e1484ded5f67df3c5c278cdce8c809225",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "37:120",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/reserva/M3F2-R26_eer-v1-1-suporte-tecnico_37-130.png",
+      "bytes": 198683,
+      "sha256": "29215bed2ba1348e98d2e1d6f5e95faf22190db33b4cb2f9318a513923644606",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "37:130",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/reserva/M3F2-R27_cl-02-versao-candidata_37-140.png",
+      "bytes": 280705,
+      "sha256": "9183bddaeb3e520e4ab9f5d0f92a3f0708a2e18f327ee0194dd29c3be5ae7e9b",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "37:140",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/reserva/M3F2-R28_uc-02-versao-candidata_37-150.png",
+      "bytes": 314017,
+      "sha256": "396ab44a5a686edc003f67cc51ce122762eee9c3d06c492dfa17d908dbc30f91",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "37:150",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/reserva/M3F2-R29_sq-02-versao-candidata_37-160.png",
+      "bytes": 327804,
+      "sha256": "e5c27f253926c1fbb351639864cca7e7e2d3de071b94ea71667ae1756326825b",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "37:160",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/reserva/M3F2-R30_db-b-v1-1-candidata_37-170.png",
+      "bytes": 388108,
+      "sha256": "2348cd36c81c27c270d9d7c02794570909aabfd582cf69eb1977bb944ea073ac",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "37:170",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-4p4/reserva/M3F2-R31_validacao-fisica-da-v1-1_37-180.png",
+      "bytes": 155830,
+      "sha256": "474772172a2d63b219ec317bfaf4041721289c20bb0bff8807a398cdea6d3ac4",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "37:180",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/TEXTOS_E_NOTAS.md",
+      "bytes": 22870,
+      "sha256": "770b64b129acd9e07445bc742a93610b4383c241df667d1c4e1b1910d986e704"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-01_capa_13-4.png",
+      "bytes": 161151,
+      "sha256": "c57b471e219514ad9fa81f0f13dd5a103c2f399f41e03d1d3df8ac55e8c9e591",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:4",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-02_o-problema_13-14.png",
+      "bytes": 81358,
+      "sha256": "152940888c725d82fd4ee3f6c95bf69e68b1ad498a229b95706431751daac506",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:14",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-03_proposta_16-2.png",
+      "bytes": 109491,
+      "sha256": "cd8c487d56ab4624161c6618bbc5df2f5f66607aea3c51f52cc6740b2be8479c",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "16:2",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-05_atores_16-50.png",
+      "bytes": 106958,
+      "sha256": "80427cdeaa360615bf52d1e348c37f37596c0a7dcbc7cc92c215374bbb68f139",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "16:50",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-06_site-map_16-97.png",
+      "bytes": 120396,
+      "sha256": "3a788aed1e8c34bf120dcb4226caa9a52e1966a4f8226b4d98668fdb1037ff3d",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "16:97",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-07_demonstracao_16-156.png",
+      "bytes": 222129,
+      "sha256": "2d38fb2e8ac5c1a1e5f90395ebdc9596a0bc60c677cc15b0ebc00ba72d3d48fd",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "16:156",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-08_do-problema-ao-requisito_13-59.png",
+      "bytes": 124529,
+      "sha256": "b52c5cdad3864d606bf8493b32b8378d503942bf63257f4c118940f9407c2737",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:59",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-09_atividades-e-casos-de-uso_18-2.png",
+      "bytes": 162482,
+      "sha256": "337e3a2b507a9ac94c428d9bee2f60b64691010aad6e3fdff6842d013084b598",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "18:2",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-10_classes_18-31.png",
+      "bytes": 133095,
+      "sha256": "ea4b9c17110d0aedb81b7ca90ca8c741538dfce0813b1b4f5f5a32701c1f6884",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "18:31",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-11_sequencia_18-54.png",
+      "bytes": 135941,
+      "sha256": "6e2e77831556b1328381c8f8e12efc44311795480884f266bbdb0f50c743d10b",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "18:54",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-12_modelo-relacional_13-111.png",
+      "bytes": 264909,
+      "sha256": "ed32c2b8f6c051b8f030322df237ad63dfc1fb9edc112cb118450733c008c551",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:111",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-13_a-identidade-e-rede_13-144.png",
+      "bytes": 145028,
+      "sha256": "df56744fb58b07ae9dd51c53e15d222978c5beff5d7b67e98a176cd4363c9cea",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:144",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-14_b-plantoes-e-trocas_13-192.png",
+      "bytes": 131309,
+      "sha256": "2dbcc166f15d0327b6785ae1ae39b02833cf053b78505dccb5e8e5433ceb273c",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:192",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-15_c1-medicacao_13-236.png",
+      "bytes": 170028,
+      "sha256": "b6ae6d4e7c8bc8a6bd1baf28b5d0bbfec2c19ecbdda665b4311b1c54d1560ba7",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:236",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-16_c2-diario-consultas-anexos_13-300.png",
+      "bytes": 147661,
+      "sha256": "efb733d25a4ed34bdcea5f3d25aeceaa4343cadd86a39d905be7e280a10bade0",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:300",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-17_d-governanca_13-351.png",
+      "bytes": 138312,
+      "sha256": "91a6535d03156ac3b99ad96e3a0b64f88ad90f22a25853c16fe4c91e1a2d3e89",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:351",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-18_integridade-x-comportamento_13-422.png",
+      "bytes": 130043,
+      "sha256": "a7f365134c9842130f23c4bc092dd65e4ab70787395d191cde1a42761c3745c6",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:422",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-19_tres-milestones_18-77.png",
+      "bytes": 115699,
+      "sha256": "e1dac15b9e0a7dc083fad287df9034c69b6e3a380cfdd26ca802421cb4fde6a5",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "18:77",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-20_quatro-metricas_18-133.png",
+      "bytes": 151704,
+      "sha256": "4b343b91d17f9650ddc29e1da84eda573fc4d72c1400113b4ea420c23b30e8ed",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "18:133",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-21_quadro-e-wip_18-199.png",
+      "bytes": 95481,
+      "sha256": "f1dfca756a7d58894171e2df70c68042dcc7891d8a339e7067680329a5dc6857",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "18:199",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-22_dificuldades-e-aprendizados_13-451.png",
+      "bytes": 121606,
+      "sha256": "c943023ec88b778ca0492c6d17457f364eebac143afa8abd44f3d042a7d1e30a",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:451",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/principal/M3F-23_o-que-entregamos_13-475.png",
+      "bytes": 89135,
+      "sha256": "95b3bf3838e455380f5b24e55a21ee358b57876989d98257862d11fa4dd46971",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "13:475",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/reserva/M3F-R12_metricas-detalhadas_22-2.png",
+      "bytes": 157055,
+      "sha256": "524187f354b4a9cfa359524fa39cb72bb22f5dcab67026e9328ab766bbfa5253",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "22:2",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/reserva/M3F-R13_contribuicoes-registradas_22-42.png",
+      "bytes": 150706,
+      "sha256": "18c713e5968e4c0ad4b5426c9d3667dfa5445c733813be7afa8acf04626f76fd",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "22:42",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/reserva/M3F-R14_catalogo-visual-diagramas_22-77.png",
+      "bytes": 453438,
+      "sha256": "640dc4ec9791d42bce39f67f1fd77d38d835ebf7f0a7ecb2376963c7effc9516",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "22:77",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final-consolidada/reserva/M3F-R15_capturas-demonstracao_22-89.png",
+      "bytes": 180580,
+      "sha256": "2bee41deb02a001b4a252d57670ba3f86abbab351f25f2a9f2263b5ae32fd475",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "22:89",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/TEXTOS_E_NOTAS.md",
+      "bytes": 33332,
+      "sha256": "1c8437e96dd8dc896086ca7938cb4b2f7925af01d3d648d6fd1a095368f9e95b"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/principal/M3-01_rede-de-apoio-capa_2-2.png",
+      "bytes": 53697,
+      "sha256": "3497573bc102e28dc201b6de298976989d6da528de139c839c26f181faebc50a",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "2:2",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/principal/M3-03_o-problema_2-36.png",
+      "bytes": 84020,
+      "sha256": "4d67a35e1f45545c73bc9e0d4405e96d3ddeae69da4ec8c2d25b2f46c0f8cd5a",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "2:36",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/principal/M3-04_do-requisito-ao-dado_2-57.png",
+      "bytes": 126830,
+      "sha256": "b5390324675d6f725604d55a096f9c66854ee6d7b0f2699622162fbcfeda9e3b",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "2:57",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/principal/M3-05_modelo-relacional-completo_4-2.png",
+      "bytes": 262048,
+      "sha256": "d5742b0ebed156ffdc483b58c69921a1deff85b690d8baf7f24d9fdf3baae0fd",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "4:2",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/principal/M3-06_a-identidade-e-rede_4-35.png",
+      "bytes": 144387,
+      "sha256": "3fe6e94b1883cb1738f588ea6698a244142e06978e8e50e7a243b3eabbc6ea22",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "4:35",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/principal/M3-07_b-plantoes-e-trocas_4-83.png",
+      "bytes": 129333,
+      "sha256": "e4ebc3bc6a41147bf865c470708bbdd9dde482bd58fe00e64c35d32c8bb3d1cb",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "4:83",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/principal/M3-08_c1-medicacao-e-programacao_5-2.png",
+      "bytes": 153378,
+      "sha256": "9feb90cb6c8901e265df0198d94e53d2e70208fdda440981133365c141bf9255",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "5:2",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/principal/M3-09_c2-diario-consultas-anexos_5-66.png",
+      "bytes": 134748,
+      "sha256": "c2b7f200b48a88f89d4a3d5fa53a0ec3c29170dd9eb6013c1a9092f382749b84",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "5:66",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/principal/M3-10_d-governanca-e-rastreabilidade_5-117.png",
+      "bytes": 131448,
+      "sha256": "e1759fa46f2717bd17ef0375ea89db6855947110df5f0d42fa670527274bf401",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "5:117",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/principal/M3-11_integridade-x-comportamento_6-2.png",
+      "bytes": 162401,
+      "sha256": "8b90e0cc80da1259357205ff3f349a44a421bcc47666f79f861cf19d729d1100",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "6:2",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/principal/M3-12_do-requisito-a-tabela_6-31.png",
+      "bytes": 112818,
+      "sha256": "831d4230151e0219a10aafc52528774ec7f64288cdc1a9f3e3415cce97d9e271",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "6:31",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/principal/M3-13_metricas-do-processo_6-83.png",
+      "bytes": 101412,
+      "sha256": "932922b9d544696b2f41d3390d86508250cf034fa29cd0aebbf3d73699f4992b",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "6:83",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/principal/M3-14_dificuldades-e-aprendizados_6-118.png",
+      "bytes": 119590,
+      "sha256": "c7fe48f808f54c1187eed10d2cf0ea87d4cdab36746d05558279d84a9ef17e71",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "6:118",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/principal/M3-15_encerramento_6-142.png",
+      "bytes": 61434,
+      "sha256": "9f9c7f379906463a7b674c2936bc2fc7c1a9af53fd15a5f312044de5fe3ed457",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "6:142",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/reserva/M3-R01_eer-geral_7-43.png",
+      "bytes": 210167,
+      "sha256": "76dba806accd344e057493c0d258dd61b30a3c3db345211b83aa4b3660fab8eb",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "7:43",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/reserva/M3-R02_eer-identidade-rede_7-52.png",
+      "bytes": 194114,
+      "sha256": "cf36c492841f0d5a9055c8fdbcb3b838d3f6052ccc8abf47eda7b6770a3e1140",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "7:52",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/reserva/M3-R03_eer-agenda-tarefas_7-61.png",
+      "bytes": 213458,
+      "sha256": "f91067e4675560042d74a0bfd799e9de196a7a5424b92b584c4727b64bac72fe",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "7:61",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/reserva/M3-R04_eer-medicacao_7-70.png",
+      "bytes": 181956,
+      "sha256": "fa664deec18903aaf194de67b1e53c65f4b3ccc45a15631cbf791e8af1bfb53b",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "7:70",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/reserva/M3-R05_eer-diario-consultas_7-79.png",
+      "bytes": 189486,
+      "sha256": "9f6900b1a684940a935b198d0e317f4d96469774b543b4c7a60f7195fb6f285a",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "7:79",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/reserva/M3-R06_eer-suporte-tecnico_7-88.png",
+      "bytes": 177074,
+      "sha256": "b2c6d0f557ec24ee113e3b7097f61c9f3a57601bffe822d09d3960da1aadcecc",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "7:88",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/reserva/M3-R07_cl-g_7-97.png",
+      "bytes": 131659,
+      "sha256": "8805bf8cc6234cf94e5aee2ee28e373f9136a75f53434f32c7c5d79ada5c87fd",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "7:97",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/reserva/M3-R08_db-g_7-106.png",
+      "bytes": 131863,
+      "sha256": "2affd2e7a2eea58ce5bf91925c7fa3ee450725ac53623df0bdcf56a2235f8779",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "7:106",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/reserva/M3-R09_uc-g_7-115.png",
+      "bytes": 135412,
+      "sha256": "5e4f54de349f30e4e4237e74d97608cba97210454cbe9c1358509bd052e8f173",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "7:115",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/reserva/M3-R10_sq-g_7-124.png",
+      "bytes": 116508,
+      "sha256": "73cb9ead481aa7f8cc84a64b2ac24f99bcb6c20e183231b5139d1be73062e050",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "7:124",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/01-apresentacoes/m3-final/reserva/M3-R11_at-g_7-133.png",
+      "bytes": 113929,
+      "sha256": "0f223bbecc4d88220e8cd39573cf229f418eeba05d6ed0539311b4bc680efaee",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+        "node": "7:133",
+        "page_render": true
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/02-diagramas-uml/README.md",
+      "bytes": 1838,
+      "sha256": "982548c0bd716ed9676f17c0cfb5fcd7a45fec6bcb97cc391f8414634920d956"
+    },
+    {
+      "path": "acervo/02-diagramas-uml/rascunhos/CL-03_rascunho-revisao-geometrica_6466-3327.png",
+      "bytes": 174327,
+      "sha256": "c76f2b11d33c78923b48c22a5933e217dacdcd3c72492ff58891cfa769bc1598",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6466:3327",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/03-banco-de-dados/README.md",
+      "bytes": 4495,
+      "sha256": "3be4f3068f42349bcde974ca33feeff5eb257712da6092f6f0ea1b110bda20db"
+    },
+    {
+      "path": "acervo/04-prototipo/LAB-navegacao-E06-E07-E16_6480-3326.png",
+      "bytes": 537100,
+      "sha256": "e222554fb0dd6c69e09521025db8edff98207e2b46762f77374e88b91938d93d",
+      "dimensions": "2290x2804",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6480:3326",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/04-prototipo/README.md",
+      "bytes": 5006,
+      "sha256": "a89f5d9e0600f65007bcb7722bd99f607558ee326edc24e23df9b72b07862481"
+    },
+    {
+      "path": "acervo/05-roteiros/DECISAO_APRESENTADOR_M3.md",
+      "bytes": 1293,
+      "sha256": "d7fe70686e6ababdf2f1ba22d695fe20dc56d335610c80380e5dfe8e7d516fa7"
+    },
+    {
+      "path": "acervo/05-roteiros/README.md",
+      "bytes": 2431,
+      "sha256": "cc9ca063888fc7cf8991314e8128acc8f22889c16503f57b2330a19fc4c073e8"
+    },
+    {
+      "path": "acervo/05-roteiros/ROTEIRO_FALA_M3_RASCUNHO_2026-11-29.md",
+      "bytes": 11601,
+      "sha256": "680fdf77d52edcb811db682f9750edeace2ab6e8afe220ee741cc8ee85b36d49"
+    },
+    {
+      "path": "acervo/05-roteiros/ROTEIRO_HENRIQUE_M3_FINAL.md",
+      "bytes": 22624,
+      "sha256": "3321ce4fd30fee3942b5a16ee8a9fcf60d70db7910d5029b86f7bf8e75d74122"
+    },
+    {
+      "path": "acervo/05-roteiros/ROTEIRO_HENRIQUE_M3_FINAL_v1_2026-11-29.md",
+      "bytes": 19308,
+      "sha256": "26a007197e00b48f46ead7dd4ee4ba5c3df9bcd95e3b8c945784b6c4c5dc3d14"
+    },
+    {
+      "path": "acervo/05-roteiros/STORYBOARD_APRESENTACAO_FINAL_M3.md",
+      "bytes": 30388,
+      "sha256": "3f47d85e7102be1668de00c4594a6ab1a0c5f594f0e5c7bab8f129c4136780d9"
+    },
+    {
+      "path": "acervo/06-fontes-academicas/README.md",
+      "bytes": 2357,
+      "sha256": "9606292648aced956dd61ae276d6bff4f0710b39944aa8684950e0fa658cf941"
+    },
+    {
+      "path": "acervo/07-historico/README.md",
+      "bytes": 2983,
+      "sha256": "6a54b4d2f134e9a658f40033f4982d70f0c9e30791dfbf325beb81f581c7f7de"
+    },
+    {
+      "path": "acervo/07-historico/figma/CL-03_original-antes-AUD-008_6488-3484.png",
+      "bytes": 164852,
+      "sha256": "9db92b06507fb0060f20342f1a863b1ce6c1f9165fbe0484df0acfede8328a3e",
+      "dimensions": "1920x1080",
+      "origin": {
+        "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+        "node": "6488:3484",
+        "page_render": false
+      },
+      "exported": "2026-11-29",
+      "scale": "1x"
+    },
+    {
+      "path": "acervo/08-metricas/METRICAS_CONSOLIDADAS_SEMESTRE.json",
+      "bytes": 20642,
+      "sha256": "58daaae916dbf336880dbc75cf8be902515fdf85b502155e3575e31934ef2e68"
+    },
+    {
+      "path": "acervo/08-metricas/METRICAS_CONSOLIDADAS_SEMESTRE.md",
+      "bytes": 15227,
+      "sha256": "c40a1be8fe6174009eacdb31bdb76a9cc29a2ad69814c6f45dc3ef28aab3b128"
+    },
+    {
+      "path": "acervo/08-metricas/README.md",
+      "bytes": 868,
+      "sha256": "0ab02ad2ce89638cb3d997bfc100dc6ddb6ff3403bd4e017d4c7afecc777ac67"
+    },
+    {
+      "path": "acervo/CATALOGO_APRESENTACOES.md",
+      "bytes": 11144,
+      "sha256": "793a037dbda09dc73b7aca277b1fb3126d2f5e31263a7b0b8f5fc73d4b97101f"
+    },
+    {
+      "path": "acervo/CATALOGO_DIAGRAMAS.md",
+      "bytes": 48373,
+      "sha256": "c309824ba267a3ac5258fddd52b6996a96f83c72e83905535bda15b1f1813dd2"
+    },
+    {
+      "path": "acervo/INDICE_PARA_AGENTES.md",
+      "bytes": 11250,
+      "sha256": "a516a5bc62846833b68346cb04ca87eadb54c0c9d8c3f3eed002588a2ac9c2aa"
+    },
+    {
+      "path": "acervo/README.md",
+      "bytes": 6677,
+      "sha256": "aa46080ce920a849b9489884003a2d079a5ba41d3cb693ff2d96535600137846"
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "AT-G",
+      "grupo": "1",
+      "nome": "Jornada geral do cuidado",
+      "tipo": "Atividades",
+      "dom": "Geral (A–D)",
+      "fin": "Prancha geral da entrega final da modelagem",
+      "ver": "v1",
+      "data": "2026-11-28",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Aceite documental com ressalvas (27/10/2026); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/AT-G_6431-3326.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6431:3326"
+      ],
+      "editavel": "Figma (frame)",
+      "fonte": "Figma `Modelagem Geral — Entrega Final` (`6430:3326`)",
+      "doc": "docs/uml/modelagem-geral/AT-G.md",
+      "pend": "Revalidação independente e homologação acadêmica pendentes",
+      "svg": null,
+      "png_hist": null
+    },
+    {
+      "id": "UC-G",
+      "grupo": "1",
+      "nome": "Casos de uso essenciais",
+      "tipo": "Casos de uso",
+      "dom": "Geral (A–D)",
+      "fin": "Prancha geral da entrega final da modelagem",
+      "ver": "v1",
+      "data": "2026-11-28",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Aceite documental com ressalvas (27/10/2026); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/UC-G_6432-3326.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6432:3326"
+      ],
+      "editavel": "Figma (frame)",
+      "fonte": "Figma `Modelagem Geral — Entrega Final` (`6430:3326`)",
+      "doc": "docs/uml/modelagem-geral/UC-G.md",
+      "pend": "Revalidação independente e homologação acadêmica pendentes",
+      "svg": null,
+      "png_hist": null
+    },
+    {
+      "id": "SQ-G",
+      "grupo": "1",
+      "nome": "Sequência integrada de cuidado",
+      "tipo": "Sequência",
+      "dom": "Geral (A–D)",
+      "fin": "Prancha geral da entrega final da modelagem",
+      "ver": "v1",
+      "data": "2026-11-28",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Aceite documental com ressalvas (27/10/2026); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/SQ-G_6433-3326.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6433:3326"
+      ],
+      "editavel": "Figma (frame)",
+      "fonte": "Figma `Modelagem Geral — Entrega Final` (`6430:3326`)",
+      "doc": "docs/uml/modelagem-geral/SQ-G.md",
+      "pend": "Revalidação independente e homologação acadêmica pendentes",
+      "svg": null,
+      "png_hist": null
+    },
+    {
+      "id": "CL-G",
+      "grupo": "1",
+      "nome": "Classes centrais integradas",
+      "tipo": "Classes",
+      "dom": "Geral (A–D)",
+      "fin": "Prancha geral da entrega final da modelagem",
+      "ver": "v1",
+      "data": "2026-11-28",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Aceite documental com ressalvas (27/10/2026); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/CL-G_6434-3326.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6434:3326"
+      ],
+      "editavel": "Figma (frame)",
+      "fonte": "Figma `Modelagem Geral — Entrega Final` (`6430:3326`)",
+      "doc": "docs/uml/modelagem-geral/CL-G.md",
+      "pend": "Revalidação independente e homologação acadêmica pendentes",
+      "svg": null,
+      "png_hist": null
+    },
+    {
+      "id": "DB-G",
+      "grupo": "1",
+      "nome": "Modelo físico seletivo (17 de 34 tabelas)",
+      "tipo": "Banco lógico/físico seletivo",
+      "dom": "Geral (A–D)",
+      "fin": "Prancha geral da entrega final da modelagem",
+      "ver": "v1",
+      "data": "2026-11-28",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Aceite documental com ressalvas (27/10/2026); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/DB-G_6435-3326.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6435:3326"
+      ],
+      "editavel": "Figma (frame)",
+      "fonte": "Figma `Modelagem Geral — Entrega Final` (`6430:3326`)",
+      "doc": "docs/uml/modelagem-geral/DB-G.md",
+      "pend": "Revalidação independente e homologação acadêmica pendentes",
+      "svg": null,
+      "png_hist": null
+    },
+    {
+      "id": "EER-G",
+      "grupo": "1",
+      "nome": "Acesso ao modelo Workbench canônico",
+      "tipo": "Acesso ao EER",
+      "dom": "Geral (A–D)",
+      "fin": "Prancha geral da entrega final da modelagem",
+      "ver": "v1",
+      "data": "2026-11-28",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Aceite documental com ressalvas (27/10/2026); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/EER-G_6438-3326.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6438:3326"
+      ],
+      "editavel": "Figma (frame)",
+      "fonte": "Figma `Modelagem Geral — Entrega Final` (`6430:3326`)",
+      "doc": "docs/uml/modelagem-geral/EER-G.md",
+      "pend": "Revalidação independente e homologação acadêmica pendentes",
+      "svg": null,
+      "png_hist": null
+    },
+    {
+      "id": "UC-01",
+      "grupo": "2",
+      "nome": "Pessoas, identidade e rede",
+      "tipo": "Casos de uso",
+      "dom": "A",
+      "fin": "Artefato de modelagem por domínio da M2 (sequência 13–31 da apresentação de monitoria)",
+      "ver": "Corrigido após a auditoria de 16/10/2026",
+      "data": "2026-11-28",
+      "cls": "CORRIGIDO · NÃO HOMOLOGADO",
+      "estado": "Auditoria 16/10/2026 com achados; correções executadas; aceite operacional da M2 no PR #137 (não mesclado); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/m2/UC-01_6250-3484.png",
+      "png_hist": "docs/uml/auditoria-final/evidencias/6250-3484.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6250:3484"
+      ],
+      "editavel": "Figma (frame)",
+      "svg": null,
+      "fonte": "Especificação UML da M2",
+      "doc": "docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md",
+      "pend": "Ver `MATRIZ-VALIDACAO-19-ARTEFATOS.md` e `STATUS-CORRECOES-M2.md`"
+    },
+    {
+      "id": "CL-01",
+      "grupo": "2",
+      "nome": "Pessoas, identidade e rede",
+      "tipo": "Classes",
+      "dom": "A",
+      "fin": "Artefato de modelagem por domínio da M2 (sequência 13–31 da apresentação de monitoria)",
+      "ver": "Corrigido após a auditoria de 16/10/2026",
+      "data": "2026-11-28",
+      "cls": "CORRIGIDO · NÃO HOMOLOGADO",
+      "estado": "Auditoria 16/10/2026 com achados; correções executadas; aceite operacional da M2 no PR #137 (não mesclado); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/m2/CL-01_6255-3484.png",
+      "png_hist": "docs/uml/auditoria-final/evidencias/6255-3484.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6255:3484"
+      ],
+      "editavel": "Figma (frame)",
+      "svg": null,
+      "fonte": "Especificação UML da M2",
+      "doc": "docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/CL-01.md",
+      "pend": "Ver `MATRIZ-VALIDACAO-19-ARTEFATOS.md` e `STATUS-CORRECOES-M2.md`"
+    },
+    {
+      "id": "SQ-01",
+      "grupo": "2",
+      "nome": "Autenticação e autorização contextual",
+      "tipo": "Sequência",
+      "dom": "A",
+      "fin": "Artefato de modelagem por domínio da M2 (sequência 13–31 da apresentação de monitoria)",
+      "ver": "Corrigido após a auditoria de 16/10/2026",
+      "data": "2026-11-28",
+      "cls": "CORRIGIDO · NÃO HOMOLOGADO",
+      "estado": "Auditoria 16/10/2026 com achados; correções executadas; aceite operacional da M2 no PR #137 (não mesclado); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/m2/SQ-01_6257-3484.png",
+      "png_hist": "docs/uml/auditoria-final/evidencias/6257-3484.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6257:3484"
+      ],
+      "editavel": "Figma (frame)",
+      "svg": null,
+      "fonte": "Especificação UML da M2",
+      "doc": "docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/SQ-01.md",
+      "pend": "Ver `MATRIZ-VALIDACAO-19-ARTEFATOS.md` e `STATUS-CORRECOES-M2.md`"
+    },
+    {
+      "id": "DB-A",
+      "grupo": "2",
+      "nome": "Identidade e rede",
+      "tipo": "Banco físico (recorte editável)",
+      "dom": "A",
+      "fin": "Artefato de modelagem por domínio da M2 (sequência 13–31 da apresentação de monitoria)",
+      "ver": "Corrigido após a auditoria de 16/10/2026",
+      "data": "2026-11-28",
+      "cls": "DIDÁTICO · CORRIGIDO · NÃO HOMOLOGADO",
+      "estado": "Auditoria 16/10/2026 com achados; correções executadas; aceite operacional da M2 no PR #137 (não mesclado); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/m2/DB-A_6259-3484.png",
+      "png_hist": "docs/uml/auditoria-final/evidencias/6259-3484.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6259:3484"
+      ],
+      "editavel": "Figma (frame)",
+      "svg": null,
+      "fonte": "SQL V1 + `.mwb` (recorte desenhado no Figma)",
+      "doc": "docs/uml/especificacao-para-figma/00-mapeamento-eer.md",
+      "pend": "Ver `MATRIZ-VALIDACAO-19-ARTEFATOS.md` e `STATUS-CORRECOES-M2.md`"
+    },
+    {
+      "id": "EER-A",
+      "grupo": "2",
+      "nome": "Identidade e rede",
+      "tipo": "EER Workbench (incorporado)",
+      "dom": "A",
+      "fin": "Artefato de modelagem por domínio da M2 (sequência 13–31 da apresentação de monitoria)",
+      "ver": "Corrigido após a auditoria de 16/10/2026",
+      "data": "2026-11-28",
+      "cls": "DIDÁTICO · CORRIGIDO · NÃO HOMOLOGADO",
+      "estado": "Auditoria 16/10/2026 com achados; correções executadas; aceite operacional da M2 no PR #137 (não mesclado); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/m2/EER-A_6238-3578.png",
+      "png_hist": "docs/uml/auditoria-final/evidencias/6238-3578.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6238:3578"
+      ],
+      "editavel": "Figma (frame)",
+      "svg": "entrega/sql-eer/diagrama_identidade_rede.svg",
+      "fonte": "Exportação nativa do Workbench incorporada",
+      "doc": "docs/uml/especificacao-para-figma/00-mapeamento-eer.md",
+      "pend": "Ver `MATRIZ-VALIDACAO-19-ARTEFATOS.md` e `STATUS-CORRECOES-M2.md`"
+    },
+    {
+      "id": "UC-02",
+      "grupo": "2",
+      "nome": "Organização dos cuidados",
+      "tipo": "Casos de uso",
+      "dom": "B",
+      "fin": "Artefato de modelagem por domínio da M2 (sequência 13–31 da apresentação de monitoria)",
+      "ver": "Corrigido após a auditoria de 16/10/2026",
+      "data": "2026-11-28",
+      "cls": "CORRIGIDO · NÃO HOMOLOGADO",
+      "estado": "Auditoria 16/10/2026 com achados; correções executadas; aceite operacional da M2 no PR #137 (não mesclado); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/m2/UC-02_6262-3484.png",
+      "png_hist": "docs/uml/auditoria-final/evidencias/6262-3484.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6262:3484"
+      ],
+      "editavel": "Figma (frame)",
+      "svg": null,
+      "fonte": "Especificação UML da M2",
+      "doc": "docs/uml/especificacao-para-figma/dominio-B-organizacao/UC-02.md",
+      "pend": "Ver `MATRIZ-VALIDACAO-19-ARTEFATOS.md` e `STATUS-CORRECOES-M2.md`"
+    },
+    {
+      "id": "CL-02",
+      "grupo": "2",
+      "nome": "Organização dos cuidados",
+      "tipo": "Classes",
+      "dom": "B",
+      "fin": "Artefato de modelagem por domínio da M2 (sequência 13–31 da apresentação de monitoria)",
+      "ver": "Corrigido após a auditoria de 16/10/2026",
+      "data": "2026-11-28",
+      "cls": "CORRIGIDO · NÃO HOMOLOGADO",
+      "estado": "Auditoria 16/10/2026 com achados; correções executadas; aceite operacional da M2 no PR #137 (não mesclado); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/m2/CL-02_6263-3484.png",
+      "png_hist": "docs/uml/auditoria-final/evidencias/6263-3484.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6263:3484"
+      ],
+      "editavel": "Figma (frame)",
+      "svg": null,
+      "fonte": "Especificação UML da M2",
+      "doc": "docs/uml/especificacao-para-figma/dominio-B-organizacao/CL-02.md",
+      "pend": "Ver `MATRIZ-VALIDACAO-19-ARTEFATOS.md` e `STATUS-CORRECOES-M2.md`"
+    },
+    {
+      "id": "SQ-02",
+      "grupo": "2",
+      "nome": "Troca de plantão",
+      "tipo": "Sequência",
+      "dom": "B",
+      "fin": "Artefato de modelagem por domínio da M2 (sequência 13–31 da apresentação de monitoria)",
+      "ver": "Corrigido após a auditoria de 16/10/2026",
+      "data": "2026-11-28",
+      "cls": "CORRIGIDO · NÃO HOMOLOGADO",
+      "estado": "Auditoria 16/10/2026 com achados; correções executadas; aceite operacional da M2 no PR #137 (não mesclado); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/m2/SQ-02_6265-3484.png",
+      "png_hist": "docs/uml/auditoria-final/evidencias/6265-3484.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6265:3484"
+      ],
+      "editavel": "Figma (frame)",
+      "svg": null,
+      "fonte": "Especificação UML da M2",
+      "doc": "docs/uml/especificacao-para-figma/dominio-B-organizacao/SQ-02.md",
+      "pend": "Ver `MATRIZ-VALIDACAO-19-ARTEFATOS.md` e `STATUS-CORRECOES-M2.md`"
+    },
+    {
+      "id": "DB-B",
+      "grupo": "2",
+      "nome": "Agenda, plantões e tarefas",
+      "tipo": "Banco físico (recorte editável)",
+      "dom": "B",
+      "fin": "Artefato de modelagem por domínio da M2 (sequência 13–31 da apresentação de monitoria)",
+      "ver": "Corrigido após a auditoria de 16/10/2026",
+      "data": "2026-11-28",
+      "cls": "DIDÁTICO · CORRIGIDO · NÃO HOMOLOGADO",
+      "estado": "Auditoria 16/10/2026 com achados; correções executadas; aceite operacional da M2 no PR #137 (não mesclado); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/m2/DB-B_6266-3484.png",
+      "png_hist": "docs/uml/auditoria-final/evidencias/6266-3484.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6266:3484"
+      ],
+      "editavel": "Figma (frame)",
+      "svg": null,
+      "fonte": "SQL V1 + `.mwb` (recorte desenhado no Figma)",
+      "doc": "docs/uml/especificacao-para-figma/00-mapeamento-eer.md",
+      "pend": "Ver `MATRIZ-VALIDACAO-19-ARTEFATOS.md` e `STATUS-CORRECOES-M2.md`"
+    },
+    {
+      "id": "EER-B",
+      "grupo": "2",
+      "nome": "Agenda e tarefas",
+      "tipo": "EER Workbench (incorporado)",
+      "dom": "B",
+      "fin": "Artefato de modelagem por domínio da M2 (sequência 13–31 da apresentação de monitoria)",
+      "ver": "Corrigido após a auditoria de 16/10/2026",
+      "data": "2026-11-28",
+      "cls": "DIDÁTICO · CORRIGIDO · NÃO HOMOLOGADO",
+      "estado": "Auditoria 16/10/2026 com achados; correções executadas; aceite operacional da M2 no PR #137 (não mesclado); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/m2/EER-B_6268-3484.png",
+      "png_hist": "docs/uml/auditoria-final/evidencias/6268-3484.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6268:3484"
+      ],
+      "editavel": "Figma (frame)",
+      "svg": "entrega/sql-eer/diagrama_agenda_tarefas.svg",
+      "fonte": "Exportação nativa do Workbench incorporada",
+      "doc": "docs/uml/especificacao-para-figma/00-mapeamento-eer.md",
+      "pend": "Ver `MATRIZ-VALIDACAO-19-ARTEFATOS.md` e `STATUS-CORRECOES-M2.md`"
+    },
+    {
+      "id": "UC-03",
+      "grupo": "2",
+      "nome": "Registros e acompanhamento",
+      "tipo": "Casos de uso",
+      "dom": "C",
+      "fin": "Artefato de modelagem por domínio da M2 (sequência 13–31 da apresentação de monitoria)",
+      "ver": "Corrigido após a auditoria de 16/10/2026",
+      "data": "2026-11-28",
+      "cls": "CORRIGIDO · NÃO HOMOLOGADO",
+      "estado": "Auditoria 16/10/2026 com achados; correções executadas; aceite operacional da M2 no PR #137 (não mesclado); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/m2/UC-03_6270-3484.png",
+      "png_hist": "docs/uml/auditoria-final/evidencias/6270-3484.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6270:3484"
+      ],
+      "editavel": "Figma (frame)",
+      "svg": null,
+      "fonte": "Especificação UML da M2",
+      "doc": "docs/uml/especificacao-para-figma/dominio-C-registros/UC-03.md",
+      "pend": "Ver `MATRIZ-VALIDACAO-19-ARTEFATOS.md` e `STATUS-CORRECOES-M2.md`"
+    },
+    {
+      "id": "CL-03",
+      "grupo": "2",
+      "nome": "Saúde e rastreabilidade",
+      "tipo": "Classes",
+      "dom": "C",
+      "fin": "Artefato de modelagem por domínio da M2 (sequência 13–31 da apresentação de monitoria)",
+      "ver": "Corrigido após a auditoria de 16/10/2026",
+      "data": "2026-11-28",
+      "cls": "CORRIGIDO · NÃO HOMOLOGADO",
+      "estado": "Auditoria 16/10/2026 com achados; correções executadas; aceite operacional da M2 no PR #137 (não mesclado); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/m2/CL-03_6272-3484.png",
+      "png_hist": "docs/uml/auditoria-final/evidencias/6272-3484.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6272:3484"
+      ],
+      "editavel": "Figma (frame)",
+      "svg": null,
+      "fonte": "Especificação UML da M2",
+      "doc": "docs/uml/especificacao-para-figma/dominio-C-registros/CL-03.md",
+      "pend": "Ver `MATRIZ-VALIDACAO-19-ARTEFATOS.md` e `STATUS-CORRECOES-M2.md`"
+    },
+    {
+      "id": "SQ-03",
+      "grupo": "2",
+      "nome": "Administração de medicamento",
+      "tipo": "Sequência",
+      "dom": "C",
+      "fin": "Artefato de modelagem por domínio da M2 (sequência 13–31 da apresentação de monitoria)",
+      "ver": "Corrigido após a auditoria de 16/10/2026",
+      "data": "2026-11-28",
+      "cls": "CORRIGIDO · NÃO HOMOLOGADO",
+      "estado": "Auditoria 16/10/2026 com achados; correções executadas; aceite operacional da M2 no PR #137 (não mesclado); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/m2/SQ-03_6273-3484.png",
+      "png_hist": "docs/uml/auditoria-final/evidencias/6273-3484.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6273:3484"
+      ],
+      "editavel": "Figma (frame)",
+      "svg": null,
+      "fonte": "Especificação UML da M2",
+      "doc": "docs/uml/especificacao-para-figma/dominio-C-registros/SQ-03.md",
+      "pend": "Ver `MATRIZ-VALIDACAO-19-ARTEFATOS.md` e `STATUS-CORRECOES-M2.md`"
+    },
+    {
+      "id": "DB-C1",
+      "grupo": "2",
+      "nome": "Medicação e programação",
+      "tipo": "Banco físico (recorte editável)",
+      "dom": "C",
+      "fin": "Artefato de modelagem por domínio da M2 (sequência 13–31 da apresentação de monitoria)",
+      "ver": "Corrigido após a auditoria de 16/10/2026",
+      "data": "2026-11-28",
+      "cls": "DIDÁTICO · CORRIGIDO · NÃO HOMOLOGADO",
+      "estado": "Auditoria 16/10/2026 com achados; correções executadas; aceite operacional da M2 no PR #137 (não mesclado); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/m2/DB-C1_6275-3484.png",
+      "png_hist": "docs/uml/auditoria-final/evidencias/6275-3484.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6275:3484"
+      ],
+      "editavel": "Figma (frame)",
+      "svg": null,
+      "fonte": "SQL V1 + `.mwb` (recorte desenhado no Figma)",
+      "doc": "docs/uml/especificacao-para-figma/00-mapeamento-eer.md",
+      "pend": "Ver `MATRIZ-VALIDACAO-19-ARTEFATOS.md` e `STATUS-CORRECOES-M2.md`"
+    },
+    {
+      "id": "EER-C1",
+      "grupo": "2",
+      "nome": "Medicação",
+      "tipo": "EER Workbench (incorporado)",
+      "dom": "C",
+      "fin": "Artefato de modelagem por domínio da M2 (sequência 13–31 da apresentação de monitoria)",
+      "ver": "Corrigido após a auditoria de 16/10/2026",
+      "data": "2026-11-28",
+      "cls": "DIDÁTICO · CORRIGIDO · NÃO HOMOLOGADO",
+      "estado": "Auditoria 16/10/2026 com achados; correções executadas; aceite operacional da M2 no PR #137 (não mesclado); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/m2/EER-C1_6278-3484.png",
+      "png_hist": "docs/uml/auditoria-final/evidencias/6278-3484.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6278:3484"
+      ],
+      "editavel": "Figma (frame)",
+      "svg": "entrega/sql-eer/diagrama_medicacao.svg",
+      "fonte": "Exportação nativa do Workbench incorporada",
+      "doc": "docs/uml/especificacao-para-figma/00-mapeamento-eer.md",
+      "pend": "Ver `MATRIZ-VALIDACAO-19-ARTEFATOS.md` e `STATUS-CORRECOES-M2.md`"
+    },
+    {
+      "id": "DB-C2",
+      "grupo": "2",
+      "nome": "Diário, consultas e anexos",
+      "tipo": "Banco físico (recorte editável)",
+      "dom": "C",
+      "fin": "Artefato de modelagem por domínio da M2 (sequência 13–31 da apresentação de monitoria)",
+      "ver": "Corrigido após a auditoria de 16/10/2026",
+      "data": "2026-11-28",
+      "cls": "DIDÁTICO · CORRIGIDO · NÃO HOMOLOGADO",
+      "estado": "Auditoria 16/10/2026 com achados; correções executadas; aceite operacional da M2 no PR #137 (não mesclado); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/m2/DB-C2_6276-3484.png",
+      "png_hist": "docs/uml/auditoria-final/evidencias/6276-3484.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6276:3484"
+      ],
+      "editavel": "Figma (frame)",
+      "svg": null,
+      "fonte": "SQL V1 + `.mwb` (recorte desenhado no Figma)",
+      "doc": "docs/uml/especificacao-para-figma/00-mapeamento-eer.md",
+      "pend": "Ver `MATRIZ-VALIDACAO-19-ARTEFATOS.md` e `STATUS-CORRECOES-M2.md`"
+    },
+    {
+      "id": "EER-C2",
+      "grupo": "2",
+      "nome": "Diário e consultas",
+      "tipo": "EER Workbench (incorporado)",
+      "dom": "C",
+      "fin": "Artefato de modelagem por domínio da M2 (sequência 13–31 da apresentação de monitoria)",
+      "ver": "Corrigido após a auditoria de 16/10/2026",
+      "data": "2026-11-28",
+      "cls": "DIDÁTICO · CORRIGIDO · NÃO HOMOLOGADO",
+      "estado": "Auditoria 16/10/2026 com achados; correções executadas; aceite operacional da M2 no PR #137 (não mesclado); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/m2/EER-C2_6278-3565.png",
+      "png_hist": "docs/uml/auditoria-final/evidencias/6278-3565.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6278:3565"
+      ],
+      "editavel": "Figma (frame)",
+      "svg": "entrega/sql-eer/diagrama_diario_consultas.svg",
+      "fonte": "Exportação nativa do Workbench incorporada",
+      "doc": "docs/uml/especificacao-para-figma/00-mapeamento-eer.md",
+      "pend": "Ver `MATRIZ-VALIDACAO-19-ARTEFATOS.md` e `STATUS-CORRECOES-M2.md`"
+    },
+    {
+      "id": "DB-D",
+      "grupo": "2",
+      "nome": "Governança e rastreabilidade",
+      "tipo": "Banco físico (recorte editável)",
+      "dom": "D",
+      "fin": "Artefato de modelagem por domínio da M2 (sequência 13–31 da apresentação de monitoria)",
+      "ver": "Corrigido após a auditoria de 16/10/2026",
+      "data": "2026-11-28",
+      "cls": "DIDÁTICO · CORRIGIDO · NÃO HOMOLOGADO",
+      "estado": "Auditoria 16/10/2026 com achados; correções executadas; aceite operacional da M2 no PR #137 (não mesclado); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/m2/DB-D_6287-3485.png",
+      "png_hist": "docs/uml/auditoria-final/evidencias/6287-3485.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6287:3485"
+      ],
+      "editavel": "Figma (frame)",
+      "svg": null,
+      "fonte": "SQL V1 + `.mwb` (recorte desenhado no Figma)",
+      "doc": "docs/uml/especificacao-para-figma/00-governanca-transversal.md",
+      "pend": "Ver `MATRIZ-VALIDACAO-19-ARTEFATOS.md` e `STATUS-CORRECOES-M2.md`"
+    },
+    {
+      "id": "EER-D",
+      "grupo": "2",
+      "nome": "Suporte técnico",
+      "tipo": "EER Workbench (incorporado)",
+      "dom": "D",
+      "fin": "Artefato de modelagem por domínio da M2 (sequência 13–31 da apresentação de monitoria)",
+      "ver": "Corrigido após a auditoria de 16/10/2026",
+      "data": "2026-11-28",
+      "cls": "DIDÁTICO · CORRIGIDO · NÃO HOMOLOGADO",
+      "estado": "Auditoria 16/10/2026 com achados; correções executadas; aceite operacional da M2 no PR #137 (não mesclado); não homologado",
+      "png": "entrega/m3-final-2026/img/uml/m2/EER-D_6288-3484.png",
+      "png_hist": "docs/uml/auditoria-final/evidencias/6288-3484.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6288:3484"
+      ],
+      "editavel": "Figma (frame)",
+      "svg": "entrega/sql-eer/diagrama_suporte_tecnico.svg",
+      "fonte": "Exportação nativa do Workbench incorporada",
+      "doc": "docs/uml/especificacao-para-figma/00-governanca-transversal.md",
+      "pend": "Ver `MATRIZ-VALIDACAO-19-ARTEFATOS.md` e `STATUS-CORRECOES-M2.md`"
+    },
+    {
+      "id": "EER-WB-G",
+      "grupo": "3",
+      "nome": "EER geral (34 tabelas, 79 FKs)",
+      "tipo": "EER nativo (MySQL Workbench CE 8.0.47)",
+      "dom": "Geral",
+      "fin": "Vista nativa do modelo físico canônico",
+      "ver": "SQL V1 · `.mwb` reaberto",
+      "data": "2026-10-16",
+      "cls": "CANÔNICO (fonte física)",
+      "estado": "Exportação nativa; SQL↔MWB sem diferenças nas 79 FKs (16/10/2026); validação estrutural, não homologação acadêmica",
+      "png": "entrega/sql-eer/diagrama_geral.png",
+      "svg": "entrega/sql-eer/diagrama_geral.svg",
+      "editavel": "`rede_de_apoio_v1.mwb`",
+      "fonte": "`01_schema_completo_v1.sql` + `rede_de_apoio_v1.mwb`",
+      "doc": "entrega/sql-eer/RELATORIO_WORKBENCH_NATIVO.md",
+      "pend": "Revalidação independente das correções de cardinalidade (projeto.md §16)",
+      "png_hist": null,
+      "figma": null
+    },
+    {
+      "id": "EER-WB-A",
+      "grupo": "3",
+      "nome": "Identidade e rede",
+      "tipo": "EER nativo (MySQL Workbench CE 8.0.47)",
+      "dom": "A",
+      "fin": "Vista nativa do modelo físico canônico",
+      "ver": "SQL V1 · `.mwb` reaberto",
+      "data": "2026-10-16",
+      "cls": "CANÔNICO (fonte física)",
+      "estado": "Exportação nativa; SQL↔MWB sem diferenças nas 79 FKs (16/10/2026); validação estrutural, não homologação acadêmica",
+      "png": "entrega/sql-eer/diagrama_identidade_rede.png",
+      "svg": "entrega/sql-eer/diagrama_identidade_rede.svg",
+      "editavel": "`rede_de_apoio_v1.mwb`",
+      "fonte": "`01_schema_completo_v1.sql` + `rede_de_apoio_v1.mwb`",
+      "doc": "entrega/sql-eer/RELATORIO_WORKBENCH_NATIVO.md",
+      "pend": "Revalidação independente das correções de cardinalidade (projeto.md §16)",
+      "png_hist": null,
+      "figma": null
+    },
+    {
+      "id": "EER-WB-B",
+      "grupo": "3",
+      "nome": "Agenda e tarefas",
+      "tipo": "EER nativo (MySQL Workbench CE 8.0.47)",
+      "dom": "B",
+      "fin": "Vista nativa do modelo físico canônico",
+      "ver": "SQL V1 · `.mwb` reaberto",
+      "data": "2026-10-16",
+      "cls": "CANÔNICO (fonte física)",
+      "estado": "Exportação nativa; SQL↔MWB sem diferenças nas 79 FKs (16/10/2026); validação estrutural, não homologação acadêmica",
+      "png": "entrega/sql-eer/diagrama_agenda_tarefas.png",
+      "svg": "entrega/sql-eer/diagrama_agenda_tarefas.svg",
+      "editavel": "`rede_de_apoio_v1.mwb`",
+      "fonte": "`01_schema_completo_v1.sql` + `rede_de_apoio_v1.mwb`",
+      "doc": "entrega/sql-eer/RELATORIO_WORKBENCH_NATIVO.md",
+      "pend": "Revalidação independente das correções de cardinalidade (projeto.md §16)",
+      "png_hist": null,
+      "figma": null
+    },
+    {
+      "id": "EER-WB-C1",
+      "grupo": "3",
+      "nome": "Medicação",
+      "tipo": "EER nativo (MySQL Workbench CE 8.0.47)",
+      "dom": "C1",
+      "fin": "Vista nativa do modelo físico canônico",
+      "ver": "SQL V1 · `.mwb` reaberto",
+      "data": "2026-10-16",
+      "cls": "CANÔNICO (fonte física)",
+      "estado": "Exportação nativa; SQL↔MWB sem diferenças nas 79 FKs (16/10/2026); validação estrutural, não homologação acadêmica",
+      "png": "entrega/sql-eer/diagrama_medicacao.png",
+      "svg": "entrega/sql-eer/diagrama_medicacao.svg",
+      "editavel": "`rede_de_apoio_v1.mwb`",
+      "fonte": "`01_schema_completo_v1.sql` + `rede_de_apoio_v1.mwb`",
+      "doc": "entrega/sql-eer/RELATORIO_WORKBENCH_NATIVO.md",
+      "pend": "Revalidação independente das correções de cardinalidade (projeto.md §16)",
+      "png_hist": null,
+      "figma": null
+    },
+    {
+      "id": "EER-WB-C2",
+      "grupo": "3",
+      "nome": "Diário e consultas",
+      "tipo": "EER nativo (MySQL Workbench CE 8.0.47)",
+      "dom": "C2",
+      "fin": "Vista nativa do modelo físico canônico",
+      "ver": "SQL V1 · `.mwb` reaberto",
+      "data": "2026-10-16",
+      "cls": "CANÔNICO (fonte física)",
+      "estado": "Exportação nativa; SQL↔MWB sem diferenças nas 79 FKs (16/10/2026); validação estrutural, não homologação acadêmica",
+      "png": "entrega/sql-eer/diagrama_diario_consultas.png",
+      "svg": "entrega/sql-eer/diagrama_diario_consultas.svg",
+      "editavel": "`rede_de_apoio_v1.mwb`",
+      "fonte": "`01_schema_completo_v1.sql` + `rede_de_apoio_v1.mwb`",
+      "doc": "entrega/sql-eer/RELATORIO_WORKBENCH_NATIVO.md",
+      "pend": "Revalidação independente das correções de cardinalidade (projeto.md §16)",
+      "png_hist": null,
+      "figma": null
+    },
+    {
+      "id": "EER-WB-D",
+      "grupo": "3",
+      "nome": "Suporte técnico",
+      "tipo": "EER nativo (MySQL Workbench CE 8.0.47)",
+      "dom": "D",
+      "fin": "Vista nativa do modelo físico canônico",
+      "ver": "SQL V1 · `.mwb` reaberto",
+      "data": "2026-10-16",
+      "cls": "CANÔNICO (fonte física)",
+      "estado": "Exportação nativa; SQL↔MWB sem diferenças nas 79 FKs (16/10/2026); validação estrutural, não homologação acadêmica",
+      "png": "entrega/sql-eer/diagrama_suporte_tecnico.png",
+      "svg": "entrega/sql-eer/diagrama_suporte_tecnico.svg",
+      "editavel": "`rede_de_apoio_v1.mwb`",
+      "fonte": "`01_schema_completo_v1.sql` + `rede_de_apoio_v1.mwb`",
+      "doc": "entrega/sql-eer/RELATORIO_WORKBENCH_NATIVO.md",
+      "pend": "Revalidação independente das correções de cardinalidade (projeto.md §16)",
+      "png_hist": null,
+      "figma": null
+    },
+    {
+      "id": "M3-DB-A",
+      "grupo": "4",
+      "nome": "A · Identidade e rede",
+      "tipo": "Recorte relacional didático (slide)",
+      "dom": "A",
+      "fin": "Explicar relacionamentos na apresentação da M3",
+      "ver": "Saneado na missão M3-APRESENTAÇÃO-03",
+      "data": "2026-11-29",
+      "cls": "DIDÁTICO · NÃO HOMOLOGADO",
+      "estado": "Conferido contra o SQL V1 e o dicionário físico; não revisado pela equipe",
+      "png": "acervo/01-apresentacoes/m3-final/principal/M3-06_a-identidade-e-rede_4-35.png",
+      "figma": [
+        "Zd6KzeEU816Hubpjvr9nX3",
+        "4:35"
+      ],
+      "editavel": "Figma (frame)",
+      "fonte": "SQL V1 + `DICIONARIO_DE_DADOS_V1.md`",
+      "doc": "acervo/01-apresentacoes/m3-final/TEXTOS_E_NOTAS.md",
+      "pend": "Revisão da equipe; roteiro com apresentador único",
+      "svg": null,
+      "png_hist": null
+    },
+    {
+      "id": "M3-DB-B",
+      "grupo": "4",
+      "nome": "B · Plantões e trocas",
+      "tipo": "Recorte relacional didático (slide)",
+      "dom": "B",
+      "fin": "Explicar relacionamentos na apresentação da M3",
+      "ver": "Saneado na missão M3-APRESENTAÇÃO-03",
+      "data": "2026-11-29",
+      "cls": "DIDÁTICO · NÃO HOMOLOGADO",
+      "estado": "Conferido contra o SQL V1 e o dicionário físico; não revisado pela equipe",
+      "png": "acervo/01-apresentacoes/m3-final/principal/M3-07_b-plantoes-e-trocas_4-83.png",
+      "figma": [
+        "Zd6KzeEU816Hubpjvr9nX3",
+        "4:83"
+      ],
+      "editavel": "Figma (frame)",
+      "fonte": "SQL V1 + `DICIONARIO_DE_DADOS_V1.md`",
+      "doc": "acervo/01-apresentacoes/m3-final/TEXTOS_E_NOTAS.md",
+      "pend": "Revisão da equipe; roteiro com apresentador único",
+      "svg": null,
+      "png_hist": null
+    },
+    {
+      "id": "M3-DB-C1",
+      "grupo": "4",
+      "nome": "C1 · Medicação e programação",
+      "tipo": "Recorte relacional didático (slide)",
+      "dom": "C1",
+      "fin": "Explicar relacionamentos na apresentação da M3",
+      "ver": "Saneado na missão M3-APRESENTAÇÃO-03",
+      "data": "2026-11-29",
+      "cls": "DIDÁTICO · NÃO HOMOLOGADO",
+      "estado": "Conferido contra o SQL V1 e o dicionário físico; não revisado pela equipe",
+      "png": "acervo/01-apresentacoes/m3-final/principal/M3-08_c1-medicacao-e-programacao_5-2.png",
+      "figma": [
+        "Zd6KzeEU816Hubpjvr9nX3",
+        "5:2"
+      ],
+      "editavel": "Figma (frame)",
+      "fonte": "SQL V1 + `DICIONARIO_DE_DADOS_V1.md`",
+      "doc": "acervo/01-apresentacoes/m3-final/TEXTOS_E_NOTAS.md",
+      "pend": "Revisão da equipe; roteiro com apresentador único",
+      "svg": null,
+      "png_hist": null
+    },
+    {
+      "id": "M3-DB-C2",
+      "grupo": "4",
+      "nome": "C2 · Diário, consultas e anexos",
+      "tipo": "Recorte relacional didático (slide)",
+      "dom": "C2",
+      "fin": "Explicar relacionamentos na apresentação da M3",
+      "ver": "Saneado na missão M3-APRESENTAÇÃO-03",
+      "data": "2026-11-29",
+      "cls": "DIDÁTICO · NÃO HOMOLOGADO",
+      "estado": "Conferido contra o SQL V1 e o dicionário físico; não revisado pela equipe",
+      "png": "acervo/01-apresentacoes/m3-final/principal/M3-09_c2-diario-consultas-anexos_5-66.png",
+      "figma": [
+        "Zd6KzeEU816Hubpjvr9nX3",
+        "5:66"
+      ],
+      "editavel": "Figma (frame)",
+      "fonte": "SQL V1 + `DICIONARIO_DE_DADOS_V1.md`",
+      "doc": "acervo/01-apresentacoes/m3-final/TEXTOS_E_NOTAS.md",
+      "pend": "Revisão da equipe; roteiro com apresentador único",
+      "svg": null,
+      "png_hist": null
+    },
+    {
+      "id": "M3-DB-D",
+      "grupo": "4",
+      "nome": "D · Governança e rastreabilidade",
+      "tipo": "Recorte relacional didático (slide)",
+      "dom": "D",
+      "fin": "Explicar relacionamentos na apresentação da M3",
+      "ver": "Saneado na missão M3-APRESENTAÇÃO-03",
+      "data": "2026-11-29",
+      "cls": "DIDÁTICO · NÃO HOMOLOGADO",
+      "estado": "Conferido contra o SQL V1 e o dicionário físico; não revisado pela equipe",
+      "png": "acervo/01-apresentacoes/m3-final/principal/M3-10_d-governanca-e-rastreabilidade_5-117.png",
+      "figma": [
+        "Zd6KzeEU816Hubpjvr9nX3",
+        "5:117"
+      ],
+      "editavel": "Figma (frame)",
+      "fonte": "SQL V1 + `DICIONARIO_DE_DADOS_V1.md`",
+      "doc": "acervo/01-apresentacoes/m3-final/TEXTOS_E_NOTAS.md",
+      "pend": "Revisão da equipe; roteiro com apresentador único",
+      "svg": null,
+      "png_hist": null
+    },
+    {
+      "id": "CL-03-RASC",
+      "grupo": "5",
+      "nome": "CL-03 · revisão geométrica isolada",
+      "tipo": "Classes",
+      "dom": "C",
+      "fin": "Rascunho de revisão de posicionamento (AUD-M2-008)",
+      "ver": "Rascunho M3",
+      "data": "2026-11-29",
+      "cls": "RASCUNHO · NÃO HOMOLOGADO",
+      "estado": "Associações e multiplicidades preservadas; não homologado",
+      "png": "acervo/02-diagramas-uml/rascunhos/CL-03_rascunho-revisao-geometrica_6466-3327.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6466:3327"
+      ],
+      "editavel": "Figma (frame)",
+      "fonte": "Figma `M3 — RASCUNHO CL-03 / AUD-M2-008` (`6466:3326`)",
+      "doc": "docs/uml/auditoria-final/STATUS-CORRECOES-M2.md",
+      "pend": "Decisão sobre substituir o CL-03 vigente",
+      "svg": null,
+      "png_hist": null
+    },
+    {
+      "id": "CL-03-ARQ",
+      "grupo": "5",
+      "nome": "CL-03 original de 09/11/2026 (antes da AUD-008)",
+      "tipo": "Classes",
+      "dom": "C",
+      "fin": "Versão arquivada antes da correção AUD-008",
+      "ver": "Original 09/11/2026",
+      "data": "2026-11-29",
+      "cls": "HISTÓRICO",
+      "estado": "Arquivada fora da sequência oficial",
+      "png": "acervo/07-historico/figma/CL-03_original-antes-AUD-008_6488-3484.png",
+      "figma": [
+        "tcyj2fkTXei2CJbqaRxqCp",
+        "6488:3484"
+      ],
+      "editavel": "Figma (frame)",
+      "fonte": "Figma `Apresentação — Milestone 2` (`6103:3636`)",
+      "doc": "docs/uml/auditoria-final/STATUS-CORRECOES-M2.md",
+      "svg": null,
+      "png_hist": null,
+      "pend": "—"
+    },
+    {
+      "id": "EV-FK-REDE-PESSOA",
+      "grupo": "5",
+      "nome": "Detalhe nativo de fk_rede_pessoa",
+      "tipo": "Evidência Workbench",
+      "dom": "A",
+      "fin": "Evidência da correção de cardinalidade",
+      "ver": "16/10/2026",
+      "data": "2026-10-16",
+      "cls": "HISTÓRICO (evidência)",
+      "estado": "Evidência de validação estrutural",
+      "png": "entrega/sql-eer/evidencias-workbench/fk_rede_pessoa-native.png",
+      "svg": "entrega/sql-eer/evidencias-workbench/fk_rede_pessoa-native.svg",
+      "editavel": "`rede_de_apoio_v1.mwb`",
+      "fonte": "MySQL Workbench",
+      "doc": "entrega/sql-eer/RELATORIO_WORKBENCH_NATIVO.md",
+      "png_hist": null,
+      "figma": null,
+      "pend": "—"
+    },
+    {
+      "id": "EER-A-DETALHE",
+      "grupo": "5",
+      "nome": "EER Identidade — detalhe da fonte",
+      "tipo": "Evidência de auditoria",
+      "dom": "A",
+      "fin": "Captura de leitura da fonte do EER-A",
+      "ver": "16/10/2026",
+      "data": "2026-10-16",
+      "cls": "HISTÓRICO (evidência)",
+      "estado": "Evidência de auditoria",
+      "png": "docs/uml/auditoria-final/evidencias/eer-identidade-detalhe-fonte.png",
+      "editavel": "—",
+      "fonte": "Auditoria final M2",
+      "doc": "docs/uml/auditoria-final/evidencias/README.md",
+      "svg": null,
+      "png_hist": null,
+      "figma": null,
+      "pend": "—"
+    },
+    {
+      "id": "DB-REL-DOT",
+      "grupo": "5",
+      "nome": "Relacionamentos de referência (Graphviz)",
+      "tipo": "Grafo de relacionamentos (texto)",
+      "dom": "Geral",
+      "fin": "Lista de referência das relações do SQL V1",
+      "ver": "SQL V1",
+      "data": "—",
+      "cls": "CANÔNICO (apoio técnico)",
+      "estado": "Gerado do SQL V1 (PR #125)",
+      "png": null,
+      "editavel": "`entrega/sql-eer/03_relacionamentos_referencia.dot`",
+      "fonte": "SQL V1",
+      "doc": "entrega/sql-eer/RELATORIO_FINAL.md",
+      "svg": null,
+      "png_hist": null,
+      "figma": null,
+      "pend": "—"
+    },
+    {
+      "id": "CONCEITUAL-MMD",
+      "grupo": "5",
+      "nome": "Diagrama conceitual (Mermaid)",
+      "tipo": "Conceitual (rascunho)",
+      "dom": "Geral",
+      "fin": "Rascunho do planejamento do banco",
+      "ver": "Planejamento (PR #115)",
+      "data": "—",
+      "cls": "RASCUNHO · HISTÓRICO",
+      "estado": "Rascunho de planejamento; superado pelo SQL V1",
+      "png": null,
+      "editavel": "`docs/09_BANCO_DE_DADOS/DIAGRAMA_CONCEITUAL_RASCUNHO.mmd`",
+      "fonte": "Planejamento do banco",
+      "doc": "docs/09_BANCO_DE_DADOS/README.md",
+      "svg": null,
+      "png_hist": null,
+      "figma": null,
+      "pend": "—"
+    },
+    {
+      "id": "MT-01",
+      "grupo": "6",
+      "nome": "Solicitação de troca de plantão",
+      "tipo": "Máquina de estados",
+      "dom": "B",
+      "fin": "Complementação UML autorizada pelo usuário (D-01, D-06)",
+      "ver": "Rodada 4P; revisado na 4P.1 (2026-11-30)",
+      "data": "2026-11-29",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Especificação final na revisão técnica §14; regras candidatas integradas na branch do PR #140, sem aprovação coletiva",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p/MT-01_8093-3326.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p/MT-01_8093-3326.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8093:3326"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`)",
+      "doc": "entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md",
+      "pend": "Aprovação coletiva das regras candidatas; leitura em projetor",
+      "png_hist": null
+    },
+    {
+      "id": "MT-02",
+      "grupo": "6",
+      "nome": "Tarefa",
+      "tipo": "Máquina de estados",
+      "dom": "B",
+      "fin": "Complementação UML autorizada pelo usuário (D-01, D-06)",
+      "ver": "Rodada 4P; revisado na 4P.1 (2026-11-30)",
+      "data": "2026-11-29",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Especificação final na revisão técnica §14; regras candidatas integradas na branch do PR #140, sem aprovação coletiva",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p/MT-02_8094-3326.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p/MT-02_8094-3326.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8094:3326"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`)",
+      "doc": "entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md",
+      "pend": "Aprovação coletiva das regras candidatas; leitura em projetor",
+      "png_hist": null
+    },
+    {
+      "id": "MT-03",
+      "grupo": "6",
+      "nome": "Plantão",
+      "tipo": "Máquina de estados",
+      "dom": "B",
+      "fin": "Complementação UML autorizada pelo usuário (D-01, D-06)",
+      "ver": "Rodada 4P; revisado na 4P.1 (2026-11-30)",
+      "data": "2026-11-29",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Especificação final na revisão técnica §14; regras candidatas integradas na branch do PR #140, sem aprovação coletiva",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p/MT-03_8095-3326.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p/MT-03_8095-3326.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8095:3326"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`)",
+      "doc": "entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md",
+      "pend": "Aprovação coletiva das regras candidatas; leitura em projetor",
+      "png_hist": null
+    },
+    {
+      "id": "MT-04",
+      "grupo": "6",
+      "nome": "Anexo (estado técnico)",
+      "tipo": "Máquina de estados",
+      "dom": "C",
+      "fin": "Complementação UML autorizada pelo usuário (D-01, D-06)",
+      "ver": "Rodada 4P; revisado na 4P.1 (2026-11-30)",
+      "data": "2026-11-29",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Especificação final na revisão técnica §14; regras candidatas integradas na branch do PR #140, sem aprovação coletiva",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p/MT-04_8095-3364.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p/MT-04_8095-3364.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8095:3364"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`)",
+      "doc": "entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md",
+      "pend": "Aprovação coletiva das regras candidatas; leitura em projetor",
+      "png_hist": null
+    },
+    {
+      "id": "SQ-IDEM",
+      "grupo": "6",
+      "nome": "Conclusão idempotente de tarefa",
+      "tipo": "Sequência",
+      "dom": "B",
+      "fin": "Complementação UML autorizada pelo usuário (D-01, D-06)",
+      "ver": "Rodada 4P; revisado na 4P.1 (2026-11-30)",
+      "data": "2026-11-29",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Especificação final na revisão técnica §14; regras candidatas integradas na branch do PR #140, sem aprovação coletiva",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p/SQ-IDEM_8096-3326.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p/SQ-IDEM_8096-3326.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8096:3326"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`)",
+      "doc": "entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md",
+      "pend": "Aprovação coletiva das regras candidatas; leitura em projetor",
+      "png_hist": null
+    },
+    {
+      "id": "EER-V11-G",
+      "grupo": "7",
+      "nome": "EER geral (34 tabelas, 81 FKs)",
+      "tipo": "EER nativo (MySQL Workbench CE 8.0.47)",
+      "dom": "Geral",
+      "fin": "Vista nativa do modelo físico candidato V1.1 (MIG-01)",
+      "ver": "SQL V1.1 · `.mwb` V1.1 reaberto (Rodada 4P.3)",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Exportação nativa; SQL↔MWB com 0 diferenças (310 colunas, 156 índices, 81 FKs); layout da V1 preservado",
+      "png": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_geral.png",
+      "svg": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_geral.svg",
+      "editavel": "`rede_de_apoio_v1_1_candidata.mwb`",
+      "fonte": "`01_schema_completo_v1_1_candidata.sql` + `rede_de_apoio_v1_1_candidata.mwb`",
+      "doc": "entrega/sql-eer/v1-1-candidata-mig01/README.md",
+      "pend": "Aprovação coletiva da V1.1 (merge do PR #140)",
+      "png_hist": null,
+      "figma": null
+    },
+    {
+      "id": "EER-V11-A",
+      "grupo": "7",
+      "nome": "Identidade e rede",
+      "tipo": "EER nativo (MySQL Workbench CE 8.0.47)",
+      "dom": "A",
+      "fin": "Vista nativa do modelo físico candidato V1.1 (MIG-01)",
+      "ver": "SQL V1.1 · `.mwb` V1.1 reaberto (Rodada 4P.3)",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Exportação nativa; SQL↔MWB com 0 diferenças (310 colunas, 156 índices, 81 FKs); layout da V1 preservado",
+      "png": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_identidade_rede.png",
+      "svg": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_identidade_rede.svg",
+      "editavel": "`rede_de_apoio_v1_1_candidata.mwb`",
+      "fonte": "`01_schema_completo_v1_1_candidata.sql` + `rede_de_apoio_v1_1_candidata.mwb`",
+      "doc": "entrega/sql-eer/v1-1-candidata-mig01/README.md",
+      "pend": "Aprovação coletiva da V1.1 (merge do PR #140)",
+      "png_hist": null,
+      "figma": null
+    },
+    {
+      "id": "EER-V11-B",
+      "grupo": "7",
+      "nome": "Agenda e tarefas",
+      "tipo": "EER nativo (MySQL Workbench CE 8.0.47)",
+      "dom": "B",
+      "fin": "Vista nativa do modelo físico candidato V1.1 (MIG-01)",
+      "ver": "SQL V1.1 · `.mwb` V1.1 reaberto (Rodada 4P.3)",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Exportação nativa; SQL↔MWB com 0 diferenças (310 colunas, 156 índices, 81 FKs); layout da V1 preservado",
+      "png": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_agenda_tarefas.png",
+      "svg": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_agenda_tarefas.svg",
+      "editavel": "`rede_de_apoio_v1_1_candidata.mwb`",
+      "fonte": "`01_schema_completo_v1_1_candidata.sql` + `rede_de_apoio_v1_1_candidata.mwb`",
+      "doc": "entrega/sql-eer/v1-1-candidata-mig01/README.md",
+      "pend": "Aprovação coletiva da V1.1 (merge do PR #140)",
+      "png_hist": null,
+      "figma": null
+    },
+    {
+      "id": "EER-V11-C1",
+      "grupo": "7",
+      "nome": "Medicação",
+      "tipo": "EER nativo (MySQL Workbench CE 8.0.47)",
+      "dom": "C1",
+      "fin": "Vista nativa do modelo físico candidato V1.1 (MIG-01)",
+      "ver": "SQL V1.1 · `.mwb` V1.1 reaberto (Rodada 4P.3)",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Exportação nativa; SQL↔MWB com 0 diferenças (310 colunas, 156 índices, 81 FKs); layout da V1 preservado",
+      "png": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_medicacao.png",
+      "svg": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_medicacao.svg",
+      "editavel": "`rede_de_apoio_v1_1_candidata.mwb`",
+      "fonte": "`01_schema_completo_v1_1_candidata.sql` + `rede_de_apoio_v1_1_candidata.mwb`",
+      "doc": "entrega/sql-eer/v1-1-candidata-mig01/README.md",
+      "pend": "Aprovação coletiva da V1.1 (merge do PR #140)",
+      "png_hist": null,
+      "figma": null
+    },
+    {
+      "id": "EER-V11-C2",
+      "grupo": "7",
+      "nome": "Diário e consultas",
+      "tipo": "EER nativo (MySQL Workbench CE 8.0.47)",
+      "dom": "C2",
+      "fin": "Vista nativa do modelo físico candidato V1.1 (MIG-01)",
+      "ver": "SQL V1.1 · `.mwb` V1.1 reaberto (Rodada 4P.3)",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Exportação nativa; SQL↔MWB com 0 diferenças (310 colunas, 156 índices, 81 FKs); layout da V1 preservado",
+      "png": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_diario_consultas.png",
+      "svg": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_diario_consultas.svg",
+      "editavel": "`rede_de_apoio_v1_1_candidata.mwb`",
+      "fonte": "`01_schema_completo_v1_1_candidata.sql` + `rede_de_apoio_v1_1_candidata.mwb`",
+      "doc": "entrega/sql-eer/v1-1-candidata-mig01/README.md",
+      "pend": "Aprovação coletiva da V1.1 (merge do PR #140)",
+      "png_hist": null,
+      "figma": null
+    },
+    {
+      "id": "EER-V11-D",
+      "grupo": "7",
+      "nome": "Suporte técnico",
+      "tipo": "EER nativo (MySQL Workbench CE 8.0.47)",
+      "dom": "D",
+      "fin": "Vista nativa do modelo físico candidato V1.1 (MIG-01)",
+      "ver": "SQL V1.1 · `.mwb` V1.1 reaberto (Rodada 4P.3)",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Exportação nativa; SQL↔MWB com 0 diferenças (310 colunas, 156 índices, 81 FKs); layout da V1 preservado",
+      "png": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_suporte_tecnico.png",
+      "svg": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_suporte_tecnico.svg",
+      "editavel": "`rede_de_apoio_v1_1_candidata.mwb`",
+      "fonte": "`01_schema_completo_v1_1_candidata.sql` + `rede_de_apoio_v1_1_candidata.mwb`",
+      "doc": "entrega/sql-eer/v1-1-candidata-mig01/README.md",
+      "pend": "Aprovação coletiva da V1.1 (merge do PR #140)",
+      "png_hist": null,
+      "figma": null
+    },
+    {
+      "id": "CL-02-C",
+      "grupo": "8",
+      "nome": "CL-02 · Organização dos Cuidados (V1.1)",
+      "tipo": "Classes",
+      "dom": "B",
+      "fin": "Versão candidata sincronizada com RC-01, RC-02, DC-01 e MIG-01; original preservado no Figma canônico",
+      "ver": "Rodada 4P.4",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Reconstruído do original (somente leitura) e editado no Figma de trabalho; exportado em PNG e SVG",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p4/CL-02-C_8117-3327.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p4/CL-02-C_8117-3327.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8117:3327"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `M3 — Sincronização UML e relacional · Rodada 4P.4` (`8117:3326`)",
+      "doc": "entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md",
+      "pend": "Aprovação coletiva; leitura em projetor",
+      "png_hist": null
+    },
+    {
+      "id": "UC-02-C",
+      "grupo": "8",
+      "nome": "UC-02 · Organização dos Cuidados",
+      "tipo": "Casos de uso",
+      "dom": "B",
+      "fin": "Versão candidata sincronizada com RC-01, RC-02, DC-01 e MIG-01; original preservado no Figma canônico",
+      "ver": "Rodada 4P.4",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Reconstruído do original (somente leitura) e editado no Figma de trabalho; exportado em PNG e SVG",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p4/UC-02-C_8118-3326.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p4/UC-02-C_8118-3326.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8118:3326"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `M3 — Sincronização UML e relacional · Rodada 4P.4` (`8117:3326`)",
+      "doc": "entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md",
+      "pend": "Aprovação coletiva; leitura em projetor",
+      "png_hist": null
+    },
+    {
+      "id": "SQ-02-C",
+      "grupo": "8",
+      "nome": "SQ-02 · Troca de plantão",
+      "tipo": "Sequência",
+      "dom": "B",
+      "fin": "Versão candidata sincronizada com RC-01, RC-02, DC-01 e MIG-01; original preservado no Figma canônico",
+      "ver": "Rodada 4P.4",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Reconstruído do original (somente leitura) e editado no Figma de trabalho; exportado em PNG e SVG",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p4/SQ-02-C_8119-3326.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p4/SQ-02-C_8119-3326.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8119:3326"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `M3 — Sincronização UML e relacional · Rodada 4P.4` (`8117:3326`)",
+      "doc": "entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md",
+      "pend": "Aprovação coletiva; leitura em projetor",
+      "png_hist": null
+    },
+    {
+      "id": "DB-B-C",
+      "grupo": "8",
+      "nome": "DB-B · Plantões e trocas (V1.1)",
+      "tipo": "Banco físico (recorte)",
+      "dom": "B",
+      "fin": "Versão candidata sincronizada com RC-01, RC-02, DC-01 e MIG-01; original preservado no Figma canônico",
+      "ver": "Rodada 4P.4",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Reconstruído do original (somente leitura) e editado no Figma de trabalho; exportado em PNG e SVG",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p4/DB-B-C_8120-3326.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p4/DB-B-C_8120-3326.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8120:3326"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `M3 — Sincronização UML e relacional · Rodada 4P.4` (`8117:3326`)",
+      "doc": "entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md",
+      "pend": "Aprovação coletiva; leitura em projetor",
+      "png_hist": null
+    },
+    {
+      "id": "CL-G-C",
+      "grupo": "8",
+      "nome": "CL-G · Núcleo conceitual integrado (V1.1)",
+      "tipo": "Classes",
+      "dom": "Geral (A–D)",
+      "fin": "Versão candidata sincronizada com RC-01, RC-02, DC-01 e MIG-01; original preservado no Figma canônico",
+      "ver": "Rodada 4P.4",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Reconstruído do original (somente leitura) e editado no Figma de trabalho; exportado em PNG e SVG",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p4/CL-G-C_8121-3326.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p4/CL-G-C_8121-3326.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8121:3326"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `M3 — Sincronização UML e relacional · Rodada 4P.4` (`8117:3326`)",
+      "doc": "entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md",
+      "pend": "Aprovação coletiva; leitura em projetor",
+      "png_hist": null
+    },
+    {
+      "id": "DB-G-C",
+      "grupo": "8",
+      "nome": "DB-G · Persistência do núcleo (V1.1)",
+      "tipo": "Banco físico seletivo",
+      "dom": "Geral (A–D)",
+      "fin": "Versão candidata sincronizada com RC-01, RC-02, DC-01 e MIG-01; original preservado no Figma canônico",
+      "ver": "Rodada 4P.4",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Reconstruído do original (somente leitura) e editado no Figma de trabalho; exportado em PNG e SVG",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p4/DB-G-C_8122-3326.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p4/DB-G-C_8122-3326.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8122:3326"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `M3 — Sincronização UML e relacional · Rodada 4P.4` (`8117:3326`)",
+      "doc": "entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md",
+      "pend": "Aprovação coletiva; leitura em projetor",
+      "png_hist": null
+    },
+    {
+      "id": "EER-G-C",
+      "grupo": "8",
+      "nome": "EER-G · Modelo Workbench V1.1",
+      "tipo": "Acesso ao EER",
+      "dom": "Geral (A–D)",
+      "fin": "Versão candidata sincronizada com RC-01, RC-02, DC-01 e MIG-01; original preservado no Figma canônico",
+      "ver": "Rodada 4P.4",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Reconstruído do original (somente leitura) e editado no Figma de trabalho; exportado em PNG e SVG",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p4/EER-G-C_8122-3453.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p4/EER-G-C_8122-3453.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8122:3453"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `M3 — Sincronização UML e relacional · Rodada 4P.4` (`8117:3326`)",
+      "doc": "entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md",
+      "pend": "Aprovação coletiva; leitura em projetor",
+      "png_hist": null
+    },
+    {
+      "id": "CL-01-C",
+      "grupo": "8",
+      "nome": "CL-01 · Pessoas, Identidade e Rede (correção visual)",
+      "tipo": "Classes",
+      "dom": "A",
+      "fin": "Correção visual candidata do original da M2 (auditoria individual, complemento da 4P.4); sem mudança semântica; original preservado no Figma canônico",
+      "ver": "Complemento da Rodada 4P.4",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Reconstruído do original (somente leitura) com sobreposições e conectores corrigidos; exportado em PNG e SVG",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p4/CL-01-C_8126-3326.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p4/CL-01-C_8126-3326.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8126:3326"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `8117:3326`",
+      "doc": "entrega/m3-final-2026/AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md",
+      "pend": "Aprovação coletiva (adoção no lugar do original)",
+      "png_hist": null
+    },
+    {
+      "id": "CL-03-C",
+      "grupo": "8",
+      "nome": "CL-03 · Saúde e Rastreabilidade (correção visual)",
+      "tipo": "Classes",
+      "dom": "C",
+      "fin": "Correção visual candidata do original da M2 (auditoria individual, complemento da 4P.4); sem mudança semântica; original preservado no Figma canônico",
+      "ver": "Complemento da Rodada 4P.4",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Reconstruído do original (somente leitura) com sobreposições e conectores corrigidos; exportado em PNG e SVG",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p4/CL-03-C_8127-3326.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p4/CL-03-C_8127-3326.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8127:3326"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `8117:3326`",
+      "doc": "entrega/m3-final-2026/AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md",
+      "pend": "Aprovação coletiva (adoção no lugar do original)",
+      "png_hist": null
+    },
+    {
+      "id": "DB-A-C",
+      "grupo": "8",
+      "nome": "DB-A · Identidade e Rede (correção visual)",
+      "tipo": "Banco físico (recorte)",
+      "dom": "A",
+      "fin": "Correção visual candidata do original da M2 (auditoria individual, complemento da 4P.4); sem mudança semântica; original preservado no Figma canônico",
+      "ver": "Complemento da Rodada 4P.4",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Reconstruído do original (somente leitura) com sobreposições e conectores corrigidos; exportado em PNG e SVG",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p4/DB-A-C_8129-3326.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p4/DB-A-C_8129-3326.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8129:3326"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `8117:3326`",
+      "doc": "entrega/m3-final-2026/AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md",
+      "pend": "Aprovação coletiva (adoção no lugar do original)",
+      "png_hist": null
+    },
+    {
+      "id": "DB-C1-C",
+      "grupo": "8",
+      "nome": "DB-C1 · Medicação e Programação (correção visual)",
+      "tipo": "Banco físico (recorte)",
+      "dom": "C",
+      "fin": "Correção visual candidata do original da M2 (auditoria individual, complemento da 4P.4); sem mudança semântica; original preservado no Figma canônico",
+      "ver": "Complemento da Rodada 4P.4",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Reconstruído do original (somente leitura) com sobreposições e conectores corrigidos; exportado em PNG e SVG",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p4/DB-C1-C_8129-3414.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p4/DB-C1-C_8129-3414.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8129:3414"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `8117:3326`",
+      "doc": "entrega/m3-final-2026/AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md",
+      "pend": "Aprovação coletiva (adoção no lugar do original)",
+      "png_hist": null
+    },
+    {
+      "id": "DB-C2-C",
+      "grupo": "8",
+      "nome": "DB-C2 · Diário, Consultas e Anexos (correção visual)",
+      "tipo": "Banco físico (recorte)",
+      "dom": "C",
+      "fin": "Correção visual candidata do original da M2 (auditoria individual, complemento da 4P.4); sem mudança semântica; original preservado no Figma canônico",
+      "ver": "Complemento da Rodada 4P.4",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Reconstruído do original (somente leitura) com sobreposições e conectores corrigidos; exportado em PNG e SVG",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p4/DB-C2-C_8129-3479.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p4/DB-C2-C_8129-3479.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8129:3479"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `8117:3326`",
+      "doc": "entrega/m3-final-2026/AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md",
+      "pend": "Aprovação coletiva (adoção no lugar do original)",
+      "png_hist": null
+    },
+    {
+      "id": "SQ-01-C",
+      "grupo": "8",
+      "nome": "SQ-01 · Autenticação e Autorização (correção visual)",
+      "tipo": "Sequência",
+      "dom": "A",
+      "fin": "Correção visual candidata do original da M2 (auditoria individual, complemento da 4P.4); sem mudança semântica; original preservado no Figma canônico",
+      "ver": "Complemento da Rodada 4P.4",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Reconstruído do original (somente leitura) com sobreposições e conectores corrigidos; exportado em PNG e SVG",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p4/SQ-01-C_8134-3326.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p4/SQ-01-C_8134-3326.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8134:3326"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `8117:3326`",
+      "doc": "entrega/m3-final-2026/AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md",
+      "pend": "Aprovação coletiva (adoção no lugar do original)",
+      "png_hist": null
+    },
+    {
+      "id": "SQ-03-C",
+      "grupo": "8",
+      "nome": "SQ-03 · Administração de Medicamento (correção visual)",
+      "tipo": "Sequência",
+      "dom": "C",
+      "fin": "Correção visual candidata do original da M2 (auditoria individual, complemento da 4P.4); sem mudança semântica; original preservado no Figma canônico",
+      "ver": "Complemento da Rodada 4P.4",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Reconstruído do original (somente leitura) com sobreposições e conectores corrigidos; exportado em PNG e SVG",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p4/SQ-03-C_8135-3326.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p4/SQ-03-C_8135-3326.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8135:3326"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `8117:3326`",
+      "doc": "entrega/m3-final-2026/AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md",
+      "pend": "Aprovação coletiva (adoção no lugar do original)",
+      "png_hist": null
+    },
+    {
+      "id": "UC-03-C",
+      "grupo": "8",
+      "nome": "UC-03 · Registros e Acompanhamento (correção visual)",
+      "tipo": "Casos de uso",
+      "dom": "C",
+      "fin": "Correção visual candidata do original da M2 (auditoria individual, complemento da 4P.4); sem mudança semântica; original preservado no Figma canônico",
+      "ver": "Complemento da Rodada 4P.4",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Reconstruído do original (somente leitura) com sobreposições e conectores corrigidos; exportado em PNG e SVG",
+      "png": "entrega/m3-final-2026/img/uml/m3-4p4/UC-03-C_8136-3326.png",
+      "svg": "entrega/m3-final-2026/img/uml/m3-4p4/UC-03-C_8136-3326.svg",
+      "figma": [
+        "ljFSoPfNcvDgZtdR2sHmti",
+        "8136:3326"
+      ],
+      "editavel": "Figma (frame, arquivo de trabalho)",
+      "fonte": "Figma de trabalho, página `8117:3326`",
+      "doc": "entrega/m3-final-2026/AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md",
+      "pend": "Aprovação coletiva (adoção no lugar do original)",
+      "png_hist": null
+    }
+  ],
+  "presentations": [
+    {
+      "id": "M3F",
+      "titulo": "Apresentação Final — M3 · Encerramento Consolidado",
+      "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+      "page": "13:2",
+      "reserva_page": "13:3",
+      "frames": 23,
+      "slides": 23,
+      "dimensoes": "1920x1080",
+      "classificacao": "NÃO HOMOLOGADO · CANDIDATO",
+      "exportado": true,
+      "png_novos": 22,
+      "reserva_png_novos": 4,
+      "nao_versionados": [
+        "13:35 (fotos)"
+      ],
+      "notas_ocultas": 23,
+      "duracao_planejada": "14:10 (não confirmada por ensaio)",
+      "apresentador": "Henrique Bonatto (único)",
+      "pasta": "acervo/01-apresentacoes/m3-final-consolidada",
+      "mission": "M3-FINAL-02",
+      "data": "2026-11-29"
+    },
+    {
+      "id": "M1",
+      "titulo": "Apresentação — Milestone 1",
+      "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+      "page": "5997:1014",
+      "frames": 15,
+      "slides": 13,
+      "dimensoes": "1920x1080",
+      "classificacao": "HISTÓRICO",
+      "exportado": false,
+      "motivo": "Fora do escopo de exportação desta missão (M2 e M3); catalogado por referência. S02 contém fotografias."
+    },
+    {
+      "id": "MONITORIA-M1",
+      "titulo": "Monitoria (página Monitoria)",
+      "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+      "page": "5496:379",
+      "frames": 15,
+      "slides": 15,
+      "dimensoes": "1440x810",
+      "classificacao": "HISTÓRICO",
+      "exportado": false,
+      "motivo": "Fora do escopo de exportação desta missão; catalogado por referência."
+    },
+    {
+      "id": "M2C",
+      "titulo": "Apresentação — Milestone 2 · Protótipo e Modelagem",
+      "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+      "page": "6103:3636",
+      "frames": 32,
+      "slides": 31,
+      "dimensoes": "1920x1080",
+      "classificacao": "HISTÓRICO · NÃO HOMOLOGADO",
+      "exportado": true,
+      "png_novos": 11,
+      "png_existentes": 19,
+      "nao_versionados": [
+        "6103:3673 (fotos)"
+      ],
+      "arquivados": [
+        "6488:3484"
+      ],
+      "notas_ocultas": 0,
+      "pasta": "acervo/01-apresentacoes/m2-complementar"
+    },
+    {
+      "id": "M2N",
+      "titulo": "Apresentação Final — Milestone 2 · Narrativa 15 min",
+      "figma_file": "tcyj2fkTXei2CJbqaRxqCp",
+      "page": "6330:3326",
+      "frames": 19,
+      "slides": 19,
+      "dimensoes": "1920x1080",
+      "classificacao": "HISTÓRICO · NÃO HOMOLOGADO",
+      "exportado": true,
+      "png_novos": 18,
+      "nao_versionados": [
+        "6374:3326 (fotos)"
+      ],
+      "notas_ocultas": 19,
+      "pasta": "acervo/01-apresentacoes/m2-narrativa"
+    },
+    {
+      "id": "M2-HIST",
+      "titulo": "Cópia antiga da apresentação M2 no arquivo de trabalho",
+      "figma_file": "ljFSoPfNcvDgZtdR2sHmti",
+      "page": "6103:3636",
+      "frames": 17,
+      "classificacao": "HISTÓRICO",
+      "exportado": false,
+      "motivo": "Versão anterior; substituída pela página do arquivo canônico."
+    },
+    {
+      "id": "M3",
+      "titulo": "Apresentação Final — Milestone 3 · 15 slides",
+      "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+      "page": "0:1",
+      "frames": 15,
+      "slides": 15,
+      "dimensoes": "1920x1080",
+      "classificacao": "HISTÓRICO · NÃO HOMOLOGADO (versão v1 preservada)",
+      "exportado": true,
+      "png_novos": 14,
+      "nao_versionados": [
+        "2:12 (fotos)"
+      ],
+      "notas_ocultas": 15,
+      "duracao_prevista": "13:45",
+      "pasta": "acervo/01-apresentacoes/m3-final"
+    },
+    {
+      "id": "M3-RES",
+      "titulo": "Reserva — perguntas do professor (fora dos 15 slides)",
+      "figma_file": "Zd6KzeEU816Hubpjvr9nX3",
+      "page": "7:42",
+      "frames": 11,
+      "slides": 11,
+      "dimensoes": "1920x1080",
+      "classificacao": "HISTÓRICO · NÃO HOMOLOGADO (versão v1 preservada)",
+      "exportado": true,
+      "png_novos": 11,
+      "notas_ocultas": 0,
+      "pasta": "acervo/01-apresentacoes/m3-final/reserva"
+    },
+    {
+      "id": "M3-HTML",
+      "titulo": "Rede de Apoio — Apresentação Final M3 (HTML)",
+      "arquivo": "entrega/m3-final-2026/APRESENTACAO_FINAL_M3.html",
+      "slides": 12,
+      "classificacao": "RASCUNHO · NÃO HOMOLOGADO",
+      "exportado": false,
+      "motivo": "Já versionado no pacote congelado; roteiro preliminar de 28/11 (L29)."
+    }
+  ]
+}

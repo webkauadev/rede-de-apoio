@@ -61,3 +61,33 @@ Em 2026-10-27 foram executadas revisões técnicas sucessivas, com [relatório d
 - [ ] Obter validação final da equipe/professor; não declarar homologação por inferência.
 
 **Estado de entrega:** documentação **homologada pelo solicitante para versionamento e uso como base de apresentação, com ressalvas**; pranchas conferidas visualmente em capturas de inspeção. Validação acadêmica dos professores, revisão técnica independente e testes da aplicação permanecem pendentes. O registro não equivale a validação da CI ou MySQL em runtime.
+
+## Complementação UML — Rodadas 4P a 4P.2
+
+> **Integração candidata — Rodada 4P.2 (2026-11-30).** Conteúdo integrado na branch `docs/m3-documentacao-base-20261128` (PR #140, Draft) a partir das decisões D-01–D-19 e DC-01–DC-03 e das regras RC-01–RC-07, **autorizadas individualmente pelo usuário (Kauã Fernandes)**. **Não** é aprovação coletiva da equipe, validação da cliente nem homologação docente; a baseline aprovada acima permanece inalterada. Origem e justificativa: [`entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md`](../../../entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md).
+
+| Diagrama | Frame (Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `8092:3326`) | Exportações |
+|---|---|---|
+| MT-01 · Solicitação de troca | `8093:3326` | `entrega/m3-final-2026/img/uml/m3-4p/MT-01_8093-3326.{png,svg}` |
+| MT-02 · Tarefa | `8094:3326` | `…/MT-02_8094-3326.{png,svg}` |
+| MT-03 · Plantão | `8095:3326` | `…/MT-03_8095-3326.{png,svg}` |
+| MT-04 · Anexo | `8095:3364` | `…/MT-04_8095-3364.{png,svg}` |
+| SQ-IDEM · Conclusão idempotente | `8096:3326` | `…/SQ-IDEM_8096-3326.{png,svg}` |
+
+Especificação: `entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md` §14 e §15. As pranchas gerais (AT-G, UC-G, SQ-G, CL-G, DB-G, EER-G) e os artefatos da M2 não foram alterados.
+
+## Sincronização UML e relacional — Rodada 4P.4
+
+Versões candidatas no Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `8117:3326` (originais preservados no Figma canônico):
+
+| Diagrama | Frame | Exportações (`entrega/m3-final-2026/img/uml/m3-4p4/`) | Alteração |
+|---|---|---|---|
+| CL-02 candidato | `8117:3327` | `CL-02-C_8117-3327.{png,svg}` | Encerramento, autoria, cancelar(), invalidar() |
+| UC-02 candidato | `8118:3326` | `UC-02-C_8118-3326.{png,svg}` | Caso "Cancelar solicitação de troca"; NT-02 |
+| SQ-02 candidato | `8119:3326` | `SQ-02-C_8119-3326.{png,svg}` | Rejeição de não pendente; atualização condicional; nota ref |
+| DB-B candidato | `8120:3326` | `DB-B-C_8120-3326.{png,svg}` | 5 colunas e 2 FKs da MIG-01 |
+| CL-G candidato | `8121:3326` | `CL-G-C_8121-3326.{png,svg}` | SolicitacaoTrocaPlantao atualizada |
+| DB-G candidato | `8122:3326` | `DB-G-C_8122-3326.{png,svg}` | V1.1, 81 FKs |
+| EER-G candidato | `8122:3453` | `EER-G-C_8122-3453.{png,svg}` | 81 FKs, `.mwb` V1.1 |
+
+AT-G, SQ-G e UC-G: omissão didática justificada (seção "Situação na Rodada 4P.4" de cada especificação).

@@ -25,3 +25,7 @@ Partições: Familiar Iniciador / Principal; Sistema / Serviços; Responsável A
 - **Inspeção visual 2026-10-27:** legenda da pré-condição e três raias conferidas em captura após alteração; em auditoria de terceira rodada, corrigida **a ordem da autorização prévia à exposição e à escrita**, conforme [AG3-001/002](AUDITORIA-RODADA-3-2026-10-27.md). Esta trilha cobre solicitação de **escrita**, não a consulta isolada da Pessoa Idosa.
 
 **Pendente:** validar com equipe/professor semântica das raias, realização de cuidado versus registro de fato, e visibilidade em projetor.
+
+## Situação na Rodada 4P.4
+
+> **Rodada 4P.4 — omissão didática justificada.** Este diagrama não detalha a troca de plantão; a jornada geral (planejar, autorizar, registrar, corrigir) não muda com RC-01, RC-02, DC-01 ou MIG-01. Cancelamento e invalidação da troca estão em MT-01, MT-03, SQ-02 candidato e UC-02 candidato. Nenhuma versão candidata foi criada.

@@ -23,3 +23,7 @@ Atores exteriores à fronteira: Familiar Principal; Familiar de Apoio / Emergên
 Fontes: [UC-01](../especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md), [UC-02](../especificacao-para-figma/dominio-B-organizacao/UC-02.md), [UC-03](../especificacao-para-figma/dominio-C-registros/UC-03.md), [permissões](../../02_BUSINESS_RULES/PERMISSIONS_MATRIX.md), [aulas 8–14](../diretrizes-professor.md).
 
 **Revisão aplicada em 2026-10-27:** ator genérico substituído pelos familiares de Apoio/Emergência e o segundo objetivo substituído por *Solicitar troca de plantão*, baseado em UC-02. As condições de escrita/correção constam do rodapé da prancha. **Pendente:** validação completa das 16 associações e sua cobertura RF/US, não inferir equivalência com o UC integral. Para cobertura integral, consultar os três UC existentes.
+
+## Situação na Rodada 4P.4
+
+> **Rodada 4P.4 — omissão didática justificada.** Este diagrama não detalha a troca de plantão; o recorte executivo mostra 16 objetivos e já inclui "Solicitar troca de plantão"; o cancelamento é fluxo alternativo de U-16 e está no UC-02 candidato. Nenhuma versão candidata foi criada.

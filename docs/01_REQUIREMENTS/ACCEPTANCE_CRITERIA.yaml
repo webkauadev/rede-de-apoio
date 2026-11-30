@@ -58,3 +58,24 @@ coverage:
   approved_stories: 36
   expected_stories: 36
   missing: []
+
+# Rodada 4P.2 (2026-11-30): critérios complementares CANDIDATOS, separados da baseline aprovada.
+# A baseline acima (125 critérios aprovados em US-001–US-036, P01/#73) não foi alterada.
+complementary_criteria:
+  status: candidate_user_authorized
+  authorization: "Autorização individual do usuário (Kauã Fernandes) em 2026-11-29 (D-02, D-08) e 2026-11-30 (DC-01); não é aprovação coletiva, validação da cliente nem homologação docente."
+  source: entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md
+  baseline_unchanged: true
+  criteria:
+    CC-01:
+      story: US-012
+      rule: RC-01
+      text: "O solicitante consegue cancelar a própria solicitação enquanto ela estiver pendente e o plantão não estiver encerrado; o plantão não é alterado."
+    CC-02:
+      story: US-013
+      rule: RC-02
+      text: "Uma solicitação cuja versão do plantão deixou de ser válida, cujo plantão foi cancelado ou cujo plantão atingiu o horário final é invalidada e não pode mais ser aceita nem recusada; quem tentar responder recebe o resultado da invalidação."
+    CC-03:
+      story: US-012
+      rule: RC-07
+      text: "Só o responsável designado do plantão pode solicitar a troca, indicando um destinatário com vínculo ativo na mesma rede."

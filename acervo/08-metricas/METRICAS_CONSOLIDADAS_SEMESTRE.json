@@ -1,0 +1,781 @@
+{
+  "coleta": {
+    "executada_em": "2026-11-29T15:34:16.263249-04:00",
+    "fuso": "America/Porto_Velho (UTC−4)",
+    "projeto_id": 492,
+    "issues": 190,
+    "metodo": "GET autenticado na API REST v4, paginação completa (issues state=all, resource_label_events, resource_state_events, resource_milestone_events, notes)"
+  },
+  "milestones": {
+    "Milestone 3 (Final)": {
+      "id": 35,
+      "iid": 3,
+      "start_date": "2026-10-21",
+      "due_date": "2026-12-08",
+      "state": "active"
+    },
+    "Milestone 2": {
+      "id": 34,
+      "iid": 2,
+      "start_date": "2026-09-16",
+      "due_date": "2026-10-20",
+      "state": "active"
+    },
+    "Milestone 1": {
+      "id": 33,
+      "iid": 1,
+      "start_date": "2026-07-21",
+      "due_date": "2026-09-15",
+      "state": "active"
+    }
+  },
+  "por_milestone": {
+    "Milestone 1": {
+      "issues_cadastradas": 70,
+      "fechadas_nativamente": 0,
+      "estado_atual": {
+        "opened": 70
+      },
+      "com_label_closed": 70,
+      "em_doing_agora": 0,
+      "so_backlog_agora": 0,
+      "sem_evento_doing_antes_do_closed": 32,
+      "label_closed_removida_alguma_vez": 1,
+      "oficial": {
+        "throughput_fechamento_nativo": 0,
+        "lead_time": "indisponível — nenhum fechamento definitivo (1 fechamento revertido na #34, M1; convenção operacional da equipe)",
+        "cycle_time": "indisponível — nenhum fechamento definitivo (1 fechamento revertido na #34, M1; convenção operacional da equipe)"
+      },
+      "quadro_label": {
+        "lead_time": {
+          "n": 70,
+          "min_h": 50.05,
+          "p25_h": 185.5,
+          "mediana_h": 351.17,
+          "media_h": 305.15,
+          "p75_h": 380.19,
+          "p85_h": 392.59,
+          "max_h": 406.06,
+          "mediana_d": 14.63,
+          "media_d": 12.71
+        },
+        "cycle_time": {
+          "n": 38,
+          "min_h": 0.0,
+          "p25_h": 1.42,
+          "mediana_h": 2.29,
+          "media_h": 10.44,
+          "p75_h": 5.44,
+          "p85_h": 21.46,
+          "max_h": 167.43,
+          "mediana_d": 0.1,
+          "media_d": 0.43
+        },
+        "throughput_semanal": {
+          "2026-S36": 16,
+          "2026-S37": 54
+        }
+      },
+      "criacao_semanal": {
+        "2026-S35": 66,
+        "2026-S36": 3,
+        "2026-S37": 1
+      },
+      "primeira_criacao": "2026-08-25T19:45:14.423000-04:00",
+      "ultima_criacao": "2026-09-09T09:10:10.547000-04:00",
+      "primeira_label_closed": "2026-09-01T16:23:41.710000-04:00",
+      "ultima_label_closed": "2026-09-11T19:13:38.555000-04:00",
+      "tipos": {
+        "type::Documentation": 68
+      },
+      "tamanhos": {
+        "size::M": 45,
+        "size::L": 14,
+        "size::S": 9,
+        "size::XL": 2
+      },
+      "autores": {
+        "Kaua Fernandes": 19,
+        "David Balbino": 18,
+        "Henrique Bonatto": 16,
+        "Ruan Nogueira": 17
+      },
+      "assignees": {
+        "Kaua Fernandes": 20,
+        "David Balbino": 17,
+        "Henrique Bonatto": 16,
+        "Ruan Nogueira": 17
+      },
+      "sem_assignee": 0,
+      "wip_janela": {
+        "inicio": "2026-07-21T00:00:00-04:00",
+        "fim": "2026-09-16T00:00:00-04:00",
+        "medio_ponderado": 0.29,
+        "maximo": 4,
+        "ao_final": 0
+      }
+    },
+    "Milestone 2": {
+      "issues_cadastradas": 96,
+      "fechadas_nativamente": 0,
+      "estado_atual": {
+        "opened": 96
+      },
+      "com_label_closed": 96,
+      "em_doing_agora": 0,
+      "so_backlog_agora": 0,
+      "sem_evento_doing_antes_do_closed": 16,
+      "label_closed_removida_alguma_vez": 0,
+      "oficial": {
+        "throughput_fechamento_nativo": 0,
+        "lead_time": "indisponível — nenhum fechamento definitivo (1 fechamento revertido na #34, M1; convenção operacional da equipe)",
+        "cycle_time": "indisponível — nenhum fechamento definitivo (1 fechamento revertido na #34, M1; convenção operacional da equipe)"
+      },
+      "quadro_label": {
+        "lead_time": {
+          "n": 96,
+          "min_h": 39.94,
+          "p25_h": 66.35,
+          "mediana_h": 75.96,
+          "media_h": 85.73,
+          "p75_h": 115.89,
+          "p85_h": 124.37,
+          "max_h": 145.91,
+          "mediana_d": 3.17,
+          "media_d": 3.57
+        },
+        "cycle_time": {
+          "n": 80,
+          "min_h": 0.17,
+          "p25_h": 0.68,
+          "mediana_h": 1.08,
+          "media_h": 3.93,
+          "p75_h": 3.26,
+          "p85_h": 6.94,
+          "max_h": 53.36,
+          "mediana_d": 0.04,
+          "media_d": 0.16
+        },
+        "throughput_semanal": {
+          "2026-S42": 87,
+          "2026-S43": 9
+        }
+      },
+      "criacao_semanal": {
+        "2026-S42": 96
+      },
+      "primeira_criacao": "2026-10-13T17:08:06.590000-04:00",
+      "ultima_criacao": "2026-10-13T17:11:20.432000-04:00",
+      "primeira_label_closed": "2026-10-15T09:05:49.462000-04:00",
+      "ultima_label_closed": "2026-10-19T19:06:08.706000-04:00",
+      "tipos": {
+        "type::Documentation": 96
+      },
+      "tamanhos": {
+        "size::M": 96
+      },
+      "autores": {
+        "Kaua Fernandes": 96
+      },
+      "assignees": {
+        "Kaua Fernandes": 24,
+        "Henrique Bonatto": 24,
+        "Ruan Nogueira": 24,
+        "David Balbino": 24
+      },
+      "sem_assignee": 0,
+      "wip_janela": {
+        "inicio": "2026-09-16T00:00:00-04:00",
+        "fim": "2026-10-21T00:00:00-04:00",
+        "medio_ponderado": 0.374,
+        "maximo": 4,
+        "ao_final": 0
+      }
+    },
+    "Milestone 3 (Final)": {
+      "issues_cadastradas": 24,
+      "fechadas_nativamente": 0,
+      "estado_atual": {
+        "opened": 24
+      },
+      "com_label_closed": 20,
+      "em_doing_agora": 1,
+      "so_backlog_agora": 3,
+      "sem_evento_doing_antes_do_closed": 0,
+      "label_closed_removida_alguma_vez": 0,
+      "oficial": {
+        "throughput_fechamento_nativo": 0,
+        "lead_time": "indisponível — nenhum fechamento definitivo (1 fechamento revertido na #34, M1; convenção operacional da equipe)",
+        "cycle_time": "indisponível — nenhum fechamento definitivo (1 fechamento revertido na #34, M1; convenção operacional da equipe)"
+      },
+      "quadro_label": {
+        "lead_time": {
+          "n": 20,
+          "min_h": 45.43,
+          "p25_h": 142.62,
+          "mediana_h": 199.25,
+          "media_h": 226.2,
+          "p75_h": 328.68,
+          "p85_h": 391.78,
+          "max_h": 425.08,
+          "mediana_d": 8.3,
+          "media_d": 9.43
+        },
+        "cycle_time": {
+          "n": 20,
+          "min_h": 5.1,
+          "p25_h": 24.0,
+          "mediana_h": 28.52,
+          "media_h": 61.41,
+          "p75_h": 76.82,
+          "p85_h": 112.11,
+          "max_h": 383.03,
+          "mediana_d": 1.19,
+          "media_d": 2.56
+        },
+        "throughput_semanal": {
+          "2026-S46": 3,
+          "2026-S47": 9,
+          "2026-S48": 8
+        }
+      },
+      "criacao_semanal": {
+        "2026-S46": 24
+      },
+      "primeira_criacao": "2026-11-11T21:32:40.188000-04:00",
+      "ultima_criacao": "2026-11-11T22:01:15.797000-04:00",
+      "primeira_label_closed": "2026-11-13T19:07:01.617000-04:00",
+      "ultima_label_closed": "2026-11-29T15:01:43.297000-04:00",
+      "tipos": {
+        "type::Documentation": 19,
+        "type::Chore": 5
+      },
+      "tamanhos": {
+        "size::S": 4,
+        "size::M": 12,
+        "size::L": 8
+      },
+      "autores": {
+        "Kaua Fernandes": 24
+      },
+      "assignees": {
+        "Kaua Fernandes": 1,
+        "Henrique Bonatto": 6,
+        "Ruan Nogueira": 6,
+        "David Balbino": 6
+      },
+      "sem_assignee": 5,
+      "wip_janela": {
+        "inicio": "2026-10-21T00:00:00-04:00",
+        "fim": "2026-11-29T15:34:16.263249-04:00",
+        "medio_ponderado": 1.291,
+        "maximo": 5,
+        "ao_final": 1
+      }
+    }
+  },
+  "semestre": {
+    "issues_cadastradas": 190,
+    "fechadas_nativamente": 0,
+    "estado_atual": {
+      "opened": 190
+    },
+    "com_label_closed": 186,
+    "em_doing_agora": 1,
+    "so_backlog_agora": 3,
+    "sem_evento_doing_antes_do_closed": 48,
+    "label_closed_removida_alguma_vez": 1,
+    "oficial": {
+      "throughput_fechamento_nativo": 0,
+      "lead_time": "indisponível — nenhum fechamento definitivo (1 fechamento revertido na #34, M1; convenção operacional da equipe)",
+      "cycle_time": "indisponível — nenhum fechamento definitivo (1 fechamento revertido na #34, M1; convenção operacional da equipe)"
+    },
+    "quadro_label": {
+      "lead_time": {
+        "n": 186,
+        "min_h": 39.94,
+        "p25_h": 75.05,
+        "mediana_h": 125.37,
+        "media_h": 183.41,
+        "p75_h": 331.2,
+        "p85_h": 356.4,
+        "max_h": 425.08,
+        "mediana_d": 5.22,
+        "media_d": 7.64
+      },
+      "cycle_time": {
+        "n": 138,
+        "min_h": 0.0,
+        "p25_h": 0.81,
+        "mediana_h": 1.73,
+        "media_h": 14.05,
+        "p75_h": 12.15,
+        "p85_h": 23.93,
+        "max_h": 383.03,
+        "mediana_d": 0.07,
+        "media_d": 0.59
+      },
+      "throughput_semanal": {
+        "2026-S36": 16,
+        "2026-S37": 54,
+        "2026-S42": 87,
+        "2026-S43": 9,
+        "2026-S46": 3,
+        "2026-S47": 9,
+        "2026-S48": 8
+      }
+    },
+    "criacao_semanal": {
+      "2026-S35": 66,
+      "2026-S36": 3,
+      "2026-S37": 1,
+      "2026-S42": 96,
+      "2026-S46": 24
+    },
+    "primeira_criacao": "2026-08-25T19:45:14.423000-04:00",
+    "ultima_criacao": "2026-11-11T22:01:15.797000-04:00",
+    "primeira_label_closed": "2026-09-01T16:23:41.710000-04:00",
+    "ultima_label_closed": "2026-11-29T15:01:43.297000-04:00",
+    "tipos": {
+      "type::Documentation": 183,
+      "type::Chore": 5
+    },
+    "tamanhos": {
+      "size::S": 13,
+      "size::M": 153,
+      "size::L": 22,
+      "size::XL": 2
+    },
+    "autores": {
+      "Kaua Fernandes": 139,
+      "David Balbino": 18,
+      "Henrique Bonatto": 16,
+      "Ruan Nogueira": 17
+    },
+    "assignees": {
+      "Kaua Fernandes": 45,
+      "Henrique Bonatto": 46,
+      "Ruan Nogueira": 47,
+      "David Balbino": 47
+    },
+    "sem_assignee": 5,
+    "wip_janela": {
+      "inicio": "2026-08-31T22:00:39.341000-04:00",
+      "fim": "2026-11-29T15:34:16.263249-04:00",
+      "medio_ponderado": 0.901,
+      "maximo": 5,
+      "ao_final": 1
+    }
+  },
+  "wip": {
+    "atual": 1,
+    "maximo_semestre": 5,
+    "momentos_de_maximo": [
+      "2026-11-12T19:16:50.907000-04:00",
+      "2026-11-13T20:57:18.483000-04:00",
+      "2026-11-14T22:19:17.239000-04:00",
+      "2026-11-16T19:56:43.909000-04:00",
+      "2026-11-18T19:41:12.893000-04:00"
+    ],
+    "inicio_primeiro_doing": "2026-08-31T22:00:39.341000-04:00",
+    "serie_diaria_fim_do_dia": {
+      "2026-08-31": 3,
+      "2026-09-01": 2,
+      "2026-09-02": 2,
+      "2026-09-03": 2,
+      "2026-09-04": 1,
+      "2026-09-05": 1,
+      "2026-09-06": 1,
+      "2026-09-07": 1,
+      "2026-09-08": 0,
+      "2026-09-09": 1,
+      "2026-09-10": 2,
+      "2026-09-11": 0,
+      "2026-09-12": 0,
+      "2026-09-13": 0,
+      "2026-09-14": 0,
+      "2026-09-15": 0,
+      "2026-09-16": 0,
+      "2026-09-17": 0,
+      "2026-09-18": 0,
+      "2026-09-19": 0,
+      "2026-09-20": 0,
+      "2026-09-21": 0,
+      "2026-09-22": 0,
+      "2026-09-23": 0,
+      "2026-09-24": 0,
+      "2026-09-25": 0,
+      "2026-09-26": 0,
+      "2026-09-27": 0,
+      "2026-09-28": 0,
+      "2026-09-29": 0,
+      "2026-09-30": 0,
+      "2026-10-01": 0,
+      "2026-10-02": 0,
+      "2026-10-03": 0,
+      "2026-10-04": 0,
+      "2026-10-05": 0,
+      "2026-10-06": 0,
+      "2026-10-07": 0,
+      "2026-10-08": 0,
+      "2026-10-09": 0,
+      "2026-10-10": 0,
+      "2026-10-11": 0,
+      "2026-10-12": 0,
+      "2026-10-13": 1,
+      "2026-10-14": 1,
+      "2026-10-15": 2,
+      "2026-10-16": 3,
+      "2026-10-17": 2,
+      "2026-10-18": 3,
+      "2026-10-19": 0,
+      "2026-10-20": 0,
+      "2026-10-21": 0,
+      "2026-10-22": 0,
+      "2026-10-23": 0,
+      "2026-10-24": 0,
+      "2026-10-25": 0,
+      "2026-10-26": 0,
+      "2026-10-27": 0,
+      "2026-10-28": 0,
+      "2026-10-29": 0,
+      "2026-10-30": 0,
+      "2026-10-31": 0,
+      "2026-11-01": 0,
+      "2026-11-02": 0,
+      "2026-11-03": 0,
+      "2026-11-04": 0,
+      "2026-11-05": 0,
+      "2026-11-06": 0,
+      "2026-11-07": 0,
+      "2026-11-08": 0,
+      "2026-11-09": 0,
+      "2026-11-10": 0,
+      "2026-11-11": 0,
+      "2026-11-12": 5,
+      "2026-11-13": 4,
+      "2026-11-14": 4,
+      "2026-11-15": 4,
+      "2026-11-16": 5,
+      "2026-11-17": 3,
+      "2026-11-18": 5,
+      "2026-11-19": 3,
+      "2026-11-20": 3,
+      "2026-11-21": 3,
+      "2026-11-22": 3,
+      "2026-11-23": 2,
+      "2026-11-24": 3,
+      "2026-11-25": 2,
+      "2026-11-26": 1,
+      "2026-11-27": 1,
+      "2026-11-28": 1,
+      "2026-11-29": 1
+    },
+    "maximo_diario": {
+      "2026-08-31": 3,
+      "2026-09-01": 4,
+      "2026-09-02": 4,
+      "2026-09-03": 2,
+      "2026-09-04": 2,
+      "2026-09-05": 1,
+      "2026-09-06": 1,
+      "2026-09-07": 1,
+      "2026-09-08": 1,
+      "2026-09-09": 4,
+      "2026-09-10": 4,
+      "2026-09-11": 3,
+      "2026-09-12": 0,
+      "2026-09-13": 0,
+      "2026-09-14": 0,
+      "2026-09-15": 0,
+      "2026-09-16": 0,
+      "2026-09-17": 0,
+      "2026-09-18": 0,
+      "2026-09-19": 0,
+      "2026-09-20": 0,
+      "2026-09-21": 0,
+      "2026-09-22": 0,
+      "2026-09-23": 0,
+      "2026-09-24": 0,
+      "2026-09-25": 0,
+      "2026-09-26": 0,
+      "2026-09-27": 0,
+      "2026-09-28": 0,
+      "2026-09-29": 0,
+      "2026-09-30": 0,
+      "2026-10-01": 0,
+      "2026-10-02": 0,
+      "2026-10-03": 0,
+      "2026-10-04": 0,
+      "2026-10-05": 0,
+      "2026-10-06": 0,
+      "2026-10-07": 0,
+      "2026-10-08": 0,
+      "2026-10-09": 0,
+      "2026-10-10": 0,
+      "2026-10-11": 0,
+      "2026-10-12": 0,
+      "2026-10-13": 1,
+      "2026-10-14": 1,
+      "2026-10-15": 3,
+      "2026-10-16": 4,
+      "2026-10-17": 4,
+      "2026-10-18": 4,
+      "2026-10-19": 3,
+      "2026-10-20": 0,
+      "2026-10-21": 0,
+      "2026-10-22": 0,
+      "2026-10-23": 0,
+      "2026-10-24": 0,
+      "2026-10-25": 0,
+      "2026-10-26": 0,
+      "2026-10-27": 0,
+      "2026-10-28": 0,
+      "2026-10-29": 0,
+      "2026-10-30": 0,
+      "2026-10-31": 0,
+      "2026-11-01": 0,
+      "2026-11-02": 0,
+      "2026-11-03": 0,
+      "2026-11-04": 0,
+      "2026-11-05": 0,
+      "2026-11-06": 0,
+      "2026-11-07": 0,
+      "2026-11-08": 0,
+      "2026-11-09": 0,
+      "2026-11-10": 0,
+      "2026-11-11": 0,
+      "2026-11-12": 5,
+      "2026-11-13": 5,
+      "2026-11-14": 5,
+      "2026-11-15": 4,
+      "2026-11-16": 5,
+      "2026-11-17": 5,
+      "2026-11-18": 5,
+      "2026-11-19": 5,
+      "2026-11-20": 3,
+      "2026-11-21": 4,
+      "2026-11-22": 3,
+      "2026-11-23": 3,
+      "2026-11-24": 3,
+      "2026-11-25": 3,
+      "2026-11-26": 2,
+      "2026-11-27": 1,
+      "2026-11-28": 2,
+      "2026-11-29": 1
+    }
+  },
+  "state_events": [
+    {
+      "iid": 34,
+      "eventos": [
+        [
+          "closed",
+          "2026-09-09T18:31:33.176Z"
+        ],
+        [
+          "reopened",
+          "2026-09-09T18:31:42.567Z"
+        ]
+      ]
+    }
+  ],
+  "issues_atipicas": [
+    {
+      "iid": 278,
+      "ms": "Milestone 3 (Final)",
+      "labels": [
+        "prio::P2",
+        "size::S",
+        "type::Documentation",
+        "workflow::Backlog"
+      ]
+    },
+    {
+      "iid": 277,
+      "ms": "Milestone 3 (Final)",
+      "labels": [
+        "prio::P1",
+        "size::M",
+        "type::Documentation",
+        "workflow::Backlog"
+      ]
+    },
+    {
+      "iid": 276,
+      "ms": "Milestone 3 (Final)",
+      "labels": [
+        "prio::P2",
+        "size::M",
+        "type::Chore",
+        "workflow::Backlog"
+      ]
+    },
+    {
+      "iid": 275,
+      "ms": "Milestone 3 (Final)",
+      "labels": [
+        "prio::P1",
+        "size::M",
+        "type::Documentation",
+        "workflow::Backlog",
+        "workflow::Doing"
+      ]
+    }
+  ],
+  "definicoes": {
+    "fonte": "R67 §2 e §6; oficina de Kanban (R70) §5",
+    "throughput": "issues fechadas nativamente por semana",
+    "lead_time": "criação → fechamento",
+    "cycle_time": "entrada em workflow::Doing → fechamento",
+    "wip": "issues com workflow::Doing num dado momento",
+    "indicador_quadro": "mesmas fórmulas usando a última adição de workflow::Closed (aceite da equipe), apenas como indicador operacional"
+  },
+  "comparacao_apresentado": {
+    "M1": {
+      "slide": "6023:1166",
+      "apresentado": {
+        "issues": 70,
+        "lead_mediana": "15d",
+        "cycle_mediana": "2h (38/70)",
+        "throughput": {
+          "S36": 16,
+          "S37": 54
+        }
+      },
+      "situacao": "confere"
+    },
+    "M2": {
+      "slide": "6330:3456",
+      "apresentado": {
+        "issues": 96,
+        "lead_mediana": "3d",
+        "cycle_mediana": "1h",
+        "throughput": {
+          "S42": 77,
+          "S43": 19
+        }
+      },
+      "situacao": "throughput diverge: slide usou semana ISO em UTC; em UTC−4 é S42 87 / S43 9",
+      "issues_deslocadas_pelo_fuso": 10
+    },
+    "M3": {
+      "slide": "6:83",
+      "apresentado": {
+        "issues": 24,
+        "label_closed": 19,
+        "throughput": 0,
+        "wip": 1,
+        "wip_max": 5
+      },
+      "situacao": "atualizado: 20 com label Closed após movimentação de 29/11 15:01 (#274 Closed, #275 Doing)"
+    }
+  },
+  "movimentacao_por_integrante": {
+    "M1": {
+      "Ruan Nogueira": 30,
+      "Kaua Fernandes": 28,
+      "David Balbino": 26,
+      "Henrique Bonatto": 26
+    },
+    "M2": {
+      "Kaua Fernandes": 44,
+      "Henrique Bonatto": 44,
+      "Ruan Nogueira": 44,
+      "David Balbino": 44
+    },
+    "M3": {
+      "Henrique Bonatto": 12,
+      "Ruan Nogueira": 12,
+      "David Balbino": 12,
+      "Kaua Fernandes": 5
+    }
+  },
+  "eventos_especiais": {
+    "issue_34": "fechada nativamente 09/09/2026 14:31:33 e reaberta 9 s depois",
+    "issue_51": "label workflow::Closed removida uma vez (M1)",
+    "multiplos_doing": "1 issue da M1 entrou em Doing duas vezes; Cycle Time usa a primeira entrada"
+  },
+  "correcoes_m3_final_02": {
+    "fechamento_nativo": {
+      "issues_fechadas_atualmente": 0,
+      "eventos_historicos_de_fechamento": 1,
+      "fechamentos_revertidos": 1,
+      "fechamentos_definitivos_elegiveis": 0,
+      "conclusoes_quadro": 186,
+      "detalhe": "#34 closed 2026-09-09T14:31:33-04:00, reopened 14:31:42-04:00"
+    },
+    "convencao_reabertura": "Throughput oficial conta apenas fechamentos vigentes; Lead/Cycle oficiais usam o último fechamento vigente; no quadro cada issue conta uma vez na última adição de workflow::Closed",
+    "fuso": {
+      "convencao": "America/Porto_Velho (UTC-4) para todas as milestones",
+      "issues_m2_deslocadas": [
+        170,
+        190,
+        191,
+        192,
+        193,
+        206,
+        207,
+        232,
+        233,
+        234
+      ],
+      "m1_m3_deslocadas": 0
+    },
+    "wip_limite": {
+      "texto_oficina": "1 a 2 itens por integrante em Doing; grupo de 4 -> limite entre 4 e 6",
+      "interpretacao": "teto sugerido",
+      "maximo": 5,
+      "semanas_acima_de_4": [
+        "2026-S46",
+        "2026-S47"
+      ],
+      "medio": 0.901
+    },
+    "serie_semanal_conclusoes_quadro": {
+      "2026-S35": 0,
+      "2026-S36": 16,
+      "2026-S37": 54,
+      "2026-S38": 0,
+      "2026-S39": 0,
+      "2026-S40": 0,
+      "2026-S41": 0,
+      "2026-S42": 87,
+      "2026-S43": 9,
+      "2026-S44": 0,
+      "2026-S45": 0,
+      "2026-S46": 3,
+      "2026-S47": 9,
+      "2026-S48": 8
+    },
+    "serie_semanal_wip_max": {
+      "2026-S35": 0,
+      "2026-S36": 4,
+      "2026-S37": 4,
+      "2026-S38": 0,
+      "2026-S39": 0,
+      "2026-S40": 0,
+      "2026-S41": 0,
+      "2026-S42": 4,
+      "2026-S43": 3,
+      "2026-S44": 0,
+      "2026-S45": 0,
+      "2026-S46": 5,
+      "2026-S47": 5,
+      "2026-S48": 3
+    },
+    "observacao_series": "S48 parcial até 2026-11-29 15:34 UTC-4; S49+ sem dados"
+  },
+  "correcoes_m3_final_03": {
+    "cycle_time_denominador": {
+      "M1": "38/70",
+      "M2": "80/96",
+      "M3": "20/20",
+      "semestre": "138/186",
+      "populacao_total": 190,
+      "definicao": "elegíveis (com passagem por Doing) / issues com label workflow::Closed"
+    },
+    "throughput_oficial": "0 por fechamentos definitivos, segundo convenção operacional da equipe (reabertura não conta); não é determinação explícita do professor",
+    "fechamento_nativo": "1 evento histórico (#34), revertido; 0 issues fechadas atualmente"
+  }
+}

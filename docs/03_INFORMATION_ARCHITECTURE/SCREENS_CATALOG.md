@@ -209,3 +209,7 @@ T03–T15 compõem a experiência read-only autorizada da Pessoa Idosa (whitelis
 - **Kauã: 8** — US-015, US-029–US-035.
 
 A distribuição anterior deste arquivo (9/9/9/8 = 35) não incluía US-036, aprovada em 2026-09-14 e atribuída a David.
+
+## Telas base no protótipo candidato (Rodada 4P.4)
+
+As 17 telas (T01–T17) continuam as mesmas do catálogo canônico; no protótipo candidato (Figma de trabalho, página `8098:3326`) elas têm os frames registrados em `docs/07_AI_CONTEXT/SCREEN_REGISTRY.yaml` (`candidate_prototype_4p4.base_frames`) e exportados em `entrega/m3-final-2026/img/prototipo/candidato-4p4/T01_…png` a `T17_…png`. Nenhuma tela nova foi criada; os estados candidatos (cancelamento, invalidação, 409, N01, administração, correção versionada, posologia, Pessoa Idosa) são deltas das telas base. **Situação:** candidato, sem aprovação coletiva.

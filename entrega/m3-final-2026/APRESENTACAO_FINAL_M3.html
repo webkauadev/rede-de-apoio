@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rede de Apoio — Apresentação Final M3</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --ink: #13233a;
+    --muted: #51627a;
+    --brand: #1d4e89;
+    --brand-soft: #e4edf8;
+    --accent: #0f7b6c;
+    --line: #d5deea;
+    --wip-bg: #fff6e0;
+    --wip-line: #c98a00;
+    --wip-ink: #6b4a00;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0d1b2e; color: var(--ink);
+    font-family: "Geist", "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  #viewport { position: fixed; inset: 0; display: grid; place-items: center; overflow: hidden; }
+  #deck { width: 1600px; height: 900px; position: relative; transform-origin: center center; }
+  .slide { position: absolute; inset: 0; background: var(--bg); padding: 64px 80px 72px;
+    display: none; flex-direction: column; gap: 28px; }
+  .slide.active { display: flex; }
+  .kicker { font-size: 20px; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); font-weight: 700; }
+  h1 { font-size: 58px; line-height: 1.1; margin: 0; }
+  h2 { font-size: 46px; line-height: 1.15; margin: 0; }
+  .lead { font-size: 27px; line-height: 1.4; color: var(--muted); margin: 0; max-width: 1300px; }
+  p, li { font-size: 25px; line-height: 1.4; }
+  ul { margin: 0; padding-left: 28px; }
+  li { margin: 6px 0; }
+  .row { display: flex; gap: 40px; flex: 1; min-height: 0; }
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  .col.narrow { flex: 0 0 560px; }
+  .figure { flex: 1; min-height: 0; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 14px; display: flex; flex-direction: column; }
+  .figure img { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+  .caption { font-size: 17px; color: var(--muted); margin-top: 8px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; }
+  .stat b { display: block; font-size: 52px; color: var(--brand); line-height: 1; }
+  .stat span { font-size: 20px; color: var(--muted); }
+  .cards { display: grid; gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--brand);
+    border-radius: 12px; padding: 14px 20px; font-size: 23px; line-height: 1.35; }
+  .card small { display: block; font-size: 18px; color: var(--muted); margin-top: 4px; }
+  .thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; flex: 1; min-height: 0; }
+  .thumb { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px;
+    display: flex; flex-direction: column; min-height: 0; }
+  .thumb img { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+  .thumb strong { font-size: 19px; margin-top: 8px; }
+  .thumb span { font-size: 17px; color: var(--muted); }
+  .wip { border: 3px dashed var(--wip-line); background: var(--wip-bg); color: var(--wip-ink);
+    border-radius: 14px; padding: 16px 22px; font-size: 23px; line-height: 1.35; font-weight: 600; }
+  .wip small { display: block; font-weight: 400; font-size: 19px; margin-top: 4px; }
+  .metric { background: var(--surface); border: 2px dashed var(--line); border-radius: 14px; padding: 22px;
+    display: flex; flex-direction: column; gap: 6px; }
+  .metric b { font-size: 30px; }
+  .metric .val { font-size: 44px; color: var(--muted); }
+  .metric span { font-size: 19px; color: var(--muted); }
+  table { border-collapse: collapse; font-size: 22px; width: 100%; background: var(--surface); }
+  th, td { border: 1px solid var(--line); padding: 10px 14px; text-align: left; vertical-align: top; }
+  th { background: var(--brand-soft); }
+  .tag { display: inline-block; font-size: 17px; padding: 3px 10px; border-radius: 999px;
+    background: var(--brand-soft); color: var(--brand); font-weight: 700; }
+  .tag.no { background: #fde8e8; color: #8a1c1c; }
+  .tag.ok { background: #e3f4ef; color: var(--accent); }
+  .cover { background: linear-gradient(135deg, var(--brand) 0%, #163b68 60%, #0f2c4f 100%); color: #fff; justify-content: center; }
+  .cover h1 { font-size: 76px; color: #fff; }
+  .cover .lead { color: #d8e5f5; }
+  .cover .kicker { color: #9cc3ef; }
+  .team { display: flex; gap: 16px; flex-wrap: wrap; }
+  .team span { font-size: 24px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+    padding: 8px 18px; border-radius: 999px; }
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 24px; display: flex; justify-content: space-between;
+    font-size: 16px; color: var(--muted); }
+  .cover .foot { color: #b9cde6; }
+  .notes { display: none; }
+  #progress { position: fixed; left: 0; top: 0; height: 5px; background: #5aa0ee; width: 0; transition: width .2s; z-index: 5; }
+  #controls { position: fixed; right: 18px; bottom: 16px; display: flex; gap: 8px; align-items: center; z-index: 5;
+    font-size: 15px; color: #c8d6ea; }
+  #controls button { background: #1f3757; color: #fff; border: 1px solid #3b5a82; border-radius: 8px;
+    padding: 8px 12px; font-size: 15px; cursor: pointer; }
+  #controls button:hover { background: #2b4a73; }
+  #notesPanel { position: fixed; left: 16px; bottom: 16px; max-width: 46vw; max-height: 40vh; overflow: auto;
+    background: rgba(13,27,46,.95); color: #e6eef9; border: 1px solid #3b5a82; border-radius: 10px;
+    padding: 12px 16px; font-size: 15px; line-height: 1.45; display: none; z-index: 6; }
+  #notesPanel.show { display: block; }
+  @media print {
+    @page { size: 1600px 900px; margin: 0; }
+    html, body { background: #fff; height: auto; }
+    #viewport { position: static; display: block; overflow: visible; }
+    #deck { transform: none !important; width: 1600px; height: auto; }
+    .slide { display: flex !important; position: relative; width: 1600px; height: 900px;
+      page-break-after: always; break-after: page; }
+    #progress, #controls, #notesPanel { display: none !important; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="viewport"><div id="deck">
+
+<!-- 1 -->
+<section class="slide cover" data-time="0:45">
+  <div class="kicker">Fábrica de Software I · Milestone 3 (Final) · 2026</div>
+  <h1>Rede de Apoio a Cuidadores de Idosos</h1>
+  <p class="lead">Apresentação final com foco na <strong>modelagem do banco de dados</strong>.</p>
+  <div class="team"><span>David</span><span>Ruan</span><span>Henrique</span><span>Kauã Fernandes</span></div>
+  <p class="lead">Cliente: Giulia (RFP da disciplina)</p>
+  <div class="foot"><span>IFRO · Fábrica de Software I</span><span>Versão preliminar — em construção</span></div>
+  <aside class="notes">Tempo: 0:45. Apresentador: a definir. Fontes: README da entrega; RFP §4. Itens obrigatórios: descrição do produto e equipe (Diretrizes GERAIS §8). Foco da M3 da FS I: modelagem do banco, 10 a 15 minutos (§8.3).</aside>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-time="1:00">
+  <div class="kicker">Problema e contexto</div>
+  <h2>Cuidadores que revezam plantões perdem informação entre as trocas</h2>
+  <div class="row">
+    <div class="col">
+      <div class="cards">
+        <div class="card">Família e cuidadores contratados se revezam no cuidado de uma pessoa idosa.</div>
+        <div class="card">Entre um plantão e outro, perde-se o registro de medicação, sintomas e recomendações.</div>
+        <div class="card">Objetivo inicial: centralizar agenda de plantões, diário de cuidados e histórico de saúde.<small>RFP §1–2</small></div>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="wip" style="border-style:solid;border-color:var(--line);background:var(--surface);color:var(--ink);font-weight:400">
+        A RFP é <strong>ponto de partida</strong> da elicitação: ela não define as regras de negócio, que foram levantadas e documentadas pelo grupo.
+        <small>RFP §2–3</small>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Fontes: RFP (R69); projeto.md, capítulos 1–2</span><span>2 / 12</span></div>
+  <aside class="notes">Tempo: 1:00. Apresentador: a definir. Contexto da RFP: perda de informação sobre medicação administrada, sintomas do dia e recomendações médicas. Não apresentar a RFP como especificação fechada.</aside>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-time="1:00">
+  <div class="kicker">Requisitos que orientaram a modelagem</div>
+  <h2>O banco nasce dos requisitos e das regras de negócio</h2>
+  <div class="row">
+    <div class="col narrow">
+      <div class="stats" style="grid-template-columns:repeat(2,1fr)">
+        <div class="stat"><b>30</b><span>requisitos funcionais</span></div>
+        <div class="stat"><b>3</b><span>não funcionais</span></div>
+        <div class="stat"><b>36</b><span>User Stories</span></div>
+        <div class="stat"><b>125</b><span>critérios de aceite aprovados</span></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="cards">
+        <div class="card">Exatamente um Familiar Principal ativo por rede <small>RN-001</small></div>
+        <div class="card">Papéis familiares acumuláveis; Plantonista Atual é condição temporária <small>RN-002, RN-003</small></div>
+        <div class="card">Registros imutáveis; correção gera nova versão vinculada <small>RN-005, RN-006, RNF02</small></div>
+        <div class="card">Auditoria e acesso somente leitura da Pessoa Idosa <small>RNF03, RN-009</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Fontes: projeto.md, capítulos 4 e 11–13</span><span>3 / 12</span></div>
+  <aside class="notes">Tempo: 1:00. Apresentador: a definir. Critérios aprovados em P01/#73. Ressalvas Q01–Q09 e priorização D8 continuam em aberto (L09, L10); não afirmar que os requisitos foram validados com a cliente (L11).</aside>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-time="1:15">
+  <div class="kicker">Arquitetura dos dados</div>
+  <h2>Um modelo físico MySQL único</h2>
+  <div class="row">
+    <div class="col narrow">
+      <div class="stats" style="grid-template-columns:repeat(2,1fr)">
+        <div class="stat"><b>34</b><span>tabelas (InnoDB)</span></div>
+        <div class="stat"><b>79</b><span>chaves estrangeiras</span></div>
+      </div>
+      <div class="cards">
+        <div class="card">Modelo Workbench com <strong>6 diagramas</strong>: Geral e 5 temáticos.<small>São diagramas do modelo, não <code>CREATE VIEW</code> do SQL.</small></div>
+        <div class="card">Validação estrutural em MySQL 8.4.11 descartável (13/10/2026).</div>
+      </div>
+    </div>
+    <div class="figure">
+      <img src="../sql-eer/diagrama_geral.png" alt="Diagrama Geral do Workbench: 34 tabelas e 79 relações">
+      <div class="caption">Diagrama Geral (Workbench) — 34 tabelas / 79 conexões. Exportação nativa existente.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Fontes: projeto.md, seções 16.1–16.2; RELATORIO_FINAL.md</span><span>4 / 12</span></div>
+  <aside class="notes">Tempo: 1:15. Apresentador: a definir. SQL consolidado reúne as fontes database/mysql 001, 003, 004 e 005. O diagrama geral exige zoom; usar o SVG ou o .mwb para detalhe. A validação é estrutural, não de comportamento.</aside>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-time="1:30">
+  <div class="kicker">Modelo lógico</div>
+  <h2>Entidades centrais em torno da rede de cuidado</h2>
+  <div class="row">
+    <div class="col">
+      <div class="cards">
+        <div class="card"><strong>Identidade e Rede</strong><small>usuario, pessoa_idosa, rede_cuidado, membro_rede, atribuicao_papel_familiar</small></div>
+        <div class="card"><strong>Plantões e Tarefas</strong><small>plantao, solicitacao_troca_plantao, tarefa, conclusao_tarefa</small></div>
+        <div class="card"><strong>Medicação e Programação</strong><small>medicamento, regime_medicamento, horario_regime, ocorrencia_programada, administracao_medicamento</small></div>
+        <div class="card"><strong>Registro e Auditoria</strong><small>registro_cuidado, correcao_registro_cuidado, auditoria</small></div>
+      </div>
+      <p class="caption" style="font-size:19px">Recorte DB-G: 17 das 34 tabelas. É seletivo e não substitui o modelo físico.</p>
+    </div>
+    <div class="figure">
+      <img src="../sql-eer/diagrama_identidade_rede.png" alt="Diagrama temático Identidade e rede">
+      <div class="caption">Diagrama temático "Identidade e rede" (Workbench) — 10 tabelas / 14 conexões.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Fontes: projeto.md, seções 16.3 e 22.8.2</span><span>5 / 12</span></div>
+  <aside class="notes">Tempo: 1:30. Apresentador: a definir. A prancha DB-G existe só no Figma, sem exportação versionada (L32); por isso usamos o diagrama temático nativo do Workbench.</aside>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-time="1:30">
+  <div class="kicker">Modelo EER</div>
+  <h2>Cinco diagramas temáticos sobre um contexto comum</h2>
+  <div class="thumbs">
+    <div class="thumb"><img src="../sql-eer/diagrama_identidade_rede.png" alt="Identidade e rede"><strong>Identidade e rede</strong><span>10 tabelas / 14 conexões</span></div>
+    <div class="thumb"><img src="../sql-eer/diagrama_agenda_tarefas.png" alt="Agenda e tarefas"><strong>Agenda e tarefas</strong><span>11 tabelas / 30 conexões</span></div>
+    <div class="thumb"><img src="../sql-eer/diagrama_medicacao.png" alt="Medicação"><strong>Medicação</strong><span>10 tabelas / 22 conexões</span></div>
+    <div class="thumb"><img src="../sql-eer/diagrama_diario_consultas.png" alt="Diário e consultas"><strong>Diário e consultas</strong><span>11 tabelas / 25 conexões</span></div>
+    <div class="thumb"><img src="../sql-eer/diagrama_suporte_tecnico.png" alt="Suporte técnico"><strong>Suporte técnico</strong><span>10 tabelas / 20 conexões</span></div>
+  </div>
+  <p class="lead" style="font-size:23px">Quatro tabelas de contexto comum aparecem em todos: <code>usuario</code>, <code>pessoa_idosa</code>, <code>rede_cuidado</code> e <code>membro_rede</code>.</p>
+  <div class="foot"><span>Fonte: projeto.md, seção 16.2</span><span>6 / 12</span></div>
+  <aside class="notes">Tempo: 1:30. Apresentador: a definir. Os diagramas temáticos repetem figuras das mesmas tabelas, sem duplicar tabelas físicas. Abrir um deles com zoom se houver tempo.</aside>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-time="1:30">
+  <div class="kicker">Integridade</div>
+  <h2>Chaves e restrições garantem a integridade referencial</h2>
+  <div class="row">
+    <div class="col">
+      <div class="stats">
+        <div class="stat"><b>34</b><span>PRIMARY KEY</span></div>
+        <div class="stat"><b>79</b><span>FOREIGN KEY</span></div>
+        <div class="stat"><b>50</b><span>CHECK</span></div>
+        <div class="stat"><b>44</b><span>UNIQUE secundárias</span></div>
+        <div class="stat"><b>8</b><span>casos negativos aprovados, com rollback</span></div>
+        <div class="stat"><b>0</b><span>CREATE VIEW no SQL</span></div>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="card"><strong>FKs compostas, por exemplo na troca de plantão</strong>
+        <small><code>fk_troca_solicitante (rede_id, solicitante_membro_id) → membro_rede (rede_id, membro_id)</code></small>
+        <small>Mesmo padrão em destinatário e respondente.</small></div>
+      <div class="card" style="border-left-color:var(--wip-line)">A validação é <strong>estrutural</strong>: não comprova regras de negócio, autorização nem funcionamento da aplicação.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Fontes: projeto.md, seções 16.1 e 22.7; RELATORIO_FINAL.md</span><span>7 / 12</span></div>
+  <aside class="notes">Tempo: 1:30. Apresentador: a definir. Verificador registrado: "PASS MySQL 8.4.11: 34 tabelas, 34 PK, 79 FKs, todas UNIQUE/CHECK conferidas". As FKs compostas amarram cada registro à mesma rede (rede_id).</aside>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-time="1:15">
+  <div class="kicker">Cardinalidades e decisões</div>
+  <h2>As cardinalidades refletem decisões documentadas</h2>
+  <div class="row">
+    <div class="col">
+      <div class="cards">
+        <div class="card">Pessoa Idosa <strong>[1] — [0..1]</strong> Rede de Cuidado: uma rede por perfil na V1<small>fk_rede_pessoa e UNIQUE pessoa_idosa_id</small></div>
+        <div class="card">Ocorrência programada com origem exclusiva: tarefa <strong>ou</strong> horário<small>XOR garantido por CHECK</small></div>
+        <div class="card">No máximo uma administração por ocorrência<small>DB-021</small></div>
+        <div class="card">Correções tipadas por domínio, original imutável<small>DB-008</small></div>
+      </div>
+    </div>
+    <div class="figure">
+      <img src="../sql-eer/evidencias-workbench/fk_rede_pessoa-native.png" alt="Diagnóstico nativo da conexão fk_rede_pessoa no Workbench">
+      <div class="caption">Diagnóstico nativo do Workbench (16/10/2026): conexão fk_rede_pessoa isolada.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Fontes: projeto.md, seções 16.2, 22.7 e capítulo 21</span><span>8 / 12</span></div>
+  <aside class="notes">Tempo: 1:15. Apresentador: a definir. As 79 FKs tiveram as flags de cardinalidade revisadas no Workbench CE 8.0.47. Revalidação independente das cardinalidades ainda pendente (L23).</aside>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-time="1:00">
+  <div class="kicker">Rastreabilidade</div>
+  <h2>Requisitos, UML e banco: ligados, mas ainda não ponta a ponta</h2>
+  <table>
+    <tr><th>Elo</th><th>Situação</th></tr>
+    <tr><td>US → requisito de origem</td><td>36 de 36 <span class="tag ok">aprovado</span></td></tr>
+    <tr><td>Casos de uso especificados</td><td>32 de 32 <span class="tag">documentado</span></td></tr>
+    <tr><td>Classes CL-G e relações</td><td>16 classes, 18 relações <span class="tag">documentado</span></td></tr>
+    <tr><td>Relações com FK física conferida</td><td>5 de 18 <span class="tag">documentado</span></td></tr>
+    <tr><td>Cadeia requisito → classe → tabela</td><td>0 comprovadas <span class="tag no">ausente</span></td></tr>
+  </table>
+  <div class="foot"><span>Fonte: projeto.md, capítulo 22 (seção 22.9)</span><span>9 / 12</span></div>
+  <aside class="notes">Tempo: 1:00. Apresentador: a definir. Não afirmar rastreabilidade integral: os vínculos caso → classe, classe → tabela e US → tabela continuam sem comprovação (L24).</aside>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-time="1:00">
+  <div class="kicker">Processo</div>
+  <h2>Kanban no GitLab e métricas obrigatórias da FS I</h2>
+  <div class="stats" style="grid-template-columns:repeat(4,1fr)">
+    <div class="metric"><b>Cycle Time</b><div class="val">—</div><span>aguardando dados reais</span></div>
+    <div class="metric"><b>Lead Time</b><div class="val">—</div><span>aguardando dados reais</span></div>
+    <div class="metric"><b>Throughput</b><div class="val">—</div><span>aguardando dados reais</span></div>
+    <div class="metric"><b>WIP</b><div class="val">—</div><span>aguardando dados reais</span></div>
+  </div>
+  <div class="wip">🚧 EM CONSTRUÇÃO — Aguardando evidências reais do GitLab (L25/L26).
+    <small>Nenhum valor ou gráfico é exibido sem dados reais. Também é preciso auditar a contribuição individual nas issues da M3 (L25).</small></div>
+  <div class="foot"><span>Fontes: Diretrizes GERAIS §2 e §6 (R67); projeto.md, capítulos 10 e 23</span><span>10 / 12</span></div>
+  <aside class="notes">Tempo: 1:00. Apresentador: a definir. Métricas obrigatórias da FS I (Diretrizes §2). Substituir os traços apenas por valores calculados a partir da exportação do GitLab, com data de coleta.</aside>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-time="1:00">
+  <div class="kicker">Dificuldades e aprendizados</div>
+  <h2>O que o processo exigiu</h2>
+  <div class="row">
+    <div class="col">
+      <p class="caption" style="font-size:20px">Dificuldades já registradas na documentação:</p>
+      <div class="cards">
+        <div class="card">Correção dos extremos de cardinalidade no Workbench e reexportação dos diagramas<small>AUD-M2-003 (16/10/2026)</small></div>
+        <div class="card">Divergências entre fontes registradas e não resolvidas por suposição<small>projeto.md, seções 15.6 e 22.6</small></div>
+        <div class="card">Lacunas de permissão e de rastreabilidade explicitadas<small>L13, L24</small></div>
+      </div>
+    </div>
+    <div class="col narrow">
+      <div class="wip" style="flex:1">🚧 EM CONSTRUÇÃO — Aguardando validação do relato da equipe (L29/L30).
+        <small>Espaço reservado para os aprendizados reais, alinhados à avaliação 360° coletiva. Nenhuma fala ou opinião foi atribuída aos integrantes.</small></div>
+    </div>
+  </div>
+  <div class="foot"><span>Fontes: projeto.md, capítulos 16, 17 e 22</span><span>11 / 12</span></div>
+  <aside class="notes">Tempo: 1:00. Apresentador: a definir. Dificuldades e aprendizagem são itens obrigatórios (Diretrizes GERAIS §8).</aside>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-time="0:30">
+  <div class="kicker">Conclusão</div>
+  <h2>Modelagem documentada e validada estruturalmente</h2>
+  <div class="cards">
+    <div class="card">Base documental estruturada: requisitos, protótipo, UML e banco.</div>
+    <div class="card">Modelo físico com integridade estrutural verificada: 34 tabelas e 79 FKs.</div>
+    <div class="card" style="border-left-color:var(--wip-line)">Pendências explícitas, sem afirmar implementação ou homologação.</div>
+  </div>
+  <div class="wip">🚧 Avaliação da cliente: evidência não localizada (L08).</div>
+  <div class="foot"><span>Fontes: projeto.md, seção 9.6 e capítulo 24</span><span>12 / 12</span></div>
+  <aside class="notes">Tempo: 0:30. Apresentador: a definir. Encerrar agradecendo e abrindo para perguntas. Não declarar o aplicativo implementado, homologado ou funcionando.</aside>
+</section>
+
+</div></div>
+
+<div id="notesPanel" aria-live="polite"></div>
+<div id="controls">
+  <button id="prev" type="button" aria-label="Slide anterior">◀ Anterior</button>
+  <span id="counter">1 / 12</span>
+  <button id="next" type="button" aria-label="Próximo slide">Próximo ▶</button>
+  <button id="notesBtn" type="button" aria-label="Mostrar notas">Notas (N)</button>
+  <button id="fs" type="button" aria-label="Tela cheia">Tela cheia (F)</button>
+</div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var deck = document.getElementById('deck');
+  var counter = document.getElementById('counter');
+  var progress = document.getElementById('progress');
+  var notesPanel = document.getElementById('notesPanel');
+  var i = 0;
+
+  function fromHash() {
+    var n = parseInt((location.hash || '').replace('#', ''), 10);
+    return (n >= 1 && n <= slides.length) ? n - 1 : 0;
+  }
+  function fit() {
+    var s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+    deck.style.transform = 'scale(' + s + ')';
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (el, k) { el.classList.toggle('active', k === i); });
+    counter.textContent = (i + 1) + ' / ' + slides.length;
+    progress.style.width = ((i + 1) / slides.length * 100) + '%';
+    var note = slides[i].querySelector('.notes');
+    notesPanel.textContent = note ? note.textContent : '';
+    if (location.hash !== '#' + (i + 1)) { history.replaceState(null, '', '#' + (i + 1)); }
+  }
+  function toggleFs() {
+    if (!document.fullscreenElement) {
+      if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen(); }
+    } else if (document.exitFullscreen) { document.exitFullscreen(); }
+  }
+  document.getElementById('prev').addEventListener('click', function () { show(i - 1); });
+  document.getElementById('next').addEventListener('click', function () { show(i + 1); });
+  document.getElementById('fs').addEventListener('click', toggleFs);
+  document.getElementById('notesBtn').addEventListener('click', function () { notesPanel.classList.toggle('show'); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(i + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(i - 1); }
+    else if (e.key === 'Home') { show(0); }
+    else if (e.key === 'End') { show(slides.length - 1); }
+    else if (e.key === 'f' || e.key === 'F') { toggleFs(); }
+    else if (e.key === 'n' || e.key === 'N') { notesPanel.classList.toggle('show'); }
+  });
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', function () { show(fromHash()); });
+  fit();
+  show(fromHash());
+})();
+</script>
+</body>
+</html>

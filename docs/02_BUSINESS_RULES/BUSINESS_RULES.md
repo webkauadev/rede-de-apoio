@@ -133,3 +133,19 @@ Regras:
 ## Exceção controlada de constituição inicial — US-003/RN-001
 
 O cadastro T12 no **bootstrap** pode ser iniciado por cuidador autenticado que será o primeiro Principal, mesmo antes do vínculo operacional existir. Esse cadastro não concede papel nem leitura de cuidado; o Principal efetivo só surge na transação que cria a rede juntamente com ao menos um Profissional. Perfil sem rede não é rede operacional. Ver [decisão B3](../10_IMPLEMENTACAO/DECISOES_V1_HOMOLOGADAS.md).
+
+## Regras candidatas integradas — trocas, plantões, tarefas e idempotência (Rodada 4P.2)
+
+> **Integração candidata — Rodada 4P.2 (2026-11-30).** Conteúdo integrado na branch `docs/m3-documentacao-base-20261128` (PR #140, Draft) a partir das decisões D-01–D-19 e DC-01–DC-03 e das regras RC-01–RC-07, **autorizadas individualmente pelo usuário (Kauã Fernandes)**. **Não** é aprovação coletiva da equipe, validação da cliente nem homologação docente; a baseline aprovada acima permanece inalterada. Origem e justificativa: [`entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md`](../../entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md).
+
+| ID | Regra integrada (candidata) | Origem |
+|---|---|---|
+| RC-01 | O solicitante, com vínculo ativo, pode cancelar a própria solicitação de troca enquanto ela estiver PENDENTE e o plantão não estiver encerrado. O estado é revalidado atomicamente; o plantão não muda; não há N01; motivo `CANCELADA_SOLICITANTE`, origem humana | D-02 |
+| RC-02 | Toda solicitação PENDENTE é invalidada (CANCELADA) quando o plantão muda de versão (alteração, atribuição, troca aceita de outra solicitação), é cancelado ou atinge `fim_em`. Motivos `INVALIDADA_ALTERACAO`, `INVALIDADA_CANCELAMENTO` ou `INVALIDADA_ENCERRAMENTO`, origem sistêmica, sem N01 próprio. Um 409 é resultado de operação rejeitada, não estado | D-02, DC-01 |
+| RC-03 | "Encerrado" é condição derivada (`fim_em ≤ agora ∧ situacao = AGENDADO`), sem transição persistida; CONCLUIDO é valor físico reservado na V1. Ao atingir `fim_em`, termina a condição de Plantonista Atual e ficam bloqueadas a alteração, a atribuição, a troca e o cancelamento ordinários. O encerramento não comprova cuidados (DB-011) | D-03, DC-01 |
+| RC-04 | ENCERRADA (rede) é valor reservado, fora do escopo funcional da V1; não há operação de usuário | D-04 |
+| RC-05 | O cancelamento de tarefa só ocorre dentro da transação de desligamento de membro (US-006), pelo Familiar Principal (DB-028); não há cancelamento genérico na V1 | D-05 |
+| RC-06 | Ordem de comandos idempotentes: autorização vigente (antes de revelar resultado armazenado) → identificação da chave e comparação do `payload_sha256` (replay legítimo ou chave reutilizada) → só para chave nova, bloqueio e validação de estado e versão. Tarefa em estado final (CONCLUIDA ou CANCELADA) é rejeitada mesmo com versão válida. Rejeições ordinárias fazem ROLLBACK; N03 só depois do COMMIT. A reserva atômica da chave na mesma transação é proposta técnica | D-06 |
+| RC-07 | Solicita a troca o responsável **designado** do plantão (≠ Plantonista Atual), com vínculo ativo; o destinatário é outro membro com vínculo ativo na mesma rede (Familiar ou Profissional). A Pessoa Idosa nunca é elegível | D-08 |
+
+**Efetivação da invalidação temporal (DC-01):** o bloqueio lógico é imediato; a gravação física ocorre por varredura agendada idempotente ou pela primeira operação que tocar a solicitação (proposta técnica, sem frequência definida). A estrutura física candidata está em `entrega/sql-eer/v1-1-candidata-mig01/` (MIG-01).

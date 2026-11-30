@@ -487,3 +487,46 @@ agent_rules:
   - Material 3 is UX guidance only; implementation remains local/Obra/shadcn with Rede de Apoio identity.
   - Do not use T06 Header Pessoa or the five-item compFooter as TARGET for new migrations.
   - After creating or replacing a canonical state, update this file and STATE_MATRIX.yaml.
+
+# Rodada 4P.4 — páginas candidatas do arquivo de trabalho (não substituem known_current_nodes).
+candidate_work_file_4p4:
+  status: candidate_user_authorized
+  note: 'Registro candidato da Rodada 4P.4 (2026-11-30): página isolada do Figma de trabalho, derivada da versão B, com regras autorizadas individualmente pelo usuário
+    (D-01–D-19, DC-01–DC-03, RC-01–RC-07). Não substitui os registros canônicos acima; oficialização depende de teste humano (L17) e de aprovação coletiva (merge
+    do PR #140).'
+  work_file: ljFSoPfNcvDgZtdR2sHmti
+  pages:
+  - id: 8092:3326
+    name: M3 — Complementação UML · Rodada 4P
+    content: MT-01 8093:3326, MT-02 8094:3326, MT-03 8095:3326, MT-04 8095:3364, SQ-IDEM 8096:3326
+  - id: 8098:3326
+    name: M3 — Protótipo Candidato · Rodada 4P
+    content: protótipo candidato, 9 pontos de partida (um por jornada)
+  - id: 8117:3326
+    name: M3 — Sincronização UML e relacional · Rodada 4P.4
+    content: CL-02 8117:3327, UC-02 8118:3326, SQ-02 8119:3326, DB-B 8120:3326, CL-G 8121:3326, DB-G 8122:3326, EER-G 8122:3453; correções visuais (auditoria individual) CL-01 8126:3326, CL-03 8127:3326, DB-A 8129:3326, DB-C1 8129:3414, DB-C2 8129:3479, SQ-01 8134:3326, SQ-03 8135:3326, UC-03 8136:3326
+  presentation_file:
+    file_key: Zd6KzeEU816Hubpjvr9nX3
+    current_page: '13:2'
+    reserve_page: '13:3'
+    note: apresentação consolidada M3; versão anterior preservada em página própria (Rodada 4P.4)
+  protected_canonical_file: tcyj2fkTXei2CJbqaRxqCp (somente leitura; originais da M2 e pranchas gerais preservados)
+  flow_starting_points:
+  - node: 8103:18210
+    name: 4P.1 · Entrada — T01 Login
+  - node: 8098:3328
+    name: 4P · Troca — solicitante (Juliana)
+  - node: 8098:3909
+    name: 4P · Troca — destinatária (Marina)
+  - node: 8098:5329
+    name: 4P.1 · Medicamentos e administração
+  - node: 8098:4621
+    name: 4P · Diário
+  - node: 8098:5544
+    name: 4P · Tarefas
+  - node: 8098:6153
+    name: 4P · Consultas e recomendações
+  - node: 8098:6381
+    name: 4P · Auditoria
+  - node: 8113:27936
+    name: 4P.2 · Pessoa Idosa — somente leitura (RF30/US-036)

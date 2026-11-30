@@ -1,0 +1,3 @@
+# Cópias byte a byte de fontes do repositório (integridade em SHA256SUMS).
+# O SQL original termina com linha em branco; a cópia não é reformatada.
+sql/*.sql -whitespace
