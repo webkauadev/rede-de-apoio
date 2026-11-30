@@ -1187,13 +1187,13 @@
     },
     {
       "path": "acervo/CATALOGO_DIAGRAMAS.md",
-      "bytes": 33302,
-      "sha256": "06057dad756100b981d1ab53164b0819d0978e680a91f52daa5209d922a3628a"
+      "bytes": 33457,
+      "sha256": "b7f46963a3790b9d3dbecab8822b0fa77f75abf0b706852b7675b22004d21980"
     },
     {
       "path": "acervo/INDICE_PARA_AGENTES.md",
-      "bytes": 8345,
-      "sha256": "ebf60f2a8e33eb07bf69417c3fe53254ee4f3b6600e05f166c637d32d4bf10d9"
+      "bytes": 8470,
+      "sha256": "7652603ce9a48caa57ebaaf9bac0f8e65c2a8b1916d107840508c7a2003c4ee5"
     },
     {
       "path": "acervo/README.md",
@@ -2145,7 +2145,7 @@
       "tipo": "Máquina de estados",
       "dom": "B",
       "fin": "Complementação UML autorizada pelo usuário (D-01, D-06)",
-      "ver": "Rodada 4P",
+      "ver": "Rodada 4P; revisado na 4P.1 (2026-11-30)",
       "data": "2026-11-29",
       "cls": "CANDIDATO · NÃO HOMOLOGADO",
       "estado": "Especificação final na revisão técnica §14; regras candidatas não integradas às fontes canônicas",
@@ -2168,7 +2168,7 @@
       "tipo": "Máquina de estados",
       "dom": "B",
       "fin": "Complementação UML autorizada pelo usuário (D-01, D-06)",
-      "ver": "Rodada 4P",
+      "ver": "Rodada 4P; revisado na 4P.1 (2026-11-30)",
       "data": "2026-11-29",
       "cls": "CANDIDATO · NÃO HOMOLOGADO",
       "estado": "Especificação final na revisão técnica §14; regras candidatas não integradas às fontes canônicas",
@@ -2191,7 +2191,7 @@
       "tipo": "Máquina de estados",
       "dom": "B",
       "fin": "Complementação UML autorizada pelo usuário (D-01, D-06)",
-      "ver": "Rodada 4P",
+      "ver": "Rodada 4P; revisado na 4P.1 (2026-11-30)",
       "data": "2026-11-29",
       "cls": "CANDIDATO · NÃO HOMOLOGADO",
       "estado": "Especificação final na revisão técnica §14; regras candidatas não integradas às fontes canônicas",
@@ -2214,7 +2214,7 @@
       "tipo": "Máquina de estados",
       "dom": "C",
       "fin": "Complementação UML autorizada pelo usuário (D-01, D-06)",
-      "ver": "Rodada 4P",
+      "ver": "Rodada 4P; revisado na 4P.1 (2026-11-30)",
       "data": "2026-11-29",
       "cls": "CANDIDATO · NÃO HOMOLOGADO",
       "estado": "Especificação final na revisão técnica §14; regras candidatas não integradas às fontes canônicas",
@@ -2237,7 +2237,7 @@
       "tipo": "Sequência",
       "dom": "B",
       "fin": "Complementação UML autorizada pelo usuário (D-01, D-06)",
-      "ver": "Rodada 4P",
+      "ver": "Rodada 4P; revisado na 4P.1 (2026-11-30)",
       "data": "2026-11-29",
       "cls": "CANDIDATO · NÃO HOMOLOGADO",
       "estado": "Especificação final na revisão técnica §14; regras candidatas não integradas às fontes canônicas",

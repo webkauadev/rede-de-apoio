@@ -73,7 +73,7 @@
 | Critérios de aceite aprovados | 125 | 125 | Itens numerados após "Critérios de aceite aprovados" |
 | Casos de uso especificados | 32 | 32 | Blocos `#### U-xx` no capítulo 21 |
 | Issues da M3 no GitLab | 24 | 24 | #255–#278 únicas na matriz |
-| Pendências | 35 | 35 | L01–L35: 21 abertas e 14 resolvidas com evidência (Rodada 4P; antes, depois e evidência em PENDENCIAS, seção H.3) |
+| Pendências | 35 | 35 | L01–L35: 20 abertas e 15 resolvidas com evidência (Rodadas 4P e 4P.1; antes, depois e evidência em PENDENCIAS, seções H.3 e H.4) |
 | Issues do semestre no GitLab | 190 | 190 | Coleta consolidada de 29/11/2026 (M1 70, M2 96, M3 24) |
 | Arquivos do pacote (`img/`, `arquivos/`) | — | 85 | Manifesto × arquivos e `SHA256SUMS` conferidos por script |
 | Tabelas no dicionário físico | 34 | 34 | Script sobre o SQL; FKs, CHECKs e índices conferidos contra `estrutura_fisica.json` |
@@ -126,6 +126,13 @@
 - Capítulo 24 e PENDENCIAS: L04, L25, L26 e L29 atualizadas; classificação operacional A–G; pauta do comitê e da Monitoria 3; delimitação das próximas rodadas técnicas.
 - README e manifesto: apresentação consolidada e acervo central vinculados por permalink; roteiro e HTML de 12 slides marcados como históricos.
 - Nenhuma pendência foi encerrada nesta rodada.
+
+## 5.9 Correções da Rodada 4P.1
+
+- **Decisões:** DC-01 a DC-03 autorizadas pelo usuário e registradas como regras candidatas (DECISOES §2.1). A invalidação temporal tem garantia lógica imediata e efetivação física proposta (varredura agendada e primeira operação). Matriz sem pendência sensível. MIG-01 revisada para quatro motivos, com origem e autores (proposta, não implementada).
+- **Diagramas:** notação inicial corrigida nas quatro máquinas; MT-01 TR-5 em linha contínua com gatilho temporal; MT-03 com DC-01; SQ-IDEM com BEGIN, reserva atômica, ROLLBACK nos ramos rejeitados e COMMIT. Reexportados com checksums.
+- **Protótipo:** regressões da 4P recuperadas na página `8098:3326`: 150 frames do fecho de navegação da versão B, 35 rotas restauradas, N01 no aceite, fluxos do PR #137 reconstruídos (E07-409, E16-H, E16-Co, E16-V, E16-N) e correções da 4P reaplicadas em 60 frames. Teste de regressão estrutural com 984/984 arestas preservadas; navegação ao vivo não executada; checklist humano preparado.
+- **Pendências:** L13 encerrada; 15 resolvidas e 20 abertas; 35 IDs preservados.
 
 ## 5.8 Correções da Rodada 4P
 

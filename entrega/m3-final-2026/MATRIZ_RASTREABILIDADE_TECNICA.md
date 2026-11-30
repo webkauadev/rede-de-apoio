@@ -227,6 +227,7 @@ A coluna "Constraints citadas" lista os nomes que o PR #126 cita como garantia; 
 **Decisões da Rodada 4P (autorizadas pelo usuário):**
 - **D-14:** o PR #126 é usado como **fonte analítica**, sem merge.
 - **D-15:** a estrutura por grupo está aceita, com a justificativa individual das 4 tabelas sem classe da seção 4 (`correcao_administracao_medicamento`, `correcao_consulta`, `habilitacao_acesso_idoso`, `preferencia_notificacao`, mantidas como lacunas aceitas do esboço seletivo) e sem vínculo caso → classe item a item.
+- **Rodada 4P.1:** DC-01 a DC-03 decididas (permissões e encerramento temporal) e refletidas na seção 22.11 do `projeto.md`; o protótipo candidato recuperou a cobertura funcional da versão B (984/984 arestas).
 - **Limites:** a aceitação da estrutura **não** homologa cada vínculo e não é aprovação coletiva. Rastreabilidade dos artefatos da 4P: [`projeto.md`, seção 22.11](projeto.md#2211-rastreabilidade-dos-artefatos-da-rodada-4p).
 
 ## 9. Tela → atributo (Rodada 4O)

@@ -20,7 +20,7 @@
 
 ## B. Registro L01–L35
 
-**35 IDs rastreados:** 21 abertos e 14 resolvidos com evidência (L01, L14, L16 e L18; na Rodada 4P, L09, L10, L12, L19, L20, L22, L23, L24, L28 e L32 — ver [H.3](#h3-resultado-da-rodada-4p-29112026)). A L35 foi aberta na Rodada 4I. Na Rodada 4J, L22, L24, L28 e L35 avançaram, sem que nenhum critério de conclusão fosse integralmente satisfeito. Na Rodada 4K, a L18 foi resolvida e a L32 avançou. Na Rodada 4L, a L16 foi resolvida, e a L17 passou a incluir a escolha da versão definitiva do protótipo. Na Rodada 4M, L04, L25, L26 e L29 foram atualizadas com as evidências produzidas desde a 4L (apresentação consolidada e métricas do semestre), nenhuma pendência foi encerrada e todas receberam classificação operacional ([seção F](#f-classificação-operacional-rodada-4m)).
+**35 IDs rastreados:** 20 abertos e 15 resolvidos com evidência (L01, L14, L16 e L18; na Rodada 4P, L09, L10, L12, L19, L20, L22, L23, L24, L28 e L32 — ver [H.3](#h3-resultado-da-rodada-4p-29112026); na Rodada 4P.1, L13 — ver [H.4](#h4-resultado-da-rodada-4p1-30112026)). A L35 foi aberta na Rodada 4I. Na Rodada 4J, L22, L24, L28 e L35 avançaram, sem que nenhum critério de conclusão fosse integralmente satisfeito. Na Rodada 4K, a L18 foi resolvida e a L32 avançou. Na Rodada 4L, a L16 foi resolvida, e a L17 passou a incluir a escolha da versão definitiva do protótipo. Na Rodada 4M, L04, L25, L26 e L29 foram atualizadas com as evidências produzidas desde a 4L (apresentação consolidada e métricas do semestre), nenhuma pendência foi encerrada e todas receberam classificação operacional ([seção F](#f-classificação-operacional-rodada-4m)).
 
 A existência de um ID não significa que a atividade não aconteceu: muitas pendências dependem apenas de a equipe **apresentar evidência** de algo que pode já existir fora do repositório.
 
@@ -40,11 +40,11 @@ Tipos usados: EQUIPE, CLIENTE, PROFESSOR/AVA, PESQUISA, REVISÃO TÉCNICA e ACOM
 | L10 | Prioridade e estabilidade dos requisitos (D8) | Decidir se haverá classificação e qual critério usar | EQUIPE | Decisão expressa de Kauã registrada no GitHub | [Capítulo 11](projeto.md#11-requisitos-funcionais); `caracteristicas_requisitos.md`, seção 8 | **RESOLVIDA COM EVIDÊNCIA** (Rodada 4P): decisão expressa de Kauã (D-12), registrada no PR #140; classificação técnica preliminar em [`caracteristicas_requisitos.md` §8.1](caracteristicas_requisitos.md#81-classificação-técnica-preliminar-decisão-d-12-rodada-4p). A validação das classificações segue na L11 | Decisão registrada; classificação só depois dela |
 | L11 | Correção dos requisitos (aderência à necessidade da cliente) | Validar o conjunto RF/RNF com a cliente | CLIENTE | Registro da validação, com data | [Capítulo 11](projeto.md#11-requisitos-funcionais) | ABERTA; pauta C-03 (Rodada 4O); Rodada 4P: classificação preliminar de prioridade e estabilidade pronta para validação com a cliente | Validação registrada |
 | L12 | Lacunas do inventário e pendências dos casos de uso | Decidir cada lacuna da seção 21.5 e as pendências por caso | EQUIPE | Decisões registradas | [Seção 21.5](projeto.md#215-lacunas-a-esclarecer-antes-da-especificação-completa) | **RESOLVIDA COM EVIDÊNCIA** (Rodada 4P): lacunas 1–7 decididas por D-11 ([seção 21.5](projeto.md#215-lacunas-a-esclarecer-antes-da-especificação-completa)) | Lacunas decididas; mudanças de fonte por PR próprio |
-| L13 | Permissões de operações não explícitas na matriz | Definir quem pode operar plantões, tarefas, compromissos, medicamentos, consultas e T16 | EQUIPE | Regra registrada no GitHub | [Seção 21.7](projeto.md#217-especificação-formal--domínio-b-organização-dos-cuidados) | ABERTA; pauta D-07 (Rodada 4O); Rodada 4P: matriz por operação O-01 a O-29 registrada como regra candidata (D-07, [DECISOES_E_REGRAS_CANDIDATAS_M3.md §4](DECISOES_E_REGRAS_CANDIDATAS_M3.md#4-matriz-de-permissões-por-operação-d-07)); **parcial**: DC-02 e DC-03 pendentes e integração à matriz canônica por PR | Regra de permissão registrada |
+| L13 | Permissões de operações não explícitas na matriz | Definir quem pode operar plantões, tarefas, compromissos, medicamentos, consultas e T16 | EQUIPE | Regra registrada no GitHub | [Seção 21.7](projeto.md#217-especificação-formal--domínio-b-organização-dos-cuidados) | **RESOLVIDA COM EVIDÊNCIA** (Rodada 4P.1): matriz por operação O-01 a O-29 registrada e referenciada nos casos (§21.7), sem operação sensível pendente; DC-02 e DC-03 decididas pelo usuário. A integração à matriz canônica segue por PR próprio | Regra de permissão registrada |
 | L14 | Critérios não declarados na U-02 e na U-08 | Declarar `US-036 CA2` (U-02) e `US-007 CA1` (U-08) no campo "Critérios utilizados" | REVISÃO TÉCNICA | Alteração da seção 21.6 na Rodada 4F.2 (PR #140) | [Seção 21.6](projeto.md#216-especificação-formal--domínio-a-pessoas-identidade-e-rede) | **RESOLVIDA COM EVIDÊNCIA** | Os dois campos declaram todos os critérios citados (verificação automática) |
 | L15 | Sistemas similares, viabilidade e suposições de negócio. Subitens: **L15-A** sistemas similares; **L15-B** estudo de viabilidade; **L15-C** suposições de negócio | **L15-A:** validar a comparação com os três sistemas. **L15-B:** fornecer dados econômicos reais ou decidir pelo tratamento qualitativo; revisão de segurança e LGPD; validar o estudo. **L15-C:** fornecer as suposições de negócio e de operação | PESQUISA | Fontes oficiais legíveis; dados econômicos com fonte; decisões e validação da equipe | [Capítulos 7](projeto.md#7-abrangência-e-sistemas-similares), [8](projeto.md#8-suposições-e-dependências) e [9](projeto.md#9-estudo-de-viabilidade) | ABERTA — **L15-A parcial** (3 de 3 sistemas comparados com fonte oficial; aguarda validação da equipe); **L15-B parcial** (técnica, operacional e legal documentadas; econômica sem dados); **L15-C aberta**; pauta D-19 (Rodada 4O); Rodada 4P: D-19 registrada (análise qualitativa, sem dados inventados); **parcial**: validação da comparação (L15-A) e suposições da equipe (L15-C) | Os três subitens encerrados com fontes e validação; a L15 só é resolvida quando todos estiverem resolvidos |
 | L16 | Conferência do Figma atual | Conferir o snapshot de 09/10/2026 contra o Figma atual, inclusive após o PR #127 | REVISÃO TÉCNICA | Registro da conferência ou nova exportação datada | [Seção 14.7](projeto.md#147-conferência-do-protótipo-com-o-figma-atual-rodada-4l) | **RESOLVIDA COM EVIDÊNCIA** (Rodada 4L): 26 frames conferidos pixel a pixel; 15 versões atuais exportadas | Conferência registrada |
-| L17 | Divergências do protótipo | Decidir a versão definitiva do protótipo (A, B ou C, seção 14.7), N03, telas de US-012/US-013, `SCREEN_STATES.md`, transições e "TARGET" | REVISÃO TÉCNICA | Decisões registradas | [Seção 15.6](projeto.md#156-limitações-e-divergências) | ABERTA; pauta D-13; o destino de N03 já está definido pela regra canônica; achados R4O-03, 04, 08 e 09 (Rodada 4O); Rodada 4P: versão B como candidata (D-13) e correções R4O-01 a R4O-10 no protótipo candidato (`projeto.md` §15.7); **parcial**: oficialização depende de revisão e teste | Divergências decididas |
+| L17 | Divergências do protótipo | Decidir a versão definitiva do protótipo (A, B ou C, seção 14.7), N03, telas de US-012/US-013, `SCREEN_STATES.md`, transições e "TARGET" | REVISÃO TÉCNICA | Decisões registradas | [Seção 15.6](projeto.md#156-limitações-e-divergências) | ABERTA; pauta D-13; o destino de N03 já está definido pela regra canônica; achados R4O-03, 04, 08 e 09 (Rodada 4O); Rodada 4P: versão B como candidata (D-13) e correções R4O-01 a R4O-10 no protótipo candidato (`projeto.md` §15.7); **parcial**: oficialização depende de revisão e teste; Rodada 4P.1: regressões recuperadas (984/984 arestas da versão B preservadas, N01 no aceite restaurada, E07-409 e E16-H/Co/V/N reconstruídos; `projeto.md` §15.7.1); **parcial**: oficialização depende do teste humano | Divergências decididas |
 | L18 | Capturas UML históricas | Gerar capturas ou exportações do estado atual dos diagramas | REVISÃO TÉCNICA | Imagens datadas do estado atual | [Seção 17.1](projeto.md#171-como-ler-as-evidências-uml-capítulos-1720); [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md) | **RESOLVIDA COM EVIDÊNCIA** (Rodada 4K): 6 pranchas gerais e 19 diagramas da M2 exportados do Figma em 28/11/2026, em `img/uml/` | Evidência atual vinculada |
 | L19 | Máquina de estados (D2) | Decidir se será criada ou registrada como não aplicável | EQUIPE | Decisão registrada, confrontada com o AVA | [Seção 17.3](projeto.md#173-outros-diagramas-de-atividades-e-máquinas-de-estados); [revisão técnica, seção 4](REVISAO_TECNICA_UML_E_BANCO_M3.md#4-máquinas-de-estados-l19) | **RESOLVIDA COM EVIDÊNCIA** (Rodada 4P): decisão D-01 registrada; MT-01 a MT-04 produzidas no Figma de trabalho e exportadas em PNG/SVG ([seção 17.3](projeto.md#173-outros-diagramas-de-atividades-e-máquinas-de-estados)) | Decisão registrada |
 | L20 | Pendências declaradas pelas fontes UML | Revisar projetor, cobertura do UC-G, 409/idempotência, classes omitidas e AUD-M2-013 | REVISÃO TÉCNICA | Revisão registrada | [Seção 17.1](projeto.md#171-como-ler-as-evidências-uml-capítulos-1720); [revisão técnica, seção 3](REVISAO_TECNICA_UML_E_BANCO_M3.md#3-revisão-uml-l20) | **RESOLVIDA COM EVIDÊNCIA** (Rodada 4P): revisão registrada (4N, 4O, 4P) e SQ-IDEM produzido; a leitura em projetor passou à L29 | Revisão registrada |
@@ -79,13 +79,12 @@ A ordem segue o impacto nos entregáveis obrigatórios, conforme a pontuação c
 
 ### P1 — Insumos e decisões necessários
 
-1. **L13 — Permissões:** decidir DC-02 e DC-03 e integrar a matriz candidata O-01 a O-29 por PR.
-2. **L17 — Protótipo:** revisar e testar o protótipo candidato (página `8098:3326` do arquivo de trabalho) antes de oficializá-lo.
+1. **L17 — Protótipo:** executar o checklist de teste humano do protótipo candidato (`projeto.md` §15.7.1, página `8098:3326`) antes de oficializá-lo.
+2. **Integração das regras candidatas:** decidir, por PR próprio, a integração de RC-01 a RC-07, CC-01 a CC-03, DC-01 a DC-03 e da matriz O-01 a O-29 às fontes canônicas, e se a MIG-01 entra numa versão futura do SQL.
 3. **L11 — Requisitos:** validar o conjunto e a classificação preliminar com a cliente.
 4. **L15 — Capítulos 7, 8 e 9:** validar a comparação (L15-A) e fornecer as suposições de negócio (L15-C); a análise qualitativa foi adotada (D-19).
 5. **L26 — GitLab:** Lead Time e Cycle Time oficiais aguardam fechamentos nativos.
 6. **L27 — Capítulos pendentes:** consequência das pendências acima.
-7. **Regras candidatas da Rodada 4P:** decidir DC-01 e a integração coletiva de RC-01 a RC-07, CC-01 a CC-03 e MIG-01 (não são IDs L; estão em [DECISOES_E_REGRAS_CANDIDATAS_M3.md](DECISOES_E_REGRAS_CANDIDATAS_M3.md)).
 
 ### P2 — Complementos e acompanhamento
 
@@ -113,7 +112,7 @@ Os checkboxes começam desmarcados e só são marcados com comprovação real. "
 | L10 | [x] | [x] | [x] | [x] | [x] (autorização do usuário, Rodada 4P) | [ ] |
 | L11 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | L12 | [x] | [x] | [x] | [x] | [x] (autorização do usuário, Rodada 4P) | [ ] |
-| L13 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| L13 | [x] | [x] | [x] | [x] | [x] (autorização do usuário, Rodada 4P.1) | [ ] |
 | L14 | — (correção interna) | [x] | [x] | [x] (seção 21.6, Rodada 4F.2) | [ ] (aguarda auditoria) | [ ] |
 | L15 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | L16 | [x] (exportação de leitura do Figma, 28/11/2026) | [x] | [x] (seção 14.7) | [x] (`img/prototipo/atual-2026-11-28/`) | [ ] (aguarda auditoria) | [ ] |
@@ -145,9 +144,9 @@ Cada ID aparece uma vez, pela natureza principal da providência. A classificaç
 
 | Natureza | IDs | Qtd. | Providência |
 |---|---|---:|---|
-| Conteúdo documental produzido (resolvidas com evidência) | L01, L09, L10, L12, L14, L16, L18, L19, L20, L22, L23, L24, L28, L32 | 14 | — |
+| Conteúdo documental produzido (resolvidas com evidência) | L01, L09, L10, L12, L13, L14, L16, L18, L19, L20, L22, L23, L24, L28, L32 | 15 | — |
 | Revisões técnicas restantes | L27 | 1 | Atualizar capítulos conforme as demais pendências fecharem |
-| Decisões da equipe | L05, L06, L13, L15, L17, L25, L26, L30, L33, L35 | 10 | Decidir, fornecer material e registrar; L13 e L17 com a parte técnica concluída na Rodada 4P |
+| Decisões da equipe | L05, L06, L15, L17, L25, L26, L30, L33, L35 | 9 | Decidir, fornecer material e registrar; L17 com a parte técnica concluída (falta o teste humano) |
 | Informações da cliente | L07, L08, L11, L31 | 4 | Dados autorizados, avaliação e validação dos requisitos e da classificação preliminar |
 | Decisões do professor | L02, L03 | 2 | Calendário definitivo e registro oficial; a L25 também depende de esclarecimento do professor |
 | Validação da apresentação | L29, L04 | 2 | Ensaio, projetor (inclusive leitura das pranchas), aprendizados e aprovação |
@@ -244,7 +243,7 @@ L19, L22, L24 e L32 também têm parte B, que os agentes podem preparar.
 
 ### G.1 Decisões da equipe
 
-> **Situação (Rodada 4P, 29/11/2026):** as recomendações D-01 a D-19 foram **autorizadas pelo usuário**, sem ressalvas, e estão registradas em [DECISOES_E_REGRAS_CANDIDATAS_M3.md](DECISOES_E_REGRAS_CANDIDATAS_M3.md). Isso não é aprovação coletiva da equipe, homologação docente nem validação da cliente. Seguem pendentes as decisões complementares DC-01 a DC-03 e a integração coletiva das regras candidatas.
+> **Situação (Rodada 4P, 29/11/2026):** as recomendações D-01 a D-19 foram **autorizadas pelo usuário**, sem ressalvas, e estão registradas em [DECISOES_E_REGRAS_CANDIDATAS_M3.md](DECISOES_E_REGRAS_CANDIDATAS_M3.md). Isso não é aprovação coletiva da equipe, homologação docente nem validação da cliente. As decisões complementares DC-01 a DC-03 foram autorizadas pelo usuário na Rodada 4P.1. Segue pendente a integração coletiva das regras candidatas às fontes canônicas.
 
 Pauta reorganizada na Rodada 4O em perguntas numeradas e respondíveis. Cada uma traz contexto, alternativas, recomendação técnica (**não** é decisão), consequência e artefatos afetados. A equipe responde citando o ID (ex.: "D-03: a"). Mudanças em requisito, regra, SQL, Figma ou protótipo seguem por PR próprio e revisão humana. Fundamentação técnica: [REVISAO_TECNICA_UML_E_BANCO_M3.md](REVISAO_TECNICA_UML_E_BANCO_M3.md).
 
@@ -481,7 +480,7 @@ Assuntos já resolvidos pelas fontes **não** entram na pauta:
 
 **Perguntas indispensáveis para a Monitoria 3 (01/12/2026)**, em ordem:
 
-1. **P-04:** as quatro máquinas produzidas (MT-01 a MT-04), com as ausências justificadas para `RedeCuidado` e `Auditoria` e os valores reservados (CONCLUIDO, ENCERRADA) fora do diagrama, atendem à revisão cruzada?
+1. **P-04:** as quatro máquinas produzidas (MT-01 a MT-04), com ausências justificadas para `RedeCuidado` e `Auditoria`, atendem à revisão cruzada? (As questões técnicas de encerramento temporal e de permissões foram decididas em DC-01 a DC-03 e saíram da pauta.)
 2. **P-07:** aceitação das notas sistêmicas e da classificação tela → atributo.
 3. **P-03:** regularização das issues e momento do fechamento nativo.
 4. **P-05:** formato editável esperado.
@@ -573,3 +572,27 @@ Execução das decisões autorizadas pelo usuário (D-01 a D-19). **10 pendênci
 - autoavaliação 360° (L30); nomes completos (L35);
 - aprendizados reais, ensaio de Henrique e teste em projetor (L29);
 - regularização acadêmica das issues (L25, L26); aprovação coletiva; licenciamento (L33).
+
+### H.4 Resultado da Rodada 4P.1 (30/11/2026)
+
+Saneamento das regressões apontadas na auditoria da 4P; decisões DC-01 a DC-03 autorizadas pelo usuário.
+
+| ID | Antes | Depois | Evidência | Justificativa |
+|---|---|---|---|---|
+| L13 | ABERTA (parcial: DC-02 e DC-03 pendentes) | RESOLVIDA COM EVIDÊNCIA | DC-02, DC-03; matriz O-01 a O-29; `projeto.md` §21.7 | Critério "regra de permissão registrada" (e, no capítulo, "sem operação sensível pendente") satisfeito; a integração canônica é etapa posterior, fora do critério |
+| L17 | ABERTA (parcial) | ABERTA (parcial) | `projeto.md` §15.7.1; página `8098:3326` | Regressões recuperadas e testadas estruturalmente; falta oficializar a versão candidata após o teste humano |
+| L19, L20 | RESOLVIDAS | RESOLVIDAS (reforçadas) | Revisão técnica §15; pranchas reexportadas | Notação inicial corrigida, DC-01 incorporada e limites transacionais explícitos; os critérios continuam satisfeitos |
+| L27 | ABERTA | ABERTA | Capítulos 15, 18, 21 e 24 atualizados | Ainda depende de L06, L07, L15, L25 e L26 |
+
+**Pendências restantes (20 abertas), consolidadas:**
+
+| Categoria | IDs e itens |
+|---|---|
+| Integração das regras candidatas | RC-01 a RC-07, CC-01 a CC-03, DC-01 a DC-03, matriz O-01 a O-29 e MIG-01 (por PR próprio; não são IDs L) |
+| Obrigações da equipe | L05 (validar o resumo da aula), L06 (correspondência da RFP), L15 (L15-A e L15-C), L17 (teste humano do protótipo candidato), L27, L33 (licença) |
+| Obrigações individuais | L30 (avaliação 360°), L35 (nomes completos), L29 (aprendizados reais de cada integrante) |
+| Validação e avaliação da cliente | L07, L08, L11, L31 |
+| Esclarecimentos do professor | L02 (calendário), L03 (parecer), P-03 a P-10 da pauta G.2 |
+| Regularização acadêmica | L25, L26 (issues, checklists, pareceres e fechamentos nativos no GitLab, feitos pelas pessoas) |
+| Ensaio | L29, L04 (ensaio cronometrado de Henrique, teste em projetor, leitura das pranchas e aprovação) |
+| Auditoria definitiva | Auditoria independente do ChatGPT sobre as Rodadas 4P e 4P.1; L21 e L34 seguem só como acompanhamento |

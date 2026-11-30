@@ -85,7 +85,7 @@ Legenda:
 | 12 | [Requisitos não funcionais](projeto.md#12-requisitos-não-funcionais) | Documentada (transcrição integral; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
 | 13 | [User Stories](projeto.md#13-user-stories) | Documentada (transcrição integral de 36 US e 125 critérios aprovados; análise de qualidade em [caracteristicas_requisitos.md](caracteristicas_requisitos.md)) |
 | 14 | [Prototipagem](projeto.md#14-prototipagem) | Documentada (base: snapshot de 2026-10-09 com 17 telas e 9 estados; conferido com o Figma atual na Rodada 4L, seção 14.7; imagens históricas e atuais em img/prototipo e Site Map em img/sitemap) |
-| 15 | [Fluxos do protótipo](projeto.md#15-fluxos-do-protótipo) | Parcialmente documentada (protótipo candidato da Rodada 4P com correções R4O-01 a R4O-10 e rotas verificadas estruturalmente, seção 15.7; oficialização da versão candidata pendente, L17) |
+| 15 | [Fluxos do protótipo](projeto.md#15-fluxos-do-protótipo) | Parcialmente documentada (protótipo candidato com correções R4O-01 a R4O-10 e regressões recuperadas na Rodada 4P.1: 984/984 arestas da versão B preservadas, seção 15.7.1; teste humano e oficialização pendentes, L17) |
 | 16 | [Modelo lógico e físico do banco de dados](projeto.md#16-modelo-lógico-e-físico-do-banco-de-dados) | Parcialmente documentada (modelo físico, EER editável com 6 diagramas, DB-G/EER-G e índice DB/EER da M2 documentados; dicionário físico das 34 tabelas em DICIONARIO_DE_DADOS_V1.md (Rodada 4J); validação acadêmica e decisões sobre o dicionário preliminar e o PR #126 pendentes) |
 | 17 | [Diagramas de atividades](projeto.md#17-diagramas-de-atividades) | Documentada (AT-G e as máquinas de estados MT-01 a MT-04 da Rodada 4P, com PNG e SVG em img/uml/m3-4p; validação acadêmica pendente, sem homologação) |
 | 18 | [Diagramas de sequência](projeto.md#18-diagramas-de-sequência) | Documentada (SQ-01/02/03, SQ-G e SQ-IDEM da Rodada 4P; validação acadêmica pendente, sem homologação) |
@@ -94,7 +94,7 @@ Legenda:
 | 21 | [Especificação dos casos de uso](projeto.md#21-especificação-dos-casos-de-uso) | Documentada (inventário e matriz preliminar; **32 de 32 casos formalmente especificados**: domínio A 11, B 9, C 12; lacunas da seção 21.5 e pendências por caso em aberto) |
 | 22 | [Matrizes de rastreabilidade](projeto.md#22-matrizes-de-rastreabilidade) | Parcialmente documentada (requisito ↔ US ↔ tela/estado ↔ caso/nota; classes CL-G e banco documentados em 22.7–22.9; matriz técnica consolidada em MATRIZ_RASTREABILIDADE_TECNICA.md (Rodada 4J); aprovação dos vínculos e homologação pendentes) |
 | 23 | [Processos e métricas](projeto.md#23-processos-e-métricas) | Parcialmente documentada (coleta consolidada do semestre em 29/11/2026, seções 23.6–23.10; coleta de 28/11 preservada como histórico; Throughput por fechamentos definitivos 0, WIP e indicadores auxiliares com denominadores; Lead/Cycle Time oficiais aguardam fechamento definitivo, L26) |
-| 24 | [Limitações e pendências](projeto.md#24-limitações-e-pendências) | Documentada (registro de acompanhamento: 35 IDs L01–L35, 21 abertos e 14 resolvidos com evidência; não substitui os capítulos incompletos) |
+| 24 | [Limitações e pendências](projeto.md#24-limitações-e-pendências) | Documentada (registro de acompanhamento: 35 IDs L01–L35, 20 abertos e 15 resolvidos com evidência; não substitui os capítulos incompletos) |
 | 25 | [Referências](projeto.md#25-referências) | Parcialmente documentada (73 referências: 55 do repositório, conferidas, e 18 externas ou não versionadas, incluindo 3 páginas de sistemas similares e 4 fontes do AVA em cópia arquivada; material de aula e padrão bibliográfico pendentes) |
 
 Resumo: **11** documentadas, **14** parcialmente documentadas e **0** sem redação.
@@ -139,7 +139,7 @@ O diretório [`acervo/`](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33
 
 > 🚧 **A documentação final da M3 permanece EM CONSTRUÇÃO** enquanto houver entregáveis obrigatórios incompletos.
 
-- **Controle central:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md) registra os 35 IDs L01–L35 (21 abertos e 14 resolvidos com evidência: L01, L09, L10, L12, L14, L16, L18, L19, L20, L22, L23, L24, L28 e L32), com ações, tipos, evidências necessárias, prioridades P0/P1/P2 e checklist de fechamento.
+- **Controle central:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md) registra os 35 IDs L01–L35 (20 abertos e 15 resolvidos com evidência: L01, L09, L10, L12, L13, L14, L16, L18, L19, L20, L22, L23, L24, L28 e L32), com ações, tipos, evidências necessárias, prioridades P0/P1/P2 e checklist de fechamento.
 - **"Documentada" ≠ pronta:** no índice acima, "documentada" significa conteúdo redigido a partir de fontes. **Não** significa pronto, homologado ou aprovado.
 - **Nenhuma tarefa é dada como concluída sem comprovação.** Informação não encontrada no repositório é tratada como evidência não localizada, não como atividade comprovadamente não realizada.
 - **Bloqueadores de entregáveis obrigatórios (P0):**

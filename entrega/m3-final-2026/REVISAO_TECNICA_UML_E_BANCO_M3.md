@@ -657,3 +657,52 @@ Derivadas das decisões D-01 a D-08 autorizadas pelo usuário e das regras candi
 - HTTP e nomes de resposta vêm do doc. 33 §5 e são **recomendações**.
 - Não especificados: EM_ANDAMENTO concorrente, FALHOU, expiração e canonicalização.
 - O que diverge da seção 12: a seção 12 colocava o replay **depois** da comparação de versão; prevalece a ordem harmonizada de RC-06.
+
+---
+
+# Rodada 4P.1 — saneamento das regressões
+
+## 15. Especificações revisadas (Rodada 4P.1)
+
+Prevalecem sobre a seção 14 onde forem diferentes. Decisões DC-01 a DC-03 autorizadas pelo usuário em 30/11/2026 ([DECISOES_E_REGRAS_CANDIDATAS_M3.md §2.1](DECISOES_E_REGRAS_CANDIDATAS_M3.md#21-decisões-complementares-dc-01-a-dc-03-autorizadas-pelo-usuário-na-rodada-4p1)).
+
+### 15.1 Notação da transição inicial (MT-01 a MT-04)
+
+A transição que parte do pseudoestado inicial **não tem gatilho nem guarda** (UML 2.5, §14.2.3). TR-1, TA-1, PL-1 e AN-1 passaram a exibir só o efeito (`/ …`). As condições de criação aparecem como **nota de pré-condições externas** da operação que cria o objeto (`solicitar`, `criar`, `anexar`). As regras funcionais não mudaram.
+
+### 15.2 MT-01 — alterações
+
+| Item | Antes (§14.1) | Depois |
+|---|---|---|
+| TR-1 | `solicitar(...) [guarda] / efeito` | Transição inicial `/ grava versaoPlantaoEsperada e solicitadaEm` + nota de pré-condições |
+| TR-2, TR-3, TR-4 | Guardas sem o encerramento temporal | Guarda acrescida de `plantão não encerrado` (DC-01) |
+| TR-5 | Linha tracejada; gatilho só por alteração | **Linha contínua**; gatilhos `plantaoAlterado, plantaoCancelado, when(plantão.fim_em ≤ agora)` `[status = PENDENTE]`; efeito com motivo conforme o gatilho: INVALIDADA_ALTERACAO, INVALIDADA_CANCELAMENTO ou INVALIDADA_ENCERRAMENTO; origem sistêmica; sem N01 próprio |
+| CANCELADA | "motivo, autor e instante (MIG-01 proposto)" | "motivo e origem distinguem TR-4 de TR-5 (MIG-01: proposta, não implementada)" |
+
+O 409 continua representado só em nota, como resultado de operação rejeitada.
+
+### 15.3 MT-02, MT-03 e MT-04 — alterações
+
+- **MT-02:** só a notação inicial; os guardas de TA-2 e TA-3 já citam O-09 e O-10 da matriz, coerentes com a matriz revisada.
+- **MT-03:** notação inicial. Guarda `plantão não encerrado` em `alterar()`, `atribuirResponsavel()` e `cancelar()`. Nota derivada com DC-01: ao atingir `fim_em`, operações ordinárias são bloqueadas e as solicitações pendentes são invalidadas (MT-01 TR-5). **Nenhuma transição do plantão é persistida**, e CONCLUIDO continua valor reservado.
+- **MT-04:** só a notação inicial; estados e lacunas preservados.
+
+### 15.4 SQ-IDEM — limites transacionais
+
+| Passo | Mensagem revisada | Fundamento |
+|---|---|---|
+| Autorização | 3 · `verificarAutorizacaoVigente` **fora** da transação; negação audita em transação separada (4) e retorna 403 sem revelar resultado armazenado | DB-038; RC-06 |
+| Início | 6 · `BEGIN; buscarComando(rede, ator, chave)` com bloqueio da chave | Doc. 33 §3, passo 2 |
+| Replay legítimo | 7 · encerra a transação sem escrita → `REPLAY_OK (resultado_minimo)`, antes de qualquer comparação de versão | DB-032; C-T11; RC-06 |
+| Chave reutilizada | 8 · encerra a transação sem escrita → `CHAVE_REUTILIZADA_INDEVIDAMENTE` | C-T12; CI06 |
+| Reserva | 9 · `reservarChave(EM_ANDAMENTO, payload_sha256)`, inserção atômica **na mesma transação** (`uq_idempotencia_ator_chave`) — **proposta técnica** | RC-06 (complemento) |
+| Bloqueio e revalidação | 10 · `bloquearTarefa(); revalidarAutorizacao(); validarEstadoEVersao()`; se a revalidação falhar: ROLLBACK, 403 e auditoria separada (nota) | Doc. 33 §3, passo 3 |
+| Rejeições ordinárias | 11 e 12 · `ROLLBACK` (desfaz a reserva) → `JA_CONCLUIDA (409)` ou `CONFLITO_DESATUALIZADO (409)` | Doc. 33 §3, passo 4; §4.6 |
+| Sucesso | 13–15 e 16 · `COMMIT`: conclusão + comando CONCLUIDO + auditoria PERMITIDO | DB-032 |
+| Notificação | N03 só depois do COMMIT | Doc. 33 §4.5; RF25 |
+
+**Consequência:** com a reserva na mesma transação, uma rejeição ordinária desfaz a reserva, e **nenhum comando fica EM_ANDAMENTO** por causa dela. Continuam **não especificados**, e não foram inventados: EM_ANDAMENTO persistido por outras causas, reutilização de chave em FALHOU, expiração ou retenção da chave, canonicalização do payload.
+
+### 15.5 Pranchas atualizadas
+
+Os mesmos frames (`8093:3326`, `8094:3326`, `8095:3326`, `8095:3364`, `8096:3326`) foram editados e reexportados em PNG e SVG em 30/11/2026, com checksums atualizados. As pranchas anteriores à Rodada 4P não foram alteradas.

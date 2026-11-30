@@ -17,6 +17,7 @@
 | Escopo | Recomendações do ChatGPT para os grupos A (modelagem e regras), B (requisitos e permissões), C (protótipo) e D (documentação) da pauta D-01–D-19, sem ressalvas |
 | O que autoriza | Executar as complementações técnicas da Rodada 4P na branch do PR #140 e no arquivo Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti` (páginas novas e isoladas) |
 | O que **não** autoriza | Merge; alteração da `main`, do Figma protegido `tcyj2fkTXei2CJbqaRxqCp`, do SQL V1 ou do `.mwb`; qualquer ação no GitLab; integração das regras candidatas às fontes canônicas |
+| Autorização complementar (Rodada 4P.1, 2026-11-30) | O usuário aprovou expressamente as recomendações do ChatGPT para DC-01, DC-02 e DC-03 (seção 2.1). As regras derivadas continuam **candidatas** até a integração autorizada às fontes canônicas |
 | O que continua pendente | Integração coletiva das regras candidatas; esclarecimentos acadêmicos (pauta G.2 de [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md)); validação e avaliação da cliente; licenciamento |
 
 **Categorias usadas:**
@@ -32,12 +33,12 @@
 | ID | Decisão autorizada | Especificação derivada (onde) | Ainda pendente | Categoria do pendente |
 |---|---|---|---|---|
 | D-01 | Produzir MT-01 (troca), MT-02 (tarefa), MT-03 (plantão) e MT-04 (anexo); justificar a ausência de máquina para `RedeCuidado` e `Auditoria` | [Revisão técnica, seção 14](REVISAO_TECNICA_UML_E_BANCO_M3.md#14-especificações-finais-da-rodada-4p); pranchas no Figma de trabalho | Leitura das pranchas em projetor (L29) | Decisão coletiva pendente |
-| D-02 | Combinar o cancelamento manual pelo solicitante com a invalidação automática das solicitações pendentes | RC-01 e RC-02 (seção 3); MT-01; delta MIG-01 (seção 6) | DC-01 (solicitações pendentes de plantão encerrado pelo horário); integração por PR | Decisão coletiva pendente |
-| D-03 | Encerramento temporal **derivado** do intervalo; CONCLUIDO fica como valor físico reservado, sem transição na V1 | RC-03; MT-03 | DC-01 (operações sobre plantão encerrado) | Decisão coletiva pendente |
+| D-02 | Combinar o cancelamento manual pelo solicitante com a invalidação automática das solicitações pendentes | RC-01 e RC-02 (seção 3); MT-01; delta MIG-01 (seção 6) | DC-01 decidida (Rodada 4P.1); integração por PR | Decisão coletiva pendente |
+| D-03 | Encerramento temporal **derivado** do intervalo; CONCLUIDO fica como valor físico reservado, sem transição na V1 | RC-03; MT-03 | DC-01 decidida (Rodada 4P.1) | — |
 | D-04 | Encerramento da rede fora do escopo funcional da V1; ENCERRADA fica reservado, sem operação de usuário | RC-04; justificativa no capítulo 17 | — | — |
 | D-05 | Cancelamento de tarefa restrito ao contexto de DB-028 | RC-05; MT-02; matriz de permissões | — | — |
 | D-06 | Produzir o SQ-IDEM | RC-06 (ordem harmonizada); prancha SQ-IDEM | Integração da harmonização ao documento 33 por PR | Decisão coletiva pendente |
-| D-07 | Completar a matriz de permissões por operação, com menor privilégio | Seção 4 | DC-02 e DC-03 (permissões sem fonte suficiente) | Decisão coletiva pendente |
+| D-07 | Completar a matriz de permissões por operação, com menor privilégio | Seção 4 | — (DC-02 e DC-03 decididas na Rodada 4P.1) | — |
 | D-08 | Solicita o responsável **designado** do plantão; destinatário com vínculo ativo na mesma rede e elegível | RC-07; MT-01 | — | — |
 | D-09 | Adequar o protótipo às regras canônicas, preservando o modelo físico | Correções no protótipo candidato (seção 5) | Revisão e teste do protótipo candidato | Decisão coletiva pendente |
 | D-10 | Manter os requisitos aprovados; registrar as interpretações de Q01, Q03, Q04, Q06, Q07, Q08 e Q09 | [`caracteristicas_requisitos.md`, seção 7](caracteristicas_requisitos.md) | — | — |
@@ -51,13 +52,22 @@
 | D-18 | Manter a referência à RFP arquivada, sem republicar o material integral | [`FONTES_ACADEMICAS_AVA_M3.md`](FONTES_ACADEMICAS_AVA_M3.md) | Correspondência com o AVA vigente (P-06) | Esclarecimento acadêmico pendente |
 | D-19 | Análise de viabilidade qualitativa e fundamentada, sem inventar dados | Capítulo 9 do `projeto.md` (sem alteração de dados) | Validação da comparação (L15-A); suposições de negócio fornecidas pela equipe (L15-C) | Decisão coletiva pendente |
 
-### 2.1 Decisões complementares necessárias (não presumidas)
+### 2.1 Decisões complementares DC-01 a DC-03 (autorizadas pelo usuário na Rodada 4P.1)
 
-| ID | Questão | Por que não está determinada | Recomendação técnica (não decidida) |
-|---|---|---|---|
-| DC-01 | O que acontece com um plantão depois do término do intervalo: alterar, cancelar, atribuir, solicitar ou responder troca; e o destino das solicitações ainda pendentes | D-03 torna o encerramento derivado, sem mudança de versão, então a invalidação por versão (RC-02) não alcança esse caso. Nenhuma fonte trata operações sobre plantão passado | Bloquear novas solicitações e respostas depois de `fim_em`; ao avaliar uma solicitação pendente de plantão encerrado, cancelá-la com o motivo "plantão encerrado", na mesma transação da operação que a avaliou; manter alteração e cancelamento de plantão passado proibidos, salvo correção futura aprovada |
-| DC-02 | Profissional da Saúde: registrar entrada do tipo `DIARIO` e registrar compromisso | RN-010 concede ao Profissional "registros de saúde do seu domínio". `DIARIO` (rotina) e compromissos não são registros de saúde por definição | Não conceder até decisão; continuar permitindo `SINTOMA` e `INTERCORRENCIA` |
-| DC-03 | Familiar de Apoio ou de Emergência: cadastrar medicamento e definir posologia e horários | RN-010 trata de registros; cadastrar o plano de medicação não é registro de cuidado realizado | Não conceder até decisão; continuar permitindo o registro de administração quando for Plantonista Atual ou responsável designado da ocorrência (DB-030) |
+| ID | Decisão autorizada | Regras e artefatos afetados |
+|---|---|---|
+| DC-01 | Ao atingir `fim_em`, termina a condição de Plantonista Atual; o plantão encerrado pelo horário **não admite** novas solicitações de troca, aceite, recusa, alteração ordinária nem cancelamento ordinário; as solicitações ainda pendentes são **invalidadas** com motivo próprio (plantão encerrado); o encerramento não comprova cuidados; CONCLUIDO não é persistido na V1; o histórico é preservado | RC-02, RC-03, RC-07; MT-01 (TR-5 com gatilho temporal), MT-03; O-02 a O-07; MIG-01 revisada |
+| DC-02 | O Profissional da Saúde **não** registra entradas de diário de rotina (`DIARIO`) nem compromissos genéricos; continua registrando sintomas, intercorrências, consultas, recomendações, medicamentos e administração no domínio autorizado | O-11, O-15 |
+| DC-03 | Familiares de Apoio e de Emergência **não** cadastram medicamentos nem definem posologia ou horários do plano; continuam registrando a **administração realizada** quando forem Plantonista Atual ou responsáveis designados da ocorrência (DB-030). Configurar o plano ≠ registrar um fato realizado | O-12, O-13, O-14 |
+
+#### Efetivação da invalidação temporal (DC-01)
+
+| Aspecto | Especificação |
+|---|---|
+| Garantia lógica (imediata) | A partir de `fim_em`, toda operação de domínio que avalie a solicitação (aceitar, recusar, cancelar) ou o plantão (alterar, atribuir, cancelar, solicitar troca) aplica a guarda `plantão não encerrado` e é **rejeitada**, mesmo que a linha ainda esteja com `status = PENDENTE`. A interface apresenta a solicitação como encerrada pelo mesmo predicado. O bloqueio não depende de nenhuma escrita prévia |
+| Efetivação física (proposta técnica) | (1) **Varredura agendada idempotente:** um processo do servidor seleciona solicitações `PENDENTE` de plantões com `fim_em ≤ agora` e, numa transação por solicitação (ou lote), grava `status = CANCELADA` e o motivo de invalidação por encerramento, com origem sistêmica e instante; repetir a varredura não altera linhas já canceladas. (2) **Efetivação oportunista:** a primeira operação que tocar uma solicitação nessa situação grava a mesma transição na sua própria transação antes de rejeitar o comando. Assim, a solicitação fica efetivada mesmo que ninguém acesse o sistema depois do término |
+| Distinção explícita | Bloqueio imediato da operação inválida ≠ atualização física já executada do estado. Entre `fim_em` e a efetivação, a linha pode continuar `PENDENTE` no banco, mas é logicamente não respondível |
+| Limitações | A frequência da varredura, o mecanismo de agendamento e o tratamento de falhas da rotina **não** estão definidos nas fontes (dependem da implementação). Nenhum teste foi executado. O registro físico do motivo depende da MIG-01 (não aplicada) |
 
 ## 3. Regras candidatas consolidadas (4P-B)
 
@@ -85,14 +95,14 @@ Cada regra é **candidata aprovada pelo usuário** e não altera os enunciados a
 |---|---|
 | Decisão de origem | D-02 |
 | Regra anterior | O SQ-02 exige versão válida para aceitar e para recusar. Com o plantão em `v+1`, a solicitação ficava PENDENTE sem saída (R4O-10) |
-| Regra proposta | Na **mesma transação** que incrementa a versão do plantão (alteração, atribuição, troca aceita de outra solicitação ou cancelamento), toda solicitação PENDENTE desse plantão com `versaoPlantaoEsperada` diferente da nova versão passa a CANCELADA. O motivo é "invalidada por alteração do plantão" ou "invalidada por cancelamento do plantão"; a autoria é a do comando que alterou o plantão, com marca de origem sistêmica. Sem N01 próprio: a N01 do evento de plantão continua valendo quando aplicável |
+| Regra proposta | Na **mesma transação** que incrementa a versão do plantão (alteração, atribuição, troca aceita de outra solicitação ou cancelamento), toda solicitação PENDENTE desse plantão com `versaoPlantaoEsperada` diferente da nova versão passa a CANCELADA, com motivo "invalidada por alteração do plantão" ou "invalidada por cancelamento do plantão". **Acrescido por DC-01:** ao atingir `fim_em`, as solicitações PENDENTE do plantão passam a CANCELADA com motivo "invalidada por encerramento do plantão", com bloqueio lógico imediato e efetivação física por varredura agendada ou pela primeira operação que as tocar (seção 2.1). Autoria: a do comando que alterou o plantão, com marca de origem sistêmica; no encerramento temporal, só origem sistêmica. Sem N01 próprio |
 | Requisitos | RF09, RF06, RF08 (complemento) |
 | US e critérios | US-013: **CC-02** "Uma solicitação cuja versão do plantão deixou de ser válida é invalidada e não pode mais ser aceita nem recusada; quem tentar responder recebe o resultado da invalidação" |
 | Permissões | Operação do sistema, sem ator humano |
 | Diagramas | MT-01 (TR-5); MT-03 (efeito das transições internas e do cancelamento) |
 | Telas | E07-INV, resultado de resposta a uma solicitação invalidada (protótipo candidato) |
 | Impacto físico | MIG-01 (motivo e origem); nenhuma mudança no CHECK |
-| Testes | Alterar plantão com solicitação pendente → CANCELADA (invalidada); responder depois → rejeitado com o resultado "invalidada"; solicitação de outro plantão → não afetada |
+| Testes | Alterar plantão com solicitação pendente → CANCELADA (invalidada); responder depois → rejeitado com o resultado "invalidada"; solicitação de outro plantão → não afetada; após `fim_em`, responder ou cancelar → rejeitado imediatamente, e a varredura grava CANCELADA com motivo de encerramento |
 | Observação | Um conflito 409 é **resultado de uma operação rejeitada**, não estado. Depois de RC-02, quem responde a uma solicitação invalidada a encontra CANCELADA |
 
 ### RC-03 — Encerramento temporal derivado do plantão (D-03)
@@ -105,7 +115,7 @@ Cada regra é **candidata aprovada pelo usuário** e não altera os enunciados a
 | Diagramas | MT-03 sem estado CONCLUIDO; nota "encerrado (derivado)" |
 | Telas | T04 já mostra "Encerrado" pelo horário: sem mudança |
 | Impacto físico | Nenhum (o valor reservado continua no CHECK) |
-| Pendente | DC-01 (operações sobre plantão encerrado) |
+| Decidido (DC-01) | Plantão encerrado não admite alteração, atribuição, troca nem cancelamento ordinários; solicitações pendentes são invalidadas (RC-02). Nenhuma transição do plantão é persistida |
 | Testes | Plantão com `fim_em` passado e `situacao = AGENDADO` aparece "Encerrado"; ninguém é Plantonista Atual por ele; nenhum registro de histórico é criado pelo simples término |
 
 ### RC-04 — Encerramento da rede fora da V1 (D-04)
@@ -133,7 +143,7 @@ O cancelamento só ocorre **dentro da transação de desligamento** de membro (U
 |---|---|
 | Regra proposta | **Solicitante:** o membro designado como responsável do plantão (`plantao.membro_responsavel_id`), com vínculo ativo na mesma rede. Responsável designado ≠ Plantonista Atual: a solicitação pode ser feita para um plantão **futuro**, antes de a condição existir. **Destinatário:** outro membro com vínculo ativo na mesma rede, Familiar ou Profissional da Saúde (US-011 CA3–CA4), diferente do solicitante. A Pessoa Idosa nunca é elegível (RN-009) |
 | Requisitos e US | RF09 · US-012 (**CC-03** "Só o responsável designado do plantão pode solicitar a troca, indicando um destinatário com vínculo ativo na mesma rede") |
-| Casos validados | Troca futura: permitida enquanto o plantão estiver AGENDADO e não encerrado (DC-01). Concorrência: RC-01/RC-02 e C-T09. Desligamento do solicitante ou do destinatário: DB-028 exige reatribuir ou cancelar antes do desligamento, e a reatribuição altera a versão → a solicitação é invalidada (RC-02). Conflito de versão: RC-02 |
+| Casos validados | Troca futura: permitida enquanto o plantão estiver AGENDADO e não encerrado; após `fim_em`, solicitar e responder são bloqueados e as pendentes invalidadas (DC-01). Concorrência: RC-01/RC-02 e C-T09. Desligamento do solicitante ou do destinatário: DB-028 exige reatribuir ou cancelar antes do desligamento, e a reatribuição altera a versão → a solicitação é invalidada (RC-02). Conflito de versão: RC-02 |
 | Impacto físico | Nenhum: as FKs `fk_troca_solicitante` e `fk_troca_destinatario` já exigem membro da mesma rede; a regra "solicitante = responsável" é invariante de aplicação |
 
 **Contagem:** a baseline continua com **125 critérios aprovados**; há **3 critérios candidatos** (CC-01 a CC-03), não integrados.
@@ -153,20 +163,20 @@ Legenda das colunas: **FP** Familiar Principal vigente · **FA/FE** Familiar de 
 | ID | Operação (US) | FP | FA/FE | PS | PI | Condição e restrições | Fonte |
 |---|---|---|---|---|---|---|---|
 | O-01 | Consultar calendário e dia (US-009, US-010) | Sim | Sim | Sim | Leitura | Só dados autorizados ao ator (US-010 CA2) | MP; RN-009 |
-| O-02 | Criar, alterar e cancelar plantão (US-008) | Sim | Não | Não | Não | Versão esperada (DEC-S03); nova versão dispara RC-02; plantão encerrado: DC-01 | D-07; MP "administrar rede" |
-| O-03 | Atribuir responsável ao plantão (US-011) | Sim | Não | Não | Não | Responsável com vínculo ativo, Familiar ou Profissional (US-011 CA3–CA4) | D-07; US-011 |
-| O-04 | Solicitar troca (US-012) | Cond. | Cond. | Cond. | Não | Só o responsável **designado** do plantão (RC-07); plantão AGENDADO e não encerrado | D-08 |
-| O-05 | Aceitar ou recusar troca (US-013) | Cond. | Cond. | Cond. | Não | Só o destinatário; status PENDENTE e versão válida, revalidados atomicamente | D-08; DB-006; SQ-02 |
-| O-06 | Invalidar solicitação | — | — | — | — | Sistema, dentro da transação que altera o plantão (RC-02) | D-02 |
-| O-07 | Cancelar solicitação de troca | Cond. | Cond. | Cond. | Não | Só o solicitante; status PENDENTE | D-02 (RC-01) |
+| O-02 | Criar, alterar e cancelar plantão (US-008) | Sim | Não | Não | Não | Versão esperada (DEC-S03); nova versão dispara RC-02; alteração e cancelamento ordinários bloqueados após `fim_em` (DC-01) | D-07; MP "administrar rede"; DC-01 |
+| O-03 | Atribuir responsável ao plantão (US-011) | Sim | Não | Não | Não | Responsável com vínculo ativo, Familiar ou Profissional (US-011 CA3–CA4); bloqueado após `fim_em` (DC-01) | D-07; US-011 |
+| O-04 | Solicitar troca (US-012) | Cond. | Cond. | Cond. | Não | Só o responsável **designado** do plantão (RC-07); plantão AGENDADO e não encerrado (DC-01) | D-08; DC-01 |
+| O-05 | Aceitar ou recusar troca (US-013) | Cond. | Cond. | Cond. | Não | Só o destinatário; status PENDENTE, versão válida e plantão não encerrado, revalidados atomicamente | D-08; DB-006; SQ-02; DC-01 |
+| O-06 | Invalidar solicitação | — | — | — | — | Sistema: na transação que altera ou cancela o plantão, ou pelo encerramento temporal (varredura ou primeira operação), RC-02 | D-02; DC-01 |
+| O-07 | Cancelar solicitação de troca | Cond. | Cond. | Cond. | Não | Só o solicitante; status PENDENTE e plantão não encerrado | D-02 (RC-01); DC-01 |
 | O-08 | Criar e atribuir tarefa (US-024) | Sim | Não | Não | Não | Responsável opcional (DB-007) e, se informado, com vínculo ativo | D-07 |
 | O-09 | Concluir tarefa (US-025) | Sim | Cond. | Cond. | Não | FA/FE e PS: só quando forem o responsável atribuído da tarefa; conclusão única, sem reabertura (DB-007, DB-032) | US-025 ("usuário responsável"); RN-010 |
 | O-10 | Cancelar tarefa | Cond. | Não | Não | Não | Só dentro do desligamento de membro (US-006, DB-028) | D-05 |
-| O-11 | Registrar compromisso (US-023) | Sim | Cond. | **Pendente** (DC-02) | Não | FA/FE: Plantonista Atual ou responsabilidade atribuída | RN-010 |
-| O-12 | Cadastrar medicamento (US-017) | Sim | **Pendente** (DC-03) | Cond. | Não | PS: vinculado e autorizado ao recurso | RN-010; MP |
-| O-13 | Definir posologia e horários (US-018) | Sim | **Pendente** (DC-03) | Cond. | Não | PS: vinculado e autorizado; sem dose ou intervalo automático (DB-010); DST explícito (DB-033) | RN-010; DB-010 |
-| O-14 | Registrar administração (US-019) | Sim | Cond. | Cond. | Não | FA/FE: Plantonista Atual ou responsável designado da ocorrência (DB-030); PS: autorizado ao recurso; fato realizado (DB-011) | RN-010; DB-030 |
-| O-15 | Registrar diário `DIARIO` (US-015) | Sim | Cond. | **Pendente** (DC-02) | Não | FA/FE: Plantonista Atual ou responsabilidade atribuída | RN-010 |
+| O-11 | Registrar compromisso (US-023) | Sim | Cond. | Não (DC-02) | Não | FA/FE: Plantonista Atual ou responsabilidade atribuída; PS não registra compromissos genéricos | RN-010; DC-02 |
+| O-12 | Cadastrar medicamento (US-017) | Sim | Não (DC-03) | Cond. | Não | PS: vinculado e autorizado ao recurso; FA/FE não configuram o plano | RN-010; MP; DC-03 |
+| O-13 | Definir posologia e horários (US-018) | Sim | Não (DC-03) | Cond. | Não | PS: vinculado e autorizado; sem dose ou intervalo automático (DB-010); DST explícito (DB-033) | RN-010; DB-010; DC-03 |
+| O-14 | Registrar administração (US-019) | Sim | Cond. | Cond. | Não | FA/FE: Plantonista Atual ou responsável designado da ocorrência (DB-030); PS: autorizado ao recurso; fato realizado (DB-011); permitido a FA/FE mesmo sem configurar o plano (DC-03) | RN-010; DB-030 |
+| O-15 | Registrar diário `DIARIO` (US-015) | Sim | Cond. | Não (DC-02) | Não | FA/FE: Plantonista Atual ou responsabilidade atribuída; PS registra no domínio de saúde (O-16), não diário de rotina | RN-010; DC-02 |
 | O-16 | Registrar sintoma ou intercorrência (US-021) | Sim | Cond. | Cond. | Não | PS: domínio autorizado | RN-010 |
 | O-17 | Registrar consulta ou recomendação (US-022) | Sim | Cond. | Cond. | Não | FA/FE: Plantonista Atual ou responsabilidade atribuída; PS: domínio autorizado | RN-010 |
 | O-18 | Anexar documento ou imagem (US-027) | Cond. | Cond. | Cond. | Não | Quem pode criar o registro pai do mesmo tipo; acesso herda a autorização do pai (US-027 CA3; DB-013) | US-027; DB-013 |
@@ -186,7 +196,7 @@ Legenda das colunas: **FP** Familiar Principal vigente · **FA/FE** Familiar de 
 - Nenhum Familiar de Apoio ou de Emergência recebe poder administrativo (O-02, O-03, O-08, O-23, O-24, O-25).
 - Nenhum Profissional da Saúde altera dados de saúde fora do domínio autorizado.
 - Preferências pertencem ao próprio usuário.
-- As três permissões sem fonte suficiente ficam **não concedidas e pendentes** (DC-02, DC-03).
+- As permissões antes sem fonte suficiente foram decididas por DC-02 e DC-03 (Rodada 4P.1): **não concedidas**. Não resta operação sensível pendente na matriz candidata.
 
 ## 5. Correções do protótipo candidato (D-09, D-13)
 
@@ -194,14 +204,15 @@ Executadas na página "M3 — Protótipo Candidato · Rodada 4P" do arquivo de t
 
 ## 6. Delta físico proposto (não aplicado)
 
-**MIG-01 — Metadados de encerramento da solicitação de troca** (RC-01, RC-02):
+**MIG-01 (revisada na Rodada 4P.1) — Metadados de encerramento da solicitação de troca** (RC-01, RC-02, DC-01):
 
 | Item | Proposta |
 |---|---|
-| Motivo | CANCELADA reúne três causas (cancelada pelo solicitante, invalidada por alteração do plantão, invalidada por cancelamento do plantão). Sem metadados, a distinção só existiria na auditoria. Reutilizar `respondido_por_membro_id` e `respondida_em` misturaria cancelamento com resposta |
-| Colunas candidatas | `motivo_encerramento VARCHAR(32) NULL` com CHECK (`CANCELADA_SOLICITANTE`, `INVALIDADA_ALTERACAO`, `INVALIDADA_CANCELAMENTO`); `cancelada_por_membro_id BIGINT UNSIGNED NULL` (NULL quando a origem é sistêmica); `cancelada_em DATETIME(6) NULL`; CHECK de coerência: os três campos só preenchidos com `status = 'CANCELADA'` |
-| FK candidata | `(rede_id, cancelada_por_membro_id)` → `membro_rede (rede_id, membro_id)`, no padrão de `fk_troca_respondente` |
-| Artefatos a reconciliar depois | SQL V1 (congelado: nova versão), `.mwb`, `estrutura_fisica.json`, dicionário físico, recorte DB-B, capítulo 16 e a revisão das FKs (de 79 para 80) |
-| Situação | **Proposta isolada**: SQL V1 e Workbench não foram alterados |
+| Motivo | CANCELADA reúne **quatro** causas: cancelamento pelo solicitante e três invalidações sistêmicas (alteração, cancelamento e encerramento temporal do plantão). Sem metadados, a distinção só existiria na auditoria. Reutilizar `respondido_por_membro_id` e `respondida_em` misturaria encerramento com resposta |
+| Colunas candidatas | `encerramento_motivo VARCHAR(32) NULL` com CHECK (`CANCELADA_SOLICITANTE`, `INVALIDADA_ALTERACAO`, `INVALIDADA_CANCELAMENTO`, `INVALIDADA_ENCERRAMENTO`); `encerramento_origem VARCHAR(10) NULL` com CHECK (`HUMANA`, `SISTEMA`); `encerrada_por_membro_id BIGINT UNSIGNED NULL`; `encerrada_por_usuario_id BIGINT UNSIGNED NULL` (autor do comando que alterou ou cancelou o plantão, quando houver); `encerrada_em DATETIME(6) NULL` |
+| CHECKs de coerência | (a) `status = 'CANCELADA'` ⇔ `encerramento_motivo`, `encerramento_origem` e `encerrada_em` NOT NULL; (b) `CANCELADA_SOLICITANTE` ⇒ origem `HUMANA` ∧ `encerrada_por_membro_id` NOT NULL (igual ao solicitante, invariante de aplicação); (c) `INVALIDADA_ALTERACAO` e `INVALIDADA_CANCELAMENTO` ⇒ origem `SISTEMA` ∧ `encerrada_por_usuario_id` NOT NULL; (d) `INVALIDADA_ENCERRAMENTO` ⇒ origem `SISTEMA` ∧ autores NULL; (e) status ≠ CANCELADA ⇒ todos NULL |
+| FKs candidatas | `(rede_id, encerrada_por_membro_id)` → `membro_rede (rede_id, membro_id)`, no padrão de `fk_troca_respondente`; `encerrada_por_usuario_id` → `usuario (usuario_id)` |
+| Artefatos a reconciliar depois | SQL V1 (congelado: nova versão), `.mwb`, `estrutura_fisica.json`, dicionário físico, recorte DB-B, capítulo 16 e a revisão das FKs (de 79 para 81) |
+| Situação | **Proposta isolada:** não implementada nem testada; SQL V1 e Workbench não foram alterados |
 
 **Sem delta:** RC-03 (CONCLUIDO reservado), RC-04 (ENCERRADA reservado), RC-05, RC-06 e RC-07.
