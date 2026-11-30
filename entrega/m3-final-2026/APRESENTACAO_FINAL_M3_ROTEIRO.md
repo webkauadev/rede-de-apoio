@@ -4,7 +4,7 @@
 **Equipe:** David, Ruan, Henrique e Kauã Fernandes
 **Versão:** roteiro preliminar, 2026-11-28 (Rodada 4H.1)
 
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L29.** Este arquivo é um **roteiro**, não a apresentação. Os slides definitivos ainda não foram produzidos. Controle: [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34).
+> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L29.** Este arquivo é um **roteiro**, não a apresentação. Os slides definitivos ainda não foram produzidos. Controle: [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 ## Exigências oficiais consideradas
 

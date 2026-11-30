@@ -13,3 +13,7 @@
 | Checklist de monitoria (UML) | [`docs/uml/checklist-monitoria.md`](../../docs/uml/checklist-monitoria.md) | Apoio |
 
 **Não localizado:** roteiro de fala da M2 em arquivo próprio (a fala da M2 existe apenas como notas ocultas do Figma). O guia de relacionamentos, o banco de perguntas e o checklist de ensaio da missão M3-APRESENTAÇÃO-04 foram entregues só no chat e não estão versionados.
+
+## Rodada 4P.4
+
+[ROTEIRO_HENRIQUE_M3_FINAL.md](ROTEIRO_HENRIQUE_M3_FINAL.md) foi sincronizado com a apresentação de 24 slides (14:20 planejados, não confirmados por ensaio). A versão de 23 slides está preservada em [ROTEIRO_HENRIQUE_M3_FINAL_v1_2026-11-29.md](ROTEIRO_HENRIQUE_M3_FINAL_v1_2026-11-29.md). O storyboard é histórico.

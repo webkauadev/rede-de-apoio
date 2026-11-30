@@ -256,6 +256,8 @@ Responde à pergunta 2 da revisão cruzada do material de aula ("todo dado do wi
 
 ### 9.1 Matriz
 
+> **Diagnóstico histórico da Rodada 4O (preservado).** As linhas abaixo descrevem o protótipo de referência daquela rodada. A situação atual de cada achado, com a evidência de resolução no protótipo candidato, está na [seção 9.4](#94-situação-atual-dos-achados-rodada-4p4).
+
 | Tela (US) | Informação exibida | Natureza | Classe · atributo | Fonte | Situação |
 |---|---|---|---|---|---|
 | T01 (US-002, US-036) | E-mail | Persistido | `Usuario.email` | CL-01 C-A01; `usuario.email_normalizado` | Corresponde |
@@ -319,6 +321,25 @@ Responde à pergunta 2 da revisão cruzada do material de aula ("todo dado do wi
 
 As 17 telas foram conferidas. Os achados R4O-01 a R4O-09 estão na [revisão técnica](REVISAO_TECNICA_UML_E_BANCO_M3.md#13-achados-da-rodada-4o).
 
+### 9.4 Situação atual dos achados (Rodada 4P.4)
+
+> As resoluções estão no **protótipo candidato** (Figma de trabalho, página `8098:3326`), não no `Fluxo Final` canônico, que mantém o diagnóstico da seção 9.1 até a oficialização (teste humano, L17, e aprovação coletiva).
+
+| Achado | Diagnóstico (4O) | Situação atual | Evidência exportada |
+|---|---|---|---|
+| R4O-01 | Categorias do diário fora do domínio de `tipo` | Resolvido no protótipo candidato (D-09 a): tipo Diário, Sintoma ou Intercorrência; "Medicação" deixou de ser registro de diário | [J5-01](img/prototipo/candidato-4p4/J5-01-form-diario-tipos_8098-5055.png) · [T06_](img/prototipo/candidato-4p4/T06_8098-4621.png) · [T07_](img/prototipo/candidato-4p4/T07_8098-5162.png) |
+| R4O-02 | Observação do medicamento sem atributo; dois campos para `apresentacao` | Resolvido (D-09 c, ajustado): campo "Observação" e selo "Uso contínuo" removidos; os dois campos formam o único atributo `apresentacao` | [J4-08](img/prototipo/candidato-4p4/J4-08-form-medicamento-apresentacao_8098-5501.png) · [T08_](img/prototipo/candidato-4p4/T08_8098-5329.png) |
+| R4O-03 | Posologia e horários sem tela | Sem divergência real: os estados E15 já existiam na versão B e agora estão exportados | [J4-01](img/prototipo/candidato-4p4/J4-01-E15-posologia-horario_8103-20598.png) |
+| R4O-04 | Formulários sem data prevista e sem local | Resolvido: "Data prevista (opcional)" na tarefa e "Local (opcional)" no compromisso | [J6-01](img/prototipo/candidato-4p4/J6-01-form-nova-tarefa-responsavel-opcional_8098-5794.png) · [J6-02](img/prototipo/candidato-4p4/J6-02-form-novo-compromisso_8098-6064.png) |
+| R4O-05 | Responsável obrigatório na tarefa | Resolvido (D-09 a): "Responsável (opcional)" | [J6-01](img/prototipo/candidato-4p4/J6-01-form-nova-tarefa-responsavel-opcional_8098-5794.png) |
+| R4O-06 | Consulta e recomendação indistintas | Resolvido (D-09 a): formulários separados; consulta com data e hora | [J7-01](img/prototipo/candidato-4p4/J7-01-form-registrar-consulta_8098-6266.png) · [J7-02](img/prototipo/candidato-4p4/J7-02-form-registrar-recomendacao_8098-6299.png) |
+| R4O-07 | Ficha de emergência estruturada × modelo textual | Resolvido (D-09 c): "Orientações" e "Observações" em texto | [T15_](img/prototipo/candidato-4p4/T15_8098-6332.png) |
+| R4O-08 | Categoria e papéis do ator ausentes na auditoria | Resolvido: categoria e papel em cada evento (snapshot, DB-024) | [T17_](img/prototipo/candidato-4p4/T17_8098-6381.png) · [J8-01](img/prototipo/candidato-4p4/J8-01-T17-auditoria-detalhe_8103-19404.png) |
+| R4O-09 | Justificativa omitida; 409 como estado | Resolvido: "Justificativa (opcional)"; 409 só como resultado da operação | [J2-01](img/prototipo/candidato-4p4/J2-01-E06-solicitar-troca_8098-3592.png) · [J3-07](img/prototipo/candidato-4p4/J3-07-E07-409-conflito_8106-12570.png) |
+| R4O-10 | Cancelamento e invalidação sem tela | Resolvido (RC-01, RC-02): estados "cancelada pelo solicitante" e "resposta rejeitada: invalidada" | [J2-03](img/prototipo/candidato-4p4/J2-03-troca-cancelada-solicitante_8099-4437.png) · [J3-06](img/prototipo/candidato-4p4/J3-06-resposta-rejeitada-invalidada_8099-4571.png) |
+
+**Correspondência inversa atualizada (seção 9.2):** `SolicitacaoTrocaPlantao` passa a aparecer nas telas candidatas T04/E06/E07 e nos estados de cancelamento, invalidação e 409; `RegimeMedicamento` e `HorarioRegime` aparecem no E15 (posologia e horário). **Totais atuais das 49 linhas da 9.1, no protótipo candidato:** as 12 linhas com divergência, correspondência parcial, ausência ou falta de tela foram resolvidas ou reclassificadas (R4O-03); restam as 2 omissões didáticas e as 2 lacunas de modelagem já registradas.
+
 ### 9.2 Correspondência inversa: classes × telas e sequências
 
 | Classe | Telas (17 base e estados) | Sequências | Avaliação |
@@ -352,3 +373,22 @@ As 17 telas foram conferidas. Os achados R4O-01 a R4O-09 estão na [revisão té
 | Apenas nota sistêmica | US-014 (N01), US-020 (N02), US-029 (N03), US-030 (N04), US-035 (bloqueio e auditoria, RNF01) | **5** |
 
 A forma "36/36 com caso de uso ou nota sistêmica" está correta, mas **não** responde "sim" à pergunta "toda US tem caso de uso?". As 5 US cobertas por nota descrevem consequências ou restrições do sistema, sem objetivo iniciado por ator (lacuna 4 da [seção 21.5](projeto.md#215-lacunas-a-esclarecer-antes-da-especificação-completa)). Nenhum caso de uso foi criado.
+
+## 10. Fontes candidatas: requisito → interface (Rodada 4P.4)
+
+> Regras e decisões autorizadas individualmente pelo usuário, integradas na branch do PR #140; **sem** aprovação coletiva, validação da cliente ou homologação docente. Baseline preservada: 30 RF, 3 RNF, 36 US, 125 critérios aprovados; CC-01 a CC-03 são complementares candidatos, contados à parte.
+
+| Fonte | Requisito · US · critério | Caso de uso | Classe e comportamento | Persistência (V1.1) | Interface (protótipo candidato) |
+|---|---|---|---|---|---|
+| RC-01 · cancelamento pelo solicitante | RF09 · US-012 · CC-01 | U-16 (A-C1); UC-02 candidato | CL-02 candidato `cancelar()`; MT-01; SQ-02 candidato (nota ref) | `encerramento_motivo = CANCELADA_SOLICITANTE`, `ck_troca_enc_solicitante`, `fk_troca_encerrada_membro` | J2-03  |
+| RC-02 · invalidação por alteração ou cancelamento do plantão | RF09, RF10 · US-013 · CC-02 | U-17 (X-C2); NT-02 | `invalidar(motivo)`; MT-01 TR-5; MT-03 | `INVALIDADA_ALTERACAO/CANCELAMENTO`, `ck_troca_enc_comando`, `fk_troca_encerrada_usuario` | J3-06  |
+| DC-01 · encerramento temporal | RF09 · US-013 · CC-02 | NT-02 | MT-01 TR-5; MT-03 (condição derivada) | `INVALIDADA_ENCERRAMENTO`, `ck_troca_enc_temporal`; varredura testada só em SQL | — (bloqueio lógico; sem tela própria) |
+| RC-03 · plantão encerrado é condição derivada | RF06, RF08 · US-008, US-011 | U-12, U-15 | MT-03 | `plantao.fim_em`, `ck_plantao_situacao` (CONCLUIDO reservado) | T04 ("Encerrado") |
+| RC-04 · rede ENCERRADA reservada | RF05 | — | ausência justificada de máquina | `ck_rede_situacao` | — |
+| RC-05 · cancelamento de tarefa só no desligamento | RF21 · US-006, US-025 | U-06, U-21 | MT-02 | `tarefa.status = CANCELADA` | J6-01 |
+| RC-06 · ordem dos comandos idempotentes | RF21 · US-025 | U-21 | SQ-IDEM | `idempotencia_comando`, `uq_conclusao_comando` | T09 |
+| RC-07 · elegibilidade do solicitante | RF09 · US-012 · CC-03 | U-16 (pré-condição) | MT-01 (nota de pré-condição) | FKs compostas com `rede_id` | J2-01  |
+| DC-02, DC-03 e matriz O-01 a O-29 | RF05 e US das operações | rótulos de ator dos casos | — | — | superfícies da matriz canônica |
+| MIG-01 | RF09, RF10 | U-16, U-17 | CL-02, CL-G e DB-B candidatos | 5 colunas, 2 índices, 6 CHECKs, 2 FKs; Workbench V1.1 com 0 diferenças | — |
+
+**Cobertura:** 31 US vinculadas a casos de uso e 5 cobertas por notas sistêmicas (as fontes candidatas não alteram essa contagem). Diagramas candidatos: CL-02, UC-02, SQ-02, DB-B, CL-G, DB-G, EER-G (`img/uml/m3-4p4/`) e MT-01 a MT-04, SQ-IDEM (`img/uml/m3-4p/`). Persistência: V1.1 candidata (`arquivos/sql/v1-1-candidata/`).

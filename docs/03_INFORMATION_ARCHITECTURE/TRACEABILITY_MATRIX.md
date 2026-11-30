@@ -92,3 +92,7 @@ Erro, loading, empty, success, forbidden, notificações transitórias e estados
 - Requisitos transversais podem influenciar critérios/DoD sem virar segunda origem.
 - Nenhuma tela deve adicionar funcionalidade fora dessa cadeia sem nova decisão registrada no GitHub.
 - Nenhum componente de domínio deve existir sem uso rastreável.
+
+## Rastreabilidade das fontes candidatas (Rodada 4P.4)
+
+A cadeia requisito → US → critério → caso de uso → classe → comportamento → persistência → interface das fontes candidatas (RC-01–RC-07, DC-01–DC-03, CC-01–CC-03, MT-01–MT-04, SQ-IDEM, MIG-01) está em `entrega/m3-final-2026/MATRIZ_RASTREABILIDADE_TECNICA.md`, seção 10, e em `entrega/m3-final-2026/projeto.md`, seção 22.12. Esta matriz canônica não foi alterada: as ligações candidatas dependem de aprovação coletiva.

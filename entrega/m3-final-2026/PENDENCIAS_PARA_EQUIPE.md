@@ -619,7 +619,9 @@ Saneamento das regressões apontadas na auditoria da 4P; decisões DC-01 a DC-03
 | **Avaliações** | 360° coletiva (L30); avaliação da cliente (L08/L31) |
 | **Ensaio de Henrique** | Ensaio cronometrado, teste em projetor e aprendizados reais no slide 22 (L29) |
 
-### G.6 Mudanças necessárias na apresentação e no roteiro (identificadas, não executadas)
+### G.6 Mudanças necessárias na apresentação e no roteiro (executadas na Rodada 4P.4)
+
+> **Situação (30/11/2026):** as mudanças abaixo foram executadas na Rodada 4P.4, com a numeração nova (24 slides; o antigo slide 12 passou a 13, o 14 a 15, o 18 a 19 e o 23 a 24). A versão anterior foi preservada nas páginas `36:2` e `36:940` do Figma.
 
 | Slide | Situação atual | Mudança decorrente da integração |
 |---|---|---|
@@ -660,3 +662,16 @@ Saneamento das regressões apontadas na auditoria da 4P; decisões DC-01 a DC-03
 **Pendências humanas:** L17 (teste do protótipo), L05, L06, L15, L33, L35, L11, L07, L03 e a aprovação coletiva das regras candidatas e da V1.1 (merge do PR #140).
 
 **Bloqueadores reais da entrega:** L29/L04 (ensaio de Henrique, projetor, aprendizados, aprovação), L30 (360°), L08/L31 (avaliação da cliente), L02 (calendário) e L25 (regularização das issues). Não há bloqueador técnico aberto.
+
+### H.7 Reavaliação dos 35 IDs (Rodada 4P.4, 30/11/2026)
+
+Nenhum critério original de encerramento foi atendido nesta rodada: continuam **15 resolvidas e 20 abertas**. A sincronização produziu insumos (protótipo exportado, apresentação e roteiro atualizados), mas os critérios dependem de pessoas.
+
+| Classe | IDs | Situação |
+|---|---|---|
+| Resolvidas com evidência | L01, L09, L10, L12, L13, L14, L16, L18, L19, L20, L22, L23, L24, L28, L32 | Mantidas; L19/L20 reforçadas pelos diagramas candidatos e L23 pela V1.1 |
+| Bloqueadoras da entrega (dependem de pessoas) | L29/L04 (ensaio cronometrado, projetor, aprendizados, aprovação), L30 (360°), L08/L31 (avaliação da cliente), L02 (calendário), L25 (regularização das issues pelas pessoas) | Abertas; a apresentação e o roteiro estão prontos para o ensaio |
+| Validações humanas | L17 (teste humano do protótipo candidato), L05, L06, L15, L33, L35 (equipe), L07, L11 (cliente), L03 (professor) | Abertas |
+| Aprovação coletiva | Regras candidatas, V1.1 e diagramas candidatos (merge do PR #140) | Pendente (não é ID L) |
+| Acompanhamento | L26 (métricas após fechamentos nativos), L27 (capítulos que dependem de L06, L07, L15, L25, L26) | Abertas |
+| Fora do escopo da FS I | L21 (comportamento da aplicação), L34 (CI) | Só acompanhamento |

@@ -58,7 +58,7 @@ O escopo canônico tem:
 - 36 User Stories (US-001–US-036), com critérios de aceite individuais aprovados por decisão humana explícita registrada no GitHub em 2026-09-15 (P01/#73);
 - 17 telas prototipadas (T01–T17).
 
-A persistência está modelada em MySQL, com 34 tabelas e 79 chaves estrangeiras.
+A persistência está modelada em MySQL: a V1 histórica tem 34 tabelas e 79 chaves estrangeiras; a versão técnica candidata principal da entrega, V1.1 (MIG-01), tem 34 tabelas, 81 chaves estrangeiras e 56 CHECKs, sujeita à aprovação coletiva (seção 16.6).
 
 ## 2. Introdução
 
@@ -299,7 +299,7 @@ Abaixo estão apenas as suposições, limites e dependências já registrados na
 |---|---|---|
 | Requisitos, critérios de aceite e regras de negócio canônicos e versionados | Fato | Capítulos 11–13; [capítulo 4](#4-concepção-do-sistema) |
 | Protótipo com 17 telas e estados documentados | Fato (snapshot de 09/10/2026) | [Capítulo 14](#14-prototipagem) |
-| Modelo físico SQL com 34 tabelas e 79 FKs, importado em MySQL 8.4.11 descartável, e modelo Workbench com 6 diagramas | Fato (validação estrutural) | [Capítulo 16](#16-modelo-lógico-e-físico-do-banco-de-dados) |
+| Modelo físico SQL V1 com 34 tabelas e 79 FKs, importado em MySQL 8.4.11 descartável, e modelo Workbench com 6 diagramas; V1.1 candidata com 81 FKs e 56 CHECKs, validada em MySQL 8.0.46 e 8.4.11 e sincronizada com o Workbench (seção 16.6) | Fato (validação estrutural) | [Capítulo 16](#16-modelo-lógico-e-físico-do-banco-de-dados) |
 | Modelagem UML (atividades, sequência, classes e casos de uso) | Fato (documentada; sem homologação localizada) | Capítulos 17–21 |
 | O repositório tem diretórios de aplicação (`src/`, `tests/`, `package.json`) | Fato (presença) | Raiz do repositório; **não avaliados** nesta documentação |
 | Funcionamento da aplicação, integrações e testes | Pendente | Fora do escopo; a integridade estrutural não comprova comportamento (L21) |
@@ -1859,6 +1859,8 @@ Decisões D-09 e D-13, autorizadas pelo usuário. A versão B foi adotada como *
 - Os frames E06-P, E07-409 e E16 do PR #137 não existem no arquivo de trabalho e não foram copiados do arquivo protegido.
 - A versão candidata depende de revisão e teste antes de ser oficializada (L17).
 
+> **Atualização das Rodadas 4P.1 a 4P.4 (registro histórico acima preservado):** E07-409 e E16-H, E16-Co, E16-V e E16-N foram reconstruídos e a N01 no aceite foi restaurada (4P.1, seção 15.7.1); a jornada da Pessoa Idosa entrou com ponto de partida próprio (4P.2, seção 15.7.2); na 4P.4 os pontos de partida ficaram em **nove, um por jornada** (o duplicado "Flow 2" da Pessoa Idosa foi removido e o início foi nomeado), e as telas foram exportadas para consulta fora do Figma (seção 15.7.3).
+
 #### 15.7.1 Recuperação das regressões (Rodada 4P.1)
 
 A auditoria da Rodada 4P apontou regressões no protótipo candidato:
@@ -1946,7 +1948,27 @@ Ter todas as rotas restantes válidas **não** comprovava cobertura funcional.
 
 **Teste humano continua obrigatório** antes de oficializar a versão candidata (checklist da seção 15.7.1, mais um passo: abrir "Pessoa Idosa — somente leitura" e confirmar que nenhuma ação de escrita aparece).
 
+#### 15.7.3 Exportações do protótipo candidato (Rodada 4P.4)
+
+As 17 telas base e os estados relevantes das nove jornadas foram exportados em PNG 1× (390×844), para que o pacote permita consultar as alterações sem depender do Figma. O nome de cada arquivo termina no Node ID do frame na página `8098:3326`. **Não houve teste ao vivo**: as rotas foram conferidas estruturalmente (984/984 arestas na 4P.1) e o teste humano continua obrigatório (L17).
+
+| Grupo | Arquivos | Exportações |
+|---|---:|---|
+| Telas base (T01–T17) | 17 | [T01](img/prototipo/candidato-4p4/T01_8103-18210.png) · [T02](img/prototipo/candidato-4p4/T02_8103-18239.png) · [T03](img/prototipo/candidato-4p4/T03_8103-18276.png) · [T04](img/prototipo/candidato-4p4/T04_8098-3328.png) · [T05](img/prototipo/candidato-4p4/T05_8103-18308.png) · [T06](img/prototipo/candidato-4p4/T06_8098-4621.png) · [T07](img/prototipo/candidato-4p4/T07_8098-5162.png) · [T08](img/prototipo/candidato-4p4/T08_8098-5329.png) · [T09](img/prototipo/candidato-4p4/T09_8098-5544.png) · [T10](img/prototipo/candidato-4p4/T10_8098-6153.png) · [T11](img/prototipo/candidato-4p4/T11_8098-5857.png) · [T12](img/prototipo/candidato-4p4/T12_8103-18375.png) · [T13](img/prototipo/candidato-4p4/T13_8103-18409.png) · [T14](img/prototipo/candidato-4p4/T14_8103-18444.png) · [T15](img/prototipo/candidato-4p4/T15_8098-6332.png) · [T16](img/prototipo/candidato-4p4/T16_8103-18463.png) · [T17](img/prototipo/candidato-4p4/T17_8098-6381.png) |
+| J2 · Troca — solicitante | 3 | [J2-01-E06-solicitar-troca](img/prototipo/candidato-4p4/J2-01-E06-solicitar-troca_8098-3592.png) · [J2-02-troca-pendente](img/prototipo/candidato-4p4/J2-02-troca-pendente_8098-3702.png) · [J2-03-troca-cancelada-solicitante](img/prototipo/candidato-4p4/J2-03-troca-cancelada-solicitante_8099-4437.png) |
+| J3 · Troca — destinatária (inclui N01, invalidação e 409) | 7 | [J3-01-troca-recebida](img/prototipo/candidato-4p4/J3-01-troca-recebida_8098-3909.png) · [J3-02-E07-responder](img/prototipo/candidato-4p4/J3-02-E07-responder_8098-4105.png) · [J3-03-troca-aceita](img/prototipo/candidato-4p4/J3-03-troca-aceita_8098-4215.png) · [J3-04-troca-recusada](img/prototipo/candidato-4p4/J3-04-troca-recusada_8098-4412.png) · [J3-05-N01-aceite](img/prototipo/candidato-4p4/J3-05-N01-aceite_8103-18748.png) · [J3-06-resposta-rejeitada-invalidada](img/prototipo/candidato-4p4/J3-06-resposta-rejeitada-invalidada_8099-4571.png) · [J3-07-E07-409-conflito](img/prototipo/candidato-4p4/J3-07-E07-409-conflito_8106-12570.png) |
+| J4 · Medicamentos, posologia, administração e correção versionada | 8 | [J4-01-E15-posologia-horario](img/prototipo/candidato-4p4/J4-01-E15-posologia-horario_8103-20598.png) · [J4-02-E16-registrar-administracao](img/prototipo/candidato-4p4/J4-02-E16-registrar-administracao_8103-22395.png) · [J4-03-administracao-registrada](img/prototipo/candidato-4p4/J4-03-administracao-registrada_8103-22615.png) · [J4-04-E16-H-historico](img/prototipo/candidato-4p4/J4-04-E16-H-historico_8106-12637.png) · [J4-05-E16-Co-corrigir](img/prototipo/candidato-4p4/J4-05-E16-Co-corrigir_8106-12704.png) · [J4-06-E16-V-historico-versionado](img/prototipo/candidato-4p4/J4-06-E16-V-historico-versionado_8106-12771.png) · [J4-07-E16-N-acesso-negado](img/prototipo/candidato-4p4/J4-07-E16-N-acesso-negado_8106-12838.png) · [J4-08-form-medicamento-apresentacao](img/prototipo/candidato-4p4/J4-08-form-medicamento-apresentacao_8098-5501.png) |
+| J5 · Diário e correção | 3 | [J5-01-form-diario-tipos](img/prototipo/candidato-4p4/J5-01-form-diario-tipos_8098-5055.png) · [J5-02-T07-corrigir-registro](img/prototipo/candidato-4p4/J5-02-T07-corrigir-registro_8103-19037.png) · [J5-03-T07-versao-corrigida](img/prototipo/candidato-4p4/J5-03-T07-versao-corrigida_8103-19051.png) |
+| J6 · Tarefas e compromissos (formulários corrigidos) | 2 | [J6-01-form-nova-tarefa-responsavel-opcional](img/prototipo/candidato-4p4/J6-01-form-nova-tarefa-responsavel-opcional_8098-5794.png) · [J6-02-form-novo-compromisso](img/prototipo/candidato-4p4/J6-02-form-novo-compromisso_8098-6064.png) |
+| J7 · Consultas e recomendações (formulários separados) | 2 | [J7-01-form-registrar-consulta](img/prototipo/candidato-4p4/J7-01-form-registrar-consulta_8098-6266.png) · [J7-02-form-registrar-recomendacao](img/prototipo/candidato-4p4/J7-02-form-registrar-recomendacao_8098-6299.png) |
+| J8 · Auditoria | 1 | [J8-01-T17-auditoria-detalhe](img/prototipo/candidato-4p4/J8-01-T17-auditoria-detalhe_8103-19404.png) |
+| J9 · Pessoa Idosa — somente leitura | 6 | [J9-01-PI-T03-inicio](img/prototipo/candidato-4p4/J9-01-PI-T03-inicio_8113-27936.png) · [J9-02-PI-T04-semana](img/prototipo/candidato-4p4/J9-02-PI-T04-semana_8113-27968.png) · [J9-03-PI-T08-medicamentos](img/prototipo/candidato-4p4/J9-03-PI-T08-medicamentos_8113-28302.png) · [J9-04-PI-T07-versao-corrigida-leitura](img/prototipo/candidato-4p4/J9-04-PI-T07-versao-corrigida-leitura_8113-28567.png) · [J9-05-PI-T15-emergencia](img/prototipo/candidato-4p4/J9-05-PI-T15-emergencia_8113-28492.png) · [J9-06-PI-T12-perfil](img/prototipo/candidato-4p4/J9-06-PI-T12-perfil_8113-28404.png) |
+
+**Evidências cobertas:** cancelamento pelo solicitante e invalidação (J2-03, J3-06); conflito como resultado (J3-07, E07-409); N01 no aceite (J3-05); administração de medicamento (J4-02, J4-03); correção versionada (J4-05, J4-06, J5-02, J5-03); posologia e horários (J4-01); jornada da Pessoa Idosa (J9); formulários corrigidos (J4-08, J5-01, J6, J7). Registro estruturado: `docs/07_AI_CONTEXT/SCREEN_REGISTRY.yaml` (`candidate_prototype_4p4`) e `STATE_MATRIX.yaml` (`candidate_states_4p4`).
+
 ## 16. Modelo lógico e físico do banco de dados
+
+> **Versões (Rodada 4P.4).** A **V1.1 candidata (MIG-01)** é a versão técnica candidata principal da entrega: 34 tabelas, 310 colunas, 81 FKs, 56 CHECKs, 156 índices, seis vistas EER e modelo Workbench sincronizado, validada em MySQL 8.0.46 e 8.4.11 (seção 16.6). A **V1** continua preservada como histórico (34 tabelas, 305 colunas, 79 FKs, 50 CHECKs), e as seções 16.1 a 16.5 descrevem essa versão. A adoção definitiva da V1.1 depende da aprovação coletiva (merge do PR #140).
 
 Este capítulo usa exclusivamente artefatos já versionados. **Nenhum SQL, modelo `.mwb`, diagrama ou script foi alterado, e nenhum MySQL foi executado nesta documentação.** Hierarquia das fontes:
 
@@ -2166,6 +2188,8 @@ Os domínios A, B e C são os mesmos dos capítulos 18–20. O domínio D reúne
 - **Aplicação:** não alterada.
 - **Adoção:** a V1.1 substitui a V1 só após a aprovação coletiva.
 
+> **Recortes relacionais candidatos (Rodada 4P.4):** DB-B ([`PNG`](img/uml/m3-4p4/DB-B-C_8120-3326.png), 5 colunas e 2 FKs da MIG-01), DB-G ([`PNG`](img/uml/m3-4p4/DB-G-C_8122-3326.png), 81 relações) e EER-G ([`PNG`](img/uml/m3-4p4/EER-G-C_8122-3453.png), 81 FKs e `.mwb` V1.1), no Figma de trabalho (página `8117:3326`). Multiplicidades das novas relações: `membro_rede` e `usuario` 0..1 — 0..* `solicitacao_troca_plantao` (colunas anuláveis), iguais às do Workbench V1.1.
+
 ## 17. Diagramas de atividades
 
 ### 17.1 Como ler as evidências UML (capítulos 17–20)
@@ -2307,6 +2331,8 @@ Quatro diagramas de sequência: três por domínio, da M2, e um geral, da Modela
 
 *SQ-02 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
 
+> **Versão candidata (Rodada 4P.4):** operando de rejeição 409 para solicitação não pendente (cancelada, invalidada ou já respondida), atualização condicional `WHERE status = PENDENTE` e nota de referência para cancelamento (RC-01) e invalidação (RC-02, DC-01). Frame [`8119:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8119-3326) no Figma de trabalho (página `8117:3326`); exportações [`PNG`](img/uml/m3-4p4/SQ-02-C_8119-3326.png) e [`SVG`](img/uml/m3-4p4/SQ-02-C_8119-3326.svg). O original permanece no Figma canônico; regras candidatas, sem aprovação coletiva.
+
 ### 18.3 SQ-03 — Administração de medicamento
 
 - **Domínio:** C — Registros e Acompanhamento.
@@ -2399,6 +2425,8 @@ Quatro diagramas de classes: três por domínio e um núcleo integrado. Nenhuma 
 
 *CL-02 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
 
+> **Versão candidata (Rodada 4P.4):** `SolicitacaoTrocaPlantao` ganha os metadados e a autoria do encerramento `[0..1]` (MIG-01) e as operações `cancelar()` e `invalidar(motivo)`. Frame [`8117:3327`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8117-3327) no Figma de trabalho (página `8117:3326`); exportações [`PNG`](img/uml/m3-4p4/CL-02-C_8117-3327.png) e [`SVG`](img/uml/m3-4p4/CL-02-C_8117-3327.svg). O original permanece no Figma canônico; regras candidatas, sem aprovação coletiva.
+
 ### 19.3 CL-03 — Registros, Saúde e Rastreabilidade
 
 - **Domínio:** C — Registros e Acompanhamento.
@@ -2453,6 +2481,8 @@ Quatro diagramas de classes: três por domínio e um núcleo integrado. Nenhuma 
 - **Pendente,** segundo o termo e o README da Modelagem Geral: revisão acadêmica externa da semântica das multiplicidades e das classes omitidas do recorte.
 - Não há PNG versionado.
 
+> **Versão candidata (Rodada 4P.4):** só `SolicitacaoTrocaPlantao` muda (encerramento resumido, `cancelar()` e `invalidar()`); as 16 classes e 18 associações são preservadas. Frame [`8121:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8121-3326) no Figma de trabalho (página `8117:3326`); exportações [`PNG`](img/uml/m3-4p4/CL-G-C_8121-3326.png) e [`SVG`](img/uml/m3-4p4/CL-G-C_8121-3326.svg). O original permanece no Figma canônico; regras candidatas, sem aprovação coletiva.
+
 ## 20. Diagramas de casos de uso
 
 Quatro diagramas de casos de uso: três por domínio e uma visão sistêmica. Este capítulo trata dos **diagramas**. A especificação textual dos casos de uso (fluxos, pré e pós-condições) é assunto do [capítulo 21](#21-especificação-dos-casos-de-uso), ainda pendente. Para a natureza das evidências, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).
@@ -2493,6 +2523,8 @@ Quatro diagramas de casos de uso: três por domínio e uma visão sistêmica. Es
 
 *UC-02 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
 
+> **Versão candidata (Rodada 4P.4):** novo caso "Cancelar solicitação de troca" (fluxo A-C1 de U-16) e a regra automática NT-02 (invalidação), que não é caso de uso. Frame [`8118:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8118-3326) no Figma de trabalho (página `8117:3326`); exportações [`PNG`](img/uml/m3-4p4/UC-02-C_8118-3326.png) e [`SVG`](img/uml/m3-4p4/UC-02-C_8118-3326.svg). O original permanece no Figma canônico; regras candidatas, sem aprovação coletiva.
+
 ### 20.3 UC-03 — Registros e Acompanhamento
 
 - **Domínio:** C — Registros e Acompanhamento.
@@ -2527,6 +2559,8 @@ Quatro diagramas de casos de uso: três por domínio e uma visão sistêmica. Es
 - A prancha **não** substitui UC-01 a UC-03 e **não** cobre as 36 US: o termo de 27/10/2026 a descreve como "16 casos de uso executivos, não cobertura integral de 36 US".
 - **Pendente,** segundo a fonte: validação completa das 16 associações e de sua cobertura RF/US.
 - Não há PNG versionado.
+
+> **Rodada 4P.4 — omissão didática justificada:** UC-G, SQ-G e AT-G não detalham a troca de plantão e não ganharam versão candidata; a troca está no UC-02, no SQ-02, no CL-02 candidatos e nas máquinas MT-01 e MT-03.
 
 ## 21. Especificação dos casos de uso
 
@@ -4504,7 +4538,7 @@ Coluna "FKs (filha / pai)": quantas FKs a tabela declara e quantas a referenciam
 | `tarefa` | `001_rede_de_apoio_schema.sql` | sim | 3 / 2 | Agenda e tarefas | Plantões e Tarefas | — |
 | `usuario` | `001_rede_de_apoio_schema.sql` | sim | 0 / 31 | Identidade e rede, Agenda e tarefas, Medicação, Diário e consultas, Suporte técnico | Identidade e Rede | — |
 
-Totais conferidos: 34 tabelas (34 blocos `CREATE TABLE` no SQL = 34 do manifesto), 34 com `PRIMARY KEY`, 79 FKs no manifesto e 79 ocorrências de `FOREIGN KEY` no SQL. Todas as tabelas aparecem no diagrama Geral.
+Totais conferidos na V1 histórica: 34 tabelas (34 blocos `CREATE TABLE` no SQL = 34 do manifesto), 34 com `PRIMARY KEY`, 79 FKs no manifesto e 79 ocorrências de `FOREIGN KEY` no SQL. Na V1.1 candidata: 81 FKs (seção 16.6). Todas as tabelas aparecem no diagrama Geral.
 
 **22.8.2 Recorte DB-G (17 tabelas)**
 
@@ -4536,7 +4570,7 @@ Totais conferidos: 34 tabelas (34 blocos `CREATE TABLE` no SQL = 34 do manifesto
 | Relações entre classes (CL-G) | 18 relações e 16 classes | DOCUMENTADO |
 | Relação CL-G → FK física | 5 de 18 (R14–R18) com coluna citada na fonte e FK conferida; 13 sem evidência física citada | DOCUMENTADO / AUSENTE |
 | Classe → tabela | 23 classes dos CL-01/02/03 (incluindo as 16 do CL-G) com tabela citada na própria especificação; 7 tabelas declaradas fora do modelo de domínio; 4 tabelas sem classe | DOCUMENTADO / NÃO APLICÁVEL / LACUNA (Rodada 4J) |
-| Tabelas verificadas no SQL | 34 de 34 (CREATE TABLE, PK e manifesto); 79 FKs | DOCUMENTADO |
+| Tabelas verificadas no SQL | 34 de 34 (CREATE TABLE, PK e manifesto); 79 FKs na V1, 81 na V1.1 candidata | DOCUMENTADO |
 | US → tabela | 36 de 36 pelo requisito de origem, na análise do PR #126 conferida contra as fontes vigentes; 36 linhas de dados candidatos na matriz UML | ANALÍTICO (não canônico) / CANDIDATO |
 | Requisito → classe → tabela, ponta a ponta | Cadeia montada por elos de naturezas diferentes (canônico, documentado por grupo, analítico); nenhuma cadeia aprovada | PARCIAL |
 | Tela → componente | 17 de 17 telas com componentes semânticos (`COMPONENT_MAP.yaml`); IDs de instância não verificados | DOCUMENTADO (semântico, Rodada 4J) |
@@ -4551,7 +4585,7 @@ Totais conferidos: 34 tabelas (34 blocos `CREATE TABLE` no SQL = 34 do manifesto
 
 **Limites:**
 
-- A existência das 34 tabelas e 79 FKs comprova **estrutura física**. Não comprova que telas, serviços, autorização ou controles de acesso funcionam, nem que a implementação atende aos requisitos.
+- A existência das 34 tabelas e das FKs (79 na V1, 81 na V1.1 candidata) comprova **estrutura física**. Não comprova que telas, serviços, autorização ou controles de acesso funcionam, nem que a implementação atende aos requisitos.
 - As relações CL-G e DB-G são recortes documentados e **não** provam cobertura integral nem homologação acadêmica.
 - A matriz do capítulo 22 continua **parcial**.
 
@@ -4572,7 +4606,7 @@ Totais conferidos: 34 tabelas (34 blocos `CREATE TABLE` no SQL = 34 do manifesto
 
 | Artefato | Requisitos e US | Casos de uso | Regras e decisões | SQL | Telas (protótipo candidato) |
 |---|---|---|---|---|---|
-| MT-01 · troca | RF09, RF10 · US-012, US-013 (+ CC-01 a CC-03 candidatos) | U-16, U-17 | DB-006, DB-022; RC-01, RC-02, RC-07 | `solicitacao_troca_plantao`, `ck_troca_status`; MIG-01 proposto | T04, E06, E07, solicitação cancelada, resposta invalidada |
+| MT-01 · troca | RF09, RF10 · US-012, US-013 (+ CC-01 a CC-03 candidatos) | U-16, U-17 | DB-006, DB-022; RC-01, RC-02, RC-07 | `solicitacao_troca_plantao`, `ck_troca_status`; MIG-01 na V1.1 candidata (`ck_troca_enc_*`, `fk_troca_encerrada_*`) | T04, E06, E07, solicitação cancelada, resposta invalidada |
 | MT-02 · tarefa | RF21 · US-024, US-025, US-006 | U-20, U-21, U-06 | DB-007, DB-028, DB-032; RC-05 | `tarefa`, `conclusao_tarefa`, `ck_tarefa_status` | T09, nova tarefa |
 | MT-03 · plantão | RF06, RF08, RF10 · US-008, US-011, US-013 | U-12, U-15, U-17 | DB-005, DB-011, DB-022; RC-03; DC-01 (decidida) | `plantao`, `historico_plantao`, `ck_plantao_situacao` | T04 |
 | MT-04 · anexo | RF23 · US-027 | U-30 | DB-013, DB-037 | `anexo`, `ck_anexo_estado`, `ck_anexo_pai` | T10, registrar consulta |
@@ -4580,6 +4614,25 @@ Totais conferidos: 34 tabelas (34 blocos `CREATE TABLE` no SQL = 34 do manifesto
 | Matriz O-01 a O-29 | RF05 e as US das operações | U-01 a U-36 (rótulos de ator) | RN-001–RN-011; D-05, D-07, D-08; DC-01 a DC-03 (decididas) | — | Superfícies da matriz canônica |
 
 **Contagens:** baseline de 125 critérios aprovados (36 US), inalterada; 3 critérios candidatos (CC-01 a CC-03) contados à parte; 32 casos de uso especificados; 31 US com caso de uso e 5 com nota sistêmica.
+
+### 22.12 Sincronização integral das fontes candidatas (Rodada 4P.4)
+
+Cadeia completa das alterações introduzidas desde a Rodada 4P. Todas são candidatas: autorizadas individualmente pelo usuário, integradas na branch do PR #140, **sem** aprovação coletiva, validação da cliente ou homologação docente.
+
+| Fonte | Requisito · US · critério | Caso de uso | Classe e comportamento | Persistência (V1.1) | Interface (protótipo candidato) |
+|---|---|---|---|---|---|
+| RC-01 · cancelamento pelo solicitante | RF09 · US-012 · CC-01 | U-16 (A-C1); UC-02 candidato | CL-02 candidato `cancelar()`; MT-01; SQ-02 candidato (nota ref) | `encerramento_motivo = CANCELADA_SOLICITANTE`, `ck_troca_enc_solicitante`, `fk_troca_encerrada_membro` | J2-03 (`8099:4437`) |
+| RC-02 · invalidação por alteração ou cancelamento do plantão | RF09, RF10 · US-013 · CC-02 | U-17 (X-C2); NT-02 | `invalidar(motivo)`; MT-01 TR-5; MT-03 | `INVALIDADA_ALTERACAO/CANCELAMENTO`, `ck_troca_enc_comando`, `fk_troca_encerrada_usuario` | J3-06 (`8099:4571`) |
+| DC-01 · encerramento temporal | RF09 · US-013 · CC-02 | NT-02 | MT-01 TR-5; MT-03 (condição derivada) | `INVALIDADA_ENCERRAMENTO`, `ck_troca_enc_temporal`; varredura testada só em SQL | — (bloqueio lógico; sem tela própria) |
+| RC-03 · plantão encerrado é condição derivada | RF06, RF08 · US-008, US-011 | U-12, U-15 | MT-03 | `plantao.fim_em`, `ck_plantao_situacao` (CONCLUIDO reservado) | T04 ("Encerrado") |
+| RC-04 · rede ENCERRADA reservada | RF05 | — | ausência justificada de máquina | `ck_rede_situacao` | — |
+| RC-05 · cancelamento de tarefa só no desligamento | RF21 · US-006, US-025 | U-06, U-21 | MT-02 | `tarefa.status = CANCELADA` | J6-01 |
+| RC-06 · ordem dos comandos idempotentes | RF21 · US-025 | U-21 | SQ-IDEM | `idempotencia_comando`, `uq_conclusao_comando` | T09 |
+| RC-07 · elegibilidade do solicitante | RF09 · US-012 · CC-03 | U-16 (pré-condição) | MT-01 (nota de pré-condição) | FKs compostas com `rede_id` | J2-01 (`8098:3592`) |
+| DC-02, DC-03 e matriz O-01 a O-29 | RF05 e US das operações | rótulos de ator dos casos | — | — | superfícies da matriz canônica |
+| MIG-01 | RF09, RF10 | U-16, U-17 | CL-02, CL-G e DB-B candidatos | 5 colunas, 2 índices, 6 CHECKs, 2 FKs; Workbench V1.1 com 0 diferenças | — |
+
+**Cobertura sem confusão:** 31 US estão vinculadas a casos de uso e 5 são cobertas por notas sistêmicas (seção 22.4); as fontes candidatas acima não mudam essa contagem. Baseline preservada: 30 RF, 3 RNF, 36 US, 125 critérios aprovados; 3 critérios complementares candidatos (CC-01 a CC-03) à parte. Matriz detalhada e situação atual dos achados tela × atributo: [MATRIZ_RASTREABILIDADE_TECNICA.md, seções 9.4 e 10](MATRIZ_RASTREABILIDADE_TECNICA.md#94-situação-atual-dos-achados-rodada-4p4).
 
 ## 23. Processos e métricas
 
@@ -4784,7 +4837,7 @@ Colunas das tabelas:
 | ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
 |---|---|---|---|---|
 | L16 | **Resolvida com evidência (Rodada 4L):** os 26 frames do snapshot foram conferidos pixel a pixel com o Figma atual; 11 iguais e 15 só com fotos ilustrativas trocadas. Versões atuais exportadas. | [Seção 14.7](#147-conferência-do-protótipo-com-o-figma-atual-rodada-4l) | Documentação | Conferência registrada e vinculada |
-| L17 | Divergências do protótipo: **versão definitiva entre A, B e C (seção 14.7)**; destino de N03; telas de US-012/US-013; tabela desatualizada em `SCREEN_STATES.md`; transições não comprovadas; rótulo "TARGET". Rodada 4P: versão B como candidata e correções no protótipo candidato (seção 15.7); oficialização pendente. Rodada 4P.1: regressões recuperadas (984/984 arestas da versão B preservadas; fluxos do PR #137 reconstruídos), seção 15.7.1; a oficialização depende do teste humano. Rodada 4P.2: jornada da Pessoa Idosa incorporada e referência única por jornada (seção 15.7.2); continua dependente do teste humano. | [Seção 15.6](#156-limitações-e-divergências) | Documentação | Decisão e correção das fontes por PR próprio |
+| L17 | Divergências do protótipo: **versão definitiva entre A, B e C (seção 14.7)**; destino de N03; telas de US-012/US-013; tabela desatualizada em `SCREEN_STATES.md`; transições não comprovadas; rótulo "TARGET". Rodada 4P: versão B como candidata e correções no protótipo candidato (seção 15.7); oficialização pendente. Rodada 4P.1: regressões recuperadas (984/984 arestas da versão B preservadas; fluxos do PR #137 reconstruídos), seção 15.7.1; a oficialização depende do teste humano. Rodada 4P.2: jornada da Pessoa Idosa incorporada e referência única por jornada (seção 15.7.2); continua dependente do teste humano. Rodada 4P.4: 49 exportações do protótipo candidato (seção 15.7.3), nove pontos de partida (um por jornada); teste humano pendente. | [Seção 15.6](#156-limitações-e-divergências) | Documentação | Decisão e correção das fontes por PR próprio |
 | L18 | **Resolvida com evidência (Rodada 4K):** as 6 pranchas gerais e os 19 diagramas por domínio foram exportados do Figma no estado atual (28/11/2026) para `img/uml/`, com node, data e verificação no [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md). As capturas de 16/10/2026 continuam como registro histórico. | [Seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720) | UML | Evidência atual vinculada |
 | L19 | Não há máquina de estados. A decisão D2 (escopo de atividades e estados) está pendente. A fundamentação técnica da Rodada 4N ([revisão técnica, seção 4](REVISAO_TECNICA_UML_E_BANCO_M3.md#4-máquinas-de-estados-l19)) identifica 6 classes com atributo de status, situação ou estado e recomenda máquinas para troca, tarefa e plantão. Rodada 4O: especificações preliminares MT-01 a MT-04 ([seção 10](REVISAO_TECNICA_UML_E_BANCO_M3.md#10-especificações-preliminares-das-máquinas-de-estados)); decisões D-01 a D-05. **Resolvida na Rodada 4P:** D-01 registrada e MT-01 a MT-04 produzidas (seção 17.3). | [Seção 17.3](#173-outros-diagramas-de-atividades-e-máquinas-de-estados) | UML | Decisão registrada, confrontada com o AVA |
 | L20 | Pendências declaradas pelas fontes UML: leitura em projetor; cobertura RF/US do UC-G; cenários 409 e de idempotência no SQ-G; classes omitidas do CL-G; fluxos navegáveis de troca e administração (AUD-M2-013). Revisão técnica registrada na Rodada 4N ([seção 3](REVISAO_TECNICA_UML_E_BANCO_M3.md#3-revisão-uml-l20)): sem erro no que está desenhado; faltam projetor e validação. Rodada 4O: tela → atributo concluído (R4N-08) e SQ-IDEM especificado; falta a leitura em projetor. **Resolvida na Rodada 4P:** revisão registrada (4N/4O/4P) e SQ-IDEM produzido; leitura em projetor na L29. | [Capítulos 17–20](#17-diagramas-de-atividades) | UML, Apresentação | Revisão independente e validação da equipe ou do professor |
@@ -4793,7 +4846,7 @@ Colunas das tabelas:
 
 | ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
 |---|---|---|---|---|
-| L21 | Existem o SQL consolidado (34 tabelas, 79 FKs) e o modelo Workbench (6 diagramas). A integridade estrutural, porém, **não** comprova regras de negócio, autorização, segurança nem comportamento da aplicação. | [Seção 16.1](#161-modelo-físico); [seção 16.2](#162-modelo-eer-editável) | Banco | Fora do escopo documental; exige testes de aplicação |
+| L21 | Existem o SQL consolidado (34 tabelas; 79 FKs na V1 e 81 na V1.1 candidata) e os modelos Workbench (6 diagramas cada). A integridade estrutural, porém, **não** comprova regras de negócio, autorização, segurança nem comportamento da aplicação. | [Seção 16.1](#161-modelo-físico); [seção 16.2](#162-modelo-eer-editável) | Banco | Fora do escopo documental; exige testes de aplicação |
 | L22 | Dicionário físico das 34 tabelas produzido e conferido contra o SQL ([DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md), Rodada 4J), com as divergências do dicionário preliminar registradas. Falta decidir se o dicionário preliminar será atualizado ou aposentado e se a análise do PR #126 (Draft) será aceita. **Resolvida na Rodada 4P:** D-14 (dicionário preliminar histórico; PR #126 como fonte analítica). | [Seção 16.5](#165-limitações-e-pendências) | Banco | Decisão sobre o dicionário preliminar e o PR #126 registrada |
 | L23 | Revalidação independente das cardinalidades e leitura dos diagramas em projetor não foram localizadas nas fontes consultadas, nem comprovação de homologação acadêmica do modelo de dados. Rodada 4N: as 79 FKs foram revalidadas pelos agentes, sem divergência ([seção 5](REVISAO_TECNICA_UML_E_BANCO_M3.md#5-revalidação-das-79-chaves-estrangeiras-l23)); a leitura em projetor e a homologação continuam pendentes. **Resolvida na Rodada 4P:** revisão das 79 FKs registrada e auditada; leitura em projetor na L29. Rodada 4P.2: versão física candidata V1.1 (MIG-01) validada em MySQL descartável (seção 16.6); a revisão das 79 FKs vale para a V1. Rodada 4P.3: modelo Workbench V1.1 e seis vistas sincronizados com o SQL V1.1 (0 diferenças; 81/81 cardinalidades), MIG-01 revalidada em 8.0.46 e 8.4.11 (seção 16.6). | [Seção 16.5](#165-limitações-e-pendências) | Banco | Revisão independente ou parecer docente |
 | L24 | Vínculos consolidados em [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md): US → caso de uso ou nota sistêmica (36/36), US → classe por grupo (36/36), classe → tabela documentada na especificação CL-0x, US → tabela analítica (PR #126) e tela → componente (17/17). Faltam aprovação, vínculo caso → classe item a item e decisão sobre 4 tabelas sem classe. Rodada 4O: tela → atributo acrescentado ([matriz técnica, seção 9](MATRIZ_RASTREABILIDADE_TECNICA.md#9-tela--atributo-rodada-4o)); decisão D-15. **Resolvida na Rodada 4P:** estrutura aprovada pelo usuário (D-15), sem homologação de cada vínculo. | [Seção 22.9](#229-cobertura-e-lacunas-ponta-a-ponta); [seção 22.10](#2210-matriz-técnica-consolidada-rodada-4j) | Documentação, UML, Banco | Matriz aprovada pela equipe, com decisão sobre o PR #126 |
@@ -4811,7 +4864,7 @@ Colunas das tabelas:
 |---|---|---|---|---|
 | L27 | Nenhum capítulo está sem redação. Os capítulos 6–10, 15–20, 22, 23 e 25 estão parcialmente documentados, e cada um tem suas pendências de origem. | [README](README.md#índice-e-situação-das-seções) | Documentação, UML, Banco, Processos | Pendências de origem encerradas |
 | L28 | As matrizes de rastreabilidade (capítulo 22) são parciais. **Resolvida na Rodada 4P:** junto com a L24. | [Capítulo 22](#22-matrizes-de-rastreabilidade) | Documentação | Ver L24 |
-| L29 | **Apresentação final da M3 (Rodada 4M):** a apresentação consolidada foi construída no Figma ([`Zd6KzeEU816Hubpjvr9nX3`, página `13:2`](https://www.figma.com/design/Zd6KzeEU816Hubpjvr9nX3/?node-id=13-2); reserva [`13:3`](https://www.figma.com/design/Zd6KzeEU816Hubpjvr9nX3/?node-id=13-3)): 23 slides principais e 15 de reserva, na identidade visual da M2 e da M3, com duração planejada de 14:10 e Henrique Bonatto como apresentador único. Há roteiro integral sincronizado com as notas ([roteiro](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/05-roteiros/ROTEIRO_HENRIQUE_M3_FINAL.md)), métricas do semestre (seções 23.6–23.10), demonstração do protótipo preparada com plano B oral e auditorias visuais e técnicas realizadas ([slides e notas](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/01-apresentacoes/m3-final-consolidada/TEXTOS_E_NOTAS.md)). Há também uma ferramenta privada de ensaio em HTML, aprovada pelo ChatGPT para uso em computador e não publicada, porque contém fotos da equipe. **Limitações:** duração não comprovada por ensaio; navegação do protótipo conferida só estruturalmente; sem teste em projetor; aprendizados reais da equipe ausentes (slide 22); responsividade limitada da ferramenta em celulares; apresentação não homologada. O [roteiro](APRESENTACAO_FINAL_M3_ROTEIRO.md) de 12 slides e o [HTML](APRESENTACAO_FINAL_M3.html) desta pasta são **versões históricas**. A exigência é a modelagem do banco de dados em 10 a 15 minutos, com descrição do produto, equipe, métricas, dificuldades e aprendizagem (R67 §8 e §8.3). | [README](README.md#itens-fora-do-projetomd-pendentes) | Apresentação | Ensaio cronometrado dentro de 10–15 min, teste em projetor, aprendizados reais incorporados e aprovação da equipe registrados |
+| L29 | **Apresentação final da M3 (Rodada 4M):** a apresentação consolidada foi construída no Figma ([`Zd6KzeEU816Hubpjvr9nX3`, página `13:2`](https://www.figma.com/design/Zd6KzeEU816Hubpjvr9nX3/?node-id=13-2); reserva [`13:3`](https://www.figma.com/design/Zd6KzeEU816Hubpjvr9nX3/?node-id=13-3)): 23 slides principais e 15 de reserva, na identidade visual da M2 e da M3, com duração planejada de 14:10 e Henrique Bonatto como apresentador único. Há roteiro integral sincronizado com as notas ([roteiro](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/05-roteiros/ROTEIRO_HENRIQUE_M3_FINAL.md)), métricas do semestre (seções 23.6–23.10), demonstração do protótipo preparada com plano B oral e auditorias visuais e técnicas realizadas ([slides e notas](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/01-apresentacoes/m3-final-consolidada/TEXTOS_E_NOTAS.md)). Há também uma ferramenta privada de ensaio em HTML, aprovada pelo ChatGPT para uso em computador e não publicada, porque contém fotos da equipe. **Limitações:** duração não comprovada por ensaio; navegação do protótipo conferida só estruturalmente; sem teste em projetor; aprendizados reais da equipe ausentes (slide 22); responsividade limitada da ferramenta em celulares; apresentação não homologada. O [roteiro](APRESENTACAO_FINAL_M3_ROTEIRO.md) de 12 slides e o [HTML](APRESENTACAO_FINAL_M3.html) desta pasta são **versões históricas**. A exigência é a modelagem do banco de dados em 10 a 15 minutos, com descrição do produto, equipe, métricas, dificuldades e aprendizagem (R67 §8 e §8.3). Rodada 4P.4: apresentação atualizada (24 slides, 14:20 planejados), roteiro e HTML de ensaio regenerados; ensaio cronometrado e teste em projetor continuam pendentes. | [README](README.md#itens-fora-do-projetomd-pendentes) | Apresentação | Ensaio cronometrado dentro de 10–15 min, teste em projetor, aprendizados reais incorporados e aprovação da equipe registrados |
 | L30 | **Autoavaliação:** a exigência é uma autoavaliação/avaliação 360° **coletiva** por milestone, refletindo aprendizagem, dificuldades e participação de cada membro (R67 §9). Não foi localizada nas fontes consultadas. Nenhum texto foi redigido em nome da equipe. | [README](README.md#itens-fora-do-projetomd-pendentes) | Autoavaliação | Avaliação 360° coletiva preenchida pela equipe e vinculada |
 | L31 | **Avaliação da cliente:** ver L08. | [README](README.md#situação-acadêmica) | Cliente | Ver L08 |
 | L32 | **Materiais editáveis e imagens:** `img/` e `arquivos/` criados na Rodada 4K, com 66 arquivos (cópias íntegras e exportações atuais) e `SHA256SUMS`; ver [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md). Falta decidir o formato editável de entrega (D6): hoje, Figma (link) para protótipo e UML, e `.mwb` e SQL para o banco. **Resolvida na Rodada 4P:** formato decidido (D-16); confirmação docente em P-05. | [README](README.md#itens-fora-do-projetomd-pendentes); [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720) | UML, Apresentação | Decisão sobre o formato registrada |

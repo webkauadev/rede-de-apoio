@@ -75,3 +75,19 @@ Em 2026-10-27 foram executadas revisões técnicas sucessivas, com [relatório d
 | SQ-IDEM · Conclusão idempotente | `8096:3326` | `…/SQ-IDEM_8096-3326.{png,svg}` |
 
 Especificação: `entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md` §14 e §15. As pranchas gerais (AT-G, UC-G, SQ-G, CL-G, DB-G, EER-G) e os artefatos da M2 não foram alterados.
+
+## Sincronização UML e relacional — Rodada 4P.4
+
+Versões candidatas no Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `8117:3326` (originais preservados no Figma canônico):
+
+| Diagrama | Frame | Exportações (`entrega/m3-final-2026/img/uml/m3-4p4/`) | Alteração |
+|---|---|---|---|
+| CL-02 candidato | `8117:3327` | `CL-02-C_8117-3327.{png,svg}` | Encerramento, autoria, cancelar(), invalidar() |
+| UC-02 candidato | `8118:3326` | `UC-02-C_8118-3326.{png,svg}` | Caso "Cancelar solicitação de troca"; NT-02 |
+| SQ-02 candidato | `8119:3326` | `SQ-02-C_8119-3326.{png,svg}` | Rejeição de não pendente; atualização condicional; nota ref |
+| DB-B candidato | `8120:3326` | `DB-B-C_8120-3326.{png,svg}` | 5 colunas e 2 FKs da MIG-01 |
+| CL-G candidato | `8121:3326` | `CL-G-C_8121-3326.{png,svg}` | SolicitacaoTrocaPlantao atualizada |
+| DB-G candidato | `8122:3326` | `DB-G-C_8122-3326.{png,svg}` | V1.1, 81 FKs |
+| EER-G candidato | `8122:3453` | `EER-G-C_8122-3453.{png,svg}` | 81 FKs, `.mwb` V1.1 |
+
+AT-G, SQ-G e UC-G: omissão didática justificada (seção "Situação na Rodada 4P.4" de cada especificação).

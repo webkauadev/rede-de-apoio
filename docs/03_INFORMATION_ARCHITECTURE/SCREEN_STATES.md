@@ -50,3 +50,10 @@ Protótipo candidato: Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `M3 �
 | T08 | E16-H histórico, E16-Co correção, E16-V histórico versionado e E16-N acesso negado da administração (`8106:12637`, `8106:12704`, `8106:12771`, `8106:12838`) | RNF02, RNF01, DB-038 |
 | T06, T07, T08, T09, T10, T11, T15, T17 | Formulários e listas alinhados ao modelo (tipos do diário, apresentação do medicamento, responsável opcional, consulta × recomendação, ficha de emergência textual, categoria e papéis na auditoria) | D-09 |
 | T03–T15 (Pessoa Idosa) | Jornada somente leitura copiada da versão B (início `8113:27936`), com as rotas de ações de escrita ocultas removidas | RF30, RN-009 |
+
+## Exportações e pontos de partida do protótipo candidato (Rodada 4P.4)
+
+- **Exportações:** 17 telas base e 32 estados das nove jornadas em `entrega/m3-final-2026/img/prototipo/candidato-4p4/` (PNG 390×844; o nome termina no Node ID). Índice por jornada: `entrega/m3-final-2026/projeto.md`, seção 15.7.3.
+- **Pontos de partida:** nove, um por jornada (Entrada; Troca — solicitante; Troca — destinatária; Medicamentos e administração; Diário; Tarefas; Consultas e recomendações; Auditoria; Pessoa Idosa — somente leitura). O duplicado "Flow 2" da Pessoa Idosa foi removido nesta rodada.
+- **Registro estruturado:** `docs/07_AI_CONTEXT/STATE_MATRIX.yaml`, bloco `candidate_states_4p4`.
+- **Regra:** STATE = PAGE BASE + DELTA MÍNIMO; o 409 é resultado da operação, não estado. Navegação ao vivo não executada; teste humano pendente (L17).

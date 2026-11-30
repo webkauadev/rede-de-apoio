@@ -34,3 +34,11 @@ As páginas do kit Obra shadcn/ui no mesmo arquivo são biblioteca de componente
 | Testes de navegação da M2 (09/11/2026) | PR #137 @ [`85763e1`](https://github.com/webkauadev/rede-de-apoio/blob/85763e1059aa8e3514e375e66b3681a639964498/docs/uml/auditoria-final/TESTES-NAVEGACAO-M2-2026-11-09.md) | Só no PR |
 
 Registros canônicos de telas e estados: [`docs/05_FIGMA/FIGMA_REGISTRY.yaml`](../../docs/05_FIGMA/FIGMA_REGISTRY.yaml), [`docs/07_AI_CONTEXT/SCREEN_REGISTRY.yaml`](../../docs/07_AI_CONTEXT/SCREEN_REGISTRY.yaml) e [`docs/07_AI_CONTEXT/STATE_MATRIX.yaml`](../../docs/07_AI_CONTEXT/STATE_MATRIX.yaml).
+
+## Protótipo candidato — exportações da Rodada 4P.4
+
+| Conjunto | Local | Estado |
+|---|---|---|
+| 17 telas base e 32 estados das nove jornadas (49 PNG, 390×844) | [`entrega/m3-final-2026/img/prototipo/candidato-4p4/`](../../entrega/m3-final-2026/img/prototipo/candidato-4p4/) | CANDIDATO · sem teste ao vivo |
+
+Fonte: Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `M3 — Protótipo Candidato · Rodada 4P` (`8098:3326`), nove pontos de partida. Índice por jornada: `entrega/m3-final-2026/projeto.md`, seção 15.7.3. Registro: `docs/07_AI_CONTEXT/SCREEN_REGISTRY.yaml` e `STATE_MATRIX.yaml` (blocos `candidate_*_4p4`).

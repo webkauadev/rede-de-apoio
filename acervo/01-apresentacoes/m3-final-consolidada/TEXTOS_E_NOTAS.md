@@ -1,5 +1,7 @@
 # Apresentação Final — M3 · Encerramento Consolidado · slides e notas
 
+> **HISTÓRICO (Rodada 4P.4, 30/11/2026):** versão de 23 slides anterior à sincronização; preservada também nas páginas `36:2` e `36:940` do Figma. A versão vigente está em [m3-final-4p4](../m3-final-4p4/TEXTOS_E_NOTAS.md).
+
 > **Classificação:** NÃO HOMOLOGADO · CANDIDATO. Produzida na missão M3-FINAL-02 e acabada na M3-FINAL-03 (29/11/2026; legibilidade dos slides 08–11 e 13–18, correções em 06, 16, 19, 20, 21 e 23), a partir do storyboard aprovado com condições. Aguarda revisão visual e técnica.
 > **Figma:** [`Zd6KzeEU816Hubpjvr9nX3`](https://www.figma.com/design/Zd6KzeEU816Hubpjvr9nX3), página `13:2` (23 slides, 1920×1080) e página de reserva `13:3` (R01–R15). A versão anterior (página `0:1`, 15 slides, e reserva `7:42`) foi preservada sem alterações.
 > **Apresentador único:** Henrique Bonatto, em nome da equipe. **Duração planejada:** 14:10 (850 s). A duração **não** foi confirmada por ensaio.

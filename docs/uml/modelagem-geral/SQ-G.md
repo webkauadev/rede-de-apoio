@@ -53,3 +53,7 @@ Fragmento `alt`: guarda de **nova execução válida** (permissão/contexto/ocor
 **Revisão aplicada em 2026-10-27:** M12 e M14 convergiram para a operação `registrarEvento(resultado, contextoSanitizado)`, M13 foi separado de N03, M15 ficou somente para negação sem misturar conflito de payload, e M09R foi acrescentado. **Auditoria de terceira rodada:** os controladores `Serviço de Agenda`, `Autorização Contextual` e `Serviço de Auditoria` são inferências arquiteturais [INFERÊNCIA] e **não constam como lifelines do SQ-03**. Não inferir código implementado. Fonte e mapeamento mensagens em [matriz](MATRIZ-RASTREABILIDADE-2026-10-27.md).
 
 **Pendente:** revisão independente de guarda/retorno e critérios Gherkin antes de homologar; leitura negada, replay idempotente, 409 e indisponibilidade de auditoria são outros cenários. A leitura em projetor real também não foi testada.
+
+## Situação na Rodada 4P.4
+
+> **Rodada 4P.4 — omissão didática justificada.** Este diagrama não detalha a troca de plantão; o cenário é o registro de administração de medicamento, que não muda com as regras candidatas. A idempotência da conclusão de tarefa está em SQ-IDEM. Nenhuma versão candidata foi criada.

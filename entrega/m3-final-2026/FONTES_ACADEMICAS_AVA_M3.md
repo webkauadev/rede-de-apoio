@@ -89,6 +89,6 @@ Nenhuma das três fontes exige quatro autoavaliações individuais.
 | L02 | **Continua aberta:** datas conferidas (§1.5), mas a própria fonte as declara não definitivas. |
 | L06 | RFP **localizada** e registrada (R69). Falta decidir se uma cópia será versionada no repositório e confirmar que corresponde à versão vigente no AVA. |
 | L07 | A RFP identifica apenas a cliente (Giulia) e o contexto dos cuidadores. Dados completos da cliente e demais stakeholders continuam pendentes. |
-| L25 | Exigência de contribuição individual registrada (§1.4). Ver o risco de conformidade em [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l34). |
+| L25 | Exigência de contribuição individual registrada (§1.4). Ver o risco de conformidade em [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35). |
 | L29 | Requisitos da apresentação registrados (§1.2); roteiro em [APRESENTACAO_FINAL_M3_ROTEIRO.md](APRESENTACAO_FINAL_M3_ROTEIRO.md). |
 | L30 | A exigência é a autoavaliação/avaliação 360° **coletiva** (§1.3). |

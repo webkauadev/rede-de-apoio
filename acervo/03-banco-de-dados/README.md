@@ -25,7 +25,7 @@ Geral, Identidade e rede, Agenda e tarefas, Medicação, Diário e consultas, Su
 
 | Documento | Local | Estado |
 |---|---|---|
-| Dicionário de dados físico (305 colunas) | [`entrega/m3-final-2026/DICIONARIO_DE_DADOS_V1.md`](../../entrega/m3-final-2026/DICIONARIO_DE_DADOS_V1.md) | Gerado do SQL; pacote congelado |
+| Dicionário de dados físico (V1: 305 colunas; anexo da V1.1 candidata: 310) | [`entrega/m3-final-2026/DICIONARIO_DE_DADOS_V1.md`](../../entrega/m3-final-2026/DICIONARIO_DE_DADOS_V1.md) | Gerado do SQL; pacote congelado |
 | Matriz de rastreabilidade técnica | [`entrega/m3-final-2026/MATRIZ_RASTREABILIDADE_TECNICA.md`](../../entrega/m3-final-2026/MATRIZ_RASTREABILIDADE_TECNICA.md) | Pacote congelado |
 | Capítulo 16 do projeto (modelo lógico e físico, cardinalidades) | [`entrega/m3-final-2026/projeto.md`](../../entrega/m3-final-2026/projeto.md) | Pacote congelado |
 | Decisões homologadas DB-001…DB-035 | [`docs/10_IMPLEMENTACAO/DECISOES_V1_HOMOLOGADAS.md`](../../docs/10_IMPLEMENTACAO/DECISOES_V1_HOMOLOGADAS.md) | Canônico |
@@ -34,3 +34,7 @@ Geral, Identidade e rede, Agenda e tarefas, Medicação, Diário e consultas, Su
 | Runbook e checklist da entrega SQL/EER | [`docs/11_ENTREGA_SQL_EER/`](../../docs/11_ENTREGA_SQL_EER/README.md) | Histórico de execução |
 | Protótipo físico anterior (30 tabelas) | [`database/mysql/`](../../database/mysql/README.md) | HISTÓRICO; não usar para a entrega de 34 tabelas |
 | Cópias íntegras no pacote acadêmico | [`entrega/m3-final-2026/arquivos/`](../../entrega/m3-final-2026/arquivos/SHA256SUMS) | SHA-256 idêntico às fontes |
+
+## V1.1 candidata (Rodadas 4P.2 a 4P.4)
+
+SQL, modelo Workbench, extração física e seis vistas em `entrega/sql-eer/v1-1-candidata-mig01/` (34 tabelas, 310 colunas, 81 FKs, 56 CHECKs, 156 índices), validados em MySQL 8.0.46 e 8.4.11. Recortes candidatos DB-B, DB-G e EER-G em `entrega/m3-final-2026/img/uml/m3-4p4/`. Candidata, sujeita à aprovação coletiva; a V1 acima continua histórica.

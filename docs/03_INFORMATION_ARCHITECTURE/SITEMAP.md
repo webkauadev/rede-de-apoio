@@ -81,3 +81,7 @@ Estados não são novas telas. São variações da página base.
 `STATE = PAGE BASE + DELTA MÍNIMO`.
 
 Material 3 orienta a lógica de UX; Obra/shadcn e componentes locais continuam sendo a implementação visual do projeto.
+
+## Situação na Rodada 4P.4
+
+O Site Map de 17 telas não muda com as regras candidatas nem com o protótipo candidato: os estados novos (cancelamento, invalidação, 409, N01 e correção versionada) são deltas das telas base T04, T06, T07 e T08. A Pessoa Idosa usa o mesmo mapa em modo somente leitura.

@@ -25,3 +25,12 @@ A prancha apresenta **11 amostras rotuladas** de ligações internas de FKs (`�
 **Revisão aplicada em 2026-10-27:** conferência por nome de todos os 17 `CREATE TABLE` e FKs de cada tabela contra `01_schema_completo_v1.sql`; os campos desenhados de `pessoa_idosa`, `membro_rede`, `atribuicao_papel_familiar`, `plantao`, `solicitacao_troca_plantao`, `tarefa`, `conclusao_tarefa`, `horario_regime`, `ocorrencia_programada`, `administracao_medicamento` e `correcao_registro_cuidado` foram ajustados/precisados, inclusive as colunas das FKs compostas. O caso de troca tem **três FKs compostas com papéis distintos**: solicitante, destinatário e respondente. Os onze vínculos internos mostrados receberam seus nomes físicos canônicos.
 
 **Pendente:** legibilidade em projetor, ligações **interdomínios** representadas apenas em texto e comparação independente do diagrama ao SQL V1 completo. Nenhuma migração, esquema ou configuração de banco foi alterada.
+
+## Versão candidata 4P.4 (V1.1)
+
+> **Versão candidata visual — Rodada 4P.4 (2026-11-30).** Frame no Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `M3 — Sincronização UML e relacional · Rodada 4P.4` (`8117:3326`). O original da M2/entrega geral continua no Figma canônico, sem alteração. Regras de origem: RC-01, RC-02, DC-01 e MIG-01, autorizadas individualmente pelo usuário e integradas na branch do PR #140; **sem** aprovação coletiva, validação da cliente ou homologação docente.
+
+- **Frame:** [`8122:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8122-3326) · exportações `entrega/m3-final-2026/img/uml/m3-4p4/DB-G-C_8122-3326.png` e `.svg`.
+- **Subtítulo e nota:** SQL V1.1 candidato, 81 FKs (79 na V1 histórica).
+- **solicitacao_troca_plantao:** linha "2 FKs de encerramento (MIG-01) → membro_rede, usuario [NULL]".
+- **Preservado:** as 17 tabelas e os 11 trechos rotulados.

@@ -750,3 +750,18 @@ Ver `entrega/sql-eer/v1-1-candidata-mig01/README.md` e `projeto.md` §16.6:
 | Testes | 20/20 de domínio, 2/2 de concorrência e precondição PC1, nas duas versões |
 
 Fonte: `entrega/sql-eer/v1-1-candidata-mig01/README.md` e `projeto.md` §16.6.
+
+## 18. Sincronização UML e relacional (Rodada 4P.4)
+
+| Diagrama | Situação | Alteração | Frame (Figma de trabalho) |
+|---|---|---|---|
+| CL-02 | Versão candidata | Encerramento e autoria `[0..1]`; `cancelar()`, `invalidar(motivo)`; CL02-R07 rebaixada para não cruzar a classe | `8117:3327` |
+| UC-02 | Versão candidata | Caso "Cancelar solicitação de troca"; NT-02 (regra automática) | `8118:3326` |
+| SQ-02 | Versão candidata | Rejeição 409 de solicitação não pendente; atualização condicional; nota ref para RC-01, RC-02, DC-01 | `8119:3326` |
+| DB-B | Versão candidata | 5 colunas e 2 FKs da MIG-01; multiplicidades 0..1 — 0..* na nota | `8120:3326` |
+| CL-G | Versão candidata | Só `SolicitacaoTrocaPlantao` | `8121:3326` |
+| DB-G | Versão candidata | V1.1, 81 relações; linha de FKs de encerramento | `8122:3326` |
+| EER-G | Versão candidata | 81 FKs; `.mwb` V1.1; validação em 8.0.46 e 8.4.11 | `8122:3453` |
+| AT-G, SQ-G, UC-G | Omissão didática justificada | Não detalham a troca; cobertura no UC-02, SQ-02 e MT-01/MT-03 | — |
+
+**Multiplicidades das duas novas relações físicas:** conferidas contra o Workbench V1.1 (many=1, mandatory=0, referencedMandatory=0): pai 0..1, filho 0..*. **Método:** os frames foram lidos do Figma canônico (somente leitura) e reconstruídos camada a camada no arquivo de trabalho; os originais não foram tocados. **Contagens:** os números de 79 FKs e 50 CHECKs nas seções 5 e anteriores referem-se à V1 histórica.

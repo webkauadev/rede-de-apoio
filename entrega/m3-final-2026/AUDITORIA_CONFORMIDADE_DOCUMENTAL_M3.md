@@ -127,6 +127,15 @@
 - README e manifesto: apresentação consolidada e acervo central vinculados por permalink; roteiro e HTML de 12 slides marcados como históricos.
 - Nenhuma pendência foi encerrada nesta rodada.
 
+## 5.12 Correções da Rodada 4P.4
+
+- **Propagação:** inventário de todos os artefatos afetados desde a 4P, com classificação e correção ([SINCRONIZACAO_ENTREGAVEIS_4P4.md](SINCRONIZACAO_ENTREGAVEIS_4P4.md)).
+- **UML e relacional:** versões candidatas de CL-02, UC-02, SQ-02, DB-B, CL-G, DB-G e EER-G no Figma de trabalho (página `8117:3326`), exportadas em PNG e SVG; originais preservados; AT-G, SQ-G e UC-G com omissão didática justificada.
+- **Protótipo e arquitetura da informação:** 49 exportações das telas base e dos estados das nove jornadas; pontos de partida corrigidos (nove, um por jornada); registros candidatos em `SCREEN_REGISTRY.yaml`, `STATE_MATRIX.yaml` e `FIGMA_REGISTRY.yaml`, sem alterar os blocos canônicos verificados pelo validador.
+- **Rastreabilidade:** situação atual dos achados tela × atributo (MATRIZ, seção 9.4) e cadeia das fontes candidatas (MATRIZ, seção 10; `projeto.md`, seção 22.12).
+- **Apresentação, roteiro e ensaio:** 24 slides, reserva R01–R31, notas e roteiro sincronizados (14:20 planejados); versão anterior preservada; HTML privado regenerado fora do repositório.
+- **Pendências:** 35 IDs reavaliados (PENDENCIAS, H.7); nenhum encerrado.
+
 ## 5.11 Correções da Rodada 4P.3
 
 - **Workbench V1.1:** produzido pelo procedimento nativo, em Xvfb isolado e sem sudo; o bloqueio da 4P.2 foi resolvido.

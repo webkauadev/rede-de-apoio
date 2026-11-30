@@ -120,13 +120,16 @@ O diretório [`acervo/`](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33
 
 ## Versões: histórica × candidata à entrega
 
-| Camada | Versão histórica (preservada) | Versão candidata à entrega (Rodadas 4P.2 e 4P.3) |
+| Camada | Versão histórica (preservada) | Versão candidata à entrega (Rodadas 4P a 4P.4) |
 |---|---|---|
 | Requisitos | 30 RF, 3 RNF, 36 US, 125 critérios aprovados | Os mesmos, mais 3 critérios complementares candidatos (CC-01 a CC-03), identificados à parte |
 | Regras e permissões | Fontes aprovadas em `docs/02_BUSINESS_RULES/` | RC-01 a RC-07, DC-01 a DC-03 e matriz O-01 a O-29 integradas como candidatas (seções marcadas "Rodada 4P.2") |
-| UML | 6 pranchas gerais e 19 artefatos da M2 | Mais MT-01 a MT-04 e SQ-IDEM (`img/uml/m3-4p/`) |
+| UML | 6 pranchas gerais e 19 artefatos da M2 | Mais MT-01 a MT-04 e SQ-IDEM (`img/uml/m3-4p/`); versões candidatas de CL-02, UC-02, SQ-02, DB-B, CL-G, DB-G e EER-G (`img/uml/m3-4p4/`); AT-G, SQ-G e UC-G sem mudança (omissão didática justificada) |
 | Banco | SQL V1, `.mwb` V1 e seis vistas (34/79/50) | V1.1 candidata (MIG-01, 34/81/56): SQL, `.mwb`, extração física e seis vistas sincronizados (0 diferenças), validada em MySQL 8.0.46 e 8.4.11 descartáveis (`arquivos/sql/v1-1-candidata/`, `arquivos/workbench/v1-1-candidata/`, `img/banco/v1-1-candidata/`) |
-| Protótipo | `Fluxo Final` (canônico) e versão B | Protótipo candidato (Figma de trabalho, página `8098:3326`), com referência única por jornada; teste humano pendente |
+| Protótipo | `Fluxo Final` (canônico) e versão B | Protótipo candidato (Figma de trabalho, página `8098:3326`), nove jornadas com um ponto de partida cada; 49 exportações em `img/prototipo/candidato-4p4/`; teste humano pendente |
+| Apresentação | Versão de 23 slides (Figma, páginas `36:2` e `36:940`) | 24 slides e reserva R01–R31 (páginas `13:2` e `13:3`), 14:20 planejados; roteiro em `acervo/05-roteiros/` |
+
+**Hierarquia de fontes:** (1) baseline histórica preservada; (2) decisões autorizadas; (3) fontes integradas na branch candidata; (4) artefatos da V1.1; (5) aprovações humanas pendentes. Inventário da Rodada 4P.4: [SINCRONIZACAO_ENTREGAVEIS_4P4.md](SINCRONIZACAO_ENTREGAVEIS_4P4.md).
 
 Decisões incorporadas: [DECISOES_E_REGRAS_CANDIDATAS_M3.md](DECISOES_E_REGRAS_CANDIDATAS_M3.md). **Autorização individual do usuário; não é aprovação coletiva, validação da cliente nem homologação docente.**
 

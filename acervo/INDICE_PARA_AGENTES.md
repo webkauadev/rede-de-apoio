@@ -26,8 +26,11 @@
 | **Banco V1.1 candidata (MIG-01)** | `entrega/sql-eer/v1-1-candidata-mig01/`: SQL, `rede_de_apoio_v1_1_candidata.mwb`, `estrutura_fisica_v1_1.json` e seis vistas em `diagramas/` (34 tabelas, 81 FKs, 56 CHECKs; SQL↔Workbench com 0 diferenças; validada em MySQL 8.0.46 e 8.4.11 na Rodada 4P.3; [catálogo, seção 7](CATALOGO_DIAGRAMAS.md)). Candidata sujeita à aprovação coletiva; o SQL V1 e o `.mwb` V1 continuam a referência histórica (34/79/50) |
 | **Protótipo candidato** | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `M3 — Protótipo Candidato · Rodada 4P` (`8098:3326`): cópia isolada e corrigida da versão B, com as regressões recuperadas na Rodada 4P.1 (fecho de navegação completo e fluxos do PR #137 reconstruídos); candidata, não oficial (`projeto.md` §15.7 e §15.7.1) |
 | **Diagramas de atividades** | Só AT-G (prancha geral); `projeto.md` cap. 17 |
-| **Cardinalidades** | Físicas: SQL V1 + [`DICIONARIO_DE_DADOS_V1.md`](../entrega/m3-final-2026/DICIONARIO_DE_DADOS_V1.md) + `projeto.md` cap. 16 (revisão das 79 FKs); conceituais: CL-0x e `especificacao-para-figma/00-mapeamento-eer.md`; recortes explicados: [notas da M3, slides 06–10](01-apresentacoes/m3-final/TEXTOS_E_NOTAS.md) |
-| **SQL** | [`entrega/sql-eer/01_schema_completo_v1.sql`](../entrega/sql-eer/01_schema_completo_v1.sql) (34 tabelas, 305 colunas, 79 FK, 50 CHECK, 44 UNIQUE secundárias); índice completo em [03-banco-de-dados](03-banco-de-dados/README.md) |
+| **Diagramas candidatos (4P.4)** | CL-02, UC-02, SQ-02, DB-B, CL-G, DB-G e EER-G — [catálogo, seção 8](CATALOGO_DIAGRAMAS.md); Figma de trabalho, página `8117:3326`; exportações em `entrega/m3-final-2026/img/uml/m3-4p4/` |
+| **Exportações do protótipo candidato** | 49 PNG em `entrega/m3-final-2026/img/prototipo/candidato-4p4/` ([04-prototipo](04-prototipo/README.md)) |
+| **Apresentação vigente** | Figma `Zd6KzeEU816Hubpjvr9nX3`, páginas `13:2` (24 slides) e `13:3` (R01–R31); [m3-final-4p4](01-apresentacoes/m3-final-4p4/TEXTOS_E_NOTAS.md); roteiro em [05-roteiros](05-roteiros/ROTEIRO_HENRIQUE_M3_FINAL.md) |
+| **Cardinalidades** | Físicas: SQL V1 (histórico; 79 FKs) e V1.1 candidata (81 FKs; `entrega/sql-eer/v1-1-candidata-mig01/README.md`) + [`DICIONARIO_DE_DADOS_V1.md`](../entrega/m3-final-2026/DICIONARIO_DE_DADOS_V1.md) + `projeto.md` cap. 16 (revisão das 79 FKs); conceituais: CL-0x e `especificacao-para-figma/00-mapeamento-eer.md`; recortes explicados: [notas da M3, slides 06–10](01-apresentacoes/m3-final/TEXTOS_E_NOTAS.md) |
+| **SQL** | [`entrega/sql-eer/01_schema_completo_v1.sql`](../entrega/sql-eer/01_schema_completo_v1.sql) (V1 histórica: 34 tabelas, 305 colunas, 79 FK, 50 CHECK, 44 UNIQUE secundárias) e `entrega/sql-eer/v1-1-candidata-mig01/01_schema_completo_v1_1_candidata.sql` (V1.1 candidata: 310 colunas, 81 FK, 56 CHECK); índice completo em [03-banco-de-dados](03-banco-de-dados/README.md) |
 | **Decisões do banco** | [`docs/10_IMPLEMENTACAO/DECISOES_V1_HOMOLOGADAS.md`](../docs/10_IMPLEMENTACAO/DECISOES_V1_HOMOLOGADAS.md) (DB-001…DB-035) |
 | **Diagramas completos** | EER nativos legíveis com zoom: `entrega/sql-eer/diagrama_*.svg`; pranchas UML: Figma `6430:3326` e `entrega/m3-final-2026/img/uml/` |
 | **Rastreabilidade** | [`MATRIZ_RASTREABILIDADE_TECNICA.md`](../entrega/m3-final-2026/MATRIZ_RASTREABILIDADE_TECNICA.md); `projeto.md` cap. 22; análise RN/RF/US × tabelas no PR #126 (não mesclado, ANALÍTICO) |
@@ -63,3 +66,15 @@ Exigências acadêmicas: prevalece o AVA oficial; a cópia `AVA_offine` é arqui
 - Não publicar nada no GitLab.
 - Não versionar fotografias da equipe nem dados pessoais desnecessários (repositório público).
 - Não declarar homologação inexistente: todos os artefatos da M2/M3 marcados como NÃO HOMOLOGADO continuam assim até decisão registrada.
+
+## Hierarquia de fontes da branch candidata da M3 (Rodada 4P.4)
+
+Nesta branch (`docs/m3-documentacao-base-20261128`, PR #140 em Draft) as fontes valem nesta ordem:
+
+1. **Baseline histórica preservada:** requisitos, US e critérios aprovados; SQL e `.mwb` V1; `Fluxo Final` canônico; artefatos da M2.
+2. **Decisões autorizadas individualmente pelo usuário:** D-01–D-19 e DC-01–DC-03, em `entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md`.
+3. **Fontes integradas como candidatas nesta branch:** seções "Rodada 4P.2" em `docs/` (regras RC-01–RC-07, matriz O-01–O-29, UC-02, contrato de concorrência, estados) e o bloco `complementary_criteria` (CC-01–CC-03).
+4. **Artefatos da V1.1 candidata:** `entrega/sql-eer/v1-1-candidata-mig01/` (SQL, Workbench, extração, vistas EER); diagramas e protótipo candidatos no Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti` (páginas `8092:3326`, `8098:3326`, `8117:3326`); registros `candidate_*_4p4` nos YAML de contexto.
+5. **Aprovações humanas pendentes:** aprovação coletiva (merge do PR #140), teste humano do protótipo, validação da cliente e manifestação do professor.
+
+Ao trabalhar nesta branch, não use só as fontes anteriores à Rodada 4P: consulte os itens 2–4 e trate-os como candidatos. Não promova a versão candidata à `main` nem a declare aprovada sem aprovação coletiva registrada. Inventário completo: `entrega/m3-final-2026/SINCRONIZACAO_ENTREGAVEIS_4P4.md`.

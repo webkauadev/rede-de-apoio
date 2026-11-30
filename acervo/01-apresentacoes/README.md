@@ -12,3 +12,7 @@ Exportações (PNG 1920×1080, escala 1×, 2026-11-29) e textos extraídos das a
 - **Slides de equipe (02) não versionados:** contêm fotografias dos integrantes. O repositório é público; ver limitação L-01 em [../README.md](../README.md#limitações).
 - **PDF consolidado:** não gerado (limitação L-02). O PDF pode ser exportado pelo próprio Figma por quem tiver acesso ao arquivo.
 - **Método:** a M3 foi renderizada por página (`0:1` e `7:42`) e recortada pelas coordenadas exatas de cada frame; a M2 foi renderizada frame a frame. Nenhum frame foi editado.
+
+## Rodada 4P.4
+
+Versão vigente: [m3-final-4p4](m3-final-4p4/TEXTOS_E_NOTAS.md) (24 slides, reserva R01–R31). A versão de 23 slides ([m3-final-consolidada](m3-final-consolidada/TEXTOS_E_NOTAS.md)) é histórica e está preservada também nas páginas `36:2` e `36:940` do Figma.

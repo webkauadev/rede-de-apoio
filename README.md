@@ -111,3 +111,15 @@ Para Codex, iniciar por [AGENTS.md](AGENTS.md) → [hubs de implementação](doc
 
 Base Next.js executável: `npm ci` e `npm run dev` (Node 24; sem MySQL).
 Consulte [runbook local](docs/10_IMPLEMENTACAO/RUNBOOK_LOCAL_V1.md) para arquitetura, checks, evidências e limites; [continuidade](docs/10_IMPLEMENTACAO/CONTINUIDADE_V1.md) para os próximos PRs por US. A página inicial é demonstração técnica provisória; autenticação e cuidados ainda não foram implementados.
+
+## Hierarquia de fontes da branch candidata da M3 (Rodada 4P.4)
+
+Nesta branch (`docs/m3-documentacao-base-20261128`, PR #140 em Draft) as fontes valem nesta ordem:
+
+1. **Baseline histórica preservada:** requisitos, US e critérios aprovados; SQL e `.mwb` V1; `Fluxo Final` canônico; artefatos da M2.
+2. **Decisões autorizadas individualmente pelo usuário:** D-01–D-19 e DC-01–DC-03, em `entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md`.
+3. **Fontes integradas como candidatas nesta branch:** seções "Rodada 4P.2" em `docs/` (regras RC-01–RC-07, matriz O-01–O-29, UC-02, contrato de concorrência, estados) e o bloco `complementary_criteria` (CC-01–CC-03).
+4. **Artefatos da V1.1 candidata:** `entrega/sql-eer/v1-1-candidata-mig01/` (SQL, Workbench, extração, vistas EER); diagramas e protótipo candidatos no Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti` (páginas `8092:3326`, `8098:3326`, `8117:3326`); registros `candidate_*_4p4` nos YAML de contexto.
+5. **Aprovações humanas pendentes:** aprovação coletiva (merge do PR #140), teste humano do protótipo, validação da cliente e manifestação do professor.
+
+Ao trabalhar nesta branch, não use só as fontes anteriores à Rodada 4P: consulte os itens 2–4 e trate-os como candidatos. Não promova a versão candidata à `main` nem a declare aprovada sem aprovação coletiva registrada. Inventário completo: `entrega/m3-final-2026/SINCRONIZACAO_ENTREGAVEIS_4P4.md`.
