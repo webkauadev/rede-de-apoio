@@ -75,6 +75,8 @@ def asset(relpath: str, prefer_svg: bool = True) -> str | None:
     if not p.exists() or p.suffix.lower() not in EMBED_EXT:
         return None
     raw = p.read_bytes()
+    if p.suffix.lower() == ".svg":
+        assert_safe_svg(p, raw)
     aid = "a" + hashlib.sha1(key.encode()).hexdigest()[:10]
     mime = EMBED_EXT[p.suffix.lower()]
     meta = {"m": mime, "n": p.name, "s": len(raw)}
@@ -95,6 +97,29 @@ def asset(relpath: str, prefer_svg: bool = True) -> str | None:
     ASSET_BY_PATH[key] = aid
     ASSET_SRC[aid] = p
     return aid
+
+
+ACTIVE_SVG = re.compile(rb"<script|<foreignObject|\son[a-z]+\s*=|javascript:|<iframe|<embed|<object|(?:xlink:)?href=[\"'](?!#|data:image/)", re.I)
+
+
+def assert_safe_svg(p: Path, raw: bytes) -> None:
+    """Falha o build se um SVG tiver script, manipulador de evento, objeto incorporado ou referência externa."""
+    m = ACTIVE_SVG.search(raw)
+    assert not m, f"SVG com conteúdo ativo ou referência externa: {p.name}: {m.group(0)[:40]!r}"
+
+
+def assert_safe_html(html_frag: str, origem: str) -> None:
+    """Falha o build se o HTML gerado do Markdown tiver script, eventos inline, iframes ou URLs javascript:."""
+    soup = BeautifulSoup(html_frag, "lxml")
+    for tag in soup.find_all(["script", "iframe", "object", "embed", "style", "form", "base", "meta", "link"]):
+        raise AssertionError(f"{origem}: elemento não permitido <{tag.name}>")
+    for el in soup.find_all(True):
+        for k, v in el.attrs.items():
+            if k.lower().startswith("on"):
+                raise AssertionError(f"{origem}: atributo de evento {k} em <{el.name}>")
+            val = " ".join(v) if isinstance(v, list) else str(v)
+            if k in ("href", "src") and val.strip().lower().startswith(("javascript:", "vbscript:", "data:text")):
+                raise AssertionError(f"{origem}: URL não permitida em {k}")
 
 
 def gh_url(relpath: str) -> str:
@@ -698,10 +723,12 @@ def main():
     front_wo_toc = re.split(r"^## Sumário", front, flags=re.M)[0]
     front_toc: list = []
     front_html = render_markdown(front_wo_toc, None, front_toc)
+    assert_safe_html(front_html, "identificação")
     search = []
     for ch in chapters:
         toc: list = []
         ch["html"] = render_markdown(ch["md"], ch["n"], toc)
+        assert_safe_html(ch["html"], f"capítulo {ch['n']}")
         ch["toc"] = [t for t in toc if t["level"] in (3, 4)]
         ch["id"] = toc[0]["id"]
         search += search_entries(ch["n"], ch["title"], ch["html"])
@@ -751,7 +778,7 @@ def main():
     js = (SRC / "portal.js").read_text()
 
     def j(o):
-        return json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        return json_embed(o)
     out = (tpl.replace("/*__CSS__*/", css)
               .replace("<!--__FRONT__-->", front_html)
               .replace("<!--__CHAPTERS__-->", chapters_html)
@@ -770,9 +797,11 @@ def main():
           f"ativos {len(ASSETS)} ({n_svg} SVG) · busca {len(search)} entradas · banco {db['counts']} · rastreabilidade {trace['counts']}")
 
 
-# A página usa scripts/estilos inline gerados no build, fontes em data: e blob: para downloads;
-# não carrega nada de outra origem. Links externos (GitHub, Figma) são navegação, não carregamento.
-CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
+# Versão web: o JavaScript é servido como arquivo próprio (script-src 'self', sem 'unsafe-inline');
+# os blocos <script type="application/json"> são dados e não são executados. Estilos continuam inline
+# (atributos style e <style> gerados no build), fontes em data: e downloads por blob:.
+# Nada é carregado de outra origem; links para GitHub e Figma são navegação.
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
        "img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; "
        "base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
 
@@ -803,20 +832,26 @@ def build_web(tpl, css, js, front_html, chapters_html, clg_svg, data_json, searc
     for aid, meta in ASSETS.items():
         src = ASSET_SRC[aid]
         raw = src.read_bytes()
-        name = hashlib.sha256(raw).hexdigest()[:16] + src.suffix.lower()
+        name = hashlib.sha256(raw).hexdigest() + src.suffix.lower()   # SHA-256 integral
         (WEB / "assets" / name).write_bytes(raw)
         m = {k: v for k, v in meta.items() if k not in ("d", "z")}
         m["z"] = 0
         m["u"] = "assets/" + name
         web_assets[aid] = m
+    js_name = "app." + hashlib.sha256(js.encode()).hexdigest() + ".js"
+    (WEB / "assets" / js_name).write_text(js)
+    assert tpl.count("<script>/*__JS__*/</script>") == 1
     out = (tpl.replace("/*__CSS__*/", css)
               .replace("<!--__FRONT__-->", front_html)
               .replace("<!--__CHAPTERS__-->", chapters_html)
               .replace("<!--__CLG__-->", clg_svg)
               .replace("__DATA__", data_json)
               .replace("__SEARCH__", search_json)
-              .replace("__ASSETS__", json.dumps(web_assets, ensure_ascii=False, separators=(",", ":")))
-              .replace("/*__JS__*/", js))
+              .replace("__ASSETS__", json_embed(web_assets))
+              .replace("<script>/*__JS__*/</script>", f'<script src="assets/{js_name}"></script>'))
+    # nenhum script executável inline na versão web (só blocos de dados JSON)
+    for m in re.finditer(r"<script(?![^>]*\bsrc=)([^>]*)>", out):
+        assert 'type="application/json"' in m.group(1), "script inline executável na versão web"
     (WEB / "index.html").write_text(out)
     (WEB / "vercel.json").write_text(json.dumps(VERCEL_JSON, indent=2) + "\n")
     total = sum(f.stat().st_size for f in WEB.rglob("*") if f.is_file())
@@ -835,6 +870,13 @@ def _git_head() -> str:
                 if l.endswith(head[5:]):
                     return l.split()[0][:12]
     return head[:12]
+
+
+def json_embed(o) -> str:
+    """JSON seguro dentro de <script type="application/json">: '<', '>', '&', U+2028 e U+2029 escapados."""
+    s = json.dumps(o, ensure_ascii=False, separators=(",", ":"))
+    return (s.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+             .replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
 
 
 DARK_HL = """

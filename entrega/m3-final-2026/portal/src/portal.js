@@ -235,7 +235,7 @@
   }
   const built = {};
   function route() {
-    const raw = decodeURIComponent(location.hash.slice(1));
+    let raw; try { raw = decodeURIComponent(location.hash.slice(1)); } catch (_) { raw = ""; }
     closeNav();
     if (!raw || raw === "/") { show("view-home"); currentChapter = 0; buildHome(); setCrumbs([{ t: "Início" }]); setActiveNav("home"); document.body.classList.add("no-toc"); document.title = "Rede de Apoio — Documentação acadêmica"; window.scrollTo(0, 0); return; }
     if (raw.startsWith("/")) {
@@ -644,9 +644,9 @@
       $$(".tabs .tab", v).forEach((b) => b.addEventListener("click", () => { trState.mode = b.dataset.m; $$(".tabs .tab", v).forEach((x) => x.setAttribute("aria-selected", String(x === b))); trRender(); }));
     }
     setCrumbs([{ t: "Início", href: "#/" }, { t: "Rastreabilidade" }].concat(arg ? [{ t: arg }] : []));
-    if (arg) { trState.open = arg; if (!trState.q) { $("#tr-q").value = ""; } }
+    if (arg && TR.linhas.some((l) => l.us === arg)) { trState.open = arg; }
     trRender();
-    if (arg) { const row = $(`tr[data-us="${arg}"]`); if (row) requestAnimationFrame(() => row.scrollIntoView({ block: "center" })); }
+    if (arg) { const row = $$("tr[data-us]").find((r) => r.dataset.us === arg); if (row) requestAnimationFrame(() => row.scrollIntoView({ block: "center" })); }
   }
   function trMatch(l) {
     const nq = norm(trState.q); if (trState.dom !== "todos" && !l.dom.includes(trState.dom)) return false;

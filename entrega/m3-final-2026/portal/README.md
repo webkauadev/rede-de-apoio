@@ -38,6 +38,9 @@ Abra [`dist/rede-de-apoio-portal.html`](dist/rede-de-apoio-portal.html) diretame
 ```
 portal/
 ├── build_portal.py        gerador (Python 3.10+, sem rede)
+├── verificar_build.py     verificações do build (equivalência, integridade, segurança, privacidade)
+├── requirements.txt       versões testadas das dependências
+├── AUDITORIA_WEB.md       achados WEB-AUD-001 a 007, testes e condições de aceite
 ├── src/
 │   ├── template.html      estrutura da página
 │   ├── portal.css         identidade (azul-petróleo #00567c, âmbar = candidato), claro/escuro, responsivo, impressão
@@ -45,7 +48,8 @@ portal/
 │   ├── catalogo.py        metadados dos 33 artefatos da central de diagramas
 │   ├── data/clg_c_extraido.json   dados do CL-G candidato (16 classes, 18 associações)
 │   └── fonts/             Geist e Geist Mono (SIL OFL 1.1, ver OFL-Geist.txt)
-├── dist/rede-de-apoio-portal.html   saída gerada (versionada para uso offline)
+├── dist/rede-de-apoio-portal.html   saída offline gerada (versionada)
+├── web/                   saída para hospedagem (gerada, ignorada pelo Git)
 └── evidencias/            capturas dos testes em navegador
 ```
 
@@ -92,13 +96,38 @@ Nenhum texto do documento é mantido em duplicidade.
 
 ## Gerar de novo
 
+Ambiente virtual com as versões testadas (`requirements.txt`, Python 3.12):
+
 ```bash
-python3 entrega/m3-final-2026/portal/build_portal.py
+cd entrega/m3-final-2026/portal
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+python build_portal.py        # gera dist/ (offline) e web/ (hospedagem)
+python verificar_build.py     # verificações; sai com erro se alguma falhar
 ```
 
-Dependências: `markdown-it-py`, `PyYAML`, `Pygments`, `beautifulsoup4`, `lxml` e `Pillow`.
+Se as dependências já estiverem instaladas no sistema, `python3 build_portal.py` funciona direto, sem o venv.
 
 A geração é determinística quanto ao conteúdo; o carimbo de data no rodapé da navegação muda a cada build.
+
+### O que o build recusa
+
+O build interrompe a geração quando encontra:
+- `<script>`, `<iframe>`, `<object>`, `<embed>`, `<style>`, `<form>`, `<base>`, `<meta>` ou `<link>` no HTML gerado do Markdown;
+- atributos de evento (`on…`) ou URLs `javascript:`, `vbscript:` e `data:text`;
+- SVG com script, `foreignObject`, eventos ou referência externa.
+
+Os dados JSON embutidos têm `<`, `>`, `&`, U+2028 e U+2029 escapados, para que não fechem o `<script>` que os contém.
+
+### O que `verificar_build.py` confere
+
+- **Equivalência offline × web:** dados, busca, HTML dos capítulos e ativos idênticos byte a byte.
+- **Contagens:** 25 capítulos e 33 diagramas.
+- **Ativos web:** nomes com SHA-256 integral, referências existentes e nenhum órfão.
+- **Versão web:** nenhum script inline executável; CSP sem `unsafe-inline` em `script-src`.
+- **Ambas as versões:** sem eventos inline, URLs `javascript:` nem recursos externos carregados.
+- **Privacidade:** relatório de e-mails, telefones, CPF, credenciais, caminhos locais, nomes reais, chaves do Figma e hosts linkados.
 
 ## Manter
 
@@ -112,32 +141,54 @@ A geração é determinística quanto ao conteúdo; o carimbo de data no rodapé
 
 ## Publicação na web (Vercel)
 
-O build gera também `web/`, a versão para hospedagem. A pasta não é versionada.
+O build gera `web/`, a versão para hospedagem. A pasta não é versionada; é regenerada a cada build.
 
 **Conteúdo:**
-- `index.html` (cerca de 2,4 MB, comprimido pelo servidor);
-- `assets/`, com 145 diagramas e imagens com o hash do conteúdo no nome, baixados só quando abertos;
+- `index.html` (cerca de 2,5 MB): o mesmo conteúdo do portal offline, com os dados em blocos JSON não executáveis.
+- `assets/app.<sha256>.js`: o JavaScript, servido como arquivo próprio.
+- `assets/<sha256>.<ext>`: 145 diagramas e imagens, nomeados pelo SHA-256 integral do conteúdo e baixados só quando abertos.
 - `vercel.json`, com:
-  - `Cache-Control: public, max-age=31536000, immutable` só em `assets/` (nomes com o hash SHA-256 do conteúdo, então um arquivo alterado ganha outro nome);
-  - em todas as rotas: `Content-Security-Policy` (só a própria origem, com `data:` e `blob:`), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy` e `Permissions-Policy`.
-- **Cache do `index.html`:** fica no padrão da Vercel (revalidado), então uma nova publicação aparece de imediato.
+  - `Cache-Control: public, max-age=31536000, immutable` só em `assets/`. Como o nome é o hash do conteúdo, um arquivo alterado ganha outro nome, e o cache nunca serve versão antiga;
+  - `index.html` sem cabeçalho de cache próprio (padrão da Vercel, revalidado), então uma nova publicação aparece de imediato;
+  - `Content-Security-Policy` em todas as rotas, detalhada abaixo;
+  - `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` e `Permissions-Policy` (câmera, microfone, geolocalização, pagamento e USB desligados).
 
-**Comportamento:** o conteúdo e o funcionamento são os mesmos do arquivo offline.
+**Política de segurança de conteúdo (CSP):**
+- `script-src 'self'`, sem `unsafe-inline`.
+- `style-src 'self' 'unsafe-inline'`, por causa dos estilos inline gerados.
+- `img-src` e `font-src` aceitam `data:`; `img-src` aceita também `blob:`.
+- `object-src 'none'`, `base-uri 'none'`, `form-action 'none'` e `frame-ancestors 'none'`.
 
-**Publicar**, só depois do merge do PR #140:
+**Versão offline:** continua com script inline, porque precisa abrir sem servidor; não recebe cabeçalhos.
 
-```bash
-python3 entrega/m3-final-2026/portal/build_portal.py
-cd entrega/m3-final-2026/portal/web
-npx vercel login                 # uma vez, feito pelo titular da conta
-npx vercel deploy --prod         # cria ou atualiza o projeto estático
-npx vercel domains add documentacao.rede-de-apoio.kauadev.net.br
-```
+### Fluxo de publicação controlada
 
-**DNS na Cloudflare:**
-- **Registro:** `CNAME documentacao.rede-de-apoio` → `cname.vercel-dns.com`.
-- **Proxy:** desligado (nuvem cinza). A Vercel emite o certificado do subdomínio, inclusive em dois níveis, sem plano pago da Cloudflare.
-- **Sem acento:** use o nome sem acento. `documentação` viraria um endereço codificado (punycode).
+Só depois do merge do PR #140 e de autorização expressa. Nenhum passo externo foi executado até agora.
+
+1. **Geração local:** `python build_portal.py`.
+2. **Validação do conteúdo:**
+   - `python verificar_build.py`, que precisa sair com código 0;
+   - revisão do relatório de privacidade (seção 7 de [AUDITORIA_WEB.md](AUDITORIA_WEB.md)).
+3. **Projeto Vercel exclusivamente estático:** a partir de `portal/web/`, rodar `npx vercel login` (feito pelo titular da conta) e `npx vercel link`, criando um projeto novo sem framework, sem comando de build e com o diretório atual como saída.
+4. **Preview Deployment:**
+   - `npx vercel deploy`, sem `--prod`, que gera uma URL de preview;
+   - ativar a proteção de acesso dos previews (Vercel Authentication, em *Settings › Deployment Protection*) quando disponível no plano.
+5. **Testes na URL de preview:**
+   - `curl -I` na página e num arquivo de `assets/`, conferindo os cabeçalhos acima;
+   - navegação pelos capítulos, diagramas, banco, rastreabilidade, protótipo e métricas;
+   - console sem erros nem violações de CSP;
+   - nenhuma requisição externa.
+6. **Aprovação humana** do preview.
+7. **Produção:** `npx vercel deploy --prod` (ou *Promote to Production* no painel).
+8. **Domínio:** `npx vercel domains add documentacao.rede-de-apoio.kauadev.net.br` (ou *Settings › Domains*). A Vercel informa o registro DNS a criar.
+9. **DNS na Cloudflare:**
+   - criar exatamente o registro que a Vercel mostrar para o domínio. O valor do CNAME é atribuído por projeto e pode diferir de exemplos genéricos, então não deve ser presumido;
+   - proxy desligado (nuvem cinza), para a Vercel validar o domínio e emitir o certificado;
+   - usar o nome sem acento: `documentação` viraria um endereço punycode.
+10. **Verificação final:**
+    - aguardar a Vercel marcar o domínio como válido;
+    - conferir HTTPS (certificado e redirecionamento de HTTP);
+    - repetir os testes do passo 5 no endereço final.
 
 ## Testes executados (30/11/2026)
 
