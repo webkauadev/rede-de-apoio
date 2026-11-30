@@ -1,6 +1,6 @@
 # Manifesto da entrega acadêmica — M3
 
-**Projeto:** Rede de Apoio a Cuidadores de Idosos · **Entrega:** Milestone 3 (Final), 2026 · **Rodada:** 4K (2026-11-28); atualizado nas Rodadas 4P (2026-11-29), 4P.1 e 4P.2 (2026-11-30)
+**Projeto:** Rede de Apoio a Cuidadores de Idosos · **Entrega:** Milestone 3 (Final), 2026 · **Rodada:** 4K (2026-11-28); atualizado nas Rodadas 4P (2026-11-29), 4P.1, 4P.2 e 4P.3 (2026-11-30)
 
 > Este manifesto lista cada arquivo do pacote acadêmico, sua origem, versão e estado. **Nenhuma fonte original foi movida, apagada ou alterada:** os arquivos copiados continuam em seus locais no repositório, e as cópias têm SHA-256 idêntico ao da fonte ([`arquivos/SHA256SUMS`](arquivos/SHA256SUMS)). As exportações do Figma foram feitas só por leitura; nenhum frame foi editado.
 
@@ -23,10 +23,11 @@ entrega/m3-final-2026/
 │   ├── uml/         6 pranchas gerais (AT-G, UC-G, SQ-G, CL-G, DB-G, EER-G)
 │   │   ├── m2/      19 diagramas por domínio da M2
 │   │   └── m3-4p/   5 pranchas da Rodada 4P (MT-01–MT-04, SQ-IDEM) em PNG e SVG
-│   └── banco/       12 exportações nativas do Workbench (PNG e SVG)
+│   └── banco/       12 exportações nativas do Workbench V1 (PNG e SVG)
+│       └── v1-1-candidata/  12 exportações nativas do Workbench V1.1 candidata (Rodada 4P.3)
 └── arquivos/
-    ├── sql/         SQL consolidado V1 (histórico) e v1-1-candidata/ (MIG-01, Rodada 4P.2)
-    ├── workbench/   modelo .mwb
+    ├── sql/         SQL consolidado V1 (histórico) e v1-1-candidata/ (MIG-01: SQL, extração e validações)
+    ├── workbench/   modelo .mwb V1 (histórico) e v1-1-candidata/ (modelo .mwb V1.1, Rodada 4P.3)
     ├── SHA256SUMS   integridade de todos os arquivos de img/ e arquivos/
     └── .gitattributes  desliga a checagem de espaços só para a cópia do SQL, que termina com linha em branco como o original
 ```
@@ -179,14 +180,31 @@ PNG **não** é formato editável; o editável é o frame do Figma. O SVG é vet
 
 ### Versão física candidata V1.1 (MIG-01)
 
-Delta validado em MySQL 8.0.46 descartável (20/20 testes de domínio, 2/2 de concorrência). O modelo Workbench V1.1 **não** foi produzido (bloqueio no `projeto.md`, seção 16.6). As contagens 34/81/56 valem só para esta versão.
+Delta validado em MySQL 8.0.46 e 8.4.11 descartáveis (20/20 testes de domínio, 2/2 de concorrência, precondição PC1 e estrutura efetiva idêntica entre migração e importação do zero). Na Rodada 4P.3, o modelo Workbench V1.1 e as seis vistas foram produzidos pelo procedimento nativo, com 0 diferenças contra o SQL (`projeto.md`, seção 16.6). As contagens 34/81/56 valem só para esta versão; a V1 histórica continua inalterada.
 
 | Nome | Tipo | Localização no pacote | Fonte original | Versão | Estado | Editável | Pendência | Verificação |
 |---|---|---|---|---|---|---|---|---|
-| 01_schema_completo_v1_1_candidata.sql | SQL | [`arquivos/sql/v1-1-candidata/01_schema_completo_v1_1_candidata.sql`](arquivos/sql/v1-1-candidata/01_schema_completo_v1_1_candidata.sql) | `entrega/sql-eer/v1-1-candidata-mig01/01_schema_completo_v1_1_candidata.sql` | Rodada 4P.2 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Workbench V1.1 não produzido | Cópia íntegra (SHA-256 = fonte) |
-| 03_mig01_troca_encerramento.sql | SQL | [`arquivos/sql/v1-1-candidata/03_mig01_troca_encerramento.sql`](arquivos/sql/v1-1-candidata/03_mig01_troca_encerramento.sql) | `entrega/sql-eer/v1-1-candidata-mig01/03_mig01_troca_encerramento.sql` | Rodada 4P.2 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Workbench V1.1 não produzido | Cópia íntegra (SHA-256 = fonte) |
-| README.md | MD | [`arquivos/sql/v1-1-candidata/README.md`](arquivos/sql/v1-1-candidata/README.md) | `entrega/sql-eer/v1-1-candidata-mig01/README.md` | Rodada 4P.2 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Workbench V1.1 não produzido | Cópia íntegra (SHA-256 = fonte) |
-| validacao_mig01.json | JSON | [`arquivos/sql/v1-1-candidata/validacao_mig01.json`](arquivos/sql/v1-1-candidata/validacao_mig01.json) | `entrega/sql-eer/v1-1-candidata-mig01/validacao_mig01.json` | Rodada 4P.2 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Workbench V1.1 não produzido | Cópia íntegra (SHA-256 = fonte) |
+| 01_schema_completo_v1_1_candidata.sql | SQL | [`arquivos/sql/v1-1-candidata/01_schema_completo_v1_1_candidata.sql`](arquivos/sql/v1-1-candidata/01_schema_completo_v1_1_candidata.sql) | `entrega/sql-eer/v1-1-candidata-mig01/01_schema_completo_v1_1_candidata.sql` | Rodada 4P.2 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Aprovação coletiva | Cópia íntegra (SHA-256 = fonte) |
+| 03_mig01_troca_encerramento.sql | SQL | [`arquivos/sql/v1-1-candidata/03_mig01_troca_encerramento.sql`](arquivos/sql/v1-1-candidata/03_mig01_troca_encerramento.sql) | `entrega/sql-eer/v1-1-candidata-mig01/03_mig01_troca_encerramento.sql` | Rodada 4P.2 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Aprovação coletiva | Cópia íntegra (SHA-256 = fonte) |
+| README.md | MD | [`arquivos/sql/v1-1-candidata/README.md`](arquivos/sql/v1-1-candidata/README.md) | `entrega/sql-eer/v1-1-candidata-mig01/README.md` | Rodada 4P.2 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Aprovação coletiva | Cópia íntegra (SHA-256 = fonte) |
+| validacao_mig01.json (Rodada 4P.2, histórico) | JSON | [`arquivos/sql/v1-1-candidata/validacao_mig01.json`](arquivos/sql/v1-1-candidata/validacao_mig01.json) | `entrega/sql-eer/v1-1-candidata-mig01/validacao_mig01.json` | Rodada 4P.2 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Aprovação coletiva | Cópia íntegra (SHA-256 = fonte) |
+
+| estrutura_fisica_v1_1.json | JSON | [`arquivos/sql/v1-1-candidata/estrutura_fisica_v1_1.json`](arquivos/sql/v1-1-candidata/estrutura_fisica_v1_1.json) | `entrega/sql-eer/v1-1-candidata-mig01/estrutura_fisica_v1_1.json` | Rodada 4P.3 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Aprovação coletiva | Cópia íntegra (SHA-256 = fonte) |
+| validacao_mig01_4p3_mysql80.json | JSON | [`arquivos/sql/v1-1-candidata/validacao_mig01_4p3_mysql80.json`](arquivos/sql/v1-1-candidata/validacao_mig01_4p3_mysql80.json) | `entrega/sql-eer/v1-1-candidata-mig01/validacao_mig01_4p3_mysql80.json` | Rodada 4P.3 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Aprovação coletiva | Cópia íntegra (SHA-256 = fonte) |
+| validacao_mig01_4p3_mysql84.json | JSON | [`arquivos/sql/v1-1-candidata/validacao_mig01_4p3_mysql84.json`](arquivos/sql/v1-1-candidata/validacao_mig01_4p3_mysql84.json) | `entrega/sql-eer/v1-1-candidata-mig01/validacao_mig01_4p3_mysql84.json` | Rodada 4P.3 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Aprovação coletiva | Cópia íntegra (SHA-256 = fonte) |
+| rede_de_apoio_v1_1_candidata.mwb | MWB | [`arquivos/workbench/v1-1-candidata/rede_de_apoio_v1_1_candidata.mwb`](arquivos/workbench/v1-1-candidata/rede_de_apoio_v1_1_candidata.mwb) | `entrega/sql-eer/v1-1-candidata-mig01/rede_de_apoio_v1_1_candidata.mwb` | Rodada 4P.3 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Aprovação coletiva | Cópia íntegra (SHA-256 = fonte) |
+| diagrama_agenda_tarefas.png | PNG (1479×1366) | [`img/banco/v1-1-candidata/diagrama_agenda_tarefas.png`](img/banco/v1-1-candidata/diagrama_agenda_tarefas.png) | `entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_agenda_tarefas.png` | Rodada 4P.3 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Aprovação coletiva | Cópia íntegra (SHA-256 = fonte) |
+| diagrama_agenda_tarefas.svg | SVG | [`img/banco/v1-1-candidata/diagrama_agenda_tarefas.svg`](img/banco/v1-1-candidata/diagrama_agenda_tarefas.svg) | `entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_agenda_tarefas.svg` | Rodada 4P.3 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Aprovação coletiva | Cópia íntegra (SHA-256 = fonte) |
+| diagrama_diario_consultas.png | PNG (1488×1412) | [`img/banco/v1-1-candidata/diagrama_diario_consultas.png`](img/banco/v1-1-candidata/diagrama_diario_consultas.png) | `entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_diario_consultas.png` | Rodada 4P.3 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Aprovação coletiva | Cópia íntegra (SHA-256 = fonte) |
+| diagrama_diario_consultas.svg | SVG | [`img/banco/v1-1-candidata/diagrama_diario_consultas.svg`](img/banco/v1-1-candidata/diagrama_diario_consultas.svg) | `entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_diario_consultas.svg` | Rodada 4P.3 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Aprovação coletiva | Cópia íntegra (SHA-256 = fonte) |
+| diagrama_geral.png | PNG (3351×3161) | [`img/banco/v1-1-candidata/diagrama_geral.png`](img/banco/v1-1-candidata/diagrama_geral.png) | `entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_geral.png` | Rodada 4P.3 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Aprovação coletiva | Cópia íntegra (SHA-256 = fonte) |
+| diagrama_geral.svg | SVG | [`img/banco/v1-1-candidata/diagrama_geral.svg`](img/banco/v1-1-candidata/diagrama_geral.svg) | `entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_geral.svg` | Rodada 4P.3 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Aprovação coletiva | Cópia íntegra (SHA-256 = fonte) |
+| diagrama_identidade_rede.png | PNG (1479×1182) | [`img/banco/v1-1-candidata/diagrama_identidade_rede.png`](img/banco/v1-1-candidata/diagrama_identidade_rede.png) | `entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_identidade_rede.png` | Rodada 4P.3 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Aprovação coletiva | Cópia íntegra (SHA-256 = fonte) |
+| diagrama_identidade_rede.svg | SVG | [`img/banco/v1-1-candidata/diagrama_identidade_rede.svg`](img/banco/v1-1-candidata/diagrama_identidade_rede.svg) | `entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_identidade_rede.svg` | Rodada 4P.3 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Aprovação coletiva | Cópia íntegra (SHA-256 = fonte) |
+| diagrama_medicacao.png | PNG (1479×1366) | [`img/banco/v1-1-candidata/diagrama_medicacao.png`](img/banco/v1-1-candidata/diagrama_medicacao.png) | `entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_medicacao.png` | Rodada 4P.3 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Aprovação coletiva | Cópia íntegra (SHA-256 = fonte) |
+| diagrama_medicacao.svg | SVG | [`img/banco/v1-1-candidata/diagrama_medicacao.svg`](img/banco/v1-1-candidata/diagrama_medicacao.svg) | `entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_medicacao.svg` | Rodada 4P.3 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Aprovação coletiva | Cópia íntegra (SHA-256 = fonte) |
+| diagrama_suporte_tecnico.png | PNG (1491×1412) | [`img/banco/v1-1-candidata/diagrama_suporte_tecnico.png`](img/banco/v1-1-candidata/diagrama_suporte_tecnico.png) | `entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_suporte_tecnico.png` | Rodada 4P.3 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Aprovação coletiva | Cópia íntegra (SHA-256 = fonte) |
+| diagrama_suporte_tecnico.svg | SVG | [`img/banco/v1-1-candidata/diagrama_suporte_tecnico.svg`](img/banco/v1-1-candidata/diagrama_suporte_tecnico.svg) | `entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_suporte_tecnico.svg` | Rodada 4P.3 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Aprovação coletiva | Cópia íntegra (SHA-256 = fonte) |
 
 **Legibilidade:** as pranchas gerais foram exportadas no tamanho nativo (até 5500 px de largura). Os 19 diagramas da M2 são pranchas de apresentação de 1920×1080; para ler os EER em detalhe, use as exportações nativas de `img/banco/` (SVG vetorial). As capturas históricas de 16/10/2026 continuam em `docs/uml/auditoria-final/evidencias/` e não foram copiadas, porque o pacote usa o estado atual.
 
@@ -220,7 +238,7 @@ Arquivo canônico: [`tcyj2fkTXei2CJbqaRxqCp`](https://www.figma.com/design/tcyj2
 
 ## 5. Totais
 
-- **Arquivos em `img/` e `arquivos/`:** 99 (mais o `SHA256SUMS`).
-- **Cópias de arquivos do repositório:** 44 (40 da entrega anterior e 4 da V1.1 candidata), todas com SHA-256 idêntico ao da fonte.
+- **Arquivos em `img/` e `arquivos/`:** 115 (mais o `SHA256SUMS`).
+- **Cópias de arquivos do repositório:** 60 (40 da entrega anterior e 20 da V1.1 candidata), todas com SHA-256 idêntico ao da fonte.
 - **Exportações do Figma:** 55 (6 pranchas gerais, 19 diagramas da M2, o Site Map, 19 frames do protótipo e 5 pranchas da Rodada 4P em PNG e SVG).
-- **Tamanho:** 22.5 MB.
+- **Tamanho:** 26.7 MB.

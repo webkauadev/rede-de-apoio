@@ -1187,13 +1187,13 @@
     },
     {
       "path": "acervo/CATALOGO_DIAGRAMAS.md",
-      "bytes": 33457,
-      "sha256": "b7f46963a3790b9d3dbecab8822b0fa77f75abf0b706852b7675b22004d21980"
+      "bytes": 37537,
+      "sha256": "2e3c9650e24e03733791253f72a78b72840163514355ca795e498beee9bf87d8"
     },
     {
       "path": "acervo/INDICE_PARA_AGENTES.md",
-      "bytes": 8721,
-      "sha256": "de9915e9704eaf2565a5501d5fa68365a92a7bd2d71351dea938df1bfabed140"
+      "bytes": 8928,
+      "sha256": "fd9a940105c38071937d46088020b33d8620bc10b2c53e75dd60e03ac444980d"
     },
     {
       "path": "acervo/README.md",
@@ -2148,7 +2148,7 @@
       "ver": "Rodada 4P; revisado na 4P.1 (2026-11-30)",
       "data": "2026-11-29",
       "cls": "CANDIDATO · NÃO HOMOLOGADO",
-      "estado": "Especificação final na revisão técnica §14; regras candidatas não integradas às fontes canônicas",
+      "estado": "Especificação final na revisão técnica §14; regras candidatas integradas na branch do PR #140, sem aprovação coletiva",
       "png": "entrega/m3-final-2026/img/uml/m3-4p/MT-01_8093-3326.png",
       "svg": "entrega/m3-final-2026/img/uml/m3-4p/MT-01_8093-3326.svg",
       "figma": [
@@ -2158,7 +2158,7 @@
       "editavel": "Figma (frame, arquivo de trabalho)",
       "fonte": "Figma de trabalho, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`)",
       "doc": "entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md",
-      "pend": "Integração coletiva das regras candidatas; leitura em projetor",
+      "pend": "Aprovação coletiva das regras candidatas; leitura em projetor",
       "png_hist": null
     },
     {
@@ -2171,7 +2171,7 @@
       "ver": "Rodada 4P; revisado na 4P.1 (2026-11-30)",
       "data": "2026-11-29",
       "cls": "CANDIDATO · NÃO HOMOLOGADO",
-      "estado": "Especificação final na revisão técnica §14; regras candidatas não integradas às fontes canônicas",
+      "estado": "Especificação final na revisão técnica §14; regras candidatas integradas na branch do PR #140, sem aprovação coletiva",
       "png": "entrega/m3-final-2026/img/uml/m3-4p/MT-02_8094-3326.png",
       "svg": "entrega/m3-final-2026/img/uml/m3-4p/MT-02_8094-3326.svg",
       "figma": [
@@ -2181,7 +2181,7 @@
       "editavel": "Figma (frame, arquivo de trabalho)",
       "fonte": "Figma de trabalho, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`)",
       "doc": "entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md",
-      "pend": "Integração coletiva das regras candidatas; leitura em projetor",
+      "pend": "Aprovação coletiva das regras candidatas; leitura em projetor",
       "png_hist": null
     },
     {
@@ -2194,7 +2194,7 @@
       "ver": "Rodada 4P; revisado na 4P.1 (2026-11-30)",
       "data": "2026-11-29",
       "cls": "CANDIDATO · NÃO HOMOLOGADO",
-      "estado": "Especificação final na revisão técnica §14; regras candidatas não integradas às fontes canônicas",
+      "estado": "Especificação final na revisão técnica §14; regras candidatas integradas na branch do PR #140, sem aprovação coletiva",
       "png": "entrega/m3-final-2026/img/uml/m3-4p/MT-03_8095-3326.png",
       "svg": "entrega/m3-final-2026/img/uml/m3-4p/MT-03_8095-3326.svg",
       "figma": [
@@ -2204,7 +2204,7 @@
       "editavel": "Figma (frame, arquivo de trabalho)",
       "fonte": "Figma de trabalho, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`)",
       "doc": "entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md",
-      "pend": "Integração coletiva das regras candidatas; leitura em projetor",
+      "pend": "Aprovação coletiva das regras candidatas; leitura em projetor",
       "png_hist": null
     },
     {
@@ -2217,7 +2217,7 @@
       "ver": "Rodada 4P; revisado na 4P.1 (2026-11-30)",
       "data": "2026-11-29",
       "cls": "CANDIDATO · NÃO HOMOLOGADO",
-      "estado": "Especificação final na revisão técnica §14; regras candidatas não integradas às fontes canônicas",
+      "estado": "Especificação final na revisão técnica §14; regras candidatas integradas na branch do PR #140, sem aprovação coletiva",
       "png": "entrega/m3-final-2026/img/uml/m3-4p/MT-04_8095-3364.png",
       "svg": "entrega/m3-final-2026/img/uml/m3-4p/MT-04_8095-3364.svg",
       "figma": [
@@ -2227,7 +2227,7 @@
       "editavel": "Figma (frame, arquivo de trabalho)",
       "fonte": "Figma de trabalho, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`)",
       "doc": "entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md",
-      "pend": "Integração coletiva das regras candidatas; leitura em projetor",
+      "pend": "Aprovação coletiva das regras candidatas; leitura em projetor",
       "png_hist": null
     },
     {
@@ -2240,7 +2240,7 @@
       "ver": "Rodada 4P; revisado na 4P.1 (2026-11-30)",
       "data": "2026-11-29",
       "cls": "CANDIDATO · NÃO HOMOLOGADO",
-      "estado": "Especificação final na revisão técnica §14; regras candidatas não integradas às fontes canônicas",
+      "estado": "Especificação final na revisão técnica §14; regras candidatas integradas na branch do PR #140, sem aprovação coletiva",
       "png": "entrega/m3-final-2026/img/uml/m3-4p/SQ-IDEM_8096-3326.png",
       "svg": "entrega/m3-final-2026/img/uml/m3-4p/SQ-IDEM_8096-3326.svg",
       "figma": [
@@ -2250,8 +2250,128 @@
       "editavel": "Figma (frame, arquivo de trabalho)",
       "fonte": "Figma de trabalho, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`)",
       "doc": "entrega/m3-final-2026/REVISAO_TECNICA_UML_E_BANCO_M3.md",
-      "pend": "Integração coletiva das regras candidatas; leitura em projetor",
+      "pend": "Aprovação coletiva das regras candidatas; leitura em projetor",
       "png_hist": null
+    },
+    {
+      "id": "EER-V11-G",
+      "grupo": "7",
+      "nome": "EER geral (34 tabelas, 81 FKs)",
+      "tipo": "EER nativo (MySQL Workbench CE 8.0.47)",
+      "dom": "Geral",
+      "fin": "Vista nativa do modelo físico candidato V1.1 (MIG-01)",
+      "ver": "SQL V1.1 · `.mwb` V1.1 reaberto (Rodada 4P.3)",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Exportação nativa; SQL↔MWB com 0 diferenças (310 colunas, 156 índices, 81 FKs); layout da V1 preservado",
+      "png": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_geral.png",
+      "svg": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_geral.svg",
+      "editavel": "`rede_de_apoio_v1_1_candidata.mwb`",
+      "fonte": "`01_schema_completo_v1_1_candidata.sql` + `rede_de_apoio_v1_1_candidata.mwb`",
+      "doc": "entrega/sql-eer/v1-1-candidata-mig01/README.md",
+      "pend": "Aprovação coletiva da V1.1 (merge do PR #140)",
+      "png_hist": null,
+      "figma": null
+    },
+    {
+      "id": "EER-V11-A",
+      "grupo": "7",
+      "nome": "Identidade e rede",
+      "tipo": "EER nativo (MySQL Workbench CE 8.0.47)",
+      "dom": "A",
+      "fin": "Vista nativa do modelo físico candidato V1.1 (MIG-01)",
+      "ver": "SQL V1.1 · `.mwb` V1.1 reaberto (Rodada 4P.3)",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Exportação nativa; SQL↔MWB com 0 diferenças (310 colunas, 156 índices, 81 FKs); layout da V1 preservado",
+      "png": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_identidade_rede.png",
+      "svg": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_identidade_rede.svg",
+      "editavel": "`rede_de_apoio_v1_1_candidata.mwb`",
+      "fonte": "`01_schema_completo_v1_1_candidata.sql` + `rede_de_apoio_v1_1_candidata.mwb`",
+      "doc": "entrega/sql-eer/v1-1-candidata-mig01/README.md",
+      "pend": "Aprovação coletiva da V1.1 (merge do PR #140)",
+      "png_hist": null,
+      "figma": null
+    },
+    {
+      "id": "EER-V11-B",
+      "grupo": "7",
+      "nome": "Agenda e tarefas",
+      "tipo": "EER nativo (MySQL Workbench CE 8.0.47)",
+      "dom": "B",
+      "fin": "Vista nativa do modelo físico candidato V1.1 (MIG-01)",
+      "ver": "SQL V1.1 · `.mwb` V1.1 reaberto (Rodada 4P.3)",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Exportação nativa; SQL↔MWB com 0 diferenças (310 colunas, 156 índices, 81 FKs); layout da V1 preservado",
+      "png": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_agenda_tarefas.png",
+      "svg": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_agenda_tarefas.svg",
+      "editavel": "`rede_de_apoio_v1_1_candidata.mwb`",
+      "fonte": "`01_schema_completo_v1_1_candidata.sql` + `rede_de_apoio_v1_1_candidata.mwb`",
+      "doc": "entrega/sql-eer/v1-1-candidata-mig01/README.md",
+      "pend": "Aprovação coletiva da V1.1 (merge do PR #140)",
+      "png_hist": null,
+      "figma": null
+    },
+    {
+      "id": "EER-V11-C1",
+      "grupo": "7",
+      "nome": "Medicação",
+      "tipo": "EER nativo (MySQL Workbench CE 8.0.47)",
+      "dom": "C1",
+      "fin": "Vista nativa do modelo físico candidato V1.1 (MIG-01)",
+      "ver": "SQL V1.1 · `.mwb` V1.1 reaberto (Rodada 4P.3)",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Exportação nativa; SQL↔MWB com 0 diferenças (310 colunas, 156 índices, 81 FKs); layout da V1 preservado",
+      "png": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_medicacao.png",
+      "svg": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_medicacao.svg",
+      "editavel": "`rede_de_apoio_v1_1_candidata.mwb`",
+      "fonte": "`01_schema_completo_v1_1_candidata.sql` + `rede_de_apoio_v1_1_candidata.mwb`",
+      "doc": "entrega/sql-eer/v1-1-candidata-mig01/README.md",
+      "pend": "Aprovação coletiva da V1.1 (merge do PR #140)",
+      "png_hist": null,
+      "figma": null
+    },
+    {
+      "id": "EER-V11-C2",
+      "grupo": "7",
+      "nome": "Diário e consultas",
+      "tipo": "EER nativo (MySQL Workbench CE 8.0.47)",
+      "dom": "C2",
+      "fin": "Vista nativa do modelo físico candidato V1.1 (MIG-01)",
+      "ver": "SQL V1.1 · `.mwb` V1.1 reaberto (Rodada 4P.3)",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Exportação nativa; SQL↔MWB com 0 diferenças (310 colunas, 156 índices, 81 FKs); layout da V1 preservado",
+      "png": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_diario_consultas.png",
+      "svg": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_diario_consultas.svg",
+      "editavel": "`rede_de_apoio_v1_1_candidata.mwb`",
+      "fonte": "`01_schema_completo_v1_1_candidata.sql` + `rede_de_apoio_v1_1_candidata.mwb`",
+      "doc": "entrega/sql-eer/v1-1-candidata-mig01/README.md",
+      "pend": "Aprovação coletiva da V1.1 (merge do PR #140)",
+      "png_hist": null,
+      "figma": null
+    },
+    {
+      "id": "EER-V11-D",
+      "grupo": "7",
+      "nome": "Suporte técnico",
+      "tipo": "EER nativo (MySQL Workbench CE 8.0.47)",
+      "dom": "D",
+      "fin": "Vista nativa do modelo físico candidato V1.1 (MIG-01)",
+      "ver": "SQL V1.1 · `.mwb` V1.1 reaberto (Rodada 4P.3)",
+      "data": "2026-11-30",
+      "cls": "CANDIDATO · NÃO HOMOLOGADO",
+      "estado": "Exportação nativa; SQL↔MWB com 0 diferenças (310 colunas, 156 índices, 81 FKs); layout da V1 preservado",
+      "png": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_suporte_tecnico.png",
+      "svg": "entrega/sql-eer/v1-1-candidata-mig01/diagramas/diagrama_suporte_tecnico.svg",
+      "editavel": "`rede_de_apoio_v1_1_candidata.mwb`",
+      "fonte": "`01_schema_completo_v1_1_candidata.sql` + `rede_de_apoio_v1_1_candidata.mwb`",
+      "doc": "entrega/sql-eer/v1-1-candidata-mig01/README.md",
+      "pend": "Aprovação coletiva da V1.1 (merge do PR #140)",
+      "png_hist": null,
+      "figma": null
     }
   ],
   "presentations": [

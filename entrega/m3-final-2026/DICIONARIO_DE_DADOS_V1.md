@@ -1070,7 +1070,7 @@ O [dicionário preliminar](https://github.com/webkauadev/rede-de-apoio/blob/51bb
 - **Contagem:** o dicionário fala em 27 entidades candidatas (23 núcleos e 4 extensões condicionais); o SQL tem 34 tabelas. As quatro extensões condicionais (C01–C04) foram todas criadas.
 - **Tratamento:** o dicionário preliminar não foi alterado. Atualizá-lo ou aposentá-lo é decisão da equipe (L22).
 
-## Anexo — V1.1 candidata: `solicitacao_troca_plantao` (MIG-01, Rodada 4P.2)
+## Anexo — V1.1 candidata: `solicitacao_troca_plantao` (MIG-01, Rodadas 4P.2 e 4P.3)
 
 > Vale **só** para a versão física candidata V1.1 (`arquivos/sql/v1-1-candidata/`). O dicionário acima continua descrevendo a V1 histórica (34 tabelas, 79 FKs, 50 CHECKs).
 
@@ -1082,4 +1082,15 @@ O [dicionário preliminar](https://github.com/webkauadev/rede-de-apoio/blob/51bb
 | `encerrada_por_usuario_id` | `BIGINT UNSIGNED` | SIM | Autor do comando que alterou ou cancelou o plantão (`ck_troca_enc_comando`); FK `fk_troca_encerrada_usuario` → `usuario` |
 | `encerrada_em` | `DATETIME(6)` | SIM | Instante do encerramento |
 
-**CHECK de coerência (`ck_troca_enc_coerencia`):** `status = 'CANCELADA'` ⇔ motivo, origem e instante preenchidos e dados de resposta nulos; nos demais estados, todos os campos de encerramento são nulos. A invalidação temporal (`ck_troca_enc_temporal`) não tem autor humano. **Índices novos:** `ix_troca_encerrada_membro`, `ix_troca_encerrada_usuario`. **Contagem V1.1:** 34 tabelas, 81 FKs, 56 CHECKs.
+**CHECK de coerência (`ck_troca_enc_coerencia`):** `status = 'CANCELADA'` ⇔ motivo, origem e instante preenchidos e dados de resposta nulos; nos demais estados, todos os campos de encerramento são nulos. A invalidação temporal (`ck_troca_enc_temporal`) não tem autor humano. **Índices novos:** `ix_troca_encerrada_membro`, `ix_troca_encerrada_usuario`. **Contagem V1.1:** 34 tabelas, 310 colunas, 156 índices, 81 FKs, 56 CHECKs.
+
+| Relação nova | Cardinalidade | ON UPDATE / ON DELETE |
+|---|---|---|
+| `fk_troca_encerrada_membro` | `membro_rede` 0..1 — 0..* `solicitacao_troca_plantao` (FK anulável) | NO ACTION / NO ACTION |
+| `fk_troca_encerrada_usuario` | `usuario` 0..1 — 0..* `solicitacao_troca_plantao` (FK anulável) | NO ACTION / NO ACTION |
+
+**Fontes físicas (Rodada 4P.3):**
+- [extração física V1.1](arquivos/sql/v1-1-candidata/estrutura_fisica_v1_1.json);
+- [modelo Workbench V1.1](arquivos/workbench/v1-1-candidata/rede_de_apoio_v1_1_candidata.mwb), com 0 diferenças em colunas, índices e FKs; os CHECKs existem só no SQL.
+
+**Precondição da migração:** não pode haver solicitações `CANCELADA` anteriores. O teste PC1 mostra que o delta é rejeitado nesse caso, e o delta não inventa metadados históricos.

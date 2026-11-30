@@ -273,7 +273,7 @@ O usuário autorizou **manter os enunciados aprovados** e registrar as interpret
 - **Estabilidade:**
   - **Alta** = sem ressalva aberta e sustentada por decisão homologada;
   - **Média** = interpretação registrada ou permissão pendente;
-  - **Baixa** = regras ou critérios candidatos ainda não integrados.
+  - **Baixa** = regras ou critérios candidatos ainda sem aprovação coletiva (integrados só na branch do PR #140).
 
 | ID | Requisito | Prioridade proposta | Justificativa | Estabilidade proposta | Justificativa |
 |---|---|---|---|---|---|
@@ -285,7 +285,7 @@ O usuário autorizou **manter os enunciados aprovados** e registrar as interpret
 | RF06 | Gerenciar plantões | Must | Núcleo da organização do cuidado | Média | DC-01 (operações sobre plantão encerrado) pendente |
 | RF07 | Consultar calendário e histórico diário | Must | Superfície principal de acompanhamento (T04, T05) | Alta | Sem ressalva |
 | RF08 | Atribuir plantonista | Must | Define o Plantonista Atual | Alta | US-011 CA3–CA4 |
-| RF09 | Solicitar/registrar troca de plantão | Should | Há alternativa (reatribuição pelo Principal, RF08) | Baixa | Critérios candidatos CC-01 a CC-03 e MIG-01 não integrados |
+| RF09 | Solicitar/registrar troca de plantão | Should | Há alternativa (reatribuição pelo Principal, RF08) | Baixa | Critérios candidatos CC-01 a CC-03 e V1.1 (MIG-01) integrados na branch, sem aprovação coletiva |
 | RF10 | Notificar eventos de plantão | Should | Complementa RF06/RF08; feedback transitório | Alta | DB-014 |
 | RF11 | Registrar diário | Must | Registro central do cuidado | Média | DC-02 (Profissional e DIARIO) |
 | RF12 | Consultar histórico | Must | Acompanhamento e continuidade do cuidado | Alta | Sem ressalva |

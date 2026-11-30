@@ -127,6 +127,15 @@
 - README e manifesto: apresentação consolidada e acervo central vinculados por permalink; roteiro e HTML de 12 slides marcados como históricos.
 - Nenhuma pendência foi encerrada nesta rodada.
 
+## 5.11 Correções da Rodada 4P.3
+
+- **Workbench V1.1:** produzido pelo procedimento nativo, em Xvfb isolado e sem sudo; o bloqueio da 4P.2 foi resolvido.
+- **Correspondência com o SQL:** 0 diferenças em colunas, índices e FKs; 81/81 cardinalidades corretas. Os CHECKs são verificados só no SQL.
+- **Layout:** preservado nas seis vistas, com seis exportações novas em `img/banco/v1-1-candidata/`.
+- **MIG-01:** revalidada em MySQL 8.0.46 e 8.4.11, com estrutura efetiva idêntica entre migração e importação do zero. A precondição das CANCELADAS anteriores foi documentada e testada.
+- **Integração documental:** as referências que descreviam as regras como "não integradas" foram harmonizadas: elas estão integradas na branch, sem aprovação coletiva.
+- **Congelamento técnico:** registrado em PENDENCIAS H.6. A V1 histórica foi preservada e nenhuma pendência foi encerrada.
+
 ## 5.10 Correções da Rodada 4P.2
 
 - **Integração rastreável na branch:** regras candidatas, matriz, critérios complementares (bloco separado), fluxos de U-16 e U-17, contrato de concorrência, catálogo de estados e referências UML, sem alterar a baseline.

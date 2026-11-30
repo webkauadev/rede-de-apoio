@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Validação descartável da MIG-01 (Rodada 4P.2). Instância mysqld local temporária, sem rede."""
+"""Validação descartável da MIG-01 (Rodadas 4P.2 e 4P.3). Instância mysqld local temporária, sem rede.
+
+Variáveis opcionais: RDA_MYSQLD e RDA_MYSQL (binários; padrão: os do PATH) e RDA_OUT (arquivo de
+resultado; padrão validacao_mig01.json). RDA_EXTRACAO, se definida, recebe a extração física da V1.1
+no formato de ../estrutura_fisica.json, acrescida de colunas e de todos os índices."""
 import json, os, shutil, subprocess, sys, tempfile, time, threading
 from pathlib import Path
 
@@ -7,7 +11,10 @@ REPO = Path(__file__).resolve().parent.parent  # entrega/sql-eer
 V1 = REPO / '01_schema_completo_v1.sql'
 DELTA = REPO / 'v1-1-candidata-mig01/03_mig01_troca_encerramento.sql'
 COMB = REPO / 'v1-1-candidata-mig01/01_schema_completo_v1_1_candidata.sql'
-OUT = REPO / 'v1-1-candidata-mig01/validacao_mig01.json'
+OUT = REPO / 'v1-1-candidata-mig01' / os.environ.get('RDA_OUT', 'validacao_mig01.json')
+MYSQLD = os.environ.get('RDA_MYSQLD', 'mysqld')
+MYSQL = os.environ.get('RDA_MYSQL', 'mysql')
+EXTRACAO = os.environ.get('RDA_EXTRACAO')
 
 work = Path(tempfile.mkdtemp(prefix='rda-mig01-'))
 data, sock, pid, log = work / 'data', work / 'mysqld.sock', work / 'mysqld.pid', work / 'error.log'
@@ -15,8 +22,8 @@ proc = None
 R = {'executado_em': time.strftime('%Y-%m-%dT%H:%M:%S%z'), 'instancia': {}, 'contagens': {}, 'testes': [], 'concorrencia': [], 'resultado': None}
 
 
-def mysql(sql, db='rede_de_apoio', check=False, stdin=None):
-    args = ['mysql', '--no-defaults', '-uroot', f'--socket={sock}', '-N', '-B']
+def mysql(sql, db='rede_de_apoio', check=False, stdin=None, raw=False):
+    args = [MYSQL, '--no-defaults', '-uroot', f'--socket={sock}', '-N', '-B'] + (['--raw'] if raw else [])
     if db:
         args.append(db)
     if stdin is None:
@@ -43,6 +50,45 @@ def counts():
     }
 
 
+def rows(sql):
+    out = mysql(sql, check=True, raw=True).stdout  # --raw: texto das cláusulas sem escape do modo batch
+    return [l.split('\t') for l in out.splitlines() if l]
+
+
+S = "TABLE_SCHEMA='rede_de_apoio'"
+
+
+def snapshot():
+    """Estrutura efetiva completa (não só contagens), ordenada de forma determinística."""
+    return {
+        'tabelas': rows(f"SELECT TABLE_NAME,ENGINE,TABLE_COLLATION FROM information_schema.TABLES WHERE {S} AND TABLE_TYPE='BASE TABLE' ORDER BY 1"),
+        'colunas': rows(f"SELECT TABLE_NAME,ORDINAL_POSITION,COLUMN_NAME,COLUMN_TYPE,IS_NULLABLE,IFNULL(COLUMN_DEFAULT,'<NULL>'),EXTRA,IFNULL(CHARACTER_SET_NAME,''),IFNULL(COLLATION_NAME,''),GENERATION_EXPRESSION FROM information_schema.COLUMNS WHERE {S} ORDER BY 1,2"),
+        'indices': rows(f"SELECT TABLE_NAME,INDEX_NAME,NON_UNIQUE,SEQ_IN_INDEX,COLUMN_NAME,INDEX_TYPE,IFNULL(SUB_PART,'') FROM information_schema.STATISTICS WHERE {S} ORDER BY 1,2,4"),
+        'restricoes': rows("SELECT TABLE_NAME,CONSTRAINT_NAME,CONSTRAINT_TYPE,ENFORCED FROM information_schema.TABLE_CONSTRAINTS WHERE CONSTRAINT_SCHEMA='rede_de_apoio' ORDER BY 1,2"),
+        'fks': rows("SELECT k.TABLE_NAME,k.CONSTRAINT_NAME,k.ORDINAL_POSITION,k.COLUMN_NAME,k.REFERENCED_TABLE_NAME,k.REFERENCED_COLUMN_NAME,r.UPDATE_RULE,r.DELETE_RULE FROM information_schema.KEY_COLUMN_USAGE k JOIN information_schema.REFERENTIAL_CONSTRAINTS r ON r.CONSTRAINT_SCHEMA=k.CONSTRAINT_SCHEMA AND r.CONSTRAINT_NAME=k.CONSTRAINT_NAME AND r.TABLE_NAME=k.TABLE_NAME WHERE k.CONSTRAINT_SCHEMA='rede_de_apoio' ORDER BY 1,2,3"),
+        'checks': rows("SELECT CONSTRAINT_NAME,CHECK_CLAUSE FROM information_schema.CHECK_CONSTRAINTS WHERE CONSTRAINT_SCHEMA='rede_de_apoio' ORDER BY 1"),
+    }
+
+
+def diff(a, b):
+    out = []
+    for k in a:
+        sa, sb = {tuple(x) for x in a[k]}, {tuple(x) for x in b[k]}
+        out += [{'secao': k, 'so_na_migracao': list(x)} for x in sorted(sa - sb)]
+        out += [{'secao': k, 'so_no_combinado': list(x)} for x in sorted(sb - sa)]
+    return out
+
+
+def extracao():
+    """Formato de ../estrutura_fisica.json (foreignKeys, checks, indexes PK/UNIQUE), mais columns e allIndexes."""
+    fk = [dict(child=r[0], name=r[1], childColumn=r[3], parent=r[4], parentColumn=r[5], position=int(r[2]), updateRule=r[6], deleteRule=r[7]) for r in rows("SELECT k.TABLE_NAME,k.CONSTRAINT_NAME,k.ORDINAL_POSITION,k.COLUMN_NAME,k.REFERENCED_TABLE_NAME,k.REFERENCED_COLUMN_NAME,r.UPDATE_RULE,r.DELETE_RULE FROM information_schema.KEY_COLUMN_USAGE k JOIN information_schema.REFERENTIAL_CONSTRAINTS r ON r.CONSTRAINT_SCHEMA=k.CONSTRAINT_SCHEMA AND r.CONSTRAINT_NAME=k.CONSTRAINT_NAME AND r.TABLE_NAME=k.TABLE_NAME WHERE k.CONSTRAINT_SCHEMA='rede_de_apoio' ORDER BY k.TABLE_NAME,k.CONSTRAINT_NAME,k.ORDINAL_POSITION")]
+    ck = [dict(name=r[0], table=r[1], clause=r[2]) for r in rows("SELECT c.CONSTRAINT_NAME,t.TABLE_NAME,c.CHECK_CLAUSE FROM information_schema.CHECK_CONSTRAINTS c JOIN information_schema.TABLE_CONSTRAINTS t ON t.CONSTRAINT_SCHEMA=c.CONSTRAINT_SCHEMA AND t.CONSTRAINT_NAME=c.CONSTRAINT_NAME AND t.CONSTRAINT_TYPE='CHECK' WHERE c.CONSTRAINT_SCHEMA='rede_de_apoio' ORDER BY c.CONSTRAINT_NAME")]
+    ix = [dict(tableName=r[0], name=r[1], columnName=r[2], position=int(r[3])) for r in rows(f"SELECT TABLE_NAME,INDEX_NAME,COLUMN_NAME,SEQ_IN_INDEX FROM information_schema.STATISTICS WHERE {S} AND NON_UNIQUE=0 ORDER BY TABLE_NAME,INDEX_NAME,SEQ_IN_INDEX")]
+    allix = [dict(tableName=r[0], name=r[1], unique=r[2] == '0', columnName=r[3], position=int(r[4])) for r in rows(f"SELECT TABLE_NAME,INDEX_NAME,NON_UNIQUE,COLUMN_NAME,SEQ_IN_INDEX FROM information_schema.STATISTICS WHERE {S} ORDER BY TABLE_NAME,INDEX_NAME,SEQ_IN_INDEX")]
+    cols = [dict(table=r[0], position=int(r[1]), name=r[2], type=r[3], nullable=r[4] == 'YES') for r in rows(f"SELECT TABLE_NAME,ORDINAL_POSITION,COLUMN_NAME,COLUMN_TYPE,IS_NULLABLE FROM information_schema.COLUMNS WHERE {S} ORDER BY TABLE_NAME,ORDINAL_POSITION")]
+    return {'versao': 'V1.1 candidata (MIG-01)', 'mysql': R['instancia'].get('versao'), 'foreignKeys': fk, 'checks': ck, 'indexes': ix, 'allIndexes': allix, 'columns': cols}
+
+
 def expect(name, sql, ok=True, code=None):
     p = mysql(sql)
     got_ok = p.returncode == 0
@@ -53,8 +99,8 @@ def expect(name, sql, ok=True, code=None):
 
 
 try:
-    subprocess.run(['mysqld', '--no-defaults', '--initialize-insecure', f'--datadir={data}', f'--log-error={log}'], check=True, capture_output=True)
-    proc = subprocess.Popen(['mysqld', '--no-defaults', f'--datadir={data}', f'--socket={sock}', f'--pid-file={pid}', f'--log-error={log}', '--skip-networking', '--mysqlx=OFF', '--innodb-lock-wait-timeout=10'])
+    subprocess.run([MYSQLD, '--no-defaults', '--initialize-insecure', f'--datadir={data}', f'--log-error={log}'], check=True, capture_output=True)
+    proc = subprocess.Popen([MYSQLD, '--no-defaults', f'--datadir={data}', f'--socket={sock}', f'--pid-file={pid}', f'--log-error={log}', '--skip-networking', '--mysqlx=OFF', '--innodb-lock-wait-timeout=10'])
     for _ in range(120):
         if sock.exists() and mysql('SELECT 1', db=None).returncode == 0:
             break
@@ -69,6 +115,7 @@ try:
     p = mysql('', stdin=DELTA)
     assert p.returncode == 0, p.stderr
     R['contagens']['v1_mais_mig01'] = counts()
+    snap_migracao = snapshot()
 
     # semente
     seed = """
@@ -139,8 +186,31 @@ try:
     assert p.returncode == 0, p.stderr
     R['contagens']['v1_1_combinado_do_zero'] = counts()
     R['contagens']['v1_1_combinado_igual_a_migracao'] = R['contagens']['v1_1_combinado_do_zero'] == R['contagens']['v1_mais_mig01']
+    snap_comb = snapshot()
+    dif = diff(snap_migracao, snap_comb)
+    R['estrutura_efetiva'] = {
+        'metodo': 'information_schema completo (tabelas, colunas com tipo/nulidade/default/charset, índices, restrições, FKs com regras e cláusulas CHECK) da migração × importação do zero',
+        'itens_comparados': {k: len(v) for k, v in snap_comb.items()},
+        'diferencas': dif, 'identicas': not dif}
     R['show_create'] = mysql('SHOW CREATE TABLE solicitacao_troca_plantao\\G', check=True).stdout
-    allp = all(x['resultado'] == 'PASS' for x in R['testes'] + R['concorrencia']) and R['contagens']['v1_1_combinado_igual_a_migracao']
+    if EXTRACAO:
+        Path(EXTRACAO).write_text(json.dumps(extracao(), ensure_ascii=False, indent=2) + '\n')
+
+    # 4) precondição: banco V1 com solicitação CANCELADA anterior à MIG-01 (dado fictício)
+    mysql('DROP DATABASE rede_de_apoio', db=None, check=True)
+    assert mysql('', db=None, stdin=V1).returncode == 0
+    mysql(seed, check=True)
+    mysql("INSERT INTO solicitacao_troca_plantao(rede_id,plantao_id,versao_plantao_esperada,solicitante_membro_id,destinatario_membro_id,status) VALUES (1,1,1,1,2,'CANCELADA')", check=True)
+    p = mysql('', stdin=DELTA)
+    err = p.stderr.strip().splitlines()[-1] if p.stderr.strip() else ''
+    after = counts()
+    ok = p.returncode != 0 and '3819' in err and after == R['contagens']['v1'] and one("SELECT COUNT(*) FROM solicitacao_troca_plantao WHERE status='CANCELADA'") == '1'
+    R['precondicao'] = {
+        'teste': 'PC1 banco V1 com uma solicitação CANCELADA preexistente (sem metadados de encerramento): aplicar a MIG-01',
+        'esperado': 'delta rejeitado por ck_troca_enc_coerencia (3819), banco preservado na V1, linha intacta',
+        'obtido': err[:200], 'contagens_apos': after, 'resultado': 'PASS' if ok else 'FAIL',
+        'conclusao': 'A MIG-01 exige que não existam solicitações CANCELADAS anteriores ou que elas sejam tratadas antes por decisão explícita; o delta não inventa motivo, origem, autor nem instante históricos.'}
+    allp = all(x['resultado'] == 'PASS' for x in R['testes'] + R['concorrencia'] + [R['precondicao']]) and R['contagens']['v1_1_combinado_igual_a_migracao'] and R['estrutura_efetiva']['identicas']
     R['resultado'] = 'PASS' if allp else 'FAIL'
 finally:
     if proc:

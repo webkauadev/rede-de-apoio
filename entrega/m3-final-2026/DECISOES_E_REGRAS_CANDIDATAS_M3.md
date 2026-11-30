@@ -6,7 +6,7 @@
 >
 > - **Não** é aprovação coletiva da equipe, homologação docente nem validação da cliente.
 > - **Não** altera retroativamente requisitos, User Stories ou critérios aprovados: a baseline continua em `docs/01_REQUIREMENTS/` e no capítulo 13 do [`projeto.md`](projeto.md).
-> - As regras abaixo são **candidatas aprovadas pelo usuário**, isoladas das fontes canônicas até que haja autorização específica de integração por PR próprio.
+> - As regras abaixo são **candidatas aprovadas pelo usuário**. Na Rodada 4P.2 foram **integradas como candidatas** às fontes de trabalho, na branch do PR #140 (§7), com aviso em cada destino. A **aprovação coletiva** (revisão e merge do PR) continua pendente; até lá, a `main` mantém só a baseline.
 
 ## 1. Registro da autorização
 
@@ -133,7 +133,7 @@ O cancelamento só ocorre **dentro da transação de desligamento** de membro (U
 | Fontes confrontadas | DB-021; DB-032 ("replay igual retorna resultado"); doc. 33 §3, passos 3–4 (revalidar a autorização e comparar a versão; depois, "repetição do mesmo comando confirmado e payload compatível: retornar resultado anterior"; "tentativa diferente com versão antiga: conflito"); doc. 33 §4, passos 2 e 7; doc. 34 C-T11 e C-T22 |
 | Divergência | No §4 do doc. 33, o passo 2 (validar que a tarefa não foi concluída e que a versão confere) vem **antes** do passo 7 (replay). Lida literalmente, essa ordem rejeitaria como JA_CONCLUIDA a repetição legítima de um comando já concluído, porque a própria execução anterior mudou a versão. Isso contradiz DB-032, C-T11 e o §3 do mesmo documento |
 | Proposta de harmonização | (1) autenticar; (2) revalidar a **autorização vigente**, antes de revelar qualquer resultado armazenado; (3) procurar a chave (rede, ator, chave): se existe com o mesmo `payload_sha256` e está CONCLUIDO → REPLAY_OK com o resultado mínimo armazenado; se existe com outro hash → CHAVE_REUTILIZADA_INDEVIDAMENTE; (4) só para chave nova: bloquear o recurso e validar estado e versão → JA_CONCLUIDA ou CONFLITO_DESATUALIZADO, ou execução |
-| Natureza | O doc. 33 é "modelo proposto para implementação"; a harmonização **não** altera DB-021 nem DB-032. Integração ao doc. 33 só por PR próprio |
+| Natureza | O doc. 33 é "modelo proposto para implementação"; a harmonização **não** altera DB-021 nem DB-032. Integrada ao doc. 33 como harmonização candidata na branch do PR #140 (Rodada 4P.2), sem aprovação coletiva |
 | Não especificado (sem invenção) | Repetição concorrente com o comando EM_ANDAMENTO; reutilização de chave em FALHOU; expiração da chave; canonicalização do payload |
 | Diagrama | SQ-IDEM |
 
@@ -146,7 +146,7 @@ O cancelamento só ocorre **dentro da transação de desligamento** de membro (U
 | Casos validados | Troca futura: permitida enquanto o plantão estiver AGENDADO e não encerrado; após `fim_em`, solicitar e responder são bloqueados e as pendentes invalidadas (DC-01). Concorrência: RC-01/RC-02 e C-T09. Desligamento do solicitante ou do destinatário: DB-028 exige reatribuir ou cancelar antes do desligamento, e a reatribuição altera a versão → a solicitação é invalidada (RC-02). Conflito de versão: RC-02 |
 | Impacto físico | Nenhum: as FKs `fk_troca_solicitante` e `fk_troca_destinatario` já exigem membro da mesma rede; a regra "solicitante = responsável" é invariante de aplicação |
 
-**Contagem:** a baseline continua com **125 critérios aprovados**; há **3 critérios candidatos** (CC-01 a CC-03), não integrados.
+**Contagem:** a baseline continua com **125 critérios aprovados**; há **3 critérios candidatos** (CC-01 a CC-03), integrados na branch como bloco separado `complementary_criteria` (Rodada 4P.2), fora da baseline e sem aprovação coletiva.
 
 ## 4. Matriz de permissões por operação (D-07)
 
@@ -202,7 +202,7 @@ Legenda das colunas: **FP** Familiar Principal vigente · **FA/FE** Familiar de 
 
 Executadas na página "M3 — Protótipo Candidato · Rodada 4P" do arquivo de trabalho. A versão de origem (página `Fluxo Final — CORREÇÕES AUDITORIA` desse arquivo) foi preservada. Detalhes, Node IDs e testes estruturais: [`projeto.md`, seção 15.7](projeto.md#157-protótipo-candidato--rodada-4p).
 
-## 6. Delta físico proposto (não aplicado)
+## 6. Delta físico — versão física candidata V1.1
 
 **MIG-01 (revisada na Rodada 4P.1) — Metadados de encerramento da solicitação de troca** (RC-01, RC-02, DC-01):
 
@@ -212,8 +212,8 @@ Executadas na página "M3 — Protótipo Candidato · Rodada 4P" do arquivo de t
 | Colunas candidatas | `encerramento_motivo VARCHAR(32) NULL` com CHECK (`CANCELADA_SOLICITANTE`, `INVALIDADA_ALTERACAO`, `INVALIDADA_CANCELAMENTO`, `INVALIDADA_ENCERRAMENTO`); `encerramento_origem VARCHAR(10) NULL` com CHECK (`HUMANA`, `SISTEMA`); `encerrada_por_membro_id BIGINT UNSIGNED NULL`; `encerrada_por_usuario_id BIGINT UNSIGNED NULL` (autor do comando que alterou ou cancelou o plantão, quando houver); `encerrada_em DATETIME(6) NULL` |
 | CHECKs de coerência | (a) `status = 'CANCELADA'` ⇔ `encerramento_motivo`, `encerramento_origem` e `encerrada_em` NOT NULL; (b) `CANCELADA_SOLICITANTE` ⇒ origem `HUMANA` ∧ `encerrada_por_membro_id` NOT NULL (igual ao solicitante, invariante de aplicação); (c) `INVALIDADA_ALTERACAO` e `INVALIDADA_CANCELAMENTO` ⇒ origem `SISTEMA` ∧ `encerrada_por_usuario_id` NOT NULL; (d) `INVALIDADA_ENCERRAMENTO` ⇒ origem `SISTEMA` ∧ autores NULL; (e) status ≠ CANCELADA ⇒ todos NULL |
 | FKs candidatas | `(rede_id, encerrada_por_membro_id)` → `membro_rede (rede_id, membro_id)`, no padrão de `fk_troca_respondente`; `encerrada_por_usuario_id` → `usuario (usuario_id)` |
-| Artefatos a reconciliar depois | SQL V1 (congelado: nova versão), `.mwb`, `estrutura_fisica.json`, dicionário físico, recorte DB-B, capítulo 16 e a revisão das FKs (de 79 para 81) |
-| Situação | **Rodada 4P.2:** delta produzido e **validado em MySQL 8.0.46 descartável** (20/20 testes de domínio, 2/2 de concorrência), isolado em `entrega/sql-eer/v1-1-candidata-mig01/` (V1.1 candidata: 34 tabelas, 81 FKs, 56 CHECKs). A FK composta do autor membro é redundante com `fk_troca_solicitante` (o CHECK exige igualdade ao solicitante). SQL V1 e `.mwb` V1 inalterados; **o `.mwb` V1.1 não foi produzido** (sem display isolado para o Workbench) |
+| Artefatos reconciliados | **Rodada 4P.3:** SQL V1.1 (nova versão; V1 congelada), `.mwb` V1.1, extração física V1.1, seis vistas EER V1.1, dicionário (anexo) e capítulo 16 (§16.6). O recorte DB-B está no Figma protegido e continua sendo o recorte V1 histórico |
+| Situação | **Rodada 4P.2:** delta produzido e **validado em MySQL 8.0.46 descartável** (20/20 testes de domínio, 2/2 de concorrência), isolado em `entrega/sql-eer/v1-1-candidata-mig01/` (V1.1 candidata: 34 tabelas, 81 FKs, 56 CHECKs). A FK composta do autor membro é redundante com `fk_troca_solicitante` (o CHECK exige igualdade ao solicitante). SQL V1 e `.mwb` V1 inalterados. **Rodada 4P.3:** `.mwb` V1.1 produzido pelo procedimento nativo (Xvfb isolado), com 0 diferenças contra o SQL; MIG-01 revalidada em 8.0.46 e 8.4.11 com comparação da estrutura efetiva e teste da precondição (sem CANCELADAS anteriores) |
 
 **Sem delta:** RC-03 (CONCLUIDO reservado), RC-04 (ENCERRADA reservado), RC-05, RC-06 e RC-07.
 

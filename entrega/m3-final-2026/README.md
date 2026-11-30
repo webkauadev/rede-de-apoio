@@ -120,12 +120,12 @@ O diretório [`acervo/`](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33
 
 ## Versões: histórica × candidata à entrega
 
-| Camada | Versão histórica (preservada) | Versão candidata à entrega (Rodada 4P.2) |
+| Camada | Versão histórica (preservada) | Versão candidata à entrega (Rodadas 4P.2 e 4P.3) |
 |---|---|---|
 | Requisitos | 30 RF, 3 RNF, 36 US, 125 critérios aprovados | Os mesmos, mais 3 critérios complementares candidatos (CC-01 a CC-03), identificados à parte |
 | Regras e permissões | Fontes aprovadas em `docs/02_BUSINESS_RULES/` | RC-01 a RC-07, DC-01 a DC-03 e matriz O-01 a O-29 integradas como candidatas (seções marcadas "Rodada 4P.2") |
 | UML | 6 pranchas gerais e 19 artefatos da M2 | Mais MT-01 a MT-04 e SQ-IDEM (`img/uml/m3-4p/`) |
-| Banco | SQL V1 e `.mwb` V1 (34/79/50) | V1.1 candidata (MIG-01, 34/81/56), validada em MySQL descartável; `.mwb` V1.1 não produzido |
+| Banco | SQL V1, `.mwb` V1 e seis vistas (34/79/50) | V1.1 candidata (MIG-01, 34/81/56): SQL, `.mwb`, extração física e seis vistas sincronizados (0 diferenças), validada em MySQL 8.0.46 e 8.4.11 descartáveis (`arquivos/sql/v1-1-candidata/`, `arquivos/workbench/v1-1-candidata/`, `img/banco/v1-1-candidata/`) |
 | Protótipo | `Fluxo Final` (canônico) e versão B | Protótipo candidato (Figma de trabalho, página `8098:3326`), com referência única por jornada; teste humano pendente |
 
 Decisões incorporadas: [DECISOES_E_REGRAS_CANDIDATAS_M3.md](DECISOES_E_REGRAS_CANDIDATAS_M3.md). **Autorização individual do usuário; não é aprovação coletiva, validação da cliente nem homologação docente.**

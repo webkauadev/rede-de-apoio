@@ -1812,7 +1812,7 @@ O [arquivo de integridade](https://github.com/webkauadev/rede-de-apoio/blob/51bb
 >
 > **Decidido na Rodada 4P (D-13):** versão B como candidata; destino de N03 já definido pela regra canônica; superfícies de US-012/US-013 em T04, E06 e E07; correções R4O-01 a R4O-10 no protótipo candidato ([seção 15.7](#157-protótipo-candidato--rodada-4p)).
 >
-> **Insumo necessário:** revisão e teste do protótipo candidato antes de oficializá-lo; atualização do `SCREEN_STATES.md` por PR próprio.
+> **Insumo necessário:** revisão e teste humano do protótipo candidato antes de oficializá-lo. Os estados candidatos já estão registrados em `SCREEN_STATES.md` na branch do PR #140 (Rodada 4P.2); falta a aprovação coletiva.
 >
 > **Critério de conclusão:** divergências decididas e registradas, com a versão definitiva oficializada.
 >
@@ -2121,7 +2121,7 @@ Os domínios A, B e C são os mesmos dos capítulos 18–20. O domínio D reúne
 > - **L23:** cardinalidades revalidadas na Rodada 4N (79 FKs, auditadas pelo ChatGPT). A estrutura física V1 não mudou desde então; a MIG-01 gerou a V1.1 **candidata**, validada à parte (seção 16.6), sem alterar a V1.
 > - A leitura em projetor fica na L29.
 
-### 16.6 Versão física candidata V1.1 — MIG-01 (Rodada 4P.2)
+### 16.6 Versão física candidata V1.1 — MIG-01 (Rodadas 4P.2 e 4P.3)
 
 **Por que é necessária:** a V1 não representa as regras de cancelamento e invalidação sem perda semântica. CANCELADA reúne quatro causas, e reutilizar `respondido_por_membro_id`/`respondida_em` misturaria encerramento com resposta. Daí o delta **MIG-01**, isolado em `entrega/sql-eer/v1-1-candidata-mig01/` e copiado para [`arquivos/sql/v1-1-candidata/`](arquivos/sql/v1-1-candidata/README.md). A V1 histórica (SQL e `.mwb`) **não foi alterada**.
 
@@ -2137,17 +2137,34 @@ Os domínios A, B e C são os mesmos dos capítulos 18–20. O domínio D reúne
 - **Origem e autoria:** `encerramento_origem` (HUMANA, SISTEMA), `encerrada_por_membro_id`, `encerrada_por_usuario_id`, `encerrada_em`.
 - **Restrições:** seis CHECKs de domínio e coerência, escritos para que NULL não burle a regra, e duas FKs.
 
-**Validação efetiva (30/11/2026):**
-- **Ambiente:** MySQL 8.0.46 local descartável, sem rede.
-- **Caminho de migração:** V1 → delta (34/79/50 → 34/81/56). A importação do zero do esquema combinado deu contagens idênticas.
-- **Testes:** 20/20 de domínio (6 positivos e 14 negativos, inclusive NULL) e 2/2 de concorrência (atualização condicional atômica; varredura temporal idempotente).
-- **Evidência:** [`validacao_mig01.json`](arquivos/sql/v1-1-candidata/validacao_mig01.json).
+**Validação efetiva (Rodada 4P.3, 30/11/2026; a execução da 4P.2 fica preservada em [`validacao_mig01.json`](arquivos/sql/v1-1-candidata/validacao_mig01.json)):**
+- **Ambientes:** MySQL **8.0.46** e **8.4.11** (a versão da V1, por tarball oficial), locais, descartáveis e sem rede.
+- **Caminho de migração:** V1 → delta (34/79/50 → 34/81/56).
+- **Estrutura efetiva:** a migração e a importação do zero foram comparadas por `information_schema` completo. Entraram 310 colunas com tipo, nulidade, default e charset, 156 índices, restrições, FKs com regras e as 56 cláusulas CHECK. Resultado: **0 diferenças**. As extrações de 8.0.46 e 8.4.11 também são idênticas.
+- **Testes:** 20/20 de domínio (6 positivos e 14 negativos, inclusive NULL) e 2/2 de concorrência, nas duas versões.
+- **Precondição (PC1):** num banco V1 com solicitação `CANCELADA` anterior, o delta é rejeitado (erro 3819) e o banco permanece na V1. A migração exige que não haja CANCELADAS anteriores, ou que elas sejam tratadas por decisão explícita; não se inventam metadados históricos.
+- **Evidência:** [8.0.46](arquivos/sql/v1-1-candidata/validacao_mig01_4p3_mysql80.json), [8.4.11](arquivos/sql/v1-1-candidata/validacao_mig01_4p3_mysql84.json) e a extração física [`estrutura_fisica_v1_1.json`](arquivos/sql/v1-1-candidata/estrutura_fisica_v1_1.json).
 
-**Não atualizado (bloqueio registrado):**
-- **Modelo Workbench V1.1:** exige o Workbench gráfico, e não havia display isolado. Executar na sessão de desktop do usuário não foi autorizado.
-- **Extração física, EER e recorte DB-B:** continuam descrevendo a **V1** (34/79/50).
-- **Versão de validação:** a V1 foi validada em 8.4.11; a V1.1, em 8.0.46.
+**Modelo Workbench V1.1 (Rodada 4P.3):** [`rede_de_apoio_v1_1_candidata.mwb`](arquivos/workbench/v1-1-candidata/rede_de_apoio_v1_1_candidata.mwb).
+- **Como foi gerado:** procedimento nativo da V1 (Workbench 8.0.47 em Xvfb isolado, sem sudo nem sessão gráfica do usuário), sobre uma cópia da V1. Foram acrescentados só os objetos da MIG-01.
+- **Layout:** as seis vistas mantêm posição, largura e cor de todas as figuras. As duas novas relações aparecem na vista geral (79 → 81 conexões) e em `agenda_tarefas` (30 → 32).
+- **Reabertura independente:** 0 diferenças contra a extração física em tabelas, colunas (tipo, nulidade, ordem), índices e FKs (colunas, referências, regras), e 81/81 cardinalidades corretas.
+- **CHECKs:** os 56 não são representáveis no modelo Workbench e foram verificados diretamente no SQL.
+
+| Vista V1.1 | Conexões | PNG | SVG |
+|---|---:|---|---|
+| Geral | 81 | [PNG](img/banco/v1-1-candidata/diagrama_geral.png) | [SVG](img/banco/v1-1-candidata/diagrama_geral.svg) |
+| Agenda e tarefas | 32 | [PNG](img/banco/v1-1-candidata/diagrama_agenda_tarefas.png) | [SVG](img/banco/v1-1-candidata/diagrama_agenda_tarefas.svg) |
+| Identidade e rede | 14 | [PNG](img/banco/v1-1-candidata/diagrama_identidade_rede.png) | [SVG](img/banco/v1-1-candidata/diagrama_identidade_rede.svg) |
+| Medicação | 22 | [PNG](img/banco/v1-1-candidata/diagrama_medicacao.png) | [SVG](img/banco/v1-1-candidata/diagrama_medicacao.svg) |
+| Diário e consultas | 25 | [PNG](img/banco/v1-1-candidata/diagrama_diario_consultas.png) | [SVG](img/banco/v1-1-candidata/diagrama_diario_consultas.svg) |
+| Suporte técnico | 20 | [PNG](img/banco/v1-1-candidata/diagrama_suporte_tecnico.png) | [SVG](img/banco/v1-1-candidata/diagrama_suporte_tecnico.svg) |
+
+**Preservado e limites:**
+- **V1 histórica:** SQL, `.mwb`, `estrutura_fisica.json` e as seis exportações de `img/banco/` continuam descrevendo a V1 (34/79/50), sem alteração.
+- **Recorte DB-B:** está no Figma protegido e continua sendo o recorte V1.
 - **Aplicação:** não alterada.
+- **Adoção:** a V1.1 substitui a V1 só após a aprovação coletiva.
 
 ## 17. Diagramas de atividades
 
@@ -2239,7 +2256,7 @@ A L18 resolveu a recuperação das exportações; isso **não** é homologação
 
 - **Ausências justificadas:** `RedeCuidado` tem um único estado alcançável na V1, porque ENCERRADA está reservado e fora do escopo (D-04). `Auditoria.resultado` classifica um evento imutável, sem transições.
 - **Notação:** a transição inicial não tem gatilho nem guarda (pré-condições em nota, Rodada 4P.1); as demais setas têm evento, guarda e efeito; MT-01 TR-5 inclui o encerramento temporal (DC-01) em linha contínua; operações rejeitadas (409, 403, replay) ficam em nota, não como transições; não há estados inalcançáveis.
-- **Natureza:** as regras candidatas estão em [DECISOES_E_REGRAS_CANDIDATAS_M3.md](DECISOES_E_REGRAS_CANDIDATAS_M3.md), aprovadas pelo usuário e não integradas às fontes canônicas. Os diagramas não são homologados.
+- **Natureza:** as regras candidatas estão em [DECISOES_E_REGRAS_CANDIDATAS_M3.md](DECISOES_E_REGRAS_CANDIDATAS_M3.md), autorizadas pelo usuário e **integradas como candidatas** na branch do PR #140 (Rodada 4P.2). Ainda **não** têm aprovação coletiva (merge após revisão). Os diagramas não são homologados.
 - **Decisão tomada (Rodada 4P, D-01):** produzir as máquinas de troca, tarefa, plantão e anexo, em vez de registrar "não aplicável" (a antiga decisão D2 do PR #139, não mesclado, fica superada).
 - **Fundamentação (Rodada 4N):** pela regra da aula (procurar `status`, `situacao` ou `estado`), seis classes têm atributo de ciclo de vida. A recomendação é produzir as máquinas de `SolicitacaoTrocaPlantao` e `Tarefa`, e a de `Plantao` depois que a equipe decidir o evento de CONCLUIDO, além de justificar `RedeCuidado`, `Anexo` e `Auditoria`. Detalhes em [REVISAO_TECNICA_UML_E_BANCO_M3.md](REVISAO_TECNICA_UML_E_BANCO_M3.md#4-máquinas-de-estados-l19); nenhum diagrama foi criado.
 - **Especificações preliminares (Rodada 4O):** estados, eventos, guardas, efeitos, autorização e origem de cada transição de troca (MT-01), tarefa (MT-02), plantão (MT-03, depois da decisão sobre CONCLUIDO) e anexo (MT-04), com a justificativa para rede e auditoria, em [REVISAO_TECNICA_UML_E_BANCO_M3.md](REVISAO_TECNICA_UML_E_BANCO_M3.md#10-especificações-preliminares-das-máquinas-de-estados). Um 409 é tratado como operação rejeitada, sem transição. As decisões estão na pauta D-01 a D-05 de [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#g1-decisões-da-equipe).
@@ -4778,7 +4795,7 @@ Colunas das tabelas:
 |---|---|---|---|---|
 | L21 | Existem o SQL consolidado (34 tabelas, 79 FKs) e o modelo Workbench (6 diagramas). A integridade estrutural, porém, **não** comprova regras de negócio, autorização, segurança nem comportamento da aplicação. | [Seção 16.1](#161-modelo-físico); [seção 16.2](#162-modelo-eer-editável) | Banco | Fora do escopo documental; exige testes de aplicação |
 | L22 | Dicionário físico das 34 tabelas produzido e conferido contra o SQL ([DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md), Rodada 4J), com as divergências do dicionário preliminar registradas. Falta decidir se o dicionário preliminar será atualizado ou aposentado e se a análise do PR #126 (Draft) será aceita. **Resolvida na Rodada 4P:** D-14 (dicionário preliminar histórico; PR #126 como fonte analítica). | [Seção 16.5](#165-limitações-e-pendências) | Banco | Decisão sobre o dicionário preliminar e o PR #126 registrada |
-| L23 | Revalidação independente das cardinalidades e leitura dos diagramas em projetor não foram localizadas nas fontes consultadas, nem comprovação de homologação acadêmica do modelo de dados. Rodada 4N: as 79 FKs foram revalidadas pelos agentes, sem divergência ([seção 5](REVISAO_TECNICA_UML_E_BANCO_M3.md#5-revalidação-das-79-chaves-estrangeiras-l23)); a leitura em projetor e a homologação continuam pendentes. **Resolvida na Rodada 4P:** revisão das 79 FKs registrada e auditada; leitura em projetor na L29. Rodada 4P.2: versão física candidata V1.1 (MIG-01) validada em MySQL descartável (seção 16.6); a revisão das 79 FKs vale para a V1. | [Seção 16.5](#165-limitações-e-pendências) | Banco | Revisão independente ou parecer docente |
+| L23 | Revalidação independente das cardinalidades e leitura dos diagramas em projetor não foram localizadas nas fontes consultadas, nem comprovação de homologação acadêmica do modelo de dados. Rodada 4N: as 79 FKs foram revalidadas pelos agentes, sem divergência ([seção 5](REVISAO_TECNICA_UML_E_BANCO_M3.md#5-revalidação-das-79-chaves-estrangeiras-l23)); a leitura em projetor e a homologação continuam pendentes. **Resolvida na Rodada 4P:** revisão das 79 FKs registrada e auditada; leitura em projetor na L29. Rodada 4P.2: versão física candidata V1.1 (MIG-01) validada em MySQL descartável (seção 16.6); a revisão das 79 FKs vale para a V1. Rodada 4P.3: modelo Workbench V1.1 e seis vistas sincronizados com o SQL V1.1 (0 diferenças; 81/81 cardinalidades), MIG-01 revalidada em 8.0.46 e 8.4.11 (seção 16.6). | [Seção 16.5](#165-limitações-e-pendências) | Banco | Revisão independente ou parecer docente |
 | L24 | Vínculos consolidados em [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md): US → caso de uso ou nota sistêmica (36/36), US → classe por grupo (36/36), classe → tabela documentada na especificação CL-0x, US → tabela analítica (PR #126) e tela → componente (17/17). Faltam aprovação, vínculo caso → classe item a item e decisão sobre 4 tabelas sem classe. Rodada 4O: tela → atributo acrescentado ([matriz técnica, seção 9](MATRIZ_RASTREABILIDADE_TECNICA.md#9-tela--atributo-rodada-4o)); decisão D-15. **Resolvida na Rodada 4P:** estrutura aprovada pelo usuário (D-15), sem homologação de cada vínculo. | [Seção 22.9](#229-cobertura-e-lacunas-ponta-a-ponta); [seção 22.10](#2210-matriz-técnica-consolidada-rodada-4j) | Documentação, UML, Banco | Matriz aprovada pela equipe, com decisão sobre o PR #126 |
 
 ### 24.6 Processos e métricas

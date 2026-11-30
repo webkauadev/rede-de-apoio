@@ -80,7 +80,7 @@ A ordem segue o impacto nos entregáveis obrigatórios, conforme a pontuação c
 ### P1 — Insumos e decisões necessários
 
 1. **L17 — Protótipo:** executar o checklist de teste humano do protótipo candidato (`projeto.md` §15.7.1, página `8098:3326`) antes de oficializá-lo.
-2. **Integração das regras candidatas:** decidir, por PR próprio, a integração de RC-01 a RC-07, CC-01 a CC-03, DC-01 a DC-03 e da matriz O-01 a O-29 às fontes canônicas, e se a MIG-01 entra numa versão futura do SQL.
+2. **Aprovação coletiva das regras candidatas:** RC-01 a RC-07, CC-01 a CC-03, DC-01 a DC-03 e a matriz O-01 a O-29 já estão integradas como candidatas na branch do PR #140 (Rodada 4P.2), e a V1.1 (MIG-01) está sincronizada com SQL, Workbench e diagramas (Rodada 4P.3). Falta a equipe revisar e decidir o merge, inclusive a adoção da V1.1 no lugar da V1.
 3. **L11 — Requisitos:** validar o conjunto e a classificação preliminar com a cliente.
 4. **L15 — Capítulos 7, 8 e 9:** validar a comparação (L15-A) e fornecer as suposições de negócio (L15-C); a análise qualitativa foi adotada (D-19).
 5. **L26 — GitLab:** Lead Time e Cycle Time oficiais aguardam fechamentos nativos.
@@ -588,7 +588,7 @@ Saneamento das regressões apontadas na auditoria da 4P; decisões DC-01 a DC-03
 
 | Categoria | IDs e itens |
 |---|---|
-| Integração das regras candidatas | RC-01 a RC-07, CC-01 a CC-03, DC-01 a DC-03, matriz O-01 a O-29 e MIG-01 (por PR próprio; não são IDs L) |
+| Aprovação coletiva das regras candidatas | RC-01 a RC-07, CC-01 a CC-03, DC-01 a DC-03, matriz O-01 a O-29 e V1.1/MIG-01: integradas na branch do PR #140 (Rodadas 4P.2 e 4P.3); falta revisão e merge (não são IDs L) |
 | Obrigações da equipe | L05 (validar o resumo da aula), L06 (correspondência da RFP), L15 (L15-A e L15-C), L17 (teste humano do protótipo candidato), L27, L33 (licença) |
 | Obrigações individuais | L30 (avaliação 360°), L35 (nomes completos), L29 (aprendizados reais de cada integrante) |
 | Validação e avaliação da cliente | L07, L08, L11, L31 |
@@ -629,3 +629,34 @@ Saneamento das regressões apontadas na auditoria da 4P; decisões DC-01 a DC-03
 | 12 e 18 · Modelo relacional e integridade | 34 tabelas, 79 FKs (V1) | Manter os números da V1; se mencionar a V1.1, usar 34/81/56 e deixar claro que é candidata |
 | 23 · O que entregamos | Sem máquinas de estados | Acrescentar MT-01 a MT-04 e SQ-IDEM (modelagem complementar) |
 | Reserva | 15 telas de apoio | Opcional: acrescentar MT-01, MT-03 e SQ-IDEM como reserva para perguntas |
+
+### H.6 Congelamento técnico (Rodada 4P.3, 30/11/2026)
+
+**Situação:** a construção técnica da M3 está **congelada**. O último bloqueio técnico (modelo Workbench da V1.1) foi resolvido. Nenhum ID foi encerrado: continuam 15 resolvidas e 20 abertas, e as pendências restantes dependem de pessoas.
+
+**Entregáveis produzidos e versões:**
+
+| Entregável | Versão | Localização |
+|---|---|---|
+| Documento acadêmico | 25 capítulos, PR #140 (Draft) | [`projeto.md`](projeto.md) |
+| Requisitos | Baseline: 30 RF, 3 RNF, 36 US, 125 critérios; 3 critérios complementares candidatos | capítulo 13; `docs/01_REQUIREMENTS/` |
+| Regras e permissões | RC-01 a RC-07, DC-01 a DC-03, O-01 a O-29 (candidatas integradas na branch) | [DECISOES](DECISOES_E_REGRAS_CANDIDATAS_M3.md) §7 |
+| UML | 6 pranchas gerais, 19 artefatos da M2, MT-01 a MT-04 e SQ-IDEM | `img/uml/` |
+| Banco histórico | V1: SQL e `.mwb`, 34/79/50, seis vistas | `arquivos/sql/`, `arquivos/workbench/`, `img/banco/` |
+| Banco candidato | V1.1 (MIG-01): SQL, `.mwb`, extração física, seis vistas, 34/81/56 | `arquivos/sql/v1-1-candidata/`, `arquivos/workbench/v1-1-candidata/`, `img/banco/v1-1-candidata/` |
+| Protótipo candidato | Figma de trabalho, página `8098:3326`, 9 jornadas com ponto de partida | §15.7.1 e §15.7.2 |
+
+**Validações realizadas:**
+- **V1.1:** migração e importação do zero com estrutura efetiva idêntica; 20/20 + 2/2 e precondição PC1 em MySQL 8.0.46 e 8.4.11; Workbench × SQL com 0 diferenças e 81/81 cardinalidades; layout das seis vistas preservado.
+- **Protótipo:** 984/984 arestas da versão B preservadas (teste estrutural); jornada da Pessoa Idosa sem rotas de escrita.
+- **Pacote:** links internos, checksums do pacote, contagens da baseline e validador do projeto.
+
+**Limitações:**
+- O modelo Workbench não guarda CHECKs; os 56 são verificados só no SQL.
+- O recorte DB-B (Figma protegido) continua V1.
+- O protótipo não teve navegação ao vivo.
+- A varredura temporal foi testada só em SQL; a aplicação não foi alterada.
+
+**Pendências humanas:** L17 (teste do protótipo), L05, L06, L15, L33, L35, L11, L07, L03 e a aprovação coletiva das regras candidatas e da V1.1 (merge do PR #140).
+
+**Bloqueadores reais da entrega:** L29/L04 (ensaio de Henrique, projetor, aprendizados, aprovação), L30 (360°), L08/L31 (avaliação da cliente), L02 (calendário) e L25 (regularização das issues). Não há bloqueador técnico aberto.

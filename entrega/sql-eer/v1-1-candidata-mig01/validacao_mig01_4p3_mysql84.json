@@ -1,0 +1,197 @@
+{
+  "executado_em": "2026-11-30T06:32:49-0400",
+  "instancia": {
+    "versao": "8.4.11",
+    "rede": "desativada (somente socket local)",
+    "diretorio": "temporário, removido ao final"
+  },
+  "contagens": {
+    "v1": {
+      "tabelas": 34,
+      "fks": 79,
+      "checks": 50,
+      "colunas_troca": 11
+    },
+    "v1_mais_mig01": {
+      "tabelas": 34,
+      "fks": 81,
+      "checks": 56,
+      "colunas_troca": 16
+    },
+    "v1_1_combinado_do_zero": {
+      "tabelas": 34,
+      "fks": 81,
+      "checks": 56,
+      "colunas_troca": 16
+    },
+    "v1_1_combinado_igual_a_migracao": true
+  },
+  "testes": [
+    {
+      "teste": "P1 solicitação PENDENTE sem metadados",
+      "esperado": "aceito",
+      "obtido": "aceito",
+      "resultado": "PASS"
+    },
+    {
+      "teste": "P2 cancelamento pelo solicitante (RC-01)",
+      "esperado": "aceito",
+      "obtido": "aceito",
+      "resultado": "PASS"
+    },
+    {
+      "teste": "P3 invalidação por alteração do plantão (RC-02)",
+      "esperado": "aceito",
+      "obtido": "aceito",
+      "resultado": "PASS"
+    },
+    {
+      "teste": "P4 invalidação por cancelamento do plantão (RC-02)",
+      "esperado": "aceito",
+      "obtido": "aceito",
+      "resultado": "PASS"
+    },
+    {
+      "teste": "P5 invalidação por encerramento temporal (DC-01)",
+      "esperado": "aceito",
+      "obtido": "aceito",
+      "resultado": "PASS"
+    },
+    {
+      "teste": "P6 aceite com dados de resposta e sem metadados de encerramento",
+      "esperado": "aceito",
+      "obtido": "aceito",
+      "resultado": "PASS"
+    },
+    {
+      "teste": "N1 CANCELADA sem motivo",
+      "esperado": "rejeitado (3819)",
+      "obtido": "ERROR 3819 (HY000) at line 1: Check constraint 'ck_troca_enc_coerencia' is violated.",
+      "resultado": "PASS"
+    },
+    {
+      "teste": "N2 PENDENTE com motivo preenchido",
+      "esperado": "rejeitado (3819)",
+      "obtido": "ERROR 3819 (HY000) at line 1: Check constraint 'ck_troca_enc_coerencia' is violated.",
+      "resultado": "PASS"
+    },
+    {
+      "teste": "N3 cancelamento \"pelo solicitante\" feito por outro membro",
+      "esperado": "rejeitado (3819)",
+      "obtido": "ERROR 3819 (HY000) at line 1: Check constraint 'ck_troca_enc_solicitante' is violated.",
+      "resultado": "PASS"
+    },
+    {
+      "teste": "N4 cancelamento do solicitante com origem SISTEMA",
+      "esperado": "rejeitado (3819)",
+      "obtido": "ERROR 3819 (HY000) at line 1: Check constraint 'ck_troca_enc_solicitante' is violated.",
+      "resultado": "PASS"
+    },
+    {
+      "teste": "N5 invalidação por alteração sem autor do comando",
+      "esperado": "rejeitado (3819)",
+      "obtido": "ERROR 3819 (HY000) at line 1: Check constraint 'ck_troca_enc_comando' is violated.",
+      "resultado": "PASS"
+    },
+    {
+      "teste": "N6 invalidação temporal com autor humano",
+      "esperado": "rejeitado (3819)",
+      "obtido": "ERROR 3819 (HY000) at line 1: Check constraint 'ck_troca_enc_temporal' is violated.",
+      "resultado": "PASS"
+    },
+    {
+      "teste": "N7 motivo fora do domínio",
+      "esperado": "rejeitado (3819)",
+      "obtido": "ERROR 3819 (HY000) at line 1: Check constraint 'ck_troca_enc_motivo' is violated.",
+      "resultado": "PASS"
+    },
+    {
+      "teste": "N8 origem fora do domínio",
+      "esperado": "rejeitado (3819)",
+      "obtido": "ERROR 3819 (HY000) at line 1: Check constraint 'ck_troca_enc_origem' is violated.",
+      "resultado": "PASS"
+    },
+    {
+      "teste": "N9 CANCELADA com dados de resposta",
+      "esperado": "rejeitado (3819)",
+      "obtido": "ERROR 3819 (HY000) at line 1: Check constraint 'ck_troca_enc_coerencia' is violated.",
+      "resultado": "PASS"
+    },
+    {
+      "teste": "N10 autor membro de outra rede: barrado pela igualdade ao solicitante (a FK composta fk_troca_encerrada_membro é redundante com fk_troca_solicitante e não é violável isoladamente)",
+      "esperado": "rejeitado (3819)",
+      "obtido": "ERROR 3819 (HY000) at line 1: Check constraint 'ck_troca_enc_solicitante' is violated.",
+      "resultado": "PASS"
+    },
+    {
+      "teste": "N11 autor usuário inexistente (FK)",
+      "esperado": "rejeitado (1452)",
+      "obtido": "ERROR 1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`rede_de_apoio`.`solicitacao_troca_plantao`, CONSTRAINT `fk_troc",
+      "resultado": "PASS"
+    },
+    {
+      "teste": "N12 CANCELADA sem instante",
+      "esperado": "rejeitado (3819)",
+      "obtido": "ERROR 3819 (HY000) at line 1: Check constraint 'ck_troca_enc_coerencia' is violated.",
+      "resultado": "PASS"
+    },
+    {
+      "teste": "N13 NULL não burla o CHECK: cancelamento do solicitante sem autor",
+      "esperado": "rejeitado (3819)",
+      "obtido": "ERROR 3819 (HY000) at line 1: Check constraint 'ck_troca_enc_solicitante' is violated.",
+      "resultado": "PASS"
+    },
+    {
+      "teste": "N14 NULL não burla o CHECK: CANCELADA com origem NULL",
+      "esperado": "rejeitado (3819)",
+      "obtido": "ERROR 3819 (HY000) at line 1: Check constraint 'ck_troca_enc_coerencia' is violated.",
+      "resultado": "PASS"
+    }
+  ],
+  "concorrencia": [
+    {
+      "teste": "C1 cancelamento confirmado primeiro; aceite concorrente com WHERE status=PENDENTE",
+      "linhas_A": "1",
+      "linhas_B": "0",
+      "B_aguardou_s": 2.0,
+      "estado_final": "CANCELADA",
+      "resultado": "PASS"
+    },
+    {
+      "teste": "C2 varredura temporal idempotente (só plantões encerrados)",
+      "primeira_execucao": "2",
+      "segunda_execucao": "0",
+      "pendentes_de_plantoes_futuros_preservadas": "15",
+      "resultado": "PASS"
+    }
+  ],
+  "resultado": "PASS",
+  "estrutura_efetiva": {
+    "metodo": "information_schema completo (tabelas, colunas com tipo/nulidade/default/charset, índices, restrições, FKs com regras e cláusulas CHECK) da migração × importação do zero",
+    "itens_comparados": {
+      "tabelas": 34,
+      "colunas": 310,
+      "indices": 275,
+      "restricoes": 215,
+      "fks": 125,
+      "checks": 56
+    },
+    "diferencas": [],
+    "identicas": true
+  },
+  "show_create": "*************************** 1. row ***************************\nsolicitacao_troca_plantao\nCREATE TABLE `solicitacao_troca_plantao` (\n  `troca_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `rede_id` bigint unsigned NOT NULL,\n  `plantao_id` bigint unsigned NOT NULL,\n  `versao_plantao_esperada` int unsigned NOT NULL,\n  `solicitante_membro_id` bigint unsigned NOT NULL,\n  `destinatario_membro_id` bigint unsigned NOT NULL,\n  `respondido_por_membro_id` bigint unsigned DEFAULT NULL,\n  `status` varchar(16) NOT NULL DEFAULT 'PENDENTE',\n  `justificativa` text,\n  `solicitada_em` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),\n  `respondida_em` datetime(6) DEFAULT NULL,\n  `encerramento_motivo` varchar(32) DEFAULT NULL,\n  `encerramento_origem` varchar(10) DEFAULT NULL,\n  `encerrada_por_membro_id` bigint unsigned DEFAULT NULL,\n  `encerrada_por_usuario_id` bigint unsigned DEFAULT NULL,\n  `encerrada_em` datetime(6) DEFAULT NULL,\n  PRIMARY KEY (`troca_id`),\n  KEY `ix_troca_plantao_status` (`rede_id`,`plantao_id`,`status`),\n  KEY `ix_troca_solicitante` (`rede_id`,`solicitante_membro_id`),\n  KEY `ix_troca_destinatario` (`rede_id`,`destinatario_membro_id`),\n  KEY `ix_troca_respondente` (`rede_id`,`respondido_por_membro_id`),\n  KEY `ix_troca_encerrada_membro` (`rede_id`,`encerrada_por_membro_id`),\n  KEY `ix_troca_encerrada_usuario` (`encerrada_por_usuario_id`),\n  CONSTRAINT `fk_troca_destinatario` FOREIGN KEY (`rede_id`, `destinatario_membro_id`) REFERENCES `membro_rede` (`rede_id`, `membro_id`),\n  CONSTRAINT `fk_troca_encerrada_membro` FOREIGN KEY (`rede_id`, `encerrada_por_membro_id`) REFERENCES `membro_rede` (`rede_id`, `membro_id`),\n  CONSTRAINT `fk_troca_encerrada_usuario` FOREIGN KEY (`encerrada_por_usuario_id`) REFERENCES `usuario` (`usuario_id`),\n  CONSTRAINT `fk_troca_plantao` FOREIGN KEY (`rede_id`, `plantao_id`) REFERENCES `plantao` (`rede_id`, `plantao_id`),\n  CONSTRAINT `fk_troca_respondente` FOREIGN KEY (`rede_id`, `respondido_por_membro_id`) REFERENCES `membro_rede` (`rede_id`, `membro_id`),\n  CONSTRAINT `fk_troca_solicitante` FOREIGN KEY (`rede_id`, `solicitante_membro_id`) REFERENCES `membro_rede` (`rede_id`, `membro_id`),\n  CONSTRAINT `ck_troca_enc_coerencia` CHECK ((((`status` = _utf8mb4'CANCELADA') and (`encerramento_motivo` is not null) and (`encerramento_origem` is not null) and (`encerrada_em` is not null) and (`respondido_por_membro_id` is null) and (`respondida_em` is null)) or ((`status` <> _utf8mb4'CANCELADA') and (`encerramento_motivo` is null) and (`encerramento_origem` is null) and (`encerrada_em` is null) and (`encerrada_por_membro_id` is null) and (`encerrada_por_usuario_id` is null)))),\n  CONSTRAINT `ck_troca_enc_comando` CHECK (((`encerramento_motivo` is null) or (`encerramento_motivo` not in (_utf8mb4'INVALIDADA_ALTERACAO',_utf8mb4'INVALIDADA_CANCELAMENTO')) or ((`encerramento_origem` = _utf8mb4'SISTEMA') and (`encerrada_por_usuario_id` is not null) and (`encerrada_por_membro_id` is null)))),\n  CONSTRAINT `ck_troca_enc_motivo` CHECK (((`encerramento_motivo` is null) or (`encerramento_motivo` in (_utf8mb4'CANCELADA_SOLICITANTE',_utf8mb4'INVALIDADA_ALTERACAO',_utf8mb4'INVALIDADA_CANCELAMENTO',_utf8mb4'INVALIDADA_ENCERRAMENTO')))),\n  CONSTRAINT `ck_troca_enc_origem` CHECK (((`encerramento_origem` is null) or (`encerramento_origem` in (_utf8mb4'HUMANA',_utf8mb4'SISTEMA')))),\n  CONSTRAINT `ck_troca_enc_solicitante` CHECK (((`encerramento_motivo` is null) or (`encerramento_motivo` <> _utf8mb4'CANCELADA_SOLICITANTE') or ((`encerramento_origem` = _utf8mb4'HUMANA') and (`encerrada_por_membro_id` is not null) and (`encerrada_por_membro_id` = `solicitante_membro_id`) and (`encerrada_por_usuario_id` is null)))),\n  CONSTRAINT `ck_troca_enc_temporal` CHECK (((`encerramento_motivo` is null) or (`encerramento_motivo` <> _utf8mb4'INVALIDADA_ENCERRAMENTO') or ((`encerramento_origem` = _utf8mb4'SISTEMA') and (`encerrada_por_usuario_id` is null) and (`encerrada_por_membro_id` is null)))),\n  CONSTRAINT `ck_troca_status` CHECK ((`status` in (_utf8mb4'PENDENTE',_utf8mb4'ACEITA',_utf8mb4'RECUSADA',_utf8mb4'CANCELADA'))),\n  CONSTRAINT `ck_troca_versao` CHECK ((`versao_plantao_esperada` >= 1))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='V1: troca de responsavel de um unico plantao, sem permuta bilateral'\n",
+  "precondicao": {
+    "teste": "PC1 banco V1 com uma solicitação CANCELADA preexistente (sem metadados de encerramento): aplicar a MIG-01",
+    "esperado": "delta rejeitado por ck_troca_enc_coerencia (3819), banco preservado na V1, linha intacta",
+    "obtido": "ERROR 3819 (HY000) at line 11: Check constraint 'ck_troca_enc_coerencia' is violated.",
+    "contagens_apos": {
+      "tabelas": 34,
+      "fks": 79,
+      "checks": 50,
+      "colunas_troca": 11
+    },
+    "resultado": "PASS",
+    "conclusao": "A MIG-01 exige que não existam solicitações CANCELADAS anteriores ou que elas sejam tratadas antes por decisão explícita; o delta não inventa motivo, origem, autor nem instante históricos."
+  },
+  "limpeza": "instância encerrada e diretório temporário removido"
+}

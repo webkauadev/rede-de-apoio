@@ -736,3 +736,17 @@ Ver `entrega/sql-eer/v1-1-candidata-mig01/README.md` e `projeto.md` §16.6:
 - 20/20 testes de domínio e 2/2 de concorrência em MySQL 8.0.46 descartável;
 - NULL não burla os CHECKs (N13, N14);
 - a FK composta do autor membro é redundante e não é violável isoladamente (N10 é barrado pelo CHECK).
+
+## 17. Sincronização física e congelamento (Rodada 4P.3)
+
+| Verificação | Resultado |
+|---|---|
+| Modelo Workbench V1.1 | Produzido pelo procedimento nativo (Workbench 8.0.47, Xvfb isolado, sem sudo), sobre cópia da V1 |
+| Layout das seis vistas | Posição, largura e cor de todas as figuras iguais às da V1; +2 conexões na geral (81) e em `agenda_tarefas` (32) |
+| SQL × Workbench | 34 tabelas, 310 colunas, 156 índices e 81 FKs (colunas, referências, regras): 0 diferenças |
+| Novas relações | `fk_troca_encerrada_membro` e `fk_troca_encerrada_usuario`: many=1, mandatory=0, referencedMandatory=0 (pai 0..1, filho 0..*); colunas anuláveis; índices `ix_troca_encerrada_*` |
+| CHECKs | 56, verificados só no SQL; não representáveis no modelo Workbench |
+| Migração × importação do zero | Estrutura efetiva idêntica (`information_schema` completo), em 8.0.46 e 8.4.11 |
+| Testes | 20/20 de domínio, 2/2 de concorrência e precondição PC1, nas duas versões |
+
+Fonte: `entrega/sql-eer/v1-1-candidata-mig01/README.md` e `projeto.md` §16.6.
