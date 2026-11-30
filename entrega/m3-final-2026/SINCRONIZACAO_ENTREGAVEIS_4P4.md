@@ -68,3 +68,10 @@ A aprovação parcial da 4P.4 pediu a auditoria técnica e visual de **todos** o
 - **Defeitos nos originais protegidos:** CL-01, CL-03, SQ-01, SQ-03, UC-03, DB-A, DB-C1, DB-C2 e CL-G. Foram corrigidos em versões candidatas de correção visual; os originais ficaram preservados.
 - **SQ-IDEM:** a guarda C1 se sobrepunha a uma mensagem; corrigido.
 - **Propagação:** slides 9, 11, 12 e 15; reserva R20, R27–R30; roteiro, notas e HTML privado.
+
+## 5. Rodada 5 — documentação acadêmica interativa
+
+- **Portal:** [`portal/dist/rede-de-apoio-portal.html`](portal/dist/rede-de-apoio-portal.html), autocontido e offline, gerado por `portal/build_portal.py` a partir de `projeto.md`, dos registros YAML, da matriz técnica, da extração física V1.1 e das métricas consolidadas. Arquitetura, estratégia por diagrama, testes e limitações em [`portal/README.md`](portal/README.md).
+- **`projeto.md` — diagramas candidatos como imagem principal:** nos capítulos 18–20, as versões candidatas corrigidas de SQ-01, SQ-02, SQ-03, CL-01, CL-02, CL-03, UC-02 e UC-03 passaram a ser a imagem principal. UC-01, sem candidato, passou a usar a exportação atual do frame. As capturas de 16/10/2026 e as exportações dos originais continuam como evidência histórica, por link.
+- **`projeto.md` — vistas do Workbench:** na seção 16.2, as seis vistas exibidas são as da V1.1 candidata; as da V1 histórica continuam por link.
+- **Inalterados:** SQL, Workbench, aplicação, Figma protegido, apresentação e HTML privado de ensaio.

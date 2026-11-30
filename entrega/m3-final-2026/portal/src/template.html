@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Rede de Apoio — Documentação acadêmica</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="#/">
+    <span class="brand-mark" aria-hidden="true">RA</span>
+    <span class="brand-text"><strong>Rede de Apoio</strong><small>Documentação acadêmica · M3</small></span>
+  </a>
+  <div class="search" role="search">
+    <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Buscar no documento, diagramas, tabelas, US…" autocomplete="off" aria-label="Busca global" aria-controls="q-results">
+    <kbd class="search-kbd">/</kbd>
+    <div class="q-results" id="q-results" role="listbox" hidden></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" id="print-btn" type="button" aria-label="Imprimir" title="Imprimir">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 18H5a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M7 14h10v6H7z"/></svg>
+    </button>
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="Alternar modo claro/escuro" title="Modo claro/escuro">
+      <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
+    <nav>
+      <a class="nav-link" href="#/" data-route="home">Identificação do projeto</a>
+      <p class="nav-title">Documento acadêmico</p>
+      <ol class="nav-chapters" id="nav-chapters"></ol>
+      <p class="nav-title">Consulta interativa</p>
+      <a class="nav-link" href="#/diagramas" data-route="diagramas">Central de diagramas</a>
+      <a class="nav-link" href="#/banco" data-route="banco">Banco de dados interativo</a>
+      <a class="nav-link" href="#/rastreabilidade" data-route="rastreabilidade">Rastreabilidade</a>
+      <a class="nav-link" href="#/prototipo" data-route="prototipo">Galeria do protótipo</a>
+      <a class="nav-link" href="#/metricas" data-route="metricas">Métricas</a>
+    </nav>
+    <p class="side-foot" id="side-foot"></p>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <main id="main" tabindex="-1">
+    <nav class="crumbs" id="crumbs" aria-label="Trilha de navegação"></nav>
+
+    <section class="view" id="view-home" hidden>
+      <div class="prose home-front"><!--__FRONT__--></div>
+      <div id="home-extra"></div>
+    </section>
+
+    <section class="view" id="view-doc" hidden>
+      <div class="prose"><!--__CHAPTERS__--></div>
+    </section>
+
+    <section class="view wide" id="view-diagramas" hidden></section>
+    <section class="view wide" id="view-banco" hidden></section>
+    <section class="view wide" id="view-rastreabilidade" hidden></section>
+    <section class="view wide" id="view-prototipo" hidden></section>
+    <section class="view wide" id="view-metricas" hidden></section>
+    <section class="view" id="view-busca" hidden></section>
+  </main>
+
+  <aside class="toc" id="toc" aria-label="Nesta página"></aside>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="modal-title">Visualização</h2>
+      <div class="modal-nav" id="modal-nav"></div>
+      <button class="icon-btn" id="modal-close" type="button" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<template id="clg-template"><!--__CLG__--></template>
+<script type="application/json" id="data">__DATA__</script>
+<script type="application/json" id="search-index">__SEARCH__</script>
+<script type="application/json" id="assets">__ASSETS__</script>
+<script>/*__JS__*/</script>
+</body>
+</html>

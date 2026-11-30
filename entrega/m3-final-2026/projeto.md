@@ -4,6 +4,7 @@
 **Equipe:** David Balbino, Ruan Nogueira, Henrique Bonatto e Kauã Fernandes (nomes de exibição no GitLab institucional; ver L35)
 **Cliente:** Giulia — identificada na RFP (cópia arquivada do AVA; ver [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md))
 **Versão:** em elaboração, 2026-11-28 · base `main` @ `51bb001`
+**Versão navegável:** [portal HTML autocontido](portal/dist/rede-de-apoio-portal.html), gerado a partir deste arquivo (instruções em [portal/README.md](portal/README.md)).
 
 > Documento **em construção**. Nas fontes consultadas, não foi localizada comprovação de homologação acadêmica nem evidência verificável da avaliação da cliente. Requisitos, critérios e regras citados aqui são apresentados a partir das fontes canônicas do repositório. Em caso de divergência, **prevalece a fonte canônica**. A situação de cada capítulo está no [README](README.md#índice-e-situação-das-seções).
 
@@ -2049,27 +2050,39 @@ Nomes e contagens conferidos com o relatório nativo e com o [workbench_vistas.j
 
 **Geral** (34 tabelas / 79 conexões): todas as 34 tabelas e 79 relações.
 
-![Diagrama Workbench — Geral](img/banco/diagrama_geral.png)
+![Diagrama Workbench V1.1 candidata — Geral](img/banco/v1-1-candidata/diagrama_geral.png)
+
+*Geral — exportação nativa do Workbench V1.1 candidata (81 conexões na V1.1 candidata); [SVG](img/banco/v1-1-candidata/diagrama_geral.svg). V1 histórica: [PNG](img/banco/diagrama_geral.png) · [SVG](img/banco/diagrama_geral.svg).*
 
 **Identidade e rede** (10 tabelas / 14 conexões): `usuario`, `pessoa_idosa`, `rede_cuidado`, `membro_rede`, `atribuicao_papel_familiar`, `convite_cadastro_cuidador`, `habilitacao_acesso_idoso`, `sessao_usuario`, `cadastro_rate_limit`, `login_rate_limit`.
 
-![Diagrama Workbench — Identidade e rede](img/banco/diagrama_identidade_rede.png)
+![Diagrama Workbench V1.1 candidata — Identidade e rede](img/banco/v1-1-candidata/diagrama_identidade_rede.png)
+
+*Identidade e rede — exportação nativa do Workbench V1.1 candidata (14 conexões, iguais à V1); [SVG](img/banco/v1-1-candidata/diagrama_identidade_rede.svg). V1 histórica: [PNG](img/banco/diagrama_identidade_rede.png) · [SVG](img/banco/diagrama_identidade_rede.svg).*
 
 **Agenda e tarefas** (11 tabelas / 30 conexões): `usuario`, `pessoa_idosa`, `rede_cuidado`, `membro_rede`, `plantao`, `solicitacao_troca_plantao`, `historico_plantao`, `tarefa`, `conclusao_tarefa`, `compromisso`, `ocorrencia_programada`.
 
-![Diagrama Workbench — Agenda e tarefas](img/banco/diagrama_agenda_tarefas.png)
+![Diagrama Workbench V1.1 candidata — Agenda e tarefas](img/banco/v1-1-candidata/diagrama_agenda_tarefas.png)
+
+*Agenda e tarefas — exportação nativa do Workbench V1.1 candidata (32 conexões na V1.1 candidata (+2 da MIG-01)); [SVG](img/banco/v1-1-candidata/diagrama_agenda_tarefas.svg). V1 histórica: [PNG](img/banco/diagrama_agenda_tarefas.png) · [SVG](img/banco/diagrama_agenda_tarefas.svg).*
 
 **Medicação** (10 tabelas / 22 conexões): `usuario`, `pessoa_idosa`, `rede_cuidado`, `membro_rede`, `medicamento`, `regime_medicamento`, `horario_regime`, `ocorrencia_programada`, `administracao_medicamento`, `correcao_administracao_medicamento`.
 
-![Diagrama Workbench — Medicação](img/banco/diagrama_medicacao.png)
+![Diagrama Workbench V1.1 candidata — Medicação](img/banco/v1-1-candidata/diagrama_medicacao.png)
+
+*Medicação — exportação nativa do Workbench V1.1 candidata (22 conexões, iguais à V1); [SVG](img/banco/v1-1-candidata/diagrama_medicacao.svg). V1 histórica: [PNG](img/banco/diagrama_medicacao.png) · [SVG](img/banco/diagrama_medicacao.svg).*
 
 **Diário e consultas** (11 tabelas / 25 conexões): `usuario`, `pessoa_idosa`, `rede_cuidado`, `membro_rede`, `registro_cuidado`, `correcao_registro_cuidado`, `consulta`, `correcao_consulta`, `recomendacao`, `anexo`, `compromisso`.
 
-![Diagrama Workbench — Diário e consultas](img/banco/diagrama_diario_consultas.png)
+![Diagrama Workbench V1.1 candidata — Diário e consultas](img/banco/v1-1-candidata/diagrama_diario_consultas.png)
+
+*Diário e consultas — exportação nativa do Workbench V1.1 candidata (25 conexões, iguais à V1); [SVG](img/banco/v1-1-candidata/diagrama_diario_consultas.svg). V1 histórica: [PNG](img/banco/diagrama_diario_consultas.png) · [SVG](img/banco/diagrama_diario_consultas.svg).*
 
 **Suporte técnico** (10 tabelas / 20 conexões): `usuario`, `pessoa_idosa`, `rede_cuidado`, `membro_rede`, `contato_importante`, `informacao_emergencia`, `preferencia_notificacao`, `entrega_tecnica_notificacao`, `auditoria`, `idempotencia_comando`.
 
-![Diagrama Workbench — Suporte técnico](img/banco/diagrama_suporte_tecnico.png)
+![Diagrama Workbench V1.1 candidata — Suporte técnico](img/banco/v1-1-candidata/diagrama_suporte_tecnico.png)
+
+*Suporte técnico — exportação nativa do Workbench V1.1 candidata (20 conexões, iguais à V1); [SVG](img/banco/v1-1-candidata/diagrama_suporte_tecnico.svg). V1 histórica: [PNG](img/banco/diagrama_suporte_tecnico.png) · [SVG](img/banco/diagrama_suporte_tecnico.svg).*
 
 Os diagramas panorâmicos exigem zoom para leitura integral. Para inspeção técnica, prefira o SVG ou o `.mwb`.
 
@@ -2313,9 +2326,9 @@ Quatro diagramas de sequência: três por domínio, da M2, e um geral, da Modela
   - AUD-M2-010: a assinatura `Auditoria.registrarEvento(resultado, contextoSanitizado)` foi reconciliada com o SQ-01 no CL-03.
 - **Situação:** correções técnicas registradas; homologação acadêmica não comprovada.
 
-![SQ-01 — captura histórica de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6257-3484.png?raw=true)
+![SQ-01 — versão candidata corrigida (Rodada 4P.4)](img/uml/m3-4p4/SQ-01-C_8134-3326.png)
 
-*SQ-01 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
+*SQ-01 — versão candidata da Rodada 4P.4, frame [`8134:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8134-3326) no Figma de trabalho; [SVG](img/uml/m3-4p4/SQ-01-C_8134-3326.svg) · [PNG](img/uml/m3-4p4/SQ-01-C_8134-3326.png); auditoria em [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md). Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6257-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/SQ-01_6257-3484.png).*
 
 > **Correção visual candidata (complemento da Rodada 4P.4):** SQ-01-C, frame [`8134:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8134-3326) no Figma de trabalho, corrige sobreposições e conectores do original sem mudança semântica; exportações [`PNG`](img/uml/m3-4p4/SQ-01-C_8134-3326.png) e [`SVG`](img/uml/m3-4p4/SQ-01-C_8134-3326.svg). Inventário: [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md).
 
@@ -2331,9 +2344,9 @@ Quatro diagramas de sequência: três por domínio, da M2, e um geral, da Modela
   - AUD-M2-006: revalidação de versão e contexto na resposta, e novo operando `alt` de conflito 409. Mantêm-se seis lifelines e a versão esperada.
 - **Limitação declarada:** "validação ainda é de modelagem, não prova de concorrência de backend". A auditoria também não demonstrou um fluxo navegável de solicitar e responder troca no protótipo (AUD-M2-013).
 
-![SQ-02 — captura histórica de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6265-3484.png?raw=true)
+![SQ-02 — versão candidata corrigida (Rodada 4P.4)](img/uml/m3-4p4/SQ-02-C_8119-3326.png)
 
-*SQ-02 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
+*SQ-02 — versão candidata da Rodada 4P.4, frame [`8119:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8119-3326) no Figma de trabalho; [SVG](img/uml/m3-4p4/SQ-02-C_8119-3326.svg) · [PNG](img/uml/m3-4p4/SQ-02-C_8119-3326.png); auditoria em [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md). Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6265-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/SQ-02_6265-3484.png).*
 
 > **Versão candidata (Rodada 4P.4):** guardas de aceite e recusa exigem a solicitação PENDENTE; o 409 vale para quem está autorizado e encontra a solicitação não pendente ou a versão obsoleta (devolve o estado atual); o 403 nega e audita quem não tem vínculo vigente, sem expor a solicitação; atualização condicional `WHERE status = PENDENTE` e nota de referência para cancelamento (RC-01) e invalidação (RC-02, DC-01). Frame [`8119:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8119-3326) no Figma de trabalho (página `8117:3326`); exportações [`PNG`](img/uml/m3-4p4/SQ-02-C_8119-3326.png) e [`SVG`](img/uml/m3-4p4/SQ-02-C_8119-3326.svg). O original permanece no Figma canônico; regras candidatas, sem aprovação coletiva.
 
@@ -2349,9 +2362,9 @@ Quatro diagramas de sequência: três por domínio, da M2, e um geral, da Modela
   - AUD-M2-010: a assinatura `AdministracaoMedicamento.registrar(realizadaEm, autor)` foi reconciliada entre o CL-03 e o SQ-03.
 - **Limitação:** a auditoria não demonstrou um fluxo navegável de registrar administração no protótipo (AUD-M2-013).
 
-![SQ-03 — captura histórica de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6273-3484.png?raw=true)
+![SQ-03 — versão candidata corrigida (Rodada 4P.4)](img/uml/m3-4p4/SQ-03-C_8135-3326.png)
 
-*SQ-03 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
+*SQ-03 — versão candidata da Rodada 4P.4, frame [`8135:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8135-3326) no Figma de trabalho; [SVG](img/uml/m3-4p4/SQ-03-C_8135-3326.svg) · [PNG](img/uml/m3-4p4/SQ-03-C_8135-3326.png); auditoria em [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md). Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6273-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/SQ-03_6273-3484.png).*
 
 > **Correção visual candidata (complemento da Rodada 4P.4):** SQ-03-C, frame [`8135:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8135-3326) no Figma de trabalho, corrige sobreposições e conectores do original sem mudança semântica; exportações [`PNG`](img/uml/m3-4p4/SQ-03-C_8135-3326.png) e [`SVG`](img/uml/m3-4p4/SQ-03-C_8135-3326.svg). Inventário: [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md).
 
@@ -2413,9 +2426,9 @@ Quatro diagramas de classes: três por domínio e um núcleo integrado. Nenhuma 
   - AUD-M2-007: `ContatoImportante.telefone: String` obrigatório.
   - AUD-M2-008: ajustes de rótulos.
 
-![CL-01 — captura histórica de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6255-3484.png?raw=true)
+![CL-01 — versão candidata corrigida (Rodada 4P.4)](img/uml/m3-4p4/CL-01-C_8126-3326.png)
 
-*CL-01 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
+*CL-01 — versão candidata da Rodada 4P.4, frame [`8126:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8126-3326) no Figma de trabalho; [SVG](img/uml/m3-4p4/CL-01-C_8126-3326.svg) · [PNG](img/uml/m3-4p4/CL-01-C_8126-3326.png); auditoria em [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md). Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6255-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/CL-01_6255-3484.png).*
 
 > **Correção visual candidata (complemento da Rodada 4P.4):** CL-01-C, frame [`8126:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8126-3326) no Figma de trabalho, corrige sobreposições e conectores do original sem mudança semântica; exportações [`PNG`](img/uml/m3-4p4/CL-01-C_8126-3326.png) e [`SVG`](img/uml/m3-4p4/CL-01-C_8126-3326.svg). Inventário: [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md).
 
@@ -2429,9 +2442,9 @@ Quatro diagramas de classes: três por domínio e um núcleo integrado. Nenhuma 
 - **Classes citadas nas fontes consultadas** (lista não exaustiva): `MembroRede`, `Plantao`, `SolicitacaoTrocaPlantao`, `Tarefa` e `ConclusaoTarefa`, pela coluna de origem CL02-R01 a CL02-R06 do CL-G.
 - **Correção AUD-M2-001** ([STATUS](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/STATUS-CORRECOES-M2.md)): multiplicidades da troca. Solicitante e destinatário: `1` junto a MembroRede e `0..*` junto à Solicitação. Respondente: `0..1` junto a MembroRede e `0..*` junto à Solicitação. Houve também ajustes visuais (AUD-M2-008).
 
-![CL-02 — captura histórica de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6263-3484.png?raw=true)
+![CL-02 — versão candidata corrigida (Rodada 4P.4)](img/uml/m3-4p4/CL-02-C_8117-3327.png)
 
-*CL-02 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
+*CL-02 — versão candidata da Rodada 4P.4, frame [`8117:3327`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8117-3327) no Figma de trabalho; [SVG](img/uml/m3-4p4/CL-02-C_8117-3327.svg) · [PNG](img/uml/m3-4p4/CL-02-C_8117-3327.png); auditoria em [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md). Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6263-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/CL-02_6263-3484.png).*
 
 > **Versão candidata (Rodada 4P.4):** `SolicitacaoTrocaPlantao` ganha os metadados e a autoria do encerramento `[0..1]` (MIG-01) e as operações `cancelar()` e `invalidar(motivo)`. Frame [`8117:3327`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8117-3327) no Figma de trabalho (página `8117:3326`); exportações [`PNG`](img/uml/m3-4p4/CL-02-C_8117-3327.png) e [`SVG`](img/uml/m3-4p4/CL-02-C_8117-3327.svg). O original permanece no Figma canônico; regras candidatas, sem aprovação coletiva.
 
@@ -2447,9 +2460,9 @@ Quatro diagramas de classes: três por domínio e um núcleo integrado. Nenhuma 
   - AUD-M2-010: assinaturas reconciliadas com SQ-01 e SQ-03.
   - AUD-M2-008: desalinhamentos residuais do CL-03 "ainda sujeitos a conferência".
 
-![CL-03 — captura histórica de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6272-3484.png?raw=true)
+![CL-03 — versão candidata corrigida (Rodada 4P.4)](img/uml/m3-4p4/CL-03-C_8127-3326.png)
 
-*CL-03 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
+*CL-03 — versão candidata da Rodada 4P.4, frame [`8127:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8127-3326) no Figma de trabalho; [SVG](img/uml/m3-4p4/CL-03-C_8127-3326.svg) · [PNG](img/uml/m3-4p4/CL-03-C_8127-3326.png); auditoria em [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md). Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6272-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/CL-03_6272-3484.png).*
 
 > **Correção visual candidata (complemento da Rodada 4P.4):** CL-03-C, frame [`8127:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8127-3326) no Figma de trabalho, corrige sobreposições e conectores do original sem mudança semântica; exportações [`PNG`](img/uml/m3-4p4/CL-03-C_8127-3326.png) e [`SVG`](img/uml/m3-4p4/CL-03-C_8127-3326.svg). Inventário: [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md).
 
@@ -2514,9 +2527,9 @@ Quatro diagramas de casos de uso: três por domínio e uma visão sistêmica. Es
 - **Origem documental:** contrato UC-01 em `docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/` (não reproduzido nesta rodada).
 - **Correções registradas depois da captura:** nenhuma específica do UC-01 no STATUS.
 
-![UC-01 — captura histórica de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6250-3484.png?raw=true)
+![UC-01 — exportação atual do original M2](img/uml/m2/UC-01_6250-3484.png)
 
-*UC-01 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
+*UC-01 — exportação atual do frame da M2 (aprovado na auditoria individual, sem versão candidata); [PNG](img/uml/m2/UC-01_6250-3484.png). Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6250-3484.png?raw=true) (manifesto da auditoria M2; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)).*
 
 ### 20.2 UC-02 — Organização dos Cuidados
 
@@ -2529,9 +2542,9 @@ Quatro diagramas de casos de uso: três por domínio e uma visão sistêmica. Es
 - **Correção registrada depois da captura:** AUD-M2-008, correção visual dos desvios de UC02-C10 ([STATUS](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/STATUS-CORRECOES-M2.md)).
 - **Uso posterior:** o UC-G usa o UC-02 como base para o caso *Solicitar troca de plantão*.
 
-![UC-02 — captura histórica de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6262-3484.png?raw=true)
+![UC-02 — versão candidata corrigida (Rodada 4P.4)](img/uml/m3-4p4/UC-02-C_8118-3326.png)
 
-*UC-02 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
+*UC-02 — versão candidata da Rodada 4P.4, frame [`8118:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8118-3326) no Figma de trabalho; [SVG](img/uml/m3-4p4/UC-02-C_8118-3326.svg) · [PNG](img/uml/m3-4p4/UC-02-C_8118-3326.png); auditoria em [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md). Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6262-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/UC-02_6262-3484.png).*
 
 > **Versão candidata (Rodada 4P.4):** novo caso "Cancelar a própria solicitação pendente" (fluxo A-C1 de U-16; só o solicitante autorizado, RC-01) e a regra automática NT-02 (invalidação), que não é caso de uso. Frame [`8118:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8118-3326) no Figma de trabalho (página `8117:3326`); exportações [`PNG`](img/uml/m3-4p4/UC-02-C_8118-3326.png) e [`SVG`](img/uml/m3-4p4/UC-02-C_8118-3326.svg). O original permanece no Figma canônico; regras candidatas, sem aprovação coletiva.
 
@@ -2545,9 +2558,9 @@ Quatro diagramas de casos de uso: três por domínio e uma visão sistêmica. Es
 - **Origem documental:** contrato UC-03 em `docs/uml/especificacao-para-figma/dominio-C-registros/`.
 - **Correção registrada depois da captura:** AUD-M2-008, correção visual de quatro relações ([STATUS](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/STATUS-CORRECOES-M2.md)).
 
-![UC-03 — captura histórica de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6270-3484.png?raw=true)
+![UC-03 — versão candidata corrigida (Rodada 4P.4)](img/uml/m3-4p4/UC-03-C_8136-3326.png)
 
-*UC-03 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
+*UC-03 — versão candidata da Rodada 4P.4, frame [`8136:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8136-3326) no Figma de trabalho; [SVG](img/uml/m3-4p4/UC-03-C_8136-3326.svg) · [PNG](img/uml/m3-4p4/UC-03-C_8136-3326.png); auditoria em [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md). Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6270-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/UC-03_6270-3484.png).*
 
 > **Correção visual candidata (complemento da Rodada 4P.4):** UC-03-C, frame [`8136:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8136-3326) no Figma de trabalho, corrige sobreposições e conectores do original sem mudança semântica; exportações [`PNG`](img/uml/m3-4p4/UC-03-C_8136-3326.png) e [`SVG`](img/uml/m3-4p4/UC-03-C_8136-3326.svg). Inventário: [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md).
 

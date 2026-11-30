@@ -1,0 +1,565 @@
+{
+ "fonte": "Figma de trabalho ljFSoPfNcvDgZtdR2sHmti, frame 8121:3326 (CL-G candidato 4P.4), extraído em modo somente leitura em 2026-11-30",
+ "subtitulo": "16 classes essenciais; associações selecionadas com base nas especificações CL-01, CL-02, CL-03 e na V1.1 candidata (acréscimos da Rodada 4P.4 em âmbar)",
+ "notas": "18 associações canônicas entre as 16 classes presentes (13 existentes + CL01-R04 + CL02-R03a/b/c + CL02-R06). Multiplicidades junto aos extremos. Continua um RECORTE seletivo das classes do sistema; associações de domínio ≠ FKs SQL.\nCandidato 4P.4: SolicitacaoTrocaPlantao ganha cancelar() (RC-01), invalidar() (RC-02, DC-01) e metadados de encerramento (MIG-01); detalhes no CL-02 candidato e na MT-01.",
+ "grupos": [
+  "A · IDENTIDADE / REDE",
+  "B · ORGANIZAÇÃO",
+  "B/C · CONCLUSÃO E MEDICAÇÃO",
+  "C/D · EXECUÇÃO E RASTREABILIDADE"
+ ],
+ "classes": [
+  {
+   "nome": "Usuario",
+   "linha": 0,
+   "coluna": 0,
+   "atributos": [
+    [
+     "− nome: String",
+     false
+    ],
+    [
+     "− tipoAcesso: TipoAcesso",
+     false
+    ]
+   ],
+   "operacoes": [
+    [
+     "identidade; autenticação em serviço",
+     false,
+     "nota"
+    ]
+   ]
+  },
+  {
+   "nome": "PessoaIdosa",
+   "linha": 0,
+   "coluna": 1,
+   "atributos": [
+    [
+     "− nome: String",
+     false
+    ],
+    [
+     "− ativo: Boolean",
+     false
+    ]
+   ],
+   "operacoes": [
+    [
+     "+ atualizarPerfil(): ResultadoAtualizacao",
+     false
+    ]
+   ]
+  },
+  {
+   "nome": "RedeCuidado",
+   "linha": 0,
+   "coluna": 2,
+   "atributos": [
+    [
+     "− situacao: SituacaoRede",
+     false
+    ],
+    [
+     "− versao: Integer",
+     false
+    ]
+   ],
+   "operacoes": [
+    [
+     "+ vincularMembro()",
+     false
+    ]
+   ]
+  },
+  {
+   "nome": "MembroRede",
+   "linha": 0,
+   "coluna": 3,
+   "atributos": [
+    [
+     "− categoria: CategoriaMembro",
+     false
+    ],
+    [
+     "− desvinculadoEm: DateTime [0..1]",
+     false
+    ]
+   ],
+   "operacoes": [
+    [
+     "+ estaVigente(): Boolean",
+     false
+    ]
+   ]
+  },
+  {
+   "nome": "AtribuicaoPapelFamiliar",
+   "linha": 1,
+   "coluna": 0,
+   "atributos": [
+    [
+     "− papel: PapelFamiliar",
+     false
+    ],
+    [
+     "− revogadoEm: DateTime [0..1]",
+     false
+    ]
+   ],
+   "operacoes": [
+    [
+     "+ revogar()",
+     false
+    ]
+   ]
+  },
+  {
+   "nome": "Plantao",
+   "linha": 1,
+   "coluna": 1,
+   "atributos": [
+    [
+     "− inicioEm: DateTime",
+     false
+    ],
+    [
+     "− situacao: SituacaoPlantao",
+     false
+    ]
+   ],
+   "operacoes": [
+    [
+     "+ atribuirResponsavel(membro: MembroRede)",
+     false
+    ]
+   ]
+  },
+  {
+   "nome": "SolicitacaoTrocaPlantao",
+   "linha": 1,
+   "coluna": 2,
+   "atributos": [
+    [
+     "− status: StatusTroca",
+     false
+    ],
+    [
+     "− versaoPlantaoEsperada: Integer",
+     false
+    ],
+    [
+     "− encerramento: motivo, origem, autoria, instante [0..1]",
+     true
+    ]
+   ],
+   "operacoes": [
+    [
+     "+ aceitar() / recusar()",
+     false
+    ],
+    [
+     "+ cancelar() / invalidar(motivo)",
+     true
+    ]
+   ]
+  },
+  {
+   "nome": "Tarefa",
+   "linha": 1,
+   "coluna": 3,
+   "atributos": [
+    [
+     "− titulo: String",
+     false
+    ],
+    [
+     "− status: StatusTarefa",
+     false
+    ]
+   ],
+   "operacoes": [
+    [
+     "+ concluir()",
+     false
+    ]
+   ]
+  },
+  {
+   "nome": "ConclusaoTarefa",
+   "linha": 2,
+   "coluna": 0,
+   "atributos": [
+    [
+     "− concluidaEm: DateTime",
+     false
+    ],
+    [
+     "− observacao: String [0..1]",
+     false
+    ]
+   ],
+   "operacoes": [
+    [
+     "fato persistido de conclusão",
+     false,
+     "nota"
+    ]
+   ]
+  },
+  {
+   "nome": "Medicamento",
+   "linha": 2,
+   "coluna": 1,
+   "atributos": [
+    [
+     "− nome: String",
+     false
+    ],
+    [
+     "− ativo: Boolean",
+     false
+    ]
+   ],
+   "operacoes": [
+    [
+     "+ cadastrar()",
+     false
+    ]
+   ]
+  },
+  {
+   "nome": "RegimeMedicamento",
+   "linha": 2,
+   "coluna": 2,
+   "atributos": [
+    [
+     "− posologiaTextual: String",
+     false
+    ],
+    [
+     "− versaoPlano: Integer",
+     false
+    ]
+   ],
+   "operacoes": [
+    [
+     "+ definirHorario()",
+     false
+    ]
+   ]
+  },
+  {
+   "nome": "HorarioRegime",
+   "linha": 2,
+   "coluna": 3,
+   "atributos": [
+    [
+     "− horaLocal: Time",
+     false
+    ],
+    [
+     "− fusoIana: String",
+     false
+    ]
+   ],
+   "operacoes": [
+    [
+     "horário civil do regime",
+     false,
+     "nota"
+    ]
+   ]
+  },
+  {
+   "nome": "OcorrenciaProgramada",
+   "linha": 3,
+   "coluna": 0,
+   "atributos": [
+    [
+     "− previstoEm: DateTime",
+     false
+    ],
+    [
+     "− canceladaEm: DateTime [0..1]",
+     false
+    ]
+   ],
+   "operacoes": [
+    [
+     "+ designarResponsavel()",
+     false
+    ]
+   ]
+  },
+  {
+   "nome": "AdministracaoMedicamento",
+   "linha": 3,
+   "coluna": 1,
+   "atributos": [
+    [
+     "− realizadaEm: DateTime",
+     false
+    ],
+    [
+     "− registradaEm: DateTime",
+     false
+    ]
+   ],
+   "operacoes": [
+    [
+     "+ registrar(realizadaEm: DateTime, autor: Usuario)",
+     false
+    ]
+   ]
+  },
+  {
+   "nome": "RegistroCuidado",
+   "linha": 3,
+   "coluna": 2,
+   "atributos": [
+    [
+     "− descricaoOriginal: String",
+     false
+    ],
+    [
+     "− ocorridoEm: DateTime",
+     false
+    ]
+   ],
+   "operacoes": [
+    [
+     "+ criarCorrecao()",
+     false
+    ]
+   ]
+  },
+  {
+   "nome": "CorrecaoRegistro",
+   "linha": 3,
+   "coluna": 3,
+   "atributos": [
+    [
+     "− numeroVersao: Integer",
+     false
+    ],
+    [
+     "− justificativa: String",
+     false
+    ]
+   ],
+   "operacoes": [
+    [
+     "original preservado",
+     false,
+     "nota"
+    ]
+   ]
+  }
+ ],
+ "associacoes": [
+  {
+   "id": "R01",
+   "a": "Usuario",
+   "b": "PessoaIdosa",
+   "ma": "0..1",
+   "mb": "0..1",
+   "rotulo": ""
+  },
+  {
+   "id": "R02",
+   "a": "PessoaIdosa",
+   "b": "RedeCuidado",
+   "ma": "1",
+   "mb": "0..1",
+   "rotulo": ""
+  },
+  {
+   "id": "R03",
+   "a": "RedeCuidado",
+   "b": "MembroRede",
+   "ma": "1",
+   "mb": "1..*",
+   "rotulo": ""
+  },
+  {
+   "id": "R04",
+   "a": "MembroRede",
+   "b": "AtribuicaoPapelFamiliar",
+   "ma": "1",
+   "mb": "0..*",
+   "rotulo": ""
+  },
+  {
+   "id": "R05",
+   "a": "MembroRede",
+   "b": "Plantao",
+   "ma": "1",
+   "mb": "0..*",
+   "rotulo": ""
+  },
+  {
+   "id": "R06",
+   "a": "MembroRede",
+   "b": "Tarefa",
+   "ma": "0..1",
+   "mb": "0..*",
+   "rotulo": ""
+  },
+  {
+   "id": "R07",
+   "a": "Plantao",
+   "b": "SolicitacaoTrocaPlantao",
+   "ma": "1",
+   "mb": "0..*",
+   "rotulo": ""
+  },
+  {
+   "id": "R08",
+   "a": "Tarefa",
+   "b": "ConclusaoTarefa",
+   "ma": "1",
+   "mb": "0..1",
+   "rotulo": ""
+  },
+  {
+   "id": "R09",
+   "a": "Medicamento",
+   "b": "RegimeMedicamento",
+   "ma": "1",
+   "mb": "0..*",
+   "rotulo": ""
+  },
+  {
+   "id": "R10",
+   "a": "RegimeMedicamento",
+   "b": "HorarioRegime",
+   "ma": "1",
+   "mb": "0..*",
+   "rotulo": ""
+  },
+  {
+   "id": "R11",
+   "a": "HorarioRegime",
+   "b": "OcorrenciaProgramada",
+   "ma": "0..1",
+   "mb": "0..*",
+   "rotulo": ""
+  },
+  {
+   "id": "R12",
+   "a": "OcorrenciaProgramada",
+   "b": "AdministracaoMedicamento",
+   "ma": "0..1",
+   "mb": "0..1",
+   "rotulo": ""
+  },
+  {
+   "id": "R13",
+   "a": "RegistroCuidado",
+   "b": "CorrecaoRegistro",
+   "ma": "1",
+   "mb": "0..*",
+   "rotulo": ""
+  },
+  {
+   "id": "CL01-R04",
+   "a": "Usuario",
+   "b": "MembroRede",
+   "ma": "1",
+   "mb": "0..*",
+   "rotulo": "participa por"
+  },
+  {
+   "id": "CL02-R03a",
+   "a": "MembroRede",
+   "b": "SolicitacaoTrocaPlantao",
+   "ma": "1",
+   "mb": "0..*",
+   "rotulo": "solicitante"
+  },
+  {
+   "id": "CL02-R03b",
+   "a": "MembroRede",
+   "b": "SolicitacaoTrocaPlantao",
+   "ma": "1",
+   "mb": "0..*",
+   "rotulo": "destinatário"
+  },
+  {
+   "id": "CL02-R03c",
+   "a": "MembroRede",
+   "b": "SolicitacaoTrocaPlantao",
+   "ma": "0..1",
+   "mb": "0..*",
+   "rotulo": "respondente"
+  },
+  {
+   "id": "CL02-R06",
+   "a": "MembroRede",
+   "b": "ConclusaoTarefa",
+   "ma": "1",
+   "mb": "0..*",
+   "rotulo": "executa conclusão"
+  }
+ ],
+ "multiplicidades_brutas": {
+  "UML R01 lado A": "0..1",
+  "UML R01 lado B": "0..1",
+  "UML R02 lado A": "1",
+  "UML R02 lado B": "0..1",
+  "UML R03 lado A": "1",
+  "UML R03 lado B": "1..*",
+  "UML R04 lado A": "1",
+  "UML R04 lado B": "0..*",
+  "UML R05 lado A": "1",
+  "UML R05 lado B": "0..*",
+  "UML R06 lado A": "0..1",
+  "UML R06 lado B": "0..*",
+  "UML R07 lado A": "1",
+  "UML R07 lado B": "0..*",
+  "UML R08 lado A": "1",
+  "UML R08 lado B": "0..1",
+  "UML R09 lado A": "1",
+  "UML R09 lado B": "0..*",
+  "UML R10 lado A": "1",
+  "UML R10 lado B": "0..*",
+  "UML R11 lado A": "0..1",
+  "UML R11 lado B": "0..*",
+  "UML R12 lado A": "0..1",
+  "UML R12 lado B": "0..1",
+  "UML R13 lado A": "1",
+  "UML R13 lado B": "0..*",
+  "CLG-EXT-CL01-R04 Usuario multiplicidade": "1",
+  "CLG-EXT-CL01-R04 Membro multiplicidade": "0..*",
+  "CLG-EXT-CL02-R06 Membro multiplicidade": "1",
+  "CLG-EXT-CL02-R06 Conclusao multiplicidade": "0..*",
+  "CLG-EXT-CL02-R03a Membro multiplicidade": "1",
+  "CLG-EXT-CL02-R03a Troca multiplicidade": "0..*",
+  "CLG-EXT-CL02-R03b Membro multiplicidade": "1",
+  "CLG-EXT-CL02-R03b Troca multiplicidade": "0..*",
+  "CLG-EXT-CL02-R03c Membro multiplicidade": "0..1",
+  "CLG-EXT-CL02-R03c Troca multiplicidade": "0..*"
+ },
+ "nomes_frames_associacao": [
+  "R01 Usuario-PessoaIdosa",
+  "R02 PessoaIdosa-RedeCuidado",
+  "R03 RedeCuidado-MembroRede",
+  "R04 MembroRede-AtribuicaoPapel",
+  "R05 MembroRede-Plantao",
+  "R06 MembroRede-Tarefa",
+  "R07 Plantao-Troca",
+  "R08 Tarefa-Conclusao",
+  "R09 Medicamento-Regime",
+  "R10 Regime-Horario",
+  "R11 Horario-Ocorrencia",
+  "R12 Ocorrencia-Admin",
+  "R13 Registro-Correcao",
+  "CLG-LINK-CL01-R04",
+  "CLG-LINK-CL02-R03a",
+  "CLG-LINK-CL02-R03b",
+  "CLG-LINK-CL02-R03c",
+  "CLG-LINK-CL02-R06"
+ ]
+}

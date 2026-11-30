@@ -127,6 +127,13 @@
 - README e manifesto: apresentação consolidada e acervo central vinculados por permalink; roteiro e HTML de 12 slides marcados como históricos.
 - Nenhuma pendência foi encerrada nesta rodada.
 
+## 5.14 Documentação acadêmica interativa (Rodada 5)
+
+- **Portal:** HTML autocontido em [`portal/`](portal/README.md), com os 25 capítulos derivados de `projeto.md`, sem segunda versão textual.
+- **Verificações:** as contagens e a semântica (banco 34/310/81/56/156; rastreabilidade 30/3/36/125/3; multiplicidades do CL-G reconstruído) são conferidas automaticamente na geração.
+- **`projeto.md`:** passou a exibir os diagramas candidatos corrigidos como imagem principal, com os originais como evidência histórica.
+- **Natureza:** o portal não é homologação.
+
 ## 5.13 Auditoria individual dos diagramas (complemento da Rodada 4P.4)
 
 - **Escopo:** auditoria técnica e visual de todos os diagramas da entrega candidata, com os 14 campos por diagrama, em [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md).
