@@ -17,7 +17,7 @@
 | 08 | ENGENHARIA | Do problema ao requisito | `13:59` | 0:30 | [PNG](principal/M3F2-08_do-problema-ao-requisito_13-59.png) |
 | 09 | ENGENHARIA | Da jornada aos casos de uso | `18:2` | 0:30 | [PNG](principal/M3F2-09_da-jornada-aos-casos-de-uso_18-2.png) |
 | 10 | ENGENHARIA | Os conceitos por trás da troca | `18:31` | 0:30 | [PNG](principal/M3F2-10_os-conceitos-por-tras-da-troca_18-31.png) |
-| 11 | ENGENHARIA | Aceitar, recusar ou rejeitar (409) | `18:54` | 0:30 | [PNG](principal/M3F2-11_aceitar-recusar-ou-rejeitar-409_18-54.png) |
+| 11 | ENGENHARIA | Aceitar, recusar ou rejeitar (409 · 403) | `18:54` | 0:30 | [PNG](principal/M3F2-11_aceitar-recusar-ou-rejeitar-409_18-54.png) |
 | 12 | ENGENHARIA | Estados e idempotência: o que a M3 acrescentou | `37:6` | 0:35 | [PNG](principal/M3F2-12_estados-e-idempotencia-o-que-a-m3-acresc_37-6.png) |
 | 13 | BANCO DE DADOS | Modelo relacional completo | `13:111` | 0:45 | [PNG](principal/M3F2-13_modelo-relacional-completo_13-111.png) |
 | 14 | BANCO DE DADOS | A · Identidade e rede | `13:144` | 0:45 | [PNG](principal/M3F2-14_a-identidade-e-rede_13-144.png) |
@@ -97,9 +97,9 @@
 
 [0:30 · slide 10/24] FALA: "No modelo de classes, o Plantão e a Solicitação de Troca são coisas diferentes. O Membro da Rede se liga à troca como solicitante, destinatário e, quando houver resposta, respondente. Em destaque, o que a M3 acrescentou: o encerramento e as operações cancelar e invalidar. Classe não é tabela: o banco implementa isso com outras decisões." APONTAR: MembroRede → Plantao (1 : 0..*) → SolicitacaoTrocaPlantao; depois as linhas em âmbar; depois a faixa das três associações. TRANSIÇÃO: "E como os objetos conversam na resposta?" FONTE: recorte didático do CL-02 candidato (Figma de trabalho 8117:3327); completo na R27.
 
-### 11 · Aceitar, recusar ou rejeitar (409)
+### 11 · Aceitar, recusar ou rejeitar (409 · 403)
 
-[0:30 · slide 11/24] FALA: "Na sequência da resposta, o serviço revalida a versão do plantão e o estado da solicitação. Há três caminhos: aceitar, que troca o responsável e dispara o N01; recusar, que não muda nada; e a rejeição com 409, quando a solicitação já não está pendente ou o plantão mudou. O 409 é o resultado da operação, não um estado." APONTAR: as três faixas alt, de cima para baixo; depois a caixa N01. RESSALVA: a atualização condicional (WHERE status = PENDENTE) foi testada só no SQL; a aplicação não existe. TRANSIÇÃO: "E esses estados, como se encadeiam?" FONTE: recorte didático do SQ-02 candidato (8119:3326); completo na R29.
+[0:30 · slide 11/24] FALA: "Na sequência da resposta, o serviço revalida a versão do plantão e o estado da solicitação. As guardas exigem a solicitação PENDENTE. Aceitar troca o responsável e dispara o N01; recusar não muda nada; o 409 devolve o estado atual quando a solicitação já não está pendente ou o plantão mudou; e o 403 nega e audita quem não tem vínculo vigente, sem revelar a solicitação. 409 e 403 são resultados da operação, não estados." APONTAR: as quatro faixas alt, de cima para baixo; depois a caixa N01. RESSALVA: a atualização condicional (WHERE status = PENDENTE) foi testada só no SQL; a aplicação não existe. TRANSIÇÃO: "E esses estados, como se encadeiam?" FONTE: recorte didático do SQ-02 candidato (8119:3326); completo na R29.
 
 ### 12 · Estados e idempotência: o que a M3 acrescentou
 
@@ -115,7 +115,7 @@
 
 ### 15 · B · Plantões e trocas
 
-[0:55 · slide 15/24] FALA: "O Bruno é responsável por um plantão: a chave composta rede_id e membro_responsavel_id aponta para membro_rede, garantida pela UNIQUE uq_membro_escopo. A solicitação de troca guarda os três papéis do diagrama de classes, com o respondente opcional. Na V1.1, em destaque, ela também guarda motivo, origem e autor do encerramento, e seis CHECKs impedem combinações incoerentes. Como as chaves repetem o rede_id, uma troca não aponta para outra rede. Mas quem pode aceitar ou cancelar, o 409 e o N01 continuam no serviço." APONTAR: membro_rede → plantao → solicitação; depois as duas linhas em âmbar; depois os dois quadros. RESSALVAS: nem toda FK é composta (fk_plantao_criador, omitida); a MIG-01 exige que não haja solicitações CANCELADAS anteriores (precondição PC1, testada). TRANSIÇÃO: "Enquanto isso, a rotina de remédios continua." FONTE: SQL V1.1 (fk_plantao_membro, uq_membro_escopo, fk_troca_*, ck_troca_enc_*).
+[0:55 · slide 15/24] FALA: "O Bruno é responsável por um plantão: a chave composta rede_id e membro_responsavel_id aponta para membro_rede, garantida pela UNIQUE uq_membro_escopo. A solicitação de troca guarda os três papéis do diagrama de classes, com o respondente opcional. Na V1.1, em destaque, ela também guarda motivo, origem e autor do encerramento, e seis CHECKs impedem combinações incoerentes. Como as chaves compostas repetem o rede_id, uma troca não aponta para plantão ou membro de outra rede. A nova chave para usuario é simples, porque usuario não pertence a uma rede. Mas quem pode aceitar ou cancelar, o 409 e o N01 continuam no serviço." APONTAR: membro_rede → plantao → solicitação; depois as três linhas em âmbar (duas FKs separadas: composta para membro_rede, simples para usuario); depois os dois quadros. RESSALVAS: nem toda FK é composta (fk_plantao_criador, omitida; fk_troca_encerrada_usuario, simples); a MIG-01 exige que não haja solicitações CANCELADAS anteriores (precondição PC1, testada). TRANSIÇÃO: "Enquanto isso, a rotina de remédios continua." FONTE: SQL V1.1 (fk_plantao_membro, uq_membro_escopo, fk_troca_*, ck_troca_enc_*).
 
 ### 16 · C1 · Medicação e programação
 

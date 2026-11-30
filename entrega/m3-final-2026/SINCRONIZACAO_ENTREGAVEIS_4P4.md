@@ -23,7 +23,7 @@ Legenda: **A** atualizado nesta rodada · **S** necessitava sincronização e fo
 | Regras de negócio (`BUSINESS_RULES.md`) | A (4P.2) | RC-01–RC-07 e DC-01 integradas como candidatas |
 | Permissões (`PERMISSIONS_MATRIX.md`) | A (4P.2) | Matriz O-01–O-29 integrada como candidata |
 | Casos de uso (UC-02.md; capítulo 21) | A | Fluxos A-C1, X-C2, X-C3 (4P.2); UC-02 candidato visual (4P.4) |
-| Diagramas de classes (CL-02, CL-G) | S | Versões candidatas `8117:3327`, `8121:3326`; CL-01 e CL-03 sem mudança (H) |
+| Diagramas de classes (CL-02, CL-G) | S | Versões candidatas `8117:3327`, `8121:3326`; CL-01 e CL-03 com correção visual candidata `8126:3326`, `8127:3326` (auditoria individual) |
 | Diagramas de sequência (SQ-02, SQ-G, SQ-IDEM) | S / O | SQ-02 candidato `8119:3326`; SQ-G sem a troca (O); SQ-IDEM (4P) |
 | Máquinas de estados (MT-01–MT-04) | A (4P–4P.2) | Página `8092:3326`; incorporadas à apresentação (slide 12, R16–R20) |
 | Diagramas de atividades (AT-G) | O | Jornada geral não muda com as regras candidatas |
@@ -34,7 +34,7 @@ Legenda: **A** atualizado nesta rodada · **S** necessitava sincronização e fo
 | `SCREEN_REGISTRY.yaml`, `STATE_MATRIX.yaml`, `FIGMA_REGISTRY.yaml` | S | Blocos `candidate_*_4p4` separados; blocos canônicos e validador intactos |
 | SQL e Workbench | A (4P.2–4P.3) | V1.1 candidata sincronizada; sem defeito novo comprovado, portanto não modificados nesta rodada |
 | Dicionário (`DICIONARIO_DE_DADOS_V1.md`) | A (4P.3) | Anexo V1.1 com relações, cardinalidades e precondição |
-| Diagramas relacionais (DB-B, DB-G, EER-G) | S | Versões candidatas `8120:3326`, `8122:3326`, `8122:3453`; DB-A, DB-C1, DB-C2, DB-D sem mudança (H) |
+| Diagramas relacionais (DB-B, DB-G, EER-G) | S | Versões candidatas `8120:3326`, `8122:3326`, `8122:3453`; DB-A, DB-C1, DB-C2 com correção visual candidata `8129:3326`, `8129:3414`, `8129:3479`; DB-D sem mudança (H) |
 | Matriz de rastreabilidade técnica; capítulo 22 | S | Seções 9.4 e 10; `projeto.md` 22.12 |
 | Documentação acadêmica (`projeto.md`) | S | Capítulos 15 (15.7.3), 16 (versões), 18–20 (candidatos), 22 (22.12), 24 (L17, L29) |
 | Apresentação (Figma `Zd6KzeEU816Hubpjvr9nX3`) | S | 24 slides; reserva R01–R31; versão anterior em `36:2` e `36:940` |
@@ -59,3 +59,12 @@ Legenda: **A** atualizado nesta rodada · **S** necessitava sincronização e fo
 | HTML de ensaio com rolagem horizontal em celular (até 168 px) | CSS corrigido; 0 px de transbordo em 375 px nos 24 slides |
 | Textos que descreviam regras autorizadas como "não integradas" | Harmonizados na 4P.3; conferidos nesta rodada |
 | Menções a 79 FKs e 50 CHECKs sem identificação de versão em textos atuais | Qualificadas como V1 histórica onde descrevem o estado atual |
+
+## 4. Complemento — auditoria individual dos diagramas
+
+A aprovação parcial da 4P.4 pediu a auditoria técnica e visual de **todos** os diagramas. O inventário com os 14 campos por diagrama, as evidências e as correções está em [**AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md**](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md).
+
+- **Achados corrigidos:** os 7 achados da auditoria parcial (CL-02-C, UC-02-C, SQ-02-C, DB-B-C, CL-G/DB-G, slide 15, R29).
+- **Defeitos nos originais protegidos:** CL-01, CL-03, SQ-01, SQ-03, UC-03, DB-A, DB-C1, DB-C2 e CL-G. Foram corrigidos em versões candidatas de correção visual; os originais ficaram preservados.
+- **SQ-IDEM:** a guarda C1 se sobrepunha a uma mensagem; corrigido.
+- **Propagação:** slides 9, 11, 12 e 15; reserva R20, R27–R30; roteiro, notas e HTML privado.

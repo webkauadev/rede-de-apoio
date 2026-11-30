@@ -2127,6 +2127,8 @@ Os diagramas panorâmicos exigem zoom para leitura integral. Para inspeção té
 | DB-D | D | `6287:3485` | [abrir frame](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6287-3485) | [6287-3485.png](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6287-3485.png) |
 | EER-D | D | `6288:3484` | [abrir frame](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6288-3484) | [6288-3484.png](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6288-3484.png) |
 
+> **Correções visuais candidatas (complemento da Rodada 4P.4):** DB-A-C ([`PNG`](img/uml/m3-4p4/DB-A-C_8129-3326.png)), DB-C1-C ([`PNG`](img/uml/m3-4p4/DB-C1-C_8129-3414.png)) e DB-C2-C ([`PNG`](img/uml/m3-4p4/DB-C2-C_8129-3479.png)) reposicionam multiplicidades que se sobrepunham a tabelas ou eram atravessadas por conectores; sem mudança semântica. Inventário: [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md).
+
 Os domínios A, B e C são os mesmos dos capítulos 18–20. O domínio D reúne a governança e o suporte técnico. Nenhuma dessas capturas é usada como figura principal deste capítulo, porque as figuras da seção 16.2 vêm das exportações nativas vigentes.
 
 ### 16.5 Limitações e pendências
@@ -2315,6 +2317,8 @@ Quatro diagramas de sequência: três por domínio, da M2, e um geral, da Modela
 
 *SQ-01 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
 
+> **Correção visual candidata (complemento da Rodada 4P.4):** SQ-01-C, frame [`8134:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8134-3326) no Figma de trabalho, corrige sobreposições e conectores do original sem mudança semântica; exportações [`PNG`](img/uml/m3-4p4/SQ-01-C_8134-3326.png) e [`SVG`](img/uml/m3-4p4/SQ-01-C_8134-3326.svg). Inventário: [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md).
+
 ### 18.2 SQ-02 — Troca de plantão
 
 - **Domínio:** B — Organização dos Cuidados.
@@ -2331,7 +2335,7 @@ Quatro diagramas de sequência: três por domínio, da M2, e um geral, da Modela
 
 *SQ-02 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
 
-> **Versão candidata (Rodada 4P.4):** operando de rejeição 409 para solicitação não pendente (cancelada, invalidada ou já respondida), atualização condicional `WHERE status = PENDENTE` e nota de referência para cancelamento (RC-01) e invalidação (RC-02, DC-01). Frame [`8119:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8119-3326) no Figma de trabalho (página `8117:3326`); exportações [`PNG`](img/uml/m3-4p4/SQ-02-C_8119-3326.png) e [`SVG`](img/uml/m3-4p4/SQ-02-C_8119-3326.svg). O original permanece no Figma canônico; regras candidatas, sem aprovação coletiva.
+> **Versão candidata (Rodada 4P.4):** guardas de aceite e recusa exigem a solicitação PENDENTE; o 409 vale para quem está autorizado e encontra a solicitação não pendente ou a versão obsoleta (devolve o estado atual); o 403 nega e audita quem não tem vínculo vigente, sem expor a solicitação; atualização condicional `WHERE status = PENDENTE` e nota de referência para cancelamento (RC-01) e invalidação (RC-02, DC-01). Frame [`8119:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8119-3326) no Figma de trabalho (página `8117:3326`); exportações [`PNG`](img/uml/m3-4p4/SQ-02-C_8119-3326.png) e [`SVG`](img/uml/m3-4p4/SQ-02-C_8119-3326.svg). O original permanece no Figma canônico; regras candidatas, sem aprovação coletiva.
 
 ### 18.3 SQ-03 — Administração de medicamento
 
@@ -2348,6 +2352,8 @@ Quatro diagramas de sequência: três por domínio, da M2, e um geral, da Modela
 ![SQ-03 — captura histórica de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6273-3484.png?raw=true)
 
 *SQ-03 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
+
+> **Correção visual candidata (complemento da Rodada 4P.4):** SQ-03-C, frame [`8135:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8135-3326) no Figma de trabalho, corrige sobreposições e conectores do original sem mudança semântica; exportações [`PNG`](img/uml/m3-4p4/SQ-03-C_8135-3326.png) e [`SVG`](img/uml/m3-4p4/SQ-03-C_8135-3326.svg). Inventário: [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md).
 
 ### 18.4 SQ-G — Sequência integrada do registro do cuidado
 
@@ -2411,6 +2417,8 @@ Quatro diagramas de classes: três por domínio e um núcleo integrado. Nenhuma 
 
 *CL-01 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
 
+> **Correção visual candidata (complemento da Rodada 4P.4):** CL-01-C, frame [`8126:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8126-3326) no Figma de trabalho, corrige sobreposições e conectores do original sem mudança semântica; exportações [`PNG`](img/uml/m3-4p4/CL-01-C_8126-3326.png) e [`SVG`](img/uml/m3-4p4/CL-01-C_8126-3326.svg). Inventário: [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md).
+
 ### 19.2 CL-02 — Organização dos Cuidados
 
 - **Domínio:** B — Organização dos Cuidados.
@@ -2442,6 +2450,8 @@ Quatro diagramas de classes: três por domínio e um núcleo integrado. Nenhuma 
 ![CL-03 — captura histórica de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6272-3484.png?raw=true)
 
 *CL-03 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
+
+> **Correção visual candidata (complemento da Rodada 4P.4):** CL-03-C, frame [`8127:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8127-3326) no Figma de trabalho, corrige sobreposições e conectores do original sem mudança semântica; exportações [`PNG`](img/uml/m3-4p4/CL-03-C_8127-3326.png) e [`SVG`](img/uml/m3-4p4/CL-03-C_8127-3326.svg). Inventário: [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md).
 
 ### 19.4 CL-G — Núcleo conceitual integrado de classes
 
@@ -2523,7 +2533,7 @@ Quatro diagramas de casos de uso: três por domínio e uma visão sistêmica. Es
 
 *UC-02 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
 
-> **Versão candidata (Rodada 4P.4):** novo caso "Cancelar solicitação de troca" (fluxo A-C1 de U-16) e a regra automática NT-02 (invalidação), que não é caso de uso. Frame [`8118:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8118-3326) no Figma de trabalho (página `8117:3326`); exportações [`PNG`](img/uml/m3-4p4/UC-02-C_8118-3326.png) e [`SVG`](img/uml/m3-4p4/UC-02-C_8118-3326.svg). O original permanece no Figma canônico; regras candidatas, sem aprovação coletiva.
+> **Versão candidata (Rodada 4P.4):** novo caso "Cancelar a própria solicitação pendente" (fluxo A-C1 de U-16; só o solicitante autorizado, RC-01) e a regra automática NT-02 (invalidação), que não é caso de uso. Frame [`8118:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8118-3326) no Figma de trabalho (página `8117:3326`); exportações [`PNG`](img/uml/m3-4p4/UC-02-C_8118-3326.png) e [`SVG`](img/uml/m3-4p4/UC-02-C_8118-3326.svg). O original permanece no Figma canônico; regras candidatas, sem aprovação coletiva.
 
 ### 20.3 UC-03 — Registros e Acompanhamento
 
@@ -2538,6 +2548,8 @@ Quatro diagramas de casos de uso: três por domínio e uma visão sistêmica. Es
 ![UC-03 — captura histórica de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6270-3484.png?raw=true)
 
 *UC-03 — captura histórica de 16/10/2026 (manifesto da auditoria M2). Pode não refletir as correções aplicadas depois da auditoria; ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).*
+
+> **Correção visual candidata (complemento da Rodada 4P.4):** UC-03-C, frame [`8136:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8136-3326) no Figma de trabalho, corrige sobreposições e conectores do original sem mudança semântica; exportações [`PNG`](img/uml/m3-4p4/UC-03-C_8136-3326.png) e [`SVG`](img/uml/m3-4p4/UC-03-C_8136-3326.svg). Inventário: [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md).
 
 ### 20.4 UC-G — Visão sistêmica de casos de uso essenciais
 

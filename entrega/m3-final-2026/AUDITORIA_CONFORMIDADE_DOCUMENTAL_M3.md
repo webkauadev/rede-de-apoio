@@ -127,6 +127,13 @@
 - README e manifesto: apresentação consolidada e acervo central vinculados por permalink; roteiro e HTML de 12 slides marcados como históricos.
 - Nenhuma pendência foi encerrada nesta rodada.
 
+## 5.13 Auditoria individual dos diagramas (complemento da Rodada 4P.4)
+
+- **Escopo:** auditoria técnica e visual de todos os diagramas da entrega candidata, com os 14 campos por diagrama, em [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md).
+- **Achados corrigidos:** os 7 achados da auditoria parcial.
+- **Novos candidatos:** dez versões candidatas de correção visual para defeitos dos originais protegidos.
+- **Evidência:** inspeção visual e geométrica. Validador e checksums não são evidência de qualidade.
+
 ## 5.12 Correções da Rodada 4P.4
 
 - **Propagação:** inventário de todos os artefatos afetados desde a 4P, com classificação e correção ([SINCRONIZACAO_ENTREGAVEIS_4P4.md](SINCRONIZACAO_ENTREGAVEIS_4P4.md)).

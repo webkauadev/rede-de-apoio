@@ -675,3 +675,9 @@ Nenhum critério original de encerramento foi atendido nesta rodada: continuam *
 | Aprovação coletiva | Regras candidatas, V1.1 e diagramas candidatos (merge do PR #140) | Pendente (não é ID L) |
 | Acompanhamento | L26 (métricas após fechamentos nativos), L27 (capítulos que dependem de L06, L07, L15, L25, L26) | Abertas |
 | Fora do escopo da FS I | L21 (comportamento da aplicação), L34 (CI) | Só acompanhamento |
+
+### H.8 Auditoria individual dos diagramas (complemento da Rodada 4P.4, 30/11/2026)
+
+- **Resultado:** os 7 achados da auditoria parcial foram corrigidos. Os defeitos visuais dos originais protegidos foram corrigidos em candidatos `-C`. Inventário: [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md).
+- **Decisão da equipe:** adotar ou não os candidatos de correção visual no lugar dos originais (vale no merge do PR #140).
+- **Nenhum ID de pendência muda de estado:** continuam pendentes o teste humano do protótipo, a aprovação coletiva e a validação da cliente.

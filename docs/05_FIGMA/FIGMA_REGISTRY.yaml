@@ -504,7 +504,7 @@ candidate_work_file_4p4:
     content: protótipo candidato, 9 pontos de partida (um por jornada)
   - id: 8117:3326
     name: M3 — Sincronização UML e relacional · Rodada 4P.4
-    content: CL-02 8117:3327, UC-02 8118:3326, SQ-02 8119:3326, DB-B 8120:3326, CL-G 8121:3326, DB-G 8122:3326, EER-G 8122:3453
+    content: CL-02 8117:3327, UC-02 8118:3326, SQ-02 8119:3326, DB-B 8120:3326, CL-G 8121:3326, DB-G 8122:3326, EER-G 8122:3453; correções visuais (auditoria individual) CL-01 8126:3326, CL-03 8127:3326, DB-A 8129:3326, DB-C1 8129:3414, DB-C2 8129:3479, SQ-01 8134:3326, SQ-03 8135:3326, UC-03 8136:3326
   presentation_file:
     file_key: Zd6KzeEU816Hubpjvr9nX3
     current_page: '13:2'

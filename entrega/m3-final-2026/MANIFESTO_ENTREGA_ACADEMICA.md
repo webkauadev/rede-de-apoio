@@ -1,6 +1,6 @@
 # Manifesto da entrega acadêmica — M3
 
-**Projeto:** Rede de Apoio a Cuidadores de Idosos · **Entrega:** Milestone 3 (Final), 2026 · **Rodada:** 4K (2026-11-28); atualizado nas Rodadas 4P (2026-11-29), 4P.1, 4P.2, 4P.3 e 4P.4 (2026-11-30)
+**Projeto:** Rede de Apoio a Cuidadores de Idosos · **Entrega:** Milestone 3 (Final), 2026 · **Rodada:** 4K (2026-11-28); atualizado nas Rodadas 4P (2026-11-29), 4P.1, 4P.2, 4P.3, 4P.4 e no complemento da 4P.4 (2026-11-30)
 
 > Este manifesto lista cada arquivo do pacote acadêmico, sua origem, versão e estado. **Nenhuma fonte original foi movida, apagada ou alterada:** os arquivos copiados continuam em seus locais no repositório, e as cópias têm SHA-256 idêntico ao da fonte ([`arquivos/SHA256SUMS`](arquivos/SHA256SUMS)). As exportações do Figma foram feitas só por leitura; nenhum frame foi editado.
 
@@ -24,7 +24,7 @@ entrega/m3-final-2026/
 │   ├── uml/         6 pranchas gerais (AT-G, UC-G, SQ-G, CL-G, DB-G, EER-G)
 │   │   ├── m2/      19 diagramas por domínio da M2
 │   │   ├── m3-4p/   5 pranchas da Rodada 4P (MT-01–MT-04, SQ-IDEM) em PNG e SVG
-│   │   └── m3-4p4/  7 versões candidatas (CL-02, UC-02, SQ-02, DB-B, CL-G, DB-G, EER-G) em PNG e SVG
+│   │   └── m3-4p4/  7 versões candidatas (CL-02, UC-02, SQ-02, DB-B, CL-G, DB-G, EER-G) e 8 correções visuais (CL-01, CL-03, DB-A, DB-C1, DB-C2, SQ-01, SQ-03, UC-03) em PNG e SVG; PDF de CL-G e DB-G
 │   └── banco/       12 exportações nativas do Workbench V1 (PNG e SVG)
 │       └── v1-1-candidata/  12 exportações nativas do Workbench V1.1 candidata (Rodada 4P.3)
 └── arquivos/
@@ -265,7 +265,7 @@ Diagramas UML e relacionais candidatos (página `8117:3326`) e telas e estados d
 | T17_8098-6381 | PNG (390×844) | [`img/prototipo/candidato-4p4/T17_8098-6381.png`](img/prototipo/candidato-4p4/T17_8098-6381.png) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8098:6381` | Rodada 4P.4 (2026-11-30) | CANDIDATO · não homologado | Figma (frame) | Aprovação coletiva; teste humano (protótipo) | Exportação direta do Figma |
 | CL-02-C_8117-3327 | PNG (1920×1080) | [`img/uml/m3-4p4/CL-02-C_8117-3327.png`](img/uml/m3-4p4/CL-02-C_8117-3327.png) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8117:3327` | Rodada 4P.4 (2026-11-30) | CANDIDATO · não homologado | Figma (frame) | Aprovação coletiva; teste humano (protótipo) | Exportação direta do Figma |
 | CL-02-C_8117-3327 | SVG | [`img/uml/m3-4p4/CL-02-C_8117-3327.svg`](img/uml/m3-4p4/CL-02-C_8117-3327.svg) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8117:3327` | Rodada 4P.4 (2026-11-30) | CANDIDATO · não homologado | Figma (frame) | Aprovação coletiva; teste humano (protótipo) | Exportação direta do Figma |
-| CL-G-C_8121-3326 | PNG (4096×3141) | [`img/uml/m3-4p4/CL-G-C_8121-3326.png`](img/uml/m3-4p4/CL-G-C_8121-3326.png) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8121:3326` | Rodada 4P.4 (2026-11-30) | CANDIDATO · não homologado | Figma (frame) | Aprovação coletiva; teste humano (protótipo) | Exportação direta do Figma |
+| CL-G-C_8121-3326 | PNG (4092×3138) | [`img/uml/m3-4p4/CL-G-C_8121-3326.png`](img/uml/m3-4p4/CL-G-C_8121-3326.png) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8121:3326` | Rodada 4P.4 (2026-11-30) | CANDIDATO · não homologado | Figma (frame) | Aprovação coletiva; teste humano (protótipo) | Exportação direta do Figma |
 | CL-G-C_8121-3326 | SVG | [`img/uml/m3-4p4/CL-G-C_8121-3326.svg`](img/uml/m3-4p4/CL-G-C_8121-3326.svg) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8121:3326` | Rodada 4P.4 (2026-11-30) | CANDIDATO · não homologado | Figma (frame) | Aprovação coletiva; teste humano (protótipo) | Exportação direta do Figma |
 | DB-B-C_8120-3326 | PNG (1920×1080) | [`img/uml/m3-4p4/DB-B-C_8120-3326.png`](img/uml/m3-4p4/DB-B-C_8120-3326.png) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8120:3326` | Rodada 4P.4 (2026-11-30) | CANDIDATO · não homologado | Figma (frame) | Aprovação coletiva; teste humano (protótipo) | Exportação direta do Figma |
 | DB-B-C_8120-3326 | SVG | [`img/uml/m3-4p4/DB-B-C_8120-3326.svg`](img/uml/m3-4p4/DB-B-C_8120-3326.svg) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8120:3326` | Rodada 4P.4 (2026-11-30) | CANDIDATO · não homologado | Figma (frame) | Aprovação coletiva; teste humano (protótipo) | Exportação direta do Figma |
@@ -277,6 +277,24 @@ Diagramas UML e relacionais candidatos (página `8117:3326`) e telas e estados d
 | SQ-02-C_8119-3326 | SVG | [`img/uml/m3-4p4/SQ-02-C_8119-3326.svg`](img/uml/m3-4p4/SQ-02-C_8119-3326.svg) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8119:3326` | Rodada 4P.4 (2026-11-30) | CANDIDATO · não homologado | Figma (frame) | Aprovação coletiva; teste humano (protótipo) | Exportação direta do Figma |
 | UC-02-C_8118-3326 | PNG (1920×1080) | [`img/uml/m3-4p4/UC-02-C_8118-3326.png`](img/uml/m3-4p4/UC-02-C_8118-3326.png) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8118:3326` | Rodada 4P.4 (2026-11-30) | CANDIDATO · não homologado | Figma (frame) | Aprovação coletiva; teste humano (protótipo) | Exportação direta do Figma |
 | UC-02-C_8118-3326 | SVG | [`img/uml/m3-4p4/UC-02-C_8118-3326.svg`](img/uml/m3-4p4/UC-02-C_8118-3326.svg) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8118:3326` | Rodada 4P.4 (2026-11-30) | CANDIDATO · não homologado | Figma (frame) | Aprovação coletiva; teste humano (protótipo) | Exportação direta do Figma |
+| CL-01-C_8126-3326 | PNG (1920×1080) | [`img/uml/m3-4p4/CL-01-C_8126-3326.png`](img/uml/m3-4p4/CL-01-C_8126-3326.png) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8126:3326` | Complemento 4P.4 (2026-11-30) | CANDIDATO · correção visual sem mudança semântica; original M2 preservado | Figma (frame) | Aprovação coletiva | Exportação direta do Figma |
+| CL-01-C_8126-3326 | SVG | [`img/uml/m3-4p4/CL-01-C_8126-3326.svg`](img/uml/m3-4p4/CL-01-C_8126-3326.svg) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8126:3326` | Complemento 4P.4 (2026-11-30) | CANDIDATO · correção visual sem mudança semântica; original M2 preservado | Figma (frame) | Aprovação coletiva | Exportação direta do Figma |
+| CL-03-C_8127-3326 | PNG (1920×1080) | [`img/uml/m3-4p4/CL-03-C_8127-3326.png`](img/uml/m3-4p4/CL-03-C_8127-3326.png) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8127:3326` | Complemento 4P.4 (2026-11-30) | CANDIDATO · correção visual sem mudança semântica; original M2 preservado | Figma (frame) | Aprovação coletiva | Exportação direta do Figma |
+| CL-03-C_8127-3326 | SVG | [`img/uml/m3-4p4/CL-03-C_8127-3326.svg`](img/uml/m3-4p4/CL-03-C_8127-3326.svg) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8127:3326` | Complemento 4P.4 (2026-11-30) | CANDIDATO · correção visual sem mudança semântica; original M2 preservado | Figma (frame) | Aprovação coletiva | Exportação direta do Figma |
+| DB-A-C_8129-3326 | PNG (1920×1080) | [`img/uml/m3-4p4/DB-A-C_8129-3326.png`](img/uml/m3-4p4/DB-A-C_8129-3326.png) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8129:3326` | Complemento 4P.4 (2026-11-30) | CANDIDATO · correção visual sem mudança semântica; original M2 preservado | Figma (frame) | Aprovação coletiva | Exportação direta do Figma |
+| DB-A-C_8129-3326 | SVG | [`img/uml/m3-4p4/DB-A-C_8129-3326.svg`](img/uml/m3-4p4/DB-A-C_8129-3326.svg) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8129:3326` | Complemento 4P.4 (2026-11-30) | CANDIDATO · correção visual sem mudança semântica; original M2 preservado | Figma (frame) | Aprovação coletiva | Exportação direta do Figma |
+| DB-C1-C_8129-3414 | PNG (1920×1080) | [`img/uml/m3-4p4/DB-C1-C_8129-3414.png`](img/uml/m3-4p4/DB-C1-C_8129-3414.png) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8129:3414` | Complemento 4P.4 (2026-11-30) | CANDIDATO · correção visual sem mudança semântica; original M2 preservado | Figma (frame) | Aprovação coletiva | Exportação direta do Figma |
+| DB-C1-C_8129-3414 | SVG | [`img/uml/m3-4p4/DB-C1-C_8129-3414.svg`](img/uml/m3-4p4/DB-C1-C_8129-3414.svg) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8129:3414` | Complemento 4P.4 (2026-11-30) | CANDIDATO · correção visual sem mudança semântica; original M2 preservado | Figma (frame) | Aprovação coletiva | Exportação direta do Figma |
+| DB-C2-C_8129-3479 | PNG (1920×1080) | [`img/uml/m3-4p4/DB-C2-C_8129-3479.png`](img/uml/m3-4p4/DB-C2-C_8129-3479.png) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8129:3479` | Complemento 4P.4 (2026-11-30) | CANDIDATO · correção visual sem mudança semântica; original M2 preservado | Figma (frame) | Aprovação coletiva | Exportação direta do Figma |
+| DB-C2-C_8129-3479 | SVG | [`img/uml/m3-4p4/DB-C2-C_8129-3479.svg`](img/uml/m3-4p4/DB-C2-C_8129-3479.svg) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8129:3479` | Complemento 4P.4 (2026-11-30) | CANDIDATO · correção visual sem mudança semântica; original M2 preservado | Figma (frame) | Aprovação coletiva | Exportação direta do Figma |
+| SQ-01-C_8134-3326 | PNG (1920×1080) | [`img/uml/m3-4p4/SQ-01-C_8134-3326.png`](img/uml/m3-4p4/SQ-01-C_8134-3326.png) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8134:3326` | Complemento 4P.4 (2026-11-30) | CANDIDATO · correção visual sem mudança semântica; original M2 preservado | Figma (frame) | Aprovação coletiva | Exportação direta do Figma |
+| SQ-01-C_8134-3326 | SVG | [`img/uml/m3-4p4/SQ-01-C_8134-3326.svg`](img/uml/m3-4p4/SQ-01-C_8134-3326.svg) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8134:3326` | Complemento 4P.4 (2026-11-30) | CANDIDATO · correção visual sem mudança semântica; original M2 preservado | Figma (frame) | Aprovação coletiva | Exportação direta do Figma |
+| SQ-03-C_8135-3326 | PNG (1920×1080) | [`img/uml/m3-4p4/SQ-03-C_8135-3326.png`](img/uml/m3-4p4/SQ-03-C_8135-3326.png) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8135:3326` | Complemento 4P.4 (2026-11-30) | CANDIDATO · correção visual sem mudança semântica; original M2 preservado | Figma (frame) | Aprovação coletiva | Exportação direta do Figma |
+| SQ-03-C_8135-3326 | SVG | [`img/uml/m3-4p4/SQ-03-C_8135-3326.svg`](img/uml/m3-4p4/SQ-03-C_8135-3326.svg) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8135:3326` | Complemento 4P.4 (2026-11-30) | CANDIDATO · correção visual sem mudança semântica; original M2 preservado | Figma (frame) | Aprovação coletiva | Exportação direta do Figma |
+| UC-03-C_8136-3326 | PNG (1920×1080) | [`img/uml/m3-4p4/UC-03-C_8136-3326.png`](img/uml/m3-4p4/UC-03-C_8136-3326.png) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8136:3326` | Complemento 4P.4 (2026-11-30) | CANDIDATO · correção visual sem mudança semântica; original M2 preservado | Figma (frame) | Aprovação coletiva | Exportação direta do Figma |
+| UC-03-C_8136-3326 | SVG | [`img/uml/m3-4p4/UC-03-C_8136-3326.svg`](img/uml/m3-4p4/UC-03-C_8136-3326.svg) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8136:3326` | Complemento 4P.4 (2026-11-30) | CANDIDATO · correção visual sem mudança semântica; original M2 preservado | Figma (frame) | Aprovação coletiva | Exportação direta do Figma |
+| CL-G-C_8121-3326 | PDF (vetorial) | [`img/uml/m3-4p4/CL-G-C_8121-3326.pdf`](img/uml/m3-4p4/CL-G-C_8121-3326.pdf) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8121:3326` | Complemento 4P.4 (2026-11-30) | CANDIDATO · versão ampliável (PNG limitado a 4096 px) | Figma (frame) | Aprovação coletiva | Exportação direta do Figma |
+| DB-G-C_8122-3326 | PDF (vetorial) | [`img/uml/m3-4p4/DB-G-C_8122-3326.pdf`](img/uml/m3-4p4/DB-G-C_8122-3326.pdf) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, nó `8122:3326` | Complemento 4P.4 (2026-11-30) | CANDIDATO · versão ampliável (PNG limitado a 4096 px) | Figma (frame) | Aprovação coletiva | Exportação direta do Figma |
 
 **Legibilidade:** as pranchas gerais foram exportadas no tamanho nativo (até 5500 px de largura). Os 19 diagramas da M2 são pranchas de apresentação de 1920×1080; para ler os EER em detalhe, use as exportações nativas de `img/banco/` (SVG vetorial). As capturas históricas de 16/10/2026 continuam em `docs/uml/auditoria-final/evidencias/` e não foram copiadas, porque o pacote usa o estado atual.
 
@@ -310,7 +328,11 @@ Arquivo canônico: [`tcyj2fkTXei2CJbqaRxqCp`](https://www.figma.com/design/tcyj2
 
 ## 5. Totais
 
-- **Arquivos em `img/` e `arquivos/`:** 178 (mais o `SHA256SUMS`).
+- **Arquivos em `img/` e `arquivos/`:** 196 (mais o `SHA256SUMS`).
 - **Cópias de arquivos do repositório:** 60 (40 da entrega anterior e 20 da V1.1 candidata), todas com SHA-256 idêntico ao da fonte.
-- **Exportações do Figma:** 55 (6 pranchas gerais, 19 diagramas da M2, o Site Map, 19 frames do protótipo e 5 pranchas da Rodada 4P em PNG e SVG).
-- **Tamanho:** 39.8 MB.
+- **Exportações do Figma:** 136.
+  - 55 anteriores: 6 pranchas gerais, 19 diagramas da M2, o Site Map, 19 frames do protótipo e 5 pranchas da Rodada 4P, em PNG e SVG.
+  - 14 dos 7 candidatos da Rodada 4P.4, em PNG e SVG.
+  - 49 telas do protótipo candidato.
+  - 18 do complemento da 4P.4: 8 correções visuais em PNG e SVG e 2 PDFs vetoriais.
+- **Tamanho:** 50.5 MB.

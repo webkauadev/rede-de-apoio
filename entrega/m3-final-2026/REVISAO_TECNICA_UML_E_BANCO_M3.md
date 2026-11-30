@@ -765,3 +765,12 @@ Fonte: `entrega/sql-eer/v1-1-candidata-mig01/README.md` e `projeto.md` §16.6.
 | AT-G, SQ-G, UC-G | Omissão didática justificada | Não detalham a troca; cobertura no UC-02, SQ-02 e MT-01/MT-03 | — |
 
 **Multiplicidades das duas novas relações físicas:** conferidas contra o Workbench V1.1 (many=1, mandatory=0, referencedMandatory=0): pai 0..1, filho 0..*. **Método:** os frames foram lidos do Figma canônico (somente leitura) e reconstruídos camada a camada no arquivo de trabalho; os originais não foram tocados. **Contagens:** os números de 79 FKs e 50 CHECKs nas seções 5 e anteriores referem-se à V1 histórica.
+
+## 19. Auditoria individual dos diagramas (complemento da Rodada 4P.4)
+
+Inventário completo em [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md). Pontos semânticos alterados:
+
+- **SQ-02 candidato:** guardas com PENDENTE; o 409 vale só para quem está autorizado (não pendente ou versão obsoleta, com o estado atual); o 403 cobre quem não está autorizado (negado e auditado, sem expor a solicitação).
+- **UC-02 candidato:** só o solicitante autorizado cancela a própria solicitação pendente.
+- **DB-B candidato:** a cardinalidade efetiva 0..1 por ciclo (`uq_conclusao_ciclo`) fica distinguida da cardinalidade física 0..* da FK.
+- **Correções visuais:** sem mudança semântica, em CL-01, CL-03, SQ-01, SQ-03, UC-03, DB-A, DB-C1, DB-C2, CL-G e SQ-IDEM.
