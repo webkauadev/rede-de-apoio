@@ -25,6 +25,7 @@
     if (urlCache.has(id)) return urlCache.get(id);
     const a = ASSETS[id];
     if (!a) throw new Error("ativo inexistente: " + id);
+    if (a.u) { const pu = Promise.resolve(a.u); urlCache.set(id, pu); return pu; } // versão web: arquivo separado
     const p = (async () => {
       const bin = atob(a.d);
       const bytes = new Uint8Array(bin.length);

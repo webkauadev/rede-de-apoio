@@ -110,6 +110,35 @@ A geração é determinística quanto ao conteúdo; o carimbo de data no rodapé
 | Banco | Atualizar `estrutura_fisica_v1_1.json` e o SQL da V1.1. O build recalcula contagens, cardinalidades e DDL |
 | Métricas | Só a partir de um novo JSON consolidado (exige nova coleta autorizada) |
 
+## Publicação na web (Vercel)
+
+O build gera também `web/`, a versão para hospedagem. A pasta não é versionada.
+
+**Conteúdo:**
+- `index.html` (cerca de 2,4 MB, comprimido pelo servidor);
+- `assets/`, com 145 diagramas e imagens com o hash do conteúdo no nome, baixados só quando abertos;
+- `vercel.json`, com:
+  - `Cache-Control: public, max-age=31536000, immutable` só em `assets/` (nomes com o hash SHA-256 do conteúdo, então um arquivo alterado ganha outro nome);
+  - em todas as rotas: `Content-Security-Policy` (só a própria origem, com `data:` e `blob:`), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy` e `Permissions-Policy`.
+- **Cache do `index.html`:** fica no padrão da Vercel (revalidado), então uma nova publicação aparece de imediato.
+
+**Comportamento:** o conteúdo e o funcionamento são os mesmos do arquivo offline.
+
+**Publicar**, só depois do merge do PR #140:
+
+```bash
+python3 entrega/m3-final-2026/portal/build_portal.py
+cd entrega/m3-final-2026/portal/web
+npx vercel login                 # uma vez, feito pelo titular da conta
+npx vercel deploy --prod         # cria ou atualiza o projeto estático
+npx vercel domains add documentacao.rede-de-apoio.kauadev.net.br
+```
+
+**DNS na Cloudflare:**
+- **Registro:** `CNAME documentacao.rede-de-apoio` → `cname.vercel-dns.com`.
+- **Proxy:** desligado (nuvem cinza). A Vercel emite o certificado do subdomínio, inclusive em dois níveis, sem plano pago da Cloudflare.
+- **Sem acento:** use o nome sem acento. `documentação` viraria um endereço codificado (punycode).
+
 ## Testes executados (30/11/2026)
 
 **Ambiente:** Chrome com a página servida em `127.0.0.1` (a extensão de automação bloqueia `file://`).

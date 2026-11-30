@@ -47,6 +47,7 @@ PKG = PORTAL.parent                      # entrega/m3-final-2026
 REPO = PKG.parent.parent
 SRC = PORTAL / "src"
 DIST = PORTAL / "dist"
+WEB = PORTAL / "web"                     # versão para hospedagem (gerada, não versionada)
 sys.path.insert(0, str(SRC))
 from catalogo import CATALOGO, CATEGORIAS, DOMINIOS  # noqa: E402
 
@@ -57,6 +58,7 @@ FIGMA = "https://www.figma.com/design/{key}/?node-id={node}"
 # ----------------------------------------------------------------------------- ativos
 ASSETS: "OrderedDict[str, dict]" = OrderedDict()
 ASSET_BY_PATH: dict[str, str] = {}
+ASSET_SRC: dict[str, Path] = {}
 EMBED_EXT = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml"}
 
 
@@ -91,6 +93,7 @@ def asset(relpath: str, prefer_svg: bool = True) -> str | None:
             meta["w"], meta["h"] = float(m.group(1)), float(m.group(2))
     ASSETS[aid] = meta
     ASSET_BY_PATH[key] = aid
+    ASSET_SRC[aid] = p
     return aid
 
 
@@ -761,9 +764,63 @@ def main():
     DIST.mkdir(parents=True, exist_ok=True)
     dst = DIST / "rede-de-apoio-portal.html"
     dst.write_text(out)
+    build_web(tpl, css, js, front_html, chapters_html, clg_svg, j(payload), j(search))
     n_svg = sum(1 for a in ASSETS.values() if a["z"])
     print(f"{dst} · {dst.stat().st_size/1e6:.1f} MB · capítulos {len(chapters)} · artefatos {len(catalog)} · "
           f"ativos {len(ASSETS)} ({n_svg} SVG) · busca {len(search)} entradas · banco {db['counts']} · rastreabilidade {trace['counts']}")
+
+
+# A página usa scripts/estilos inline gerados no build, fontes em data: e blob: para downloads;
+# não carrega nada de outra origem. Links externos (GitHub, Figma) são navegação, não carregamento.
+CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
+       "img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; "
+       "base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+
+VERCEL_JSON = {
+    "cleanUrls": True,
+    "headers": [
+        {"source": "/assets/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]},
+        {"source": "/(.*)", "headers": [
+            {"key": "X-Content-Type-Options", "value": "nosniff"},
+            {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
+            {"key": "X-Frame-Options", "value": "DENY"},
+            {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"},
+            {"key": "Content-Security-Policy", "value": CSP},
+        ]},
+    ],
+}
+
+
+def build_web(tpl, css, js, front_html, chapters_html, clg_svg, data_json, search_json):
+    """Versão para hospedagem: mesmo conteúdo, com diagramas e imagens em arquivos separados.
+
+    Os nomes dos arquivos levam o hash do conteúdo, o que permite cache imutável."""
+    import shutil
+    if WEB.exists():
+        shutil.rmtree(WEB)
+    (WEB / "assets").mkdir(parents=True)
+    web_assets = {}
+    for aid, meta in ASSETS.items():
+        src = ASSET_SRC[aid]
+        raw = src.read_bytes()
+        name = hashlib.sha256(raw).hexdigest()[:16] + src.suffix.lower()
+        (WEB / "assets" / name).write_bytes(raw)
+        m = {k: v for k, v in meta.items() if k not in ("d", "z")}
+        m["z"] = 0
+        m["u"] = "assets/" + name
+        web_assets[aid] = m
+    out = (tpl.replace("/*__CSS__*/", css)
+              .replace("<!--__FRONT__-->", front_html)
+              .replace("<!--__CHAPTERS__-->", chapters_html)
+              .replace("<!--__CLG__-->", clg_svg)
+              .replace("__DATA__", data_json)
+              .replace("__SEARCH__", search_json)
+              .replace("__ASSETS__", json.dumps(web_assets, ensure_ascii=False, separators=(",", ":")))
+              .replace("/*__JS__*/", js))
+    (WEB / "index.html").write_text(out)
+    (WEB / "vercel.json").write_text(json.dumps(VERCEL_JSON, indent=2) + "\n")
+    total = sum(f.stat().st_size for f in WEB.rglob("*") if f.is_file())
+    print(f"{WEB} · index.html {(WEB / 'index.html').stat().st_size/1e6:.1f} MB · {len(web_assets)} arquivos em assets/ · total {total/1e6:.1f} MB")
 
 
 def _git_head() -> str:
