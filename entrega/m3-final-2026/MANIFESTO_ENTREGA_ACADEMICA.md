@@ -1,6 +1,6 @@
 # Manifesto da entrega acadêmica — M3
 
-**Projeto:** Rede de Apoio a Cuidadores de Idosos · **Entrega:** Milestone 3 (Final), 2026 · **Rodada:** 4K (2026-11-28); atualizado nas Rodadas 4P (2026-11-29) e 4P.1 (2026-11-30)
+**Projeto:** Rede de Apoio a Cuidadores de Idosos · **Entrega:** Milestone 3 (Final), 2026 · **Rodada:** 4K (2026-11-28); atualizado nas Rodadas 4P (2026-11-29), 4P.1 e 4P.2 (2026-11-30)
 
 > Este manifesto lista cada arquivo do pacote acadêmico, sua origem, versão e estado. **Nenhuma fonte original foi movida, apagada ou alterada:** os arquivos copiados continuam em seus locais no repositório, e as cópias têm SHA-256 idêntico ao da fonte ([`arquivos/SHA256SUMS`](arquivos/SHA256SUMS)). As exportações do Figma foram feitas só por leitura; nenhum frame foi editado.
 
@@ -25,7 +25,7 @@ entrega/m3-final-2026/
 │   │   └── m3-4p/   5 pranchas da Rodada 4P (MT-01–MT-04, SQ-IDEM) em PNG e SVG
 │   └── banco/       12 exportações nativas do Workbench (PNG e SVG)
 └── arquivos/
-    ├── sql/         SQL consolidado V1
+    ├── sql/         SQL consolidado V1 (histórico) e v1-1-candidata/ (MIG-01, Rodada 4P.2)
     ├── workbench/   modelo .mwb
     ├── SHA256SUMS   integridade de todos os arquivos de img/ e arquivos/
     └── .gitattributes  desliga a checagem de espaços só para a cópia do SQL, que termina com linha em branco como o original
@@ -127,7 +127,7 @@ PNG **não** é formato editável; o editável é o frame do Figma. O SVG é vet
 | MT-04 — Máquina de estados do anexo | PNG (2900×2020) | [`img/uml/m3-4p/MT-04_8095-3364.png`](img/uml/m3-4p/MT-04_8095-3364.png) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`), frame [`8095:3364`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8095-3364) | exportado em 2026-11-29 (Rodada 4P); reexportado em 2026-11-30 (Rodada 4P.1) | Produzido por decisão do usuário (D-01, D-06); regras candidatas não integradas; não homologado | Figma (link) | — | PNG válido |
 | MT-04 — Máquina de estados do anexo | SVG (0.9 MB, texto em contornos) | [`img/uml/m3-4p/MT-04_8095-3364.svg`](img/uml/m3-4p/MT-04_8095-3364.svg) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`), frame [`8095:3364`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8095-3364) | exportado em 2026-11-29 (Rodada 4P); reexportado em 2026-11-30 (Rodada 4P.1) | Produzido por decisão do usuário (D-01, D-06); regras candidatas não integradas; não homologado | Figma (link) | — | XML válido |
 | SQ-IDEM — Sequência de conclusão idempotente | PNG (4096×3668) | [`img/uml/m3-4p/SQ-IDEM_8096-3326.png`](img/uml/m3-4p/SQ-IDEM_8096-3326.png) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`), frame [`8096:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8096-3326) | exportado em 2026-11-29 (Rodada 4P); reexportado em 2026-11-30 (Rodada 4P.1) | Produzido por decisão do usuário (D-01, D-06); regras candidatas não integradas; não homologado | Figma (link) | — | PNG válido (lado maior limitado a 4096 px pelo exportador; o SVG mantém a escala integral) |
-| SQ-IDEM — Sequência de conclusão idempotente | SVG (2.3 MB, texto em contornos) | [`img/uml/m3-4p/SQ-IDEM_8096-3326.svg`](img/uml/m3-4p/SQ-IDEM_8096-3326.svg) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`), frame [`8096:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8096-3326) | exportado em 2026-11-29 (Rodada 4P); reexportado em 2026-11-30 (Rodada 4P.1) | Produzido por decisão do usuário (D-01, D-06); regras candidatas não integradas; não homologado | Figma (link) | — | XML válido |
+| SQ-IDEM — Sequência de conclusão idempotente | SVG (2.5 MB, texto em contornos) | [`img/uml/m3-4p/SQ-IDEM_8096-3326.svg`](img/uml/m3-4p/SQ-IDEM_8096-3326.svg) | Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`), frame [`8096:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8096-3326) | exportado em 2026-11-29 (Rodada 4P); reexportado em 2026-11-30 (Rodada 4P.1) | Produzido por decisão do usuário (D-01, D-06); regras candidatas não integradas; não homologado | Figma (link) | — | XML válido |
 
 ### Diagramas por domínio (M2)
 
@@ -177,6 +177,17 @@ PNG **não** é formato editável; o editável é o frame do Figma. O SVG é vet
 | SQL consolidado V1 (34 tabelas, 79 FKs) | SQL | [`arquivos/sql/01_schema_completo_v1.sql`](arquivos/sql/01_schema_completo_v1.sql) | `entrega/sql-eer/01_schema_completo_v1.sql` | `a5ca4aa` (2026-10-13/16) | Cópia íntegra; a fonte original continua em `entrega/sql-eer/` | o próprio arquivo | L22, L23 | SHA-256 = fonte |
 | Modelo MySQL Workbench V1 (6 diagramas) | MWB | [`arquivos/workbench/rede_de_apoio_v1.mwb`](arquivos/workbench/rede_de_apoio_v1.mwb) | `entrega/sql-eer/rede_de_apoio_v1.mwb` | `04e7f98` (2026-10-13/16) | Cópia íntegra; a fonte original continua em `entrega/sql-eer/` | o próprio arquivo | L22, L23 | SHA-256 = fonte |
 
+### Versão física candidata V1.1 (MIG-01)
+
+Delta validado em MySQL 8.0.46 descartável (20/20 testes de domínio, 2/2 de concorrência). O modelo Workbench V1.1 **não** foi produzido (bloqueio no `projeto.md`, seção 16.6). As contagens 34/81/56 valem só para esta versão.
+
+| Nome | Tipo | Localização no pacote | Fonte original | Versão | Estado | Editável | Pendência | Verificação |
+|---|---|---|---|---|---|---|---|---|
+| 01_schema_completo_v1_1_candidata.sql | SQL | [`arquivos/sql/v1-1-candidata/01_schema_completo_v1_1_candidata.sql`](arquivos/sql/v1-1-candidata/01_schema_completo_v1_1_candidata.sql) | `entrega/sql-eer/v1-1-candidata-mig01/01_schema_completo_v1_1_candidata.sql` | Rodada 4P.2 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Workbench V1.1 não produzido | Cópia íntegra (SHA-256 = fonte) |
+| 03_mig01_troca_encerramento.sql | SQL | [`arquivos/sql/v1-1-candidata/03_mig01_troca_encerramento.sql`](arquivos/sql/v1-1-candidata/03_mig01_troca_encerramento.sql) | `entrega/sql-eer/v1-1-candidata-mig01/03_mig01_troca_encerramento.sql` | Rodada 4P.2 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Workbench V1.1 não produzido | Cópia íntegra (SHA-256 = fonte) |
+| README.md | MD | [`arquivos/sql/v1-1-candidata/README.md`](arquivos/sql/v1-1-candidata/README.md) | `entrega/sql-eer/v1-1-candidata-mig01/README.md` | Rodada 4P.2 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Workbench V1.1 não produzido | Cópia íntegra (SHA-256 = fonte) |
+| validacao_mig01.json | JSON | [`arquivos/sql/v1-1-candidata/validacao_mig01.json`](arquivos/sql/v1-1-candidata/validacao_mig01.json) | `entrega/sql-eer/v1-1-candidata-mig01/validacao_mig01.json` | Rodada 4P.2 (2026-11-30) | V1.1 **candidata** (MIG-01); V1 histórica inalterada | o próprio arquivo | Workbench V1.1 não produzido | Cópia íntegra (SHA-256 = fonte) |
+
 **Legibilidade:** as pranchas gerais foram exportadas no tamanho nativo (até 5500 px de largura). Os 19 diagramas da M2 são pranchas de apresentação de 1920×1080; para ler os EER em detalhe, use as exportações nativas de `img/banco/` (SVG vetorial). As capturas históricas de 16/10/2026 continuam em `docs/uml/auditoria-final/evidencias/` e não foram copiadas, porque o pacote usa o estado atual.
 
 ## 3. Fontes Figma registradas e não incorporadas
@@ -209,7 +220,7 @@ Arquivo canônico: [`tcyj2fkTXei2CJbqaRxqCp`](https://www.figma.com/design/tcyj2
 
 ## 5. Totais
 
-- **Arquivos em `img/` e `arquivos/`:** 95 (mais o `SHA256SUMS`).
-- **Cópias de arquivos do repositório:** 40, todas com SHA-256 idêntico ao da fonte.
+- **Arquivos em `img/` e `arquivos/`:** 99 (mais o `SHA256SUMS`).
+- **Cópias de arquivos do repositório:** 44 (40 da entrega anterior e 4 da V1.1 candidata), todas com SHA-256 idêntico ao da fonte.
 - **Exportações do Figma:** 55 (6 pranchas gerais, 19 diagramas da M2, o Site Map, 19 frames do protótipo e 5 pranchas da Rodada 4P em PNG e SVG).
-- **Tamanho:** 22.2 MB.
+- **Tamanho:** 22.5 MB.

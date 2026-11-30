@@ -706,3 +706,33 @@ O 409 continua representado só em nota, como resultado de operação rejeitada.
 ### 15.5 Pranchas atualizadas
 
 Os mesmos frames (`8093:3326`, `8094:3326`, `8095:3326`, `8095:3364`, `8096:3326`) foram editados e reexportados em PNG e SVG em 30/11/2026, com checksums atualizados. As pranchas anteriores à Rodada 4P não foram alteradas.
+
+---
+
+# Rodada 4P.2 — integração final
+
+## 16. Correções e validações da Rodada 4P.2
+
+### 16.1 SQ-IDEM — tarefa CANCELADA
+
+O operando C1 tratava só a tarefa CONCLUIDA; uma tarefa CANCELADA com versão esperada válida não caía em nenhum ramo (C3 exige PENDENTE). C1 passou a ser `[tarefa em estado final: CONCLUIDA ou CANCELADA (mesmo com versão esperada válida)]` → `ROLLBACK → 409: JA_CONCLUIDA (concluída) ou rejeição por tarefa cancelada`.
+
+| Verificação | Resultado |
+|---|---|
+| Tarefa CANCELADA rejeitada mesmo com versão válida | C1 |
+| Transação encerrada em todos os ramos | Negação fora da transação; A e B encerram sem escrita; C1 e C2 ROLLBACK; falha de revalidação ROLLBACK (nota); C3 COMMIT |
+| Autorização vigente antes de revelar resultado armazenado | Mensagens 3 e 4–5, antes de 6 |
+| Replay legítimo antes da rejeição por versão | A, antes de C2 |
+| Reserva atômica da chave | 9 (proposta técnica) |
+| ROLLBACK nos conflitos | 11 e 12 |
+| N03 só depois do sucesso confirmado | Nota após 16 |
+
+Prancha `8096:3326` reexportada (PNG e SVG).
+
+### 16.2 MIG-01 validada
+
+Ver `entrega/sql-eer/v1-1-candidata-mig01/README.md` e `projeto.md` §16.6:
+- 34/79/50 → 34/81/56;
+- 20/20 testes de domínio e 2/2 de concorrência em MySQL 8.0.46 descartável;
+- NULL não burla os CHECKs (N13, N14);
+- a FK composta do autor membro é redundante e não é violável isoladamente (N10 é barrado pelo CHECK).

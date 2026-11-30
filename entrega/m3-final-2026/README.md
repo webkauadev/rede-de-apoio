@@ -118,6 +118,18 @@ O diretório [`acervo/`](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33
 | [Métricas do semestre](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/08-metricas/METRICAS_CONSOLIDADAS_SEMESTRE.md) | Base das seções 10.6 e 23.6–23.10 |
 | [Roteiro de Henrique](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/05-roteiros/ROTEIRO_HENRIQUE_M3_FINAL.md) · [storyboard](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/05-roteiros/STORYBOARD_APRESENTACAO_FINAL_M3.md) | Apresentação final consolidada |
 
+## Versões: histórica × candidata à entrega
+
+| Camada | Versão histórica (preservada) | Versão candidata à entrega (Rodada 4P.2) |
+|---|---|---|
+| Requisitos | 30 RF, 3 RNF, 36 US, 125 critérios aprovados | Os mesmos, mais 3 critérios complementares candidatos (CC-01 a CC-03), identificados à parte |
+| Regras e permissões | Fontes aprovadas em `docs/02_BUSINESS_RULES/` | RC-01 a RC-07, DC-01 a DC-03 e matriz O-01 a O-29 integradas como candidatas (seções marcadas "Rodada 4P.2") |
+| UML | 6 pranchas gerais e 19 artefatos da M2 | Mais MT-01 a MT-04 e SQ-IDEM (`img/uml/m3-4p/`) |
+| Banco | SQL V1 e `.mwb` V1 (34/79/50) | V1.1 candidata (MIG-01, 34/81/56), validada em MySQL descartável; `.mwb` V1.1 não produzido |
+| Protótipo | `Fluxo Final` (canônico) e versão B | Protótipo candidato (Figma de trabalho, página `8098:3326`), com referência única por jornada; teste humano pendente |
+
+Decisões incorporadas: [DECISOES_E_REGRAS_CANDIDATAS_M3.md](DECISOES_E_REGRAS_CANDIDATAS_M3.md). **Autorização individual do usuário; não é aprovação coletiva, validação da cliente nem homologação docente.**
+
 ## Artefatos complementares
 
 | Artefato | Conteúdo | Situação |

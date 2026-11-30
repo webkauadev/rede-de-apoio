@@ -1488,6 +1488,18 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 4. Tentativas diretas de atingir recurso/rota não autorizada são bloqueadas e registradas conforme RNF01/RNF03.
 5. A Pessoa Idosa não recebe papéis familiares, não é Plantonista Atual e não obtém acesso a dados de outra Pessoa Idosa por meio da própria conta.
 
+### 13.3 Critérios complementares candidatos (Rodada 4P.2)
+
+> **Separados da baseline.** A baseline continua com **125 critérios aprovados** em US-001–US-036 (P01/#73). Os critérios abaixo foram **autorizados individualmente pelo usuário** (D-02, D-08, DC-01) e integrados como **candidatos** ao bloco `complementary_criteria` de `docs/01_REQUIREMENTS/ACCEPTANCE_CRITERIA.yaml`. Não são aprovação coletiva nem validação da cliente.
+
+| ID | US | Critério candidato | Regra |
+|---|---|---|---|
+| CC-01 | US-012 | O solicitante consegue cancelar a própria solicitação enquanto ela estiver pendente e o plantão não estiver encerrado; o plantão não é alterado | RC-01 |
+| CC-02 | US-013 | Uma solicitação cuja versão do plantão deixou de ser válida, cujo plantão foi cancelado ou cujo plantão atingiu o horário final é invalidada e não pode mais ser aceita nem recusada; quem tentar responder recebe o resultado da invalidação | RC-02 |
+| CC-03 | US-012 | Só o responsável designado do plantão pode solicitar a troca, indicando um destinatário com vínculo ativo na mesma rede | RC-07 |
+
+**Contagem:** baseline de 125 aprovados + 3 candidatos = 128 na versão candidata à entrega, com a distinção preservada.
+
 ## 14. Prototipagem
 
 Este capítulo apresenta o protótipo a partir do **snapshot versionado** no repositório. Ao longo do texto, distinguem-se quatro naturezas de informação:
@@ -1910,6 +1922,30 @@ Ter todas as rotas restantes válidas **não** comprovava cobertura funcional.
 7. T09 → concluir uma tarefa; criar uma tarefa sem responsável.
 8. Registrar consulta (com data) e recomendação (sem consulta) em T10.
 
+#### 15.7.2 Jornada da Pessoa Idosa e referência única por jornada (Rodada 4P.2)
+
+**Pessoa Idosa (RF30/US-036):**
+- **O que foi copiado:** a jornada somente leitura da versão B (seção `PESSOA IDOSA — READ ONLY`, 16 frames), mais um estado de leitura (versão corrigida do histórico), para a página candidata. Início em [`8113:27936`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8113-27936), ponto de partida "Pessoa Idosa — somente leitura".
+- **Restrições de leitura:** as nove rotas de ações de escrita **ocultas** no original (exportar CSV, editar perfil, configurar acesso, vincular, gerenciar papéis, desvincular, adicionar contato) foram **removidas** na cópia. As 97 rotas restantes ficam todas dentro da jornada da Pessoa Idosa, sem nenhuma ligação com fluxos de escrita (verificado). Nenhuma ação de escrita visível foi encontrada.
+- **Correções da 4P reaplicadas:** tipos do diário, ficha de emergência textual, apresentação do medicamento e recomendação.
+- **Matriz de permissões:** T16 e T17 continuam indisponíveis à Pessoa Idosa.
+
+**Referência única por jornada (versão candidata à entrega):** todas as jornadas ficam na página candidata (`8098:3326`), cada uma com seu ponto de partida. A página `Fluxo Final — CORREÇÕES AUDITORIA` (arquivo de trabalho) e o arquivo protegido continuam como **origem histórica**, não como referência de demonstração.
+
+| Jornada | Ponto de partida (página candidata) | Frame inicial |
+|---|---|---|
+| Entrada e navegação principal | 4P.1 · Entrada — T01 Login | `8103:18210` |
+| Troca — solicitante | 4P · Troca — solicitante | `8098:3328` |
+| Troca — destinatária | 4P · Troca — destinatária | `8098:3909` |
+| Medicamentos, posologia e administração | 4P.1 · Medicamentos e administração | `8098:5329` |
+| Diário e correção | 4P · Diário | `8098:4621` |
+| Tarefas | 4P · Tarefas | `8098:5544` |
+| Consultas e recomendações | 4P · Consultas e recomendações | `8098:6153` |
+| Auditoria | 4P · Auditoria | `8098:6381` |
+| Pessoa Idosa — somente leitura | 4P.2 · Pessoa Idosa — somente leitura | `8113:27936` |
+
+**Teste humano continua obrigatório** antes de oficializar a versão candidata (checklist da seção 15.7.1, mais um passo: abrir "Pessoa Idosa — somente leitura" e confirmar que nenhuma ação de escrita aparece).
+
 ## 16. Modelo lógico e físico do banco de dados
 
 Este capítulo usa exclusivamente artefatos já versionados. **Nenhum SQL, modelo `.mwb`, diagrama ou script foi alterado, e nenhum MySQL foi executado nesta documentação.** Hierarquia das fontes:
@@ -2082,8 +2118,36 @@ Os domínios A, B e C são os mesmos dos capítulos 18–20. O domínio D reúne
 
 > ✅ **PENDÊNCIAS L22 e L23 — RESOLVIDAS COM EVIDÊNCIA (Rodada 4P):**
 > - **L22:** dicionário preliminar classificado como histórico; `DICIONARIO_DE_DADOS_V1.md` é a referência física atual; PR #126 como fonte analítica, sem merge (D-14).
-> - **L23:** cardinalidades revalidadas na Rodada 4N (79 FKs, auditadas pelo ChatGPT). A estrutura física não mudou desde então; o delta MIG-01 é só proposta.
+> - **L23:** cardinalidades revalidadas na Rodada 4N (79 FKs, auditadas pelo ChatGPT). A estrutura física V1 não mudou desde então; a MIG-01 gerou a V1.1 **candidata**, validada à parte (seção 16.6), sem alterar a V1.
 > - A leitura em projetor fica na L29.
+
+### 16.6 Versão física candidata V1.1 — MIG-01 (Rodada 4P.2)
+
+**Por que é necessária:** a V1 não representa as regras de cancelamento e invalidação sem perda semântica. CANCELADA reúne quatro causas, e reutilizar `respondido_por_membro_id`/`respondida_em` misturaria encerramento com resposta. Daí o delta **MIG-01**, isolado em `entrega/sql-eer/v1-1-candidata-mig01/` e copiado para [`arquivos/sql/v1-1-candidata/`](arquivos/sql/v1-1-candidata/README.md). A V1 histórica (SQL e `.mwb`) **não foi alterada**.
+
+| Medida | V1 histórica | V1.1 candidata |
+|---|---:|---:|
+| Tabelas | 34 | 34 |
+| Chaves estrangeiras | 79 | 81 |
+| CHECKs | 50 | 56 |
+| Colunas de `solicitacao_troca_plantao` | 11 | 16 |
+
+**Conteúdo do delta:**
+- **Motivos:** `encerramento_motivo` (CANCELADA_SOLICITANTE, INVALIDADA_ALTERACAO, INVALIDADA_CANCELAMENTO, INVALIDADA_ENCERRAMENTO).
+- **Origem e autoria:** `encerramento_origem` (HUMANA, SISTEMA), `encerrada_por_membro_id`, `encerrada_por_usuario_id`, `encerrada_em`.
+- **Restrições:** seis CHECKs de domínio e coerência, escritos para que NULL não burle a regra, e duas FKs.
+
+**Validação efetiva (30/11/2026):**
+- **Ambiente:** MySQL 8.0.46 local descartável, sem rede.
+- **Caminho de migração:** V1 → delta (34/79/50 → 34/81/56). A importação do zero do esquema combinado deu contagens idênticas.
+- **Testes:** 20/20 de domínio (6 positivos e 14 negativos, inclusive NULL) e 2/2 de concorrência (atualização condicional atômica; varredura temporal idempotente).
+- **Evidência:** [`validacao_mig01.json`](arquivos/sql/v1-1-candidata/validacao_mig01.json).
+
+**Não atualizado (bloqueio registrado):**
+- **Modelo Workbench V1.1:** exige o Workbench gráfico, e não havia display isolado. Executar na sessão de desktop do usuário não foi autorizado.
+- **Extração física, EER e recorte DB-B:** continuam descrevendo a **V1** (34/79/50).
+- **Versão de validação:** a V1 foi validada em 8.4.11; a V1.1, em 8.0.46.
+- **Aplicação:** não alterada.
 
 ## 17. Diagramas de atividades
 
@@ -2267,6 +2331,7 @@ Quatro diagramas de sequência: três por domínio, da M2, e um geral, da Modela
 - **Estrutura:**
   - 7 participantes; Serviço de Tarefas como inferência; registro de idempotência como estrutura técnica.
   - 18 mensagens e três fragmentos `alt` aninhados: negação; replay legítimo; chave reutilizada; chave nova, com já concluída, conflito de versão e primeira execução.
+- **Revisão da Rodada 4P.2:** o operando C1 passou a cobrir tarefa em estado final (CONCLUIDA **ou CANCELADA**), mesmo com versão esperada válida; a transação é encerrada em todos os ramos (A/B sem escrita, C1/C2 ROLLBACK, C3 COMMIT).
 - **Revisão da Rodada 4P.1 (limites transacionais):** BEGIN em 6; reserva atômica da chave na mesma transação (9, proposta técnica); revalidação da autorização após o bloqueio (10); ROLLBACK nos ramos C1/C2, que desfaz a reserva, de modo que nenhum comando fica EM_ANDAMENTO por rejeição ordinária; COMMIT em 16 (ver [revisão técnica §15.4](REVISAO_TECNICA_UML_E_BANCO_M3.md#154-sq-idem--limites-transacionais)).
 - **Regras representadas:**
   - a autorização vigente é revalidada **antes** de revelar o resultado armazenado;
@@ -4702,7 +4767,7 @@ Colunas das tabelas:
 | ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
 |---|---|---|---|---|
 | L16 | **Resolvida com evidência (Rodada 4L):** os 26 frames do snapshot foram conferidos pixel a pixel com o Figma atual; 11 iguais e 15 só com fotos ilustrativas trocadas. Versões atuais exportadas. | [Seção 14.7](#147-conferência-do-protótipo-com-o-figma-atual-rodada-4l) | Documentação | Conferência registrada e vinculada |
-| L17 | Divergências do protótipo: **versão definitiva entre A, B e C (seção 14.7)**; destino de N03; telas de US-012/US-013; tabela desatualizada em `SCREEN_STATES.md`; transições não comprovadas; rótulo "TARGET". Rodada 4P: versão B como candidata e correções no protótipo candidato (seção 15.7); oficialização pendente. Rodada 4P.1: regressões recuperadas (984/984 arestas da versão B preservadas; fluxos do PR #137 reconstruídos), seção 15.7.1; a oficialização depende do teste humano. | [Seção 15.6](#156-limitações-e-divergências) | Documentação | Decisão e correção das fontes por PR próprio |
+| L17 | Divergências do protótipo: **versão definitiva entre A, B e C (seção 14.7)**; destino de N03; telas de US-012/US-013; tabela desatualizada em `SCREEN_STATES.md`; transições não comprovadas; rótulo "TARGET". Rodada 4P: versão B como candidata e correções no protótipo candidato (seção 15.7); oficialização pendente. Rodada 4P.1: regressões recuperadas (984/984 arestas da versão B preservadas; fluxos do PR #137 reconstruídos), seção 15.7.1; a oficialização depende do teste humano. Rodada 4P.2: jornada da Pessoa Idosa incorporada e referência única por jornada (seção 15.7.2); continua dependente do teste humano. | [Seção 15.6](#156-limitações-e-divergências) | Documentação | Decisão e correção das fontes por PR próprio |
 | L18 | **Resolvida com evidência (Rodada 4K):** as 6 pranchas gerais e os 19 diagramas por domínio foram exportados do Figma no estado atual (28/11/2026) para `img/uml/`, com node, data e verificação no [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md). As capturas de 16/10/2026 continuam como registro histórico. | [Seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720) | UML | Evidência atual vinculada |
 | L19 | Não há máquina de estados. A decisão D2 (escopo de atividades e estados) está pendente. A fundamentação técnica da Rodada 4N ([revisão técnica, seção 4](REVISAO_TECNICA_UML_E_BANCO_M3.md#4-máquinas-de-estados-l19)) identifica 6 classes com atributo de status, situação ou estado e recomenda máquinas para troca, tarefa e plantão. Rodada 4O: especificações preliminares MT-01 a MT-04 ([seção 10](REVISAO_TECNICA_UML_E_BANCO_M3.md#10-especificações-preliminares-das-máquinas-de-estados)); decisões D-01 a D-05. **Resolvida na Rodada 4P:** D-01 registrada e MT-01 a MT-04 produzidas (seção 17.3). | [Seção 17.3](#173-outros-diagramas-de-atividades-e-máquinas-de-estados) | UML | Decisão registrada, confrontada com o AVA |
 | L20 | Pendências declaradas pelas fontes UML: leitura em projetor; cobertura RF/US do UC-G; cenários 409 e de idempotência no SQ-G; classes omitidas do CL-G; fluxos navegáveis de troca e administração (AUD-M2-013). Revisão técnica registrada na Rodada 4N ([seção 3](REVISAO_TECNICA_UML_E_BANCO_M3.md#3-revisão-uml-l20)): sem erro no que está desenhado; faltam projetor e validação. Rodada 4O: tela → atributo concluído (R4N-08) e SQ-IDEM especificado; falta a leitura em projetor. **Resolvida na Rodada 4P:** revisão registrada (4N/4O/4P) e SQ-IDEM produzido; leitura em projetor na L29. | [Capítulos 17–20](#17-diagramas-de-atividades) | UML, Apresentação | Revisão independente e validação da equipe ou do professor |
@@ -4713,7 +4778,7 @@ Colunas das tabelas:
 |---|---|---|---|---|
 | L21 | Existem o SQL consolidado (34 tabelas, 79 FKs) e o modelo Workbench (6 diagramas). A integridade estrutural, porém, **não** comprova regras de negócio, autorização, segurança nem comportamento da aplicação. | [Seção 16.1](#161-modelo-físico); [seção 16.2](#162-modelo-eer-editável) | Banco | Fora do escopo documental; exige testes de aplicação |
 | L22 | Dicionário físico das 34 tabelas produzido e conferido contra o SQL ([DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md), Rodada 4J), com as divergências do dicionário preliminar registradas. Falta decidir se o dicionário preliminar será atualizado ou aposentado e se a análise do PR #126 (Draft) será aceita. **Resolvida na Rodada 4P:** D-14 (dicionário preliminar histórico; PR #126 como fonte analítica). | [Seção 16.5](#165-limitações-e-pendências) | Banco | Decisão sobre o dicionário preliminar e o PR #126 registrada |
-| L23 | Revalidação independente das cardinalidades e leitura dos diagramas em projetor não foram localizadas nas fontes consultadas, nem comprovação de homologação acadêmica do modelo de dados. Rodada 4N: as 79 FKs foram revalidadas pelos agentes, sem divergência ([seção 5](REVISAO_TECNICA_UML_E_BANCO_M3.md#5-revalidação-das-79-chaves-estrangeiras-l23)); a leitura em projetor e a homologação continuam pendentes. **Resolvida na Rodada 4P:** revisão das 79 FKs registrada e auditada; leitura em projetor na L29. | [Seção 16.5](#165-limitações-e-pendências) | Banco | Revisão independente ou parecer docente |
+| L23 | Revalidação independente das cardinalidades e leitura dos diagramas em projetor não foram localizadas nas fontes consultadas, nem comprovação de homologação acadêmica do modelo de dados. Rodada 4N: as 79 FKs foram revalidadas pelos agentes, sem divergência ([seção 5](REVISAO_TECNICA_UML_E_BANCO_M3.md#5-revalidação-das-79-chaves-estrangeiras-l23)); a leitura em projetor e a homologação continuam pendentes. **Resolvida na Rodada 4P:** revisão das 79 FKs registrada e auditada; leitura em projetor na L29. Rodada 4P.2: versão física candidata V1.1 (MIG-01) validada em MySQL descartável (seção 16.6); a revisão das 79 FKs vale para a V1. | [Seção 16.5](#165-limitações-e-pendências) | Banco | Revisão independente ou parecer docente |
 | L24 | Vínculos consolidados em [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md): US → caso de uso ou nota sistêmica (36/36), US → classe por grupo (36/36), classe → tabela documentada na especificação CL-0x, US → tabela analítica (PR #126) e tela → componente (17/17). Faltam aprovação, vínculo caso → classe item a item e decisão sobre 4 tabelas sem classe. Rodada 4O: tela → atributo acrescentado ([matriz técnica, seção 9](MATRIZ_RASTREABILIDADE_TECNICA.md#9-tela--atributo-rodada-4o)); decisão D-15. **Resolvida na Rodada 4P:** estrutura aprovada pelo usuário (D-15), sem homologação de cada vínculo. | [Seção 22.9](#229-cobertura-e-lacunas-ponta-a-ponta); [seção 22.10](#2210-matriz-técnica-consolidada-rodada-4j) | Documentação, UML, Banco | Matriz aprovada pela equipe, com decisão sobre o PR #126 |
 
 ### 24.6 Processos e métricas

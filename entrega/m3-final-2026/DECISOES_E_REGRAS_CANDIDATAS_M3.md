@@ -67,7 +67,7 @@
 | Garantia lógica (imediata) | A partir de `fim_em`, toda operação de domínio que avalie a solicitação (aceitar, recusar, cancelar) ou o plantão (alterar, atribuir, cancelar, solicitar troca) aplica a guarda `plantão não encerrado` e é **rejeitada**, mesmo que a linha ainda esteja com `status = PENDENTE`. A interface apresenta a solicitação como encerrada pelo mesmo predicado. O bloqueio não depende de nenhuma escrita prévia |
 | Efetivação física (proposta técnica) | (1) **Varredura agendada idempotente:** um processo do servidor seleciona solicitações `PENDENTE` de plantões com `fim_em ≤ agora` e, numa transação por solicitação (ou lote), grava `status = CANCELADA` e o motivo de invalidação por encerramento, com origem sistêmica e instante; repetir a varredura não altera linhas já canceladas. (2) **Efetivação oportunista:** a primeira operação que tocar uma solicitação nessa situação grava a mesma transição na sua própria transação antes de rejeitar o comando. Assim, a solicitação fica efetivada mesmo que ninguém acesse o sistema depois do término |
 | Distinção explícita | Bloqueio imediato da operação inválida ≠ atualização física já executada do estado. Entre `fim_em` e a efetivação, a linha pode continuar `PENDENTE` no banco, mas é logicamente não respondível |
-| Limitações | A frequência da varredura, o mecanismo de agendamento e o tratamento de falhas da rotina **não** estão definidos nas fontes (dependem da implementação). Nenhum teste foi executado. O registro físico do motivo depende da MIG-01 (não aplicada) |
+| Limitações | A frequência da varredura, o mecanismo de agendamento e o tratamento de falhas da rotina **não** estão definidos nas fontes (dependem da implementação). A varredura foi testada só em SQL (teste C2 da MIG-01, idempotente); o agendamento na aplicação não foi implementado nem testado. O registro físico do motivo depende da MIG-01, validada como V1.1 candidata na Rodada 4P.2 (não aplicada à V1) |
 
 ## 3. Regras candidatas consolidadas (4P-B)
 
@@ -213,6 +213,23 @@ Executadas na página "M3 — Protótipo Candidato · Rodada 4P" do arquivo de t
 | CHECKs de coerência | (a) `status = 'CANCELADA'` ⇔ `encerramento_motivo`, `encerramento_origem` e `encerrada_em` NOT NULL; (b) `CANCELADA_SOLICITANTE` ⇒ origem `HUMANA` ∧ `encerrada_por_membro_id` NOT NULL (igual ao solicitante, invariante de aplicação); (c) `INVALIDADA_ALTERACAO` e `INVALIDADA_CANCELAMENTO` ⇒ origem `SISTEMA` ∧ `encerrada_por_usuario_id` NOT NULL; (d) `INVALIDADA_ENCERRAMENTO` ⇒ origem `SISTEMA` ∧ autores NULL; (e) status ≠ CANCELADA ⇒ todos NULL |
 | FKs candidatas | `(rede_id, encerrada_por_membro_id)` → `membro_rede (rede_id, membro_id)`, no padrão de `fk_troca_respondente`; `encerrada_por_usuario_id` → `usuario (usuario_id)` |
 | Artefatos a reconciliar depois | SQL V1 (congelado: nova versão), `.mwb`, `estrutura_fisica.json`, dicionário físico, recorte DB-B, capítulo 16 e a revisão das FKs (de 79 para 81) |
-| Situação | **Proposta isolada:** não implementada nem testada; SQL V1 e Workbench não foram alterados |
+| Situação | **Rodada 4P.2:** delta produzido e **validado em MySQL 8.0.46 descartável** (20/20 testes de domínio, 2/2 de concorrência), isolado em `entrega/sql-eer/v1-1-candidata-mig01/` (V1.1 candidata: 34 tabelas, 81 FKs, 56 CHECKs). A FK composta do autor membro é redundante com `fk_troca_solicitante` (o CHECK exige igualdade ao solicitante). SQL V1 e `.mwb` V1 inalterados; **o `.mwb` V1.1 não foi produzido** (sem display isolado para o Workbench) |
 
 **Sem delta:** RC-03 (CONCLUIDO reservado), RC-04 (ENCERRADA reservado), RC-05, RC-06 e RC-07.
+
+## 7. Integração nas fontes de trabalho (Rodada 4P.2)
+
+Integração **rastreável** na branch do PR #140, por autorização individual do usuário. Cada destino traz o aviso "Integração candidata — Rodada 4P.2" e remete a este documento; a baseline aprovada foi preservada (30 RF, 3 RNF, 36 US, 125 critérios).
+
+| Conteúdo | Destino na branch |
+|---|---|
+| RC-01 a RC-07 e efetivação de DC-01 | `docs/02_BUSINESS_RULES/BUSINESS_RULES.md` (seção final) |
+| Matriz por operação O-01 a O-29 (DC-02, DC-03) | `docs/02_BUSINESS_RULES/PERMISSIONS_MATRIX.md` (seção final) |
+| CC-01 a CC-03 | `docs/01_REQUIREMENTS/ACCEPTANCE_CRITERIA.yaml`, bloco `complementary_criteria` (`status: candidate_user_authorized`) |
+| Fluxos candidatos de U-16 e U-17 | `docs/uml/especificacao-para-figma/dominio-B-organizacao/UC-02.md` |
+| Ordem da idempotência, limites transacionais, cancelamento e invalidação | `docs/09_BANCO_DE_DADOS/33_CONTRATO_CONCORRENCIA_ATOMICA.md` |
+| Estados do protótipo candidato | `docs/03_INFORMATION_ARCHITECTURE/SCREEN_STATES.md` |
+| Referências UML (MT-01 a MT-04, SQ-IDEM) | `docs/uml/modelagem-geral/README.md` |
+| Estrutura física (MIG-01) | `entrega/sql-eer/v1-1-candidata-mig01/` |
+
+**Não integrado nesta rodada:** `REQUIREMENTS_INDEX.yaml` e `USER_STORIES_INDEX.yaml` (nenhum RF ou US muda); `SCREEN_REGISTRY.yaml` e `STATE_MATRIX.yaml` (registros validados por script, mantidos na baseline); issues do GitHub e do GitLab (nenhuma ação externa). O merge segue dependente de revisão humana.

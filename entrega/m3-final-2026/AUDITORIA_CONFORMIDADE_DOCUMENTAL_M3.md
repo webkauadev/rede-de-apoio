@@ -127,6 +127,14 @@
 - README e manifesto: apresentação consolidada e acervo central vinculados por permalink; roteiro e HTML de 12 slides marcados como históricos.
 - Nenhuma pendência foi encerrada nesta rodada.
 
+## 5.10 Correções da Rodada 4P.2
+
+- **Integração rastreável na branch:** regras candidatas, matriz, critérios complementares (bloco separado), fluxos de U-16 e U-17, contrato de concorrência, catálogo de estados e referências UML, sem alterar a baseline.
+- **MIG-01:** produzida e validada em MySQL 8.0.46 descartável (V1.1: 34/81/56; 20/20 + 2/2). Workbench V1.1 bloqueado por ausência de display isolado; V1 preservada.
+- **SQ-IDEM:** C1 cobre tarefa CANCELADA com versão válida.
+- **Protótipo:** jornada da Pessoa Idosa incorporada, sem rotas de escrita, e referência única por jornada.
+- **Documentação:** capítulos 13 (§13.3), 15 (§15.7.2), 16 (§16.6), 18 e 24; dicionário (anexo V1.1); manifesto; checksums (99 arquivos); pauta da monitoria e mudanças necessárias na apresentação identificadas (PENDENCIAS G.5 e G.6). Nenhuma pendência encerrada.
+
 ## 5.9 Correções da Rodada 4P.1
 
 - **Decisões:** DC-01 a DC-03 autorizadas pelo usuário e registradas como regras candidatas (DECISOES §2.1). A invalidação temporal tem garantia lógica imediata e efetivação física proposta (varredura agendada e primeira operação). Matriz sem pendência sensível. MIG-01 revisada para quatro motivos, com origem e autores (proposta, não implementada).

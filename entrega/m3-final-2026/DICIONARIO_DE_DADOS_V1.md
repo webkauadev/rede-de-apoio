@@ -1069,3 +1069,17 @@ O [dicionário preliminar](https://github.com/webkauadev/rede-de-apoio/blob/51bb
 - **Tabelas do SQL sem entidade de mesmo nome no dicionário (8):** `cadastro_rate_limit`, `convite_cadastro_cuidador`, `correcao_administracao_medicamento`, `correcao_consulta`, `correcao_registro_cuidado`, `idempotencia_comando`, `login_rate_limit`, `sessao_usuario`.
 - **Contagem:** o dicionário fala em 27 entidades candidatas (23 núcleos e 4 extensões condicionais); o SQL tem 34 tabelas. As quatro extensões condicionais (C01–C04) foram todas criadas.
 - **Tratamento:** o dicionário preliminar não foi alterado. Atualizá-lo ou aposentá-lo é decisão da equipe (L22).
+
+## Anexo — V1.1 candidata: `solicitacao_troca_plantao` (MIG-01, Rodada 4P.2)
+
+> Vale **só** para a versão física candidata V1.1 (`arquivos/sql/v1-1-candidata/`). O dicionário acima continua descrevendo a V1 histórica (34 tabelas, 79 FKs, 50 CHECKs).
+
+| Coluna nova | Tipo | Nulo | Domínio / regra |
+|---|---|---|---|
+| `encerramento_motivo` | `VARCHAR(32)` | SIM | `CANCELADA_SOLICITANTE`, `INVALIDADA_ALTERACAO`, `INVALIDADA_CANCELAMENTO`, `INVALIDADA_ENCERRAMENTO` (`ck_troca_enc_motivo`) |
+| `encerramento_origem` | `VARCHAR(10)` | SIM | `HUMANA`, `SISTEMA` (`ck_troca_enc_origem`) |
+| `encerrada_por_membro_id` | `BIGINT UNSIGNED` | SIM | Autor do cancelamento manual; igual a `solicitante_membro_id` (`ck_troca_enc_solicitante`); FK `fk_troca_encerrada_membro` → `membro_rede (rede_id, membro_id)` |
+| `encerrada_por_usuario_id` | `BIGINT UNSIGNED` | SIM | Autor do comando que alterou ou cancelou o plantão (`ck_troca_enc_comando`); FK `fk_troca_encerrada_usuario` → `usuario` |
+| `encerrada_em` | `DATETIME(6)` | SIM | Instante do encerramento |
+
+**CHECK de coerência (`ck_troca_enc_coerencia`):** `status = 'CANCELADA'` ⇔ motivo, origem e instante preenchidos e dados de resposta nulos; nos demais estados, todos os campos de encerramento são nulos. A invalidação temporal (`ck_troca_enc_temporal`) não tem autor humano. **Índices novos:** `ix_troca_encerrada_membro`, `ix_troca_encerrada_usuario`. **Contagem V1.1:** 34 tabelas, 81 FKs, 56 CHECKs.

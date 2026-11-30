@@ -35,3 +35,18 @@ existir requisito seria inventar comportamento.
 | T16 Preferências | pendente P08 | | | | | RF27 sem US |
 | T17 Auditoria | pendente P01 | | | | | RF29 / US033 sem texto |
 | Demais | pendente P09 | | | | | sem origem |
+
+## Estados do protótipo candidato (Rodada 4P.2)
+
+> **Integração candidata — Rodada 4P.2 (2026-11-30).** Conteúdo integrado na branch `docs/m3-documentacao-base-20261128` (PR #140, Draft) a partir das decisões D-01–D-19 e DC-01–DC-03 e das regras RC-01–RC-07, **autorizadas individualmente pelo usuário (Kauã Fernandes)**. **Não** é aprovação coletiva da equipe, validação da cliente nem homologação docente; a baseline aprovada acima permanece inalterada. Origem e justificativa: [`entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md`](../../entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md).
+
+Protótipo candidato: Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `M3 — Protótipo Candidato · Rodada 4P` (`8098:3326`). É uma cópia isolada da versão B; o protótipo canônico (`Fluxo Final`) não foi alterado. A oficialização depende de teste humano (L17).
+
+| Tela | Estado candidato | Regra |
+|---|---|---|
+| T04 | Solicitação cancelada pelo solicitante (`8099:4437`) | RC-01 |
+| T04 / E07 | Resposta rejeitada: solicitação invalidada (`8099:4571`) | RC-02 |
+| T04 / E07 | E07-409 — resposta não aplicada, conflito como resultado (`8106:12570`) | DB-006, C-T09 |
+| T08 | E16-H histórico, E16-Co correção, E16-V histórico versionado e E16-N acesso negado da administração (`8106:12637`, `8106:12704`, `8106:12771`, `8106:12838`) | RNF02, RNF01, DB-038 |
+| T06, T07, T08, T09, T10, T11, T15, T17 | Formulários e listas alinhados ao modelo (tipos do diário, apresentação do medicamento, responsável opcional, consulta × recomendação, ficha de emergência textual, categoria e papéis na auditoria) | D-09 |
+| T03–T15 (Pessoa Idosa) | Jornada somente leitura copiada da versão B (início `8113:27936`), com as rotas de ações de escrita ocultas removidas | RF30, RN-009 |
