@@ -91,4 +91,4 @@ No momento previsto:
 4. se não houver responsável designado ou se deixou de ser elegível, **não enviar N02 para qualquer outro usuário**, **não fazer fallback ao Principal** e registrar pendência operacional sanitizada/auditável para correção da escala/agendamento no fluxo existente. Não criar tela/inbox;
 5. após mudança de responsável/plantão, recalcular elegibilidade no disparo, não confiar em cache antigo.
 
-**N04** permanece obrigatório ao Principal após H+15 inclusivo quando não há execução registrada confirmada no instante de verificação; registro posterior não significa omissão clínica, nem apaga o alerta passado. Serializar verificação e execução por ocorrência, evitando duplicação. Fonte: [decisões V1](../10_IMPLEMENTACAO/DECISOES_V1_HOMOLOGADAS.md). Não expandir destinatários sem outra decisão.
+**N04** permanece obrigatório ao Principal após H+15 inclusivo quando não há execução registrada confirmada no instante de verificação; registro posterior não significa omissão clínica, nem apaga o alerta passado. Serializar verificação e execução por ocorrência, evitando duplicação. Fonte: decisões V1. Não expandir destinatários sem outra decisão.

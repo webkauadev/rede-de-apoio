@@ -1,5 +1,5 @@
 {
- "fonte": "Figma de trabalho ljFSoPfNcvDgZtdR2sHmti, frame 8121:3326 (CL-G candidato 4P.4), extraído em modo somente leitura em 2026-11-30",
+ "fonte": "Figma de trabalho , frame 8121:3326 (CL-G candidato 4P.4), extraído em modo somente leitura em 2026-11-30",
  "subtitulo": "16 classes essenciais; associações selecionadas com base nas especificações CL-01, CL-02, CL-03 e na V1.1 candidata (acréscimos da Rodada 4P.4 em âmbar)",
  "notas": "18 associações canônicas entre as 16 classes presentes (13 existentes + CL01-R04 + CL02-R03a/b/c + CL02-R06). Multiplicidades junto aos extremos. Continua um RECORTE seletivo das classes do sistema; associações de domínio ≠ FKs SQL.\nCandidato 4P.4: SolicitacaoTrocaPlantao ganha cancelar() (RC-01), invalidar() (RC-02, DC-01) e metadados de encerramento (MIG-01); detalhes no CL-02 candidato e na MT-01.",
  "grupos": [

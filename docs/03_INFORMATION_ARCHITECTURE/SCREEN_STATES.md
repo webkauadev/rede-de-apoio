@@ -36,13 +36,15 @@ existir requisito seria inventar comportamento.
 | T17 Auditoria | pendente P01 | | | | | RF29 / US033 sem texto |
 | Demais | pendente P09 | | | | | sem origem |
 
-## Estados do protótipo candidato (Rodada 4P.2)
+<a id="estados-do-protótipo-candidato-rodada-4p2"></a>
 
-> **Integração candidata — Rodada 4P.2 (2026-11-30).** Conteúdo integrado na branch `docs/m3-documentacao-base-20261128` (PR #140, Draft) a partir das decisões D-01–D-19 e DC-01–DC-03 e das regras RC-01–RC-07, **autorizadas individualmente pelo usuário (Kauã Fernandes)**. **Não** é aprovação coletiva da equipe, validação da cliente nem homologação docente; a baseline aprovada acima permanece inalterada. Origem e justificativa: [`entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md`](../../entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md).
+## Estados do protótipo de demonstração (Rodada 4P.2)
 
-Protótipo candidato: Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `M3 — Protótipo Candidato · Rodada 4P` (`8098:3326`). É uma cópia isolada da versão B; o protótipo canônico (`Fluxo Final`) não foi alterado. A oficialização depende de teste humano (L17).
+> **Especificação acadêmica da M3.** A aprovação das decisões técnicas e funcionais da especificação final foi confirmada pelo responsável pelo projeto em nome da equipe. A homologação docente, a avaliação institucional da cliente e a situação do PR #140 têm registros próprios. A baseline anterior conserva seu conteúdo. Origem e justificativa: [`entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md`](../../entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md).
 
-| Tela | Estado candidato | Regra |
+Protótipo de demonstração: Figma de trabalho `arquivo institucional`, página `M3 — Protótipo Candidato · Rodada 4P` (`8098:3326`). É uma cópia isolada da versão B; o protótipo canônico (`Fluxo Final`) não foi alterado. A conferência registrada foi estrutural.
+
+| Tela | Estado documentado | Regra |
 |---|---|---|
 | T04 | Solicitação cancelada pelo solicitante (`8099:4437`) | RC-01 |
 | T04 / E07 | Resposta rejeitada: solicitação invalidada (`8099:4571`) | RC-02 |
@@ -51,7 +53,9 @@ Protótipo candidato: Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página `M3 �
 | T06, T07, T08, T09, T10, T11, T15, T17 | Formulários e listas alinhados ao modelo (tipos do diário, apresentação do medicamento, responsável opcional, consulta × recomendação, ficha de emergência textual, categoria e papéis na auditoria) | D-09 |
 | T03–T15 (Pessoa Idosa) | Jornada somente leitura copiada da versão B (início `8113:27936`), com as rotas de ações de escrita ocultas removidas | RF30, RN-009 |
 
-## Exportações e pontos de partida do protótipo candidato (Rodada 4P.4)
+<a id="exportações-e-pontos-de-partida-do-protótipo-candidato-rodada-4p4"></a>
+
+## Exportações históricas e pontos de partida (Rodada 4P.4)
 
 - **Exportações:** 17 telas base e 32 estados das nove jornadas em `entrega/m3-final-2026/img/prototipo/candidato-4p4/` (PNG 390×844; o nome termina no Node ID). Índice por jornada: `entrega/m3-final-2026/projeto.md`, seção 15.7.3.
 - **Pontos de partida:** nove, um por jornada (Entrada; Troca — solicitante; Troca — destinatária; Medicamentos e administração; Diário; Tarefas; Consultas e recomendações; Auditoria; Pessoa Idosa — somente leitura). O duplicado "Flow 2" da Pessoa Idosa foi removido nesta rodada.

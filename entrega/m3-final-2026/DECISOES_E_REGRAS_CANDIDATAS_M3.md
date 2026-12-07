@@ -1,56 +1,41 @@
-# Decisões autorizadas e regras candidatas — M3 (Rodada 4P)
+# Decisões da especificação final — Milestone 3
 
-**Projeto:** Rede de Apoio a Cuidadores de Idosos · **Disciplina:** Fábrica de Software I — IFRO · **Data:** 2026-11-29 · **Base:** branch `docs/m3-documentacao-base-20261128` (PR #140, Draft)
+A aprovação das decisões técnicas e funcionais da especificação final foi confirmada pelo responsável pelo projeto em nome da equipe. A homologação docente, a avaliação institucional da cliente e a situação do PR #140 têm registros próprios. O [documento principal](projeto.md) identifica a página vigente de demonstração e o alcance dos ensaios. Os requisitos e os 125 critérios do registro P01/#73 conservam sua procedência. CC-01 a CC-03 completam a especificação com aprovação da equipe.
 
-> **Natureza deste documento.** Registra a autorização do usuário (Kauã Fernandes, papel de aprovador neste fluxo de trabalho) sobre as recomendações da pauta D-01–D-19 da Rodada 4O e as regras derivadas dessa autorização.
->
-> - **Não** é aprovação coletiva da equipe, homologação docente nem validação da cliente.
-> - **Não** altera retroativamente requisitos, User Stories ou critérios aprovados: a baseline continua em `docs/01_REQUIREMENTS/` e no capítulo 13 do [`projeto.md`](projeto.md).
-> - As regras abaixo são **candidatas aprovadas pelo usuário**. Na Rodada 4P.2 foram **integradas como candidatas** às fontes de trabalho, na branch do PR #140 (§7), com aviso em cada destino. A **aprovação coletiva** (revisão e merge do PR) continua pendente; até lá, a `main` mantém só a baseline.
+<a id="1-registro-da-autorização"></a>
 
-## 1. Registro da autorização
+## 1. Procedência da decisão e alcance acadêmico
 
-| Item | Registro |
+| Registro | Alcance |
 |---|---|
-| Data | 2026-11-29 (mensagem da Rodada 4P) |
-| Quem autorizou | O usuário, em nome próprio |
-| Escopo | Recomendações do ChatGPT para os grupos A (modelagem e regras), B (requisitos e permissões), C (protótipo) e D (documentação) da pauta D-01–D-19, sem ressalvas |
-| O que autoriza | Executar as complementações técnicas da Rodada 4P na branch do PR #140 e no arquivo Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti` (páginas novas e isoladas) |
-| O que **não** autoriza | Merge; alteração da `main`, do Figma protegido `tcyj2fkTXei2CJbqaRxqCp`, do SQL V1 ou do `.mwb`; qualquer ação no GitLab; integração das regras candidatas às fontes canônicas |
-| Autorização complementar (Rodada 4P.1, 2026-11-30) | O usuário aprovou expressamente as recomendações do ChatGPT para DC-01, DC-02 e DC-03 (seção 2.1). As regras derivadas continuam **candidatas** até a integração autorizada às fontes canônicas |
-| O que continua pendente | Integração coletiva das regras candidatas; esclarecimentos acadêmicos (pauta G.2 de [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md)); validação e avaliação da cliente; licenciamento |
-
-**Categorias usadas:**
-- **Decisão autorizada:** escolha do usuário entre alternativas.
-- **Recomendação técnica:** proposta dos agentes, ainda sem escolha.
-- **Especificação derivada:** consequência técnica de uma decisão.
-- **Decisão coletiva pendente:** depende da equipe.
-- **Informação da cliente pendente:** depende da cliente.
-- **Esclarecimento acadêmico pendente:** depende do professor.
+| Aprovação da equipe | Decisões técnicas e funcionais integrantes da especificação final, conforme declaração expressa do responsável pelo projeto. |
+| Procedência técnica | Deliberações D-01–D-19 e DC-01–DC-03 e suas regras derivadas RC-01–RC-07. A autorização individual das rodadas 4P e 4P.1 integra o histórico. |
+| Artefatos físicos | V1.1 MIG-01 adotada. A V1 integra o histórico; a revisão estrutural da monitoria é projeção acadêmica. |
+| Alcance institucional | Parecer docente, avaliação institucional da cliente e submissão seguem seus registros próprios. A validação dos requisitos com a cliente consta de declaração do solicitante (capítulo 11). |
 
 ## 2. Decisões D-01–D-19
 
-| ID | Decisão autorizada | Especificação derivada (onde) | Ainda pendente | Categoria do pendente |
-|---|---|---|---|---|
-| D-01 | Produzir MT-01 (troca), MT-02 (tarefa), MT-03 (plantão) e MT-04 (anexo); justificar a ausência de máquina para `RedeCuidado` e `Auditoria` | [Revisão técnica, seção 14](REVISAO_TECNICA_UML_E_BANCO_M3.md#14-especificações-finais-da-rodada-4p); pranchas no Figma de trabalho | Leitura das pranchas em projetor (L29) | Decisão coletiva pendente |
-| D-02 | Combinar o cancelamento manual pelo solicitante com a invalidação automática das solicitações pendentes | RC-01 e RC-02 (seção 3); MT-01; delta MIG-01 (seção 6) | DC-01 decidida (Rodada 4P.1); integração por PR | Decisão coletiva pendente |
-| D-03 | Encerramento temporal **derivado** do intervalo; CONCLUIDO fica como valor físico reservado, sem transição na V1 | RC-03; MT-03 | DC-01 decidida (Rodada 4P.1) | — |
-| D-04 | Encerramento da rede fora do escopo funcional da V1; ENCERRADA fica reservado, sem operação de usuário | RC-04; justificativa no capítulo 17 | — | — |
-| D-05 | Cancelamento de tarefa restrito ao contexto de DB-028 | RC-05; MT-02; matriz de permissões | — | — |
-| D-06 | Produzir o SQ-IDEM | RC-06 (ordem harmonizada); prancha SQ-IDEM | Integração da harmonização ao documento 33 por PR | Decisão coletiva pendente |
-| D-07 | Completar a matriz de permissões por operação, com menor privilégio | Seção 4 | — (DC-02 e DC-03 decididas na Rodada 4P.1) | — |
-| D-08 | Solicita o responsável **designado** do plantão; destinatário com vínculo ativo na mesma rede e elegível | RC-07; MT-01 | — | — |
-| D-09 | Adequar o protótipo às regras canônicas, preservando o modelo físico | Correções no protótipo candidato (seção 5) | Revisão e teste do protótipo candidato | Decisão coletiva pendente |
-| D-10 | Manter os requisitos aprovados; registrar as interpretações de Q01, Q03, Q04, Q06, Q07, Q08 e Q09 | [`caracteristicas_requisitos.md`, seção 7](caracteristicas_requisitos.md) | — | — |
-| D-11 | Aplicar as soluções documentais da Rodada 4O às lacunas 1–7 da seção 21.5 | [`projeto.md`, seção 21.5](projeto.md#215-lacunas-a-esclarecer-antes-da-especificação-completa) | — | — |
-| D-12 | Preparar uma classificação técnica de prioridade (MoSCoW) e de estabilidade, em dimensões separadas | [`caracteristicas_requisitos.md`, seção 8](caracteristicas_requisitos.md) | Validação das classificações pela equipe e pela cliente | Decisão coletiva pendente; informação da cliente pendente |
-| D-13 | Versão B (`Fluxo Final — CORREÇÕES AUDITORIA`) como **candidata** à versão definitiva; não mesclar os PRs #127 e #137 | Página "M3 — Protótipo Candidato · Rodada 4P" no Figma de trabalho | Revisão e teste antes de oficializar | Decisão coletiva pendente |
-| D-14 | Dicionário preliminar classificado como histórico; `DICIONARIO_DE_DADOS_V1.md` como referência física atual; PR #126 como fonte analítica, sem merge | `projeto.md` 16.5; [`DICIONARIO_DE_DADOS_V1.md`](DICIONARIO_DE_DADOS_V1.md) | — | — |
-| D-15 | Aceitar a matriz por grupo, com justificativa individual das 4 tabelas sem classe; sem correspondência artificial classe ↔ tabela | [`MATRIZ_RASTREABILIDADE_TECNICA.md`, seção 4](MATRIZ_RASTREABILIDADE_TECNICA.md#tabelas-sem-classe) | A aceitação da estrutura **não** homologa cada vínculo | — |
-| D-16 | Formatos: SQL, `.mwb`, PNG, links editáveis do Figma e SVG quando necessário; PNG não é editável | [`MANIFESTO_ENTREGA_ACADEMICA.md`](MANIFESTO_ENTREGA_ACADEMICA.md) | Confirmação do formato pelo professor (P-05) | Esclarecimento acadêmico pendente |
-| D-17 | Não criar licença aberta; a decisão sobre licenciamento segue pendente | — | Titularidade e autorização dos integrantes | Decisão coletiva pendente |
-| D-18 | Manter a referência à RFP arquivada, sem republicar o material integral | [`FONTES_ACADEMICAS_AVA_M3.md`](FONTES_ACADEMICAS_AVA_M3.md) | Correspondência com o AVA vigente (P-06) | Esclarecimento acadêmico pendente |
-| D-19 | Análise de viabilidade qualitativa e fundamentada, sem inventar dados | Capítulo 9 do `projeto.md` (sem alteração de dados) | Validação da comparação (L15-A); suposições de negócio fornecidas pela equipe (L15-C) | Decisão coletiva pendente |
+| ID | Decisão adotada | Registro ou artefato |
+|---|---|---|
+| D-01 | Produzir MT-01 (troca), MT-02 (tarefa), MT-03 (plantão) e MT-04 (anexo); justificar a ausência de máquina para `RedeCuidado` e `Auditoria` | Revisão técnica, seção 14; pranchas no Figma de trabalho |
+| D-02 | Combinar o cancelamento manual pelo solicitante com a invalidação automática das solicitações pendentes | RC-01 e RC-02 (seção 3); MT-01; delta MIG-01 (seção 6) |
+| D-03 | Encerramento temporal **derivado** do intervalo; CONCLUIDO fica como valor físico reservado, sem transição na V1 | RC-03; MT-03 |
+| D-04 | Encerramento da rede fora do escopo funcional da V1; ENCERRADA fica reservado, sem operação de usuário | RC-04; justificativa no capítulo 17 |
+| D-05 | Cancelamento de tarefa restrito ao contexto de DB-028 | RC-05; MT-02; matriz de permissões |
+| D-06 | Produzir o SQ-IDEM | RC-06 (ordem harmonizada); prancha SQ-IDEM |
+| D-07 | Completar a matriz de permissões por operação, com menor privilégio | Seção 4 |
+| D-08 | Solicita o responsável **designado** do plantão; destinatário com vínculo ativo na mesma rede e elegível | RC-07; MT-01 |
+| D-09 | Adequar o protótipo às regras canônicas, preservando o modelo físico | Correções no protótipo de demonstração (seção 5) |
+| D-10 | Manter os requisitos aprovados; registrar as interpretações de Q01, Q03, Q04, Q06, Q07, Q08 e Q09 | [`caracteristicas_requisitos.md`, seção 7](caracteristicas_requisitos.md) |
+| D-11 | Aplicar as soluções documentais da Rodada 4O às lacunas 1–7 da seção 21.5 | [`projeto.md`, seção 21.5](projeto.md#215-lacunas-a-esclarecer-antes-da-especificação-completa) |
+| D-12 | Preparar uma classificação técnica de prioridade (MoSCoW) e de estabilidade, em dimensões separadas | [`caracteristicas_requisitos.md`, seção 8](caracteristicas_requisitos.md) |
+| D-13 | Usar a versão B como origem da página de trabalho de demonstração; manter os PRs #127 e #137 sem merge | Página "M3 — Protótipo Candidato · Rodada 4P" no Figma de trabalho |
+| D-14 | Dicionário preliminar classificado como histórico; `DICIONARIO_DE_DADOS_V1.md` como referência física atual; PR #126 como fonte analítica, sem merge | `projeto.md` 16.5; [`DICIONARIO_DE_DADOS_V1.md`](DICIONARIO_DE_DADOS_V1.md) |
+| D-15 | Aceitar a matriz por grupo, com justificativa individual das 4 tabelas sem classe; sem correspondência artificial classe ↔ tabela | [`MATRIZ_RASTREABILIDADE_TECNICA.md`, seção 4](MATRIZ_RASTREABILIDADE_TECNICA.md#tabelas-sem-classe) |
+| D-16 | Formatos: SQL, `.mwb`, PNG, links editáveis do Figma e SVG quando necessário; PNG não é editável | [`MANIFESTO_ENTREGA_ACADEMICA.md`](MANIFESTO_ENTREGA_ACADEMICA.md) |
+| D-17 | A entrega conserva a situação de licenciamento existente, sem instituir licença aberta | — |
+| D-18 | Manter a referência à RFP arquivada, sem republicar o material integral | [`FONTES_ACADEMICAS_AVA_M3.md`](FONTES_ACADEMICAS_AVA_M3.md) |
+| D-19 | Análise de viabilidade qualitativa e fundamentada, sem inventar dados | Capítulo 9 do `projeto.md` (sem alteração de dados) |
 
 ### 2.1 Decisões complementares DC-01 a DC-03 (autorizadas pelo usuário na Rodada 4P.1)
 
@@ -69,9 +54,11 @@
 | Distinção explícita | Bloqueio imediato da operação inválida ≠ atualização física já executada do estado. Entre `fim_em` e a efetivação, a linha pode continuar `PENDENTE` no banco, mas é logicamente não respondível |
 | Limitações | A frequência da varredura, o mecanismo de agendamento e o tratamento de falhas da rotina **não** estão definidos nas fontes (dependem da implementação). A varredura foi testada só em SQL (teste C2 da MIG-01, idempotente); o agendamento na aplicação não foi implementado nem testado. O registro físico do motivo depende da MIG-01, validada como V1.1 candidata na Rodada 4P.2 (não aplicada à V1) |
 
-## 3. Regras candidatas consolidadas (4P-B)
+<a id="3-regras-candidatas-consolidadas-4p-b"></a>
 
-Cada regra é **candidata aprovada pelo usuário** e não altera os enunciados aprovados. "Critério candidato" (CC) é um complemento proposto, contado separadamente da baseline de **125 critérios aprovados em 36 US**.
+## 3. Regras aprovadas da especificação final
+
+RC-01 a RC-07 integram a especificação aprovada pela equipe. CC-01 a CC-03 são complementares e mantêm identificação própria, separada dos 125 critérios de P01/#73.
 
 ### RC-01 — Cancelamento manual de solicitação de troca (D-02)
 
@@ -79,13 +66,13 @@ Cada regra é **candidata aprovada pelo usuário** e não altera os enunciados a
 |---|---|
 | Decisão de origem | D-02 |
 | Regra anterior | Nenhuma: o CHECK admite CANCELADA, mas nenhuma fonte define o evento; os documentos 06 e 23 marcavam o cancelamento como pendente |
-| Regra proposta | O solicitante (RC-07), com vínculo ativo, pode cancelar a própria solicitação enquanto ela estiver PENDENTE. O estado é revalidado atomicamente; não há guarda de versão do plantão, porque o cancelamento não altera o plantão. Efeito: CANCELADA, com motivo "cancelada pelo solicitante", autor e instante; o plantão não muda; **sem N01**, porque RF10 notifica eventos de plantão, não de pedido; auditoria |
+| Regra aprovada | O solicitante (RC-07), com vínculo ativo, pode cancelar a própria solicitação enquanto ela estiver PENDENTE. O estado é revalidado atomicamente; não há guarda de versão do plantão, porque o cancelamento não altera o plantão. Efeito: CANCELADA, com motivo "cancelada pelo solicitante", autor e instante; o plantão não muda; **sem N01**, porque RF10 notifica eventos de plantão, não de pedido; auditoria |
 | Requisitos | RF09 (complemento, sem alterar o enunciado) |
 | US e critérios | US-012: **CC-01** "O solicitante consegue cancelar a própria solicitação enquanto ela estiver pendente; o plantão não é alterado" |
 | Permissões | Seção 4, operação O-07 |
-| Casos de uso | U-16 (Solicitar troca): fluxo alternativo candidato "cancelar solicitação" |
+| Casos de uso | U-16 (Solicitar troca): fluxo alternativo "cancelar solicitação" |
 | Diagramas | MT-01 (TR-4); SQ-02 sem alteração (o recorte continua solicitar e responder) |
-| Telas | E06-P com a ação "Cancelar solicitação" e o resultado E06-C (protótipo candidato) |
+| Telas | E06-P com a ação "Cancelar solicitação" e o resultado E06-C (protótipo de demonstração) |
 | Impacto físico | Registrar motivo, autor e instante sem reutilizar campos de resposta → MIG-01 |
 | Testes | Cancelar pendente → CANCELADA; cancelar ACEITA, RECUSADA ou CANCELADA → rejeitado, sem transição; aceite e cancelamento concorrentes → um confirma e o outro recebe o estado atual |
 
@@ -95,12 +82,12 @@ Cada regra é **candidata aprovada pelo usuário** e não altera os enunciados a
 |---|---|
 | Decisão de origem | D-02 |
 | Regra anterior | O SQ-02 exige versão válida para aceitar e para recusar. Com o plantão em `v+1`, a solicitação ficava PENDENTE sem saída (R4O-10) |
-| Regra proposta | Na **mesma transação** que incrementa a versão do plantão (alteração, atribuição, troca aceita de outra solicitação ou cancelamento), toda solicitação PENDENTE desse plantão com `versaoPlantaoEsperada` diferente da nova versão passa a CANCELADA, com motivo "invalidada por alteração do plantão" ou "invalidada por cancelamento do plantão". **Acrescido por DC-01:** ao atingir `fim_em`, as solicitações PENDENTE do plantão passam a CANCELADA com motivo "invalidada por encerramento do plantão", com bloqueio lógico imediato e efetivação física por varredura agendada ou pela primeira operação que as tocar (seção 2.1). Autoria: a do comando que alterou o plantão, com marca de origem sistêmica; no encerramento temporal, só origem sistêmica. Sem N01 próprio |
+| Regra aprovada | Na **mesma transação** que incrementa a versão do plantão (alteração, atribuição, troca aceita de outra solicitação ou cancelamento), toda solicitação PENDENTE desse plantão com `versaoPlantaoEsperada` diferente da nova versão passa a CANCELADA, com motivo "invalidada por alteração do plantão" ou "invalidada por cancelamento do plantão". **Acrescido por DC-01:** ao atingir `fim_em`, as solicitações PENDENTE do plantão passam a CANCELADA com motivo "invalidada por encerramento do plantão", com bloqueio lógico imediato e efetivação física por varredura agendada ou pela primeira operação que as tocar (seção 2.1). Autoria: a do comando que alterou o plantão, com marca de origem sistêmica; no encerramento temporal, só origem sistêmica. Sem N01 próprio |
 | Requisitos | RF09, RF06, RF08 (complemento) |
 | US e critérios | US-013: **CC-02** "Uma solicitação cuja versão do plantão deixou de ser válida é invalidada e não pode mais ser aceita nem recusada; quem tentar responder recebe o resultado da invalidação" |
 | Permissões | Operação do sistema, sem ator humano |
 | Diagramas | MT-01 (TR-5); MT-03 (efeito das transições internas e do cancelamento) |
-| Telas | E07-INV, resultado de resposta a uma solicitação invalidada (protótipo candidato) |
+| Telas | E07-INV, resultado de resposta a uma solicitação invalidada (protótipo de demonstração) |
 | Impacto físico | MIG-01 (motivo e origem); nenhuma mudança no CHECK |
 | Testes | Alterar plantão com solicitação pendente → CANCELADA (invalidada); responder depois → rejeitado com o resultado "invalidada"; solicitação de outro plantão → não afetada; após `fim_em`, responder ou cancelar → rejeitado imediatamente, e a varredura grava CANCELADA com motivo de encerramento |
 | Observação | Um conflito 409 é **resultado de uma operação rejeitada**, não estado. Depois de RC-02, quem responde a uma solicitação invalidada a encontra CANCELADA |
@@ -110,7 +97,7 @@ Cada regra é **candidata aprovada pelo usuário** e não altera os enunciados a
 | Campo | Conteúdo |
 |---|---|
 | Regra anterior | CONCLUIDO no CHECK, sem evento (R4O-11) |
-| Regra proposta | "Encerrado" é uma **condição derivada** (`fim_em ≤ agora ∧ situacao = AGENDADO`), sem transição persistida. CONCLUIDO continua como valor físico **reservado**, sem uso na V1. A condição de Plantonista Atual termina com o intervalo (US-011 CA3). O encerramento **não** comprova cuidados realizados, administração de medicamentos nem conclusão de tarefas (DB-011) |
+| Regra aprovada | "Encerrado" é uma **condição derivada** (`fim_em ≤ agora ∧ situacao = AGENDADO`), sem transição persistida. CONCLUIDO continua como valor físico **reservado**, sem uso na V1. A condição de Plantonista Atual termina com o intervalo (US-011 CA3). O encerramento **não** comprova cuidados realizados, administração de medicamentos nem conclusão de tarefas (DB-011) |
 | Requisitos e US | RF06, RF07, RF08; US-008, US-009, US-011 (sem critério novo) |
 | Diagramas | MT-03 sem estado CONCLUIDO; nota "encerrado (derivado)" |
 | Telas | T04 já mostra "Encerrado" pelo horário: sem mudança |
@@ -132,8 +119,8 @@ O cancelamento só ocorre **dentro da transação de desligamento** de membro (U
 |---|---|
 | Fontes confrontadas | DB-021; DB-032 ("replay igual retorna resultado"); doc. 33 §3, passos 3–4 (revalidar a autorização e comparar a versão; depois, "repetição do mesmo comando confirmado e payload compatível: retornar resultado anterior"; "tentativa diferente com versão antiga: conflito"); doc. 33 §4, passos 2 e 7; doc. 34 C-T11 e C-T22 |
 | Divergência | No §4 do doc. 33, o passo 2 (validar que a tarefa não foi concluída e que a versão confere) vem **antes** do passo 7 (replay). Lida literalmente, essa ordem rejeitaria como JA_CONCLUIDA a repetição legítima de um comando já concluído, porque a própria execução anterior mudou a versão. Isso contradiz DB-032, C-T11 e o §3 do mesmo documento |
-| Proposta de harmonização | (1) autenticar; (2) revalidar a **autorização vigente**, antes de revelar qualquer resultado armazenado; (3) procurar a chave (rede, ator, chave): se existe com o mesmo `payload_sha256` e está CONCLUIDO → REPLAY_OK com o resultado mínimo armazenado; se existe com outro hash → CHAVE_REUTILIZADA_INDEVIDAMENTE; (4) só para chave nova: bloquear o recurso e validar estado e versão → JA_CONCLUIDA ou CONFLITO_DESATUALIZADO, ou execução |
-| Natureza | O doc. 33 é "modelo proposto para implementação"; a harmonização **não** altera DB-021 nem DB-032. Integrada ao doc. 33 como harmonização candidata na branch do PR #140 (Rodada 4P.2), sem aprovação coletiva |
+| Harmonização aprovada | (1) autenticar; (2) revalidar a **autorização vigente**, antes de revelar qualquer resultado armazenado; (3) procurar a chave (rede, ator, chave): se existe com o mesmo `payload_sha256` e está CONCLUIDO → REPLAY_OK com o resultado mínimo armazenado; se existe com outro hash → CHAVE_REUTILIZADA_INDEVIDAMENTE; (4) só para chave nova: bloquear o recurso e validar estado e versão → JA_CONCLUIDA ou CONFLITO_DESATUALIZADO, ou execução |
+| Natureza | A harmonização aprovada conserva DB-021 e DB-032, conforme o contrato de concorrência. Sua integração original consta do PR #140. |
 | Não especificado (sem invenção) | Repetição concorrente com o comando EM_ANDAMENTO; reutilização de chave em FALHOU; expiração da chave; canonicalização do payload |
 | Diagrama | SQ-IDEM |
 
@@ -141,12 +128,12 @@ O cancelamento só ocorre **dentro da transação de desligamento** de membro (U
 
 | Campo | Conteúdo |
 |---|---|
-| Regra proposta | **Solicitante:** o membro designado como responsável do plantão (`plantao.membro_responsavel_id`), com vínculo ativo na mesma rede. Responsável designado ≠ Plantonista Atual: a solicitação pode ser feita para um plantão **futuro**, antes de a condição existir. **Destinatário:** outro membro com vínculo ativo na mesma rede, Familiar ou Profissional da Saúde (US-011 CA3–CA4), diferente do solicitante. A Pessoa Idosa nunca é elegível (RN-009) |
+| Regra aprovada | **Solicitante:** o membro designado como responsável do plantão (`plantao.membro_responsavel_id`), com vínculo ativo na mesma rede. Responsável designado ≠ Plantonista Atual: a solicitação pode ser feita para um plantão **futuro**, antes de a condição existir. **Destinatário:** outro membro com vínculo ativo na mesma rede, Familiar ou Profissional da Saúde (US-011 CA3–CA4), diferente do solicitante. A Pessoa Idosa nunca é elegível (RN-009) |
 | Requisitos e US | RF09 · US-012 (**CC-03** "Só o responsável designado do plantão pode solicitar a troca, indicando um destinatário com vínculo ativo na mesma rede") |
 | Casos validados | Troca futura: permitida enquanto o plantão estiver AGENDADO e não encerrado; após `fim_em`, solicitar e responder são bloqueados e as pendentes invalidadas (DC-01). Concorrência: RC-01/RC-02 e C-T09. Desligamento do solicitante ou do destinatário: DB-028 exige reatribuir ou cancelar antes do desligamento, e a reatribuição altera a versão → a solicitação é invalidada (RC-02). Conflito de versão: RC-02 |
 | Impacto físico | Nenhum: as FKs `fk_troca_solicitante` e `fk_troca_destinatario` já exigem membro da mesma rede; a regra "solicitante = responsável" é invariante de aplicação |
 
-**Contagem:** a baseline continua com **125 critérios aprovados**; há **3 critérios candidatos** (CC-01 a CC-03), integrados na branch como bloco separado `complementary_criteria` (Rodada 4P.2), fora da baseline e sem aprovação coletiva.
+**Contagem:** 125 critérios no registro P01/#73 e 3 critérios complementares aprovados pela equipe (CC-01 a CC-03), preservados no bloco `complementary_criteria`.
 
 ## 4. Matriz de permissões por operação (D-07)
 
@@ -196,22 +183,26 @@ Legenda das colunas: **FP** Familiar Principal vigente · **FA/FE** Familiar de 
 - Nenhum Familiar de Apoio ou de Emergência recebe poder administrativo (O-02, O-03, O-08, O-23, O-24, O-25).
 - Nenhum Profissional da Saúde altera dados de saúde fora do domínio autorizado.
 - Preferências pertencem ao próprio usuário.
-- As permissões antes sem fonte suficiente foram decididas por DC-02 e DC-03 (Rodada 4P.1): **não concedidas**. Não resta operação sensível pendente na matriz candidata.
+- As permissões antes sem fonte suficiente foram decididas por DC-02 e DC-03 (Rodada 4P.1): **não concedidas**. A matriz aprovada registra essas restrições por operação.
 
-## 5. Correções do protótipo candidato (D-09, D-13)
+<a id="5-correções-do-protótipo-candidato-d-09-d-13"></a>
+
+## 5. Protótipo de demonstração (D-09, D-13)
 
 Executadas na página "M3 — Protótipo Candidato · Rodada 4P" do arquivo de trabalho. A versão de origem (página `Fluxo Final — CORREÇÕES AUDITORIA` desse arquivo) foi preservada. Detalhes, Node IDs e testes estruturais: [`projeto.md`, seção 15.7](projeto.md#157-protótipo-candidato--rodada-4p).
 
-## 6. Delta físico — versão física candidata V1.1
+<a id="6-delta-físico--versão-física-candidata-v11"></a>
+
+## 6. Delta físico adotado — V1.1 MIG-01
 
 **MIG-01 (revisada na Rodada 4P.1) — Metadados de encerramento da solicitação de troca** (RC-01, RC-02, DC-01):
 
-| Item | Proposta |
+| Item | Especificação física |
 |---|---|
 | Motivo | CANCELADA reúne **quatro** causas: cancelamento pelo solicitante e três invalidações sistêmicas (alteração, cancelamento e encerramento temporal do plantão). Sem metadados, a distinção só existiria na auditoria. Reutilizar `respondido_por_membro_id` e `respondida_em` misturaria encerramento com resposta |
-| Colunas candidatas | `encerramento_motivo VARCHAR(32) NULL` com CHECK (`CANCELADA_SOLICITANTE`, `INVALIDADA_ALTERACAO`, `INVALIDADA_CANCELAMENTO`, `INVALIDADA_ENCERRAMENTO`); `encerramento_origem VARCHAR(10) NULL` com CHECK (`HUMANA`, `SISTEMA`); `encerrada_por_membro_id BIGINT UNSIGNED NULL`; `encerrada_por_usuario_id BIGINT UNSIGNED NULL` (autor do comando que alterou ou cancelou o plantão, quando houver); `encerrada_em DATETIME(6) NULL` |
+| Colunas da MIG-01 | `encerramento_motivo VARCHAR(32) NULL` com CHECK (`CANCELADA_SOLICITANTE`, `INVALIDADA_ALTERACAO`, `INVALIDADA_CANCELAMENTO`, `INVALIDADA_ENCERRAMENTO`); `encerramento_origem VARCHAR(10) NULL` com CHECK (`HUMANA`, `SISTEMA`); `encerrada_por_membro_id BIGINT UNSIGNED NULL`; `encerrada_por_usuario_id BIGINT UNSIGNED NULL` (autor do comando que alterou ou cancelou o plantão, quando houver); `encerrada_em DATETIME(6) NULL` |
 | CHECKs de coerência | (a) `status = 'CANCELADA'` ⇔ `encerramento_motivo`, `encerramento_origem` e `encerrada_em` NOT NULL; (b) `CANCELADA_SOLICITANTE` ⇒ origem `HUMANA` ∧ `encerrada_por_membro_id` NOT NULL (igual ao solicitante, invariante de aplicação); (c) `INVALIDADA_ALTERACAO` e `INVALIDADA_CANCELAMENTO` ⇒ origem `SISTEMA` ∧ `encerrada_por_usuario_id` NOT NULL; (d) `INVALIDADA_ENCERRAMENTO` ⇒ origem `SISTEMA` ∧ autores NULL; (e) status ≠ CANCELADA ⇒ todos NULL |
-| FKs candidatas | `(rede_id, encerrada_por_membro_id)` → `membro_rede (rede_id, membro_id)`, no padrão de `fk_troca_respondente`; `encerrada_por_usuario_id` → `usuario (usuario_id)` |
+| FKs da MIG-01 | `(rede_id, encerrada_por_membro_id)` → `membro_rede (rede_id, membro_id)`, no padrão de `fk_troca_respondente`; `encerrada_por_usuario_id` → `usuario (usuario_id)` |
 | Artefatos reconciliados | **Rodada 4P.3:** SQL V1.1 (nova versão; V1 congelada), `.mwb` V1.1, extração física V1.1, seis vistas EER V1.1, dicionário (anexo) e capítulo 16 (§16.6). O recorte DB-B está no Figma protegido e continua sendo o recorte V1 histórico |
 | Situação | **Rodada 4P.2:** delta produzido e **validado em MySQL 8.0.46 descartável** (20/20 testes de domínio, 2/2 de concorrência), isolado em `entrega/sql-eer/v1-1-candidata-mig01/` (V1.1 candidata: 34 tabelas, 81 FKs, 56 CHECKs). A FK composta do autor membro é redundante com `fk_troca_solicitante` (o CHECK exige igualdade ao solicitante). SQL V1 e `.mwb` V1 inalterados. **Rodada 4P.3:** `.mwb` V1.1 produzido pelo procedimento nativo (Xvfb isolado), com 0 diferenças contra o SQL; MIG-01 revalidada em 8.0.46 e 8.4.11 com comparação da estrutura efetiva e teste da precondição (sem CANCELADAS anteriores) |
 
@@ -219,17 +210,17 @@ Executadas na página "M3 — Protótipo Candidato · Rodada 4P" do arquivo de t
 
 ## 7. Integração nas fontes de trabalho (Rodada 4P.2)
 
-Integração **rastreável** na branch do PR #140, por autorização individual do usuário. Cada destino traz o aviso "Integração candidata — Rodada 4P.2" e remete a este documento; a baseline aprovada foi preservada (30 RF, 3 RNF, 36 US, 125 critérios).
+O PR #140 registra a integração original. A tabela indica os destinos das decisões e preserva a procedência da baseline de 30 RF, 3 RNF, 36 US e 125 critérios.
 
 | Conteúdo | Destino na branch |
 |---|---|
 | RC-01 a RC-07 e efetivação de DC-01 | `docs/02_BUSINESS_RULES/BUSINESS_RULES.md` (seção final) |
 | Matriz por operação O-01 a O-29 (DC-02, DC-03) | `docs/02_BUSINESS_RULES/PERMISSIONS_MATRIX.md` (seção final) |
-| CC-01 a CC-03 | `docs/01_REQUIREMENTS/ACCEPTANCE_CRITERIA.yaml`, bloco `complementary_criteria` (`status: candidate_user_authorized`) |
-| Fluxos candidatos de U-16 e U-17 | `docs/uml/especificacao-para-figma/dominio-B-organizacao/UC-02.md` |
+| CC-01 a CC-03 | `docs/01_REQUIREMENTS/ACCEPTANCE_CRITERIA.yaml`, bloco `complementary_criteria` (proveniência da autorização original; aprovação consolidada no §1) |
+| Fluxos de U-16 e U-17 | `docs/uml/especificacao-para-figma/dominio-B-organizacao/UC-02.md` |
 | Ordem da idempotência, limites transacionais, cancelamento e invalidação | `docs/09_BANCO_DE_DADOS/33_CONTRATO_CONCORRENCIA_ATOMICA.md` |
-| Estados do protótipo candidato | `docs/03_INFORMATION_ARCHITECTURE/SCREEN_STATES.md` |
+| Estados do protótipo de demonstração | `docs/03_INFORMATION_ARCHITECTURE/SCREEN_STATES.md` |
 | Referências UML (MT-01 a MT-04, SQ-IDEM) | `docs/uml/modelagem-geral/README.md` |
 | Estrutura física (MIG-01) | `entrega/sql-eer/v1-1-candidata-mig01/` |
 
-**Não integrado nesta rodada:** `REQUIREMENTS_INDEX.yaml` e `USER_STORIES_INDEX.yaml` (nenhum RF ou US muda); `SCREEN_REGISTRY.yaml` e `STATE_MATRIX.yaml` (registros validados por script, mantidos na baseline); issues do GitHub e do GitLab (nenhuma ação externa). O merge segue dependente de revisão humana.
+**Não integrado nesta rodada:** `REQUIREMENTS_INDEX.yaml` e `USER_STORIES_INDEX.yaml` (nenhum RF ou US muda); `SCREEN_REGISTRY.yaml` e `STATE_MATRIX.yaml` (registros validados por script, mantidos na baseline); issues do GitHub e do GitLab (nenhuma ação externa). A situação administrativa do PR é independente da aprovação da especificação.

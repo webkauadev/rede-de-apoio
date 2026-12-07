@@ -93,9 +93,11 @@ https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html ;
 https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html ;
 https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html .
 
-## Harmonização candidata — idempotência, cancelamento e invalidação (Rodada 4P.2)
+<a id="harmonização-candidata--idempotência-cancelamento-e-invalidação-rodada-4p2"></a>
 
-> **Integração candidata — Rodada 4P.2 (2026-11-30).** Conteúdo integrado na branch `docs/m3-documentacao-base-20261128` (PR #140, Draft) a partir das decisões D-01–D-19 e DC-01–DC-03 e das regras RC-01–RC-07, **autorizadas individualmente pelo usuário (Kauã Fernandes)**. **Não** é aprovação coletiva da equipe, validação da cliente nem homologação docente; a baseline aprovada acima permanece inalterada. Origem e justificativa: [`entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md`](../../entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md).
+## Harmonização aprovada — idempotência, cancelamento e invalidação (Rodada 4P.2)
+
+> **Especificação acadêmica da M3.** A aprovação das decisões técnicas e funcionais da especificação final foi confirmada pelo responsável pelo projeto em nome da equipe. A homologação docente, a avaliação institucional da cliente e a situação do PR #140 têm registros próprios. A baseline anterior conserva seu conteúdo. Origem e justificativa: [`entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md`](../../entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md).
 
 1. **Ordem (RC-06):** os passos 2 e 7 do §4 foram harmonizados com o §3 e com DB-032/C-T11. A autorização vigente é verificada antes de revelar qualquer resultado armazenado; a chave é procurada e o `payload_sha256` comparado **antes** da validação de estado e versão; só uma chave nova segue para bloqueio, revalidação da autorização e validação. Uma repetição legítima de comando já concluído retorna o resultado armazenado, em vez de ser rejeitada pela versão que a própria execução anterior alterou.
 2. **Limites transacionais:** BEGIN antes de procurar a chave; reserva atômica da chave na mesma transação (proposta técnica); ROLLBACK em todas as rejeições ordinárias (estado final CONCLUIDA ou CANCELADA, versão obsoleta, revalidação negada); COMMIT só no sucesso; N03 depois do COMMIT. Nenhum comando fica EM_ANDAMENTO por rejeição ordinária.

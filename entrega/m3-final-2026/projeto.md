@@ -1,22 +1,10 @@
 # PROJETO DE SOFTWARE — Rede de Apoio a Cuidadores de Idosos
 
 **Disciplina:** Fábrica de Software I — IFRO · **Entrega:** Milestone 3 (Final), 2026
-**Equipe:** David Balbino, Ruan Nogueira, Henrique Bonatto e Kauã Fernandes (nomes de exibição no GitLab institucional; ver L35)
-**Cliente:** Giulia — identificada na RFP (cópia arquivada do AVA; ver [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md))
-**Versão:** em elaboração, 2026-11-28 · base `main` @ `51bb001`
+**Equipe:** D.B., R.N., H.B. e K.F. (nomes de exibição no GitLab institucional)
+**Cliente:** Cliente — identificada na RFP (cópia arquivada do AVA; ver [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md))
+**Versão:** encerramento documental da Milestone 3, elaborado a partir de fd81184.
 **Versão navegável:** [portal HTML autocontido](portal/dist/rede-de-apoio-portal.html), gerado a partir deste arquivo (instruções em [portal/README.md](portal/README.md)).
-
-> Documento **em construção**. Nas fontes consultadas, não foi localizada comprovação de homologação acadêmica nem evidência verificável da avaliação da cliente. Requisitos, critérios e regras citados aqui são apresentados a partir das fontes canônicas do repositório. Em caso de divergência, **prevalece a fonte canônica**. A situação de cada capítulo está no [README](README.md#índice-e-situação-das-seções).
-
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIAS L08, L03**
->
-> **Insumo necessário:** evidência verificável da avaliação da cliente e, quando existir, do parecer ou nota do professor.
->
-> **Providência:** a equipe deve informar se a avaliação da cliente já ocorreu e apresentar o registro, ou providenciar sua realização; vincular o registro oficial do professor quando existir.
->
-> **Critério de conclusão:** registros reais, com data e autoria, vinculados à documentação.
->
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
 
 ## Sumário
 
@@ -43,7 +31,7 @@
 21. [Especificação dos casos de uso](#21-especificação-dos-casos-de-uso)
 22. [Matrizes de rastreabilidade](#22-matrizes-de-rastreabilidade)
 23. [Processos e métricas](#23-processos-e-métricas)
-24. [Limitações e pendências](#24-limitações-e-pendências)
+24. [Limitações e delimitação de escopo](#24-limitações-e-delimitação-de-escopo)
 25. [Referências](#25-referências)
 
 ---
@@ -59,7 +47,14 @@ O escopo canônico tem:
 - 36 User Stories (US-001–US-036), com critérios de aceite individuais aprovados por decisão humana explícita registrada no GitHub em 2026-09-15 (P01/#73);
 - 17 telas prototipadas (T01–T17).
 
-A persistência está modelada em MySQL: a V1 histórica tem 34 tabelas e 79 chaves estrangeiras; a versão técnica candidata principal da entrega, V1.1 (MIG-01), tem 34 tabelas, 81 chaves estrangeiras e 56 CHECKs, sujeita à aprovação coletiva (seção 16.6).
+A V1.1 MIG-01 é o modelo físico executável adotado pelo solicitante para a entrega acadêmica da M3. A aprovação das decisões técnicas e funcionais da especificação final foi confirmada pelo responsável pelo projeto em nome da equipe. A V1 compõe o histórico e a revisão estrutural da monitoria permanece uma projeção. A seção 16 identifica os artefatos e suas evidências.
+
+| Item | Detalhes |
+|---|---|
+| Projeto e equipe | Rede de Apoio a Cuidadores de Idosos · D.B., R.N., H.B. e K.F. |
+| Objetivo principal | Centralizar agenda de plantões, diário e histórico do cuidado, conforme R69 e os requisitos do projeto |
+| Benefícios esperados | Melhor continuidade na passagem de plantão e redução do risco de informações perdidas ou de uma dose duplicada. Benefícios propostos pela concepção, sem medição em campo nesta fase |
+| Período acadêmico previsto | Fábrica de Software I, 21/07 a 15/12/2026. Monitoria M3 em 01/12, apresentação em 08/12 e avaliação em 15/12 segundo R68. O calendário arquivado se declara provisório e descreve encontros da disciplina |
 
 ## 2. Introdução
 
@@ -125,6 +120,10 @@ Em 2026-10-09, o solicitante ratificou internamente as decisões técnicas da V1
 
 Detalhes no adendo de [BUSINESS_RULES.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/02_BUSINESS_RULES/BUSINESS_RULES.md#ratificação-operacional-da-v1--2026-10-09).
 
+### Elicitação e consolidação
+
+A [RFP da Rede de Apoio](FONTES_ACADEMICAS_AVA_M3.md#2-fatos-do-projeto-o-que-a-rfp-informa-sobre-o-produto) apresenta o problema da passagem de plantão e propõe perguntas para a conversa inicial sobre rotinas, informações, visibilidade e alertas. A formulação do escopo foi consolidada nos índices de requisitos e histórias, nas regras de negócio, nos critérios aprovados e nas decisões registradas. A [comparação de soluções similares](#7-abrangência-e-sistemas-similares) contextualiza a proposta. A validação em conversa com a cliente consta como declaração do solicitante no capítulo 11.
+
 ## 5. Descrição geral
 
 O aplicativo segue uma interface mobile-first, com largura de referência de 390 px e alvos de toque de no mínimo 48×48 px. O Material Design 3 orienta a experiência do usuário, e a identidade visual é própria da Rede de Apoio ([CLAUDE.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/CLAUDE.md)).
@@ -135,25 +134,25 @@ Telas do protótipo, conforme [SCREEN_REGISTRY.yaml](https://github.com/webkauad
 
 | Tela | Nome | Responsável |
 |---|---|---|
-| T01 | Login | David |
-| T02 | Cadastro de Conta | David |
-| T03 | Home / Visão Geral do Cuidado | Ruan |
-| T04 | Calendário de Cuidados | Ruan |
-| T05 | Detalhamento do Dia | Henrique |
-| T06 | Diário de Cuidados | Kauã |
-| T07 | Histórico de Cuidados | Henrique |
-| T08 | Medicamentos | Henrique |
-| T09 | Tarefas | Ruan |
-| T10 | Consultas e Recomendações | Henrique |
-| T11 | Compromissos | Ruan |
-| T12 | Perfil da Pessoa Idosa | David |
-| T13 | Rede de Cuidado | David |
-| T14 | Contatos Importantes | David |
-| T15 | Informações de Emergência | David |
-| T16 | Preferências de Notificações | Kauã |
-| T17 | Auditoria | Kauã |
+| T01 | Login | D.B. |
+| T02 | Cadastro de Conta | D.B. |
+| T03 | Home / Visão Geral do Cuidado | R.N. |
+| T04 | Calendário de Cuidados | R.N. |
+| T05 | Detalhamento do Dia | H.B. |
+| T06 | Diário de Cuidados | K.F. |
+| T07 | Histórico de Cuidados | H.B. |
+| T08 | Medicamentos | H.B. |
+| T09 | Tarefas | R.N. |
+| T10 | Consultas e Recomendações | H.B. |
+| T11 | Compromissos | R.N. |
+| T12 | Perfil da Pessoa Idosa | D.B. |
+| T13 | Rede de Cuidado | D.B. |
+| T14 | Contatos Importantes | D.B. |
+| T15 | Informações de Emergência | D.B. |
+| T16 | Preferências de Notificações | K.F. |
+| T17 | Auditoria | K.F. |
 
-A fonte registra "Rhuan" como responsável. Aqui se usa a grafia correta, Ruan. A descrição detalhada das telas e dos estados fica para os [capítulos 14](#14-prototipagem) e [15](#15-fluxos-do-protótipo).
+A fonte registra "R.N." como responsável. Aqui se usa a grafia correta, R.N.. A descrição detalhada das telas e dos estados fica para os [capítulos 14](#14-prototipagem) e [15](#15-fluxos-do-protótipo).
 
 ## 6. Usuários, papéis e stakeholders
 
@@ -166,32 +165,18 @@ Fonte: [USERS_AND_ROLES.md](https://github.com/webkauadev/rede-de-apoio/blob/51b
 | **Pessoa Idosa** | Categoria própria (RF30/US-036), somente leitura. Usa a mesma autenticação do aplicativo e define a própria senha. Não tem papéis familiares, não pode ser Plantonista Atual, não escreve nem corrige registros, não administra a rede e não exporta CSV. Acessa T01/T02 e as leituras T03–T15 (em T13, só consulta); T16 e T17 não fazem parte desse modo. |
 | **Plantonista Atual** | **Não é usuário nem perfil.** É uma condição temporária ocupada por um Familiar vinculado ou por um Profissional durante o intervalo de um plantão. |
 
-**Stakeholders:**
+### Partes interessadas e interesses
 
-- **Cliente:** Giulia, identificada na RFP da disciplina (cópia arquivada do AVA, R69; ver [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md)). A RFP não traz sobrenome nem contato e é ponto de partida da elicitação, não aprovação das regras de negócio.
-- **Equipe de desenvolvimento:** David, Ruan, Henrique e Kauã Fernandes.
+| Parte interessada | Papel e interesse | Canal ou referência |
+|---|---|---|
+| Cliente | Cliente, adequação dos requisitos ao problema apresentado | Identificação e vínculo pela RFP (R69). Contato pessoal não consta da cópia arquivada |
+| Pessoa Idosa e rede de cuidado | Consulta autorizada, continuidade do cuidado e coordenação entre familiares e profissionais | RF30, RN-009, matriz de permissões |
+| D.B., R.N., H.B. e K.F. | Equipe acadêmica, especificação, protótipo, modelagem e processo | GitLab institucional e capítulos 10 e 23 |
+| Docência da Fábrica de Software I e IFRO | Orientação, monitoria e avaliação acadêmica | Canal institucional da disciplina. R67, R68 e rubrica M3 |
 
-**Pendente:**
-
-- decidir se uma cópia da RFP será versionada no repositório (a RFP já foi localizada);
-- validar os dados da cliente;
-- identificar os demais stakeholders.
-
-Fontes previstas: a RFP e informações da equipe. Nenhum dado além do nome da cliente foi registrado aqui.
-
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIAS L06, L07**
->
-> **Insumo necessário:** dados autorizados da cliente e lista dos demais stakeholders. A RFP, já localizada, identifica apenas a cliente e o contexto dos cuidadores.
->
-> **Providência:** fornecer os dados validados e decidir sobre o versionamento de uma cópia da RFP; nada deve ser presumido.
->
-> **Critério de conclusão:** dados inseridos neste capítulo, com a RFP como fonte.
->
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
+A identificação segue o nível de detalhe das fontes acadêmicas autorizadas. A participação na rede é tratada como papel ou categoria e não implica identificação de cuidadores reais.
 
 ## 7. Abrangência e sistemas similares
-
-**Situação: parcialmente documentado** (Rodadas 4G e 4G.1). A abrangência vem do escopo canônico já registrado. A comparação cobre os três sistemas indicados, cada um com referência oficial, e ainda aguarda validação da equipe (L15-A).
 
 ### 7.1 Abrangência do sistema
 
@@ -242,16 +227,6 @@ A implementação do aplicativo não faz parte desta entrega.
 | **Itens da página sem requisito correspondente na Rede de Apoio** | Mural, fotos e mensagens entre membros | Mensagens, assistente de IA e área de documentos. O RF23 prevê anexos **contextuais**, sem área principal "Documentos". | Integração com serviços externos de apoio (arrecadação, refeições, vales-presente) |
 | **Referência** | [R64](#25-referências) | [R65](#25-referências) | [R66](#25-referências) |
 
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L15 (subitem L15-A)**
->
-> **Insumo necessário:** validação, pela equipe, da comparação com os três sistemas.
->
-> **Providência:** a equipe revisa a tabela e registra a validação ou os ajustes. Nenhuma funcionalidade foi inferida além do que as páginas oficiais declaram.
->
-> **Critério de conclusão:** comparação validada pela equipe e registrada.
->
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
-
 ## 8. Suposições e dependências
 
 Abaixo estão apenas as suposições, limites e dependências já registrados nas fontes.
@@ -259,7 +234,7 @@ Abaixo estão apenas as suposições, limites e dependências já registrados na
 **Dependências:**
 
 - **GitHub** (`webkauadev/rede-de-apoio`): fonte canônica de requisitos e artefatos técnicos ([AGENTS.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/AGENTS.md), §1).
-- **Figma** (`tcyj2fkTXei2CJbqaRxqCp`, página `Fluxo Final`): fonte do protótipo visual. O repositório tem também um snapshot estático de 2026-10-09 com 26 imagens ([AGENTS.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/AGENTS.md), §12).
+- **Figma** (`arquivo institucional`, página `Fluxo Final`): fonte do protótipo visual. O repositório tem também um snapshot estático de 2026-10-09 com 26 imagens ([AGENTS.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/AGENTS.md), §12).
 - **MySQL 8.4.x** para importar o SQL consolidado e **MySQL Workbench** para abrir o modelo `.mwb` ([relatório SQL+EER](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/entrega/sql-eer/RELATORIO_FINAL.md)).
 - **GitLab institucional**: comprovação acadêmica do processo Kanban.
 
@@ -278,33 +253,30 @@ Abaixo estão apenas as suposições, limites e dependências já registrados na
   - agendamento com horário de verão (DST) ambíguo.
 - As evidências do banco vêm de importação em um ambiente MySQL descartável. Elas comprovam a estrutura SQL, não as regras de negócio ([capítulo 16](#16-modelo-lógico-e-físico-do-banco-de-dados)).
 
-**Pendente:** suposições de negócio e de operação, como contexto de uso e premissas sobre a cliente e os usuários. Fontes previstas: RFP e decisão da equipe.
+As premissas de negócio e de operação são apresentadas a seguir e têm origem na RFP e nas decisões do projeto.
 
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L15 (subitem L15-C)**
->
-> **Insumo necessário:** suposições de negócio e de operação (contexto de uso e premissas sobre a cliente e os usuários).
->
-> **Providência:** a equipe fornece as suposições, com base na RFP e em suas decisões.
->
-> **Critério de conclusão:** suposições inseridas com fonte.
->
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
+### Premissas operacionais do projeto
+
+- A rede de cuidado é organizada em torno da Pessoa Idosa. A existência de uma conta é distinta do vínculo efetivo à rede e das permissões associadas.
+- O Familiar Principal responde pela gestão da rede. Plantões têm contexto temporal e a troca só altera o responsável após aceite válido.
+- Familiares e profissionais consultam ou produzem registros conforme a permissão efetiva. A Pessoa Idosa consulta apenas informações autorizadas do próprio cuidado.
+- Um cuidado sem registro permanece sem comprovação no sistema. A revisão documental usa dados demonstrativos e depende de contribuições humanas para validar uso real.
+
+Fontes: [RFP e diretrizes](FONTES_ACADEMICAS_AVA_M3.md), regras RN-001–RN-011, matriz de permissões e RF30.
 
 ## 9. Estudo de viabilidade
-
-**Situação: parcialmente documentado** (Rodada 4G). Este capítulo reúne **apenas** o que pode ser sustentado pelos documentos do repositório. É uma análise documental: **não demonstra** que o produto funciona. Cada item é classificado como **Fato** (comprovado em fonte versionada), **Hipótese** (plausível, sem comprovação) ou **Pendente** (depende de dado ou decisão).
 
 ### 9.1 Viabilidade técnica
 
 | Item | Classificação | Evidência |
 |---|---|---|
 | Requisitos, critérios de aceite e regras de negócio canônicos e versionados | Fato | Capítulos 11–13; [capítulo 4](#4-concepção-do-sistema) |
-| Protótipo com 17 telas e estados documentados | Fato (snapshot de 09/10/2026) | [Capítulo 14](#14-prototipagem) |
-| Modelo físico SQL V1 com 34 tabelas e 79 FKs, importado em MySQL 8.4.11 descartável, e modelo Workbench com 6 diagramas; V1.1 candidata com 81 FKs e 56 CHECKs, validada em MySQL 8.0.46 e 8.4.11 e sincronizada com o Workbench (seção 16.6) | Fato (validação estrutural) | [Capítulo 16](#16-modelo-lógico-e-físico-do-banco-de-dados) |
+| Protótipo com 17 telas base, estados e jornadas documentados | Fato (página de demonstração e registro de inspeção estrutural) | [Capítulo 14](#14-prototipagem) |
+| Modelo físico SQL V1 com 34 tabelas e 79 FKs, importado em MySQL 8.4.11 descartável, e modelo Workbench com 6 diagramas; V1.1 MIG-01 adotada para a entrega com 81 FKs e 56 CHECKs, validada em MySQL 8.0.46 e 8.4.11 e sincronizada com o Workbench (seção 16.6) | Fato (validação estrutural) | [Capítulo 16](#16-modelo-lógico-e-físico-do-banco-de-dados) |
 | Modelagem UML (atividades, sequência, classes e casos de uso) | Fato (documentada; sem homologação localizada) | Capítulos 17–21 |
 | O repositório tem diretórios de aplicação (`src/`, `tests/`, `package.json`) | Fato (presença) | Raiz do repositório; **não avaliados** nesta documentação |
-| Funcionamento da aplicação, integrações e testes | Pendente | Fora do escopo; a integridade estrutural não comprova comportamento (L21) |
-| Dados pessoais reais, retenção, segurança em produção, sessão e autenticação testadas, MySQL real, backups, controle clínico e agendamento com DST ambíguo | Pendente | Exigem testes e revisão de implantação ([capítulo 8](#8-suposições-e-dependências)) |
+| Funcionamento da aplicação e integrações | Fora do escopo da entrega M3 | A evidência estrutural cobre o protótipo e o modelo de dados (L21) |
+| Operação com dados reais, retenção, segurança, sessão, autenticação, MySQL em produção, backups, controle clínico e agendamento com DST ambíguo | Fora do escopo de validação operacional | Os ensaios com MySQL foram isolados. O [capítulo 8](#8-suposições-e-dependências) delimita as condições de implantação |
 | Vulnerabilidades na CI do aplicativo | Fato (issue aberta) | Issue #135 (L34) |
 
 ### 9.2 Viabilidade operacional
@@ -314,9 +286,9 @@ Abaixo estão apenas as suposições, limites e dependências já registrados na
 | Categorias e papéis definidos: Familiar (Principal, Apoio, Emergência), Profissional da Saúde e Pessoa Idosa somente leitura; Plantonista Atual como condição temporária | Fato | [Capítulo 6](#6-usuários-papéis-e-stakeholders) |
 | A operação depende de rede constituída de forma atômica, com exatamente um Familiar Principal e ao menos um Profissional | Fato (regra V1) | [Capítulo 4](#4-concepção-do-sistema); [U-03](#u-03--cadastrar-perfil-da-pessoa-idosa) |
 | Os lembretes de cuidado (N02) dependem de um responsável designado e elegível no horário, sem envio alternativo | Fato (regra V1) | DB-030 ([U-25](#u-25--registrar-posologia-e-horários)) |
-| Fluxos de navegação documentados em parte das telas | Fato (parcial) | [Capítulo 15](#15-fluxos-do-protótipo) |
-| Permissões de algumas operações (plantões, tarefas, compromissos, medicamentos, consultas e T16) não explícitas na matriz | Pendente | L13 |
-| Adesão dos familiares e profissionais ao uso contínuo e aderência à rotina da cliente | Hipótese | Sem evidência; depende da validação com a cliente (L11) |
+| Fluxos de navegação das 17 telas base e jornadas demonstrativas | Fato (documentação e inspeção estrutural) | [Capítulo 15](#15-fluxos-do-protótipo) |
+| Permissões por operação | Aprovadas pela equipe | Matriz O-01 a O-29, com DC-02 e DC-03 registradas |
+| Adesão dos familiares e profissionais ao uso contínuo e aderência à rotina da cliente | Hipótese | Adesão contínua depende de uso real. A declaração de validação de requisitos está no capítulo 11 |
 
 ### 9.3 Viabilidade econômica
 
@@ -328,56 +300,26 @@ Abaixo estão apenas as suposições, limites e dependências já registrados na
 - **Pessoas:** desenvolvimento, manutenção e suporte.
 - **Proteção de dados:** revisão de segurança e de privacidade.
 
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L15 (subitem L15-B)**
->
-> **Insumo necessário:** dados econômicos reais (custos de infraestrutura, armazenamento, operação e equipe) ou a decisão de tratar a viabilidade econômica apenas qualitativamente, conforme o AVA.
->
-> **Providência:** a equipe fornece os dados ou registra a decisão. Nenhum valor deve ser estimado sem fonte.
->
-> **Critério de conclusão:** fatores econômicos avaliados com fonte, ou decisão registrada.
->
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
-
 ### 9.4 Viabilidade legal e proteção de dados
 
 - **Fato (documental):** os requisitos tratam dados pessoais e de saúde e exigem controle de acesso e rastreabilidade (RNF01, RN-007). A US-035 especifica que as tentativas negadas sejam bloqueadas e auditadas; é comportamento **especificado**, não implementação demonstrada.
 - **Fato:** as fontes registram que a ratificação da V1 **não prova** conformidade com a LGPD, e que o prazo legal de retenção depende de revisão específica antes de produção ([capítulo 8](#8-suposições-e-dependências)).
-- **Pendente:** revisão específica de segurança e de proteção de dados (LGPD). **Nenhuma conformidade jurídica é declarada** nesta documentação.
+- A adoção com dados reais exige revisão de segurança e proteção de dados. A análise de viabilidade desta fase se restringe ao desenho acadêmico.
 
 ### 9.5 Riscos e condicionantes
 
-| Condicionante | Classificação | Pendência |
-|---|---|---|
-| Validação dos requisitos com a cliente | Pendente | L11 |
-| Definição das permissões não explícitas | Pendente | L13 |
-| Conferência do protótipo com o Figma atual | Pendente | L16 |
-| Testes de aplicação, integração e segurança | Pendente (fora do escopo documental) | L21 |
-| Revisão de proteção de dados (LGPD) e política de retenção | Pendente | L15-B |
-| Custos e recursos | Pendente | L15-B |
-| Adesão dos usuários à rotina proposta | Hipótese | L11 |
+Para a fase acadêmica, a combinação de protótipo navegável, especificações e modelo relacional verificável é adequada para avaliar o desenho do sistema. A viabilidade de operação contínua depende de adesão dos usuários, tratamento de dados sensíveis, infraestrutura e manutenção. A declaração do solicitante sobre a validação dos requisitos cobre a conversa com a cliente, com alcance descrito no capítulo 11.
 
-### 9.6 Conclusão condicional
+### 9.6 Conclusão do estudo
 
-As evidências documentais mostram que o projeto tem uma **base documental estruturada**: requisitos e critérios canônicos, protótipo, modelo físico validado estruturalmente e UML documentada. A **consistência integral** dessa base e a **rastreabilidade ponta a ponta** ainda dependem das verificações e decisões pendentes (por exemplo, as ressalvas de requisitos, as lacunas dos casos de uso e os vínculos classe ↔ tabela ausentes; L09, L12 e L24). A viabilidade técnica de **implementação e operação** e as viabilidades econômica e legal **não podem ser afirmadas** com as fontes disponíveis. Elas dependem das pendências da seção 9.5. Esta conclusão é provisória e deve ser revista quando essas pendências forem encerradas.
-
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L15 (subitem L15-B)**
->
-> **Insumo necessário:** encerramento das condicionantes da seção 9.5 e validação do estudo pela equipe.
->
-> **Providência:** a equipe revisa o estudo e fornece os insumos pendentes.
->
-> **Critério de conclusão:** estudo validado e conclusão revista com base nas evidências.
->
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
+O desenho é tecnicamente viável no nível demonstrado pelas especificações e evidências estruturais. A análise econômica é qualitativa: as fontes permitem identificar custos de hospedagem, armazenamento de anexos, manutenção, suporte e segurança, mas não permitem calcular custo total ou retorno financeiro. A adoção operacional e o tratamento de dados reais dependem de validação de campo e das definições aplicáveis à implantação.
 
 ## 10. Metodologia Kanban
-
-**Situação: parcialmente documentado** (M3: missão M3-GITLAB-01, coleta de 28/11/2026, seções 10.1–10.5; semestre: coleta consolidada de 29/11/2026, seção 10.6, Rodada 4M). A coleta das evidências foi concluída; a regularização acadêmica das tarefas continua pendente (L25). Detalhe por tarefa da M3 em [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md).
 
 ### 10.1 Método e plataforma
 
 - **Metodologia:** Kanban, exigido para a FS I (Diretrizes GERAIS §2, [R67](#25-referências)).
-- **Plataforma:** GitLab institucional `fabrica-de-software-i-2026/projeto6`, obrigatório para comprovar o processo. O GitHub continua sendo a base técnica dos artefatos.
+- **Plataforma:** GitLab institucional `projeto institucional`, obrigatório para comprovar o processo. O GitHub continua sendo a base técnica dos artefatos.
 - **Coleta:** somente leitura, por GET autenticado, em 28/11/2026. Horários em America/Porto_Velho (UTC−4).
 
 ### 10.2 Fluxo real do board
@@ -388,42 +330,22 @@ As evidências documentais mostram que o projeto tem uma **base documental estru
 
 ### 10.3 Cadastro e distribuição das 24 tarefas
 
-- **Distribuição:** seis tarefas por integrante — David #255–#260, Ruan #261–#266, Henrique #267–#272 e Kauã #273–#278 —, todas na milestone "Milestone 3 (Final)".
-- **Cadastro:** as 24 issues foram criadas pela conta de Kauã em 11/11/2026, entre 21:32 e 22:01 no horário local (12/11 em UTC), todas sem assignee e com `workflow::Backlog`.
-- **Origem da decisão:** o cadastro administrativo pela conta de Kauã, sem assignee e com atribuição posterior, foi definido no *Manual V2* da equipe (documento recuperado pelo ChatGPT, não versionado neste repositório). A própria descrição de cada issue registra: "Não atribuir Assignee no cadastro. A criação será feita pela conta autenticada @kaua-fernandes".
-- **Divergência a esclarecer com o professor:** a RFP §7 diz que "cada integrante cria e movimenta suas próprias issues". A decisão operacional explica a autoria concentrada, mas **não** substitui nem atende automaticamente essa exigência (L25).
+As 24 tarefas da M3 foram organizadas por domínio no GitLab institucional. O cadastro administrativo ficou concentrado em uma conta. Atribuição, movimentação e encerramento nativo são evidências distintas.
 
 ### 10.4 Responsabilidade planejada × assignee × movimentação
 
-| Integrante | Planejadas | Criadas | Assignee (atribuído por) | Movimentou no board | Label `Closed` | Fechadas nativamente |
-|---|---:|---:|---|---:|---:|---:|
-| David | 6 | 0 | 6 (David) | 6 | 6 | 0 |
-| Ruan | 6 | 0 | 6 (Ruan) | 6 | 6 | 0 |
-| Henrique | 6 | 0 | 6 (Henrique) | 6 | 6 | 0 |
-| Kauã | 6 | 24 | 1 (Kauã) | 2 | 1 | 0 |
-
-Cada integrante atribuiu a si mesmo e movimentou **apenas as próprias tarefas**. As #274–#278 continuam sem assignee, e as #275–#278 nunca saíram de `workflow::Backlog`.
+A matriz da disciplina registra a diferença entre autoria cadastral e contribuição. A consulta individual às evidências pertence ao ambiente institucional. Os indicadores agregados estão no capítulo 23.
 
 ### 10.5 Processo de aceite e validação
 
 - **DoD das issues:** escopo conferido; entrega vinculada na issue; critérios checados; conclusão do revisor designado; comentário final do executor com links; aceite da equipe; só então `workflow::Closed` e fechamento nativo.
 - **Situação observada:** 0 comentários de usuário e 0 merge requests nas 24 issues. Há 12 issues com label `Closed` e checklist 0/9 (#255–#258, #260 e #267–#273), além de checklists marcados sem os comentários que eles exigem (#261–#266).
 
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L25**
->
-> **Insumo necessário:** regularização das tarefas pelos integrantes (comentários com links, pareceres dos revisores e checklists) e esclarecimento do professor sobre a criação concentrada.
->
-> **Providência:** cada integrante segue as ações de [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md#ações-de-regularização-por-integrante). Nenhuma alteração é feita no GitLab por esta documentação.
->
-> **Critério de conclusão:** tarefas regularizadas e validadas, com fechamento nativo registrado.
->
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
-
 ### 10.6 Processo do semestre (M1–M3) — coleta consolidada de 29/11/2026
 
 As seções 10.1–10.5 descrevem as 24 issues da M3 na coleta de 28/11/2026 e são mantidas como registro. Esta seção amplia a visão para o semestre inteiro.
 
-- **Coleta:** somente leitura, por GET autenticado na API do GitLab (projeto 492), com paginação completa, em **29/11/2026 às 15:34** (America/Porto_Velho, UTC−4). Foram lidos issues em todos os estados, eventos de label, de estado e de milestone e notas. A exportação bruta não é publicada; os agregados estão no [acervo de métricas](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/08-metricas/METRICAS_CONSOLIDADAS_SEMESTRE.md) ([JSON](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/08-metricas/METRICAS_CONSOLIDADAS_SEMESTRE.json)).
+- **Coleta:** somente leitura, por GET autenticado na API do GitLab (projeto institucional), com paginação completa, em **29/11/2026 às 15:34** (America/Porto_Velho, UTC−4). Foram lidos issues em todos os estados, eventos de label, de estado e de milestone e notas. A exportação bruta não é publicada; os agregados estão no acervo de métricas (JSON).
 - **População:** **190 issues** (#21–#278, com lacunas na numeração), todas vinculadas a uma das três milestones de grupo do projeto. Nenhuma issue sem milestone e nenhuma transferida entre milestones, o que afasta dupla contagem.
 
 | Milestone (GitLab) | Janela registrada | Issues | Cadastro | Label `workflow::Closed` em 29/11 | Fechadas nativamente em 29/11 |
@@ -435,28 +357,11 @@ As seções 10.1–10.5 descrevem as 24 issues da M3 na coleta de 28/11/2026 e s
 
 **Fechamento e reabertura:** houve um único evento de fechamento nativo no semestre: a #34 (M1) foi fechada em 09/09/2026 às 14:31:33 e reaberta 9 segundos depois pelo mesmo usuário. No momento da coleta, nenhuma issue estava fechada. O tratamento desse evento nas métricas está na [seção 23.7](#237-fechamento-nativo-reabertura-e-convenção-operacional).
 
-**Organização do trabalho:** desde a M1, a equipe divide o trabalho em quatro frentes por domínio: David (rede e apoio), Ruan (organização operacional), Henrique (registros e saúde) e Kauã (controle e rastreabilidade). A Monitoria 1 distribuiu 35 User Stories por afinidade funcional (8 para Kauã e 9 para cada um dos demais), conforme os slides da monitoria no Figma (`5496:542`, `5496:675`).
+**Organização do trabalho:** desde a M1, a equipe divide o trabalho em quatro frentes por domínio: D.B. (rede e apoio), R.N. (organização operacional), H.B. (registros e saúde) e K.F. (controle e rastreabilidade). A Monitoria 1 distribuiu 35 User Stories por afinidade funcional (8 para K.F. e 9 para cada um dos demais), conforme os slides da monitoria no Figma (`5496:542`, `5496:675`).
 
-**Dimensões da contribuição registrada** (contagens do GitLab, sem juízo de esforço):
+**Dimensões da contribuição.** As evidências individuais ficam no ambiente institucional. A evolução da equipe é documentada pelas séries agregadas por milestone.
 
-| Milestone | Autoria das issues | Assignee | Movimentações registradas (adições de `Doing` e `Closed`) |
-|---|---|---|---|
-| M1 | Kauã 19 · David 18 · Ruan 17 · Henrique 16 | Kauã 20 · David 17 · Ruan 17 · Henrique 16 | Ruan 30 · Kauã 28 · David 26 · Henrique 26 |
-| M2 | Kauã 96 | 24 por integrante | 44 por integrante |
-| M3 | Kauã 24 | David 6 · Henrique 6 · Ruan 6 · Kauã 1 · sem assignee 5 | David 12 · Henrique 12 · Ruan 12 · Kauã 5 |
-
-Essas colunas medem coisas diferentes e não se substituem:
-
-- **autoria** é quem criou a issue;
-- **atribuição** é o assignee;
-- **movimentação** é quem moveu a issue no board;
-- **conclusão pelo quadro** é a label `workflow::Closed` (aceite da equipe);
-- **contribuição técnica** são os artefatos e commits no GitHub, **não medidos por integrante** nesta coleta;
-- **validação acadêmica** é o fechamento nativo após validação, que **não ocorreu** em nenhuma issue.
-
-No semestre, as 1.273 notas das issues são todas notas de sistema; **não há comentários de usuário**. Há um único merge request (edição de README, aberto), sem relação com o fluxo do board.
-
-**Ponto de conformidade a esclarecer:** as Diretrizes dizem que "cada integrante é responsável por criar e movimentar suas próprias tarefas; não é permitido que apenas uma pessoa crie e mova todas as tarefas do grupo" (R67 §4; RFP §7). Na M1, a autoria está distribuída entre os quatro integrantes. Na M2 e na M3, **todas as issues foram criadas pela mesma conta**, enquanto a movimentação está distribuída. Na M3, a criação concentrada decorre de decisão operacional da equipe (seção 10.3). O fato é registrado como ponto a esclarecer com o professor (L25), **sem presumir irregularidade definitiva**.
+**Autoria e movimentação na coleta:** as Diretrizes dizem que "cada integrante é responsável por criar e movimentar suas próprias tarefas; não é permitido que apenas uma pessoa crie e mova todas as tarefas do grupo" (R67 §4; RFP §7). Na M1, a autoria está distribuída entre os quatro integrantes. Na M2 e na M3, **todas as issues foram criadas pela mesma conta**, enquanto a movimentação está distribuída. Na M3, a criação concentrada decorre de decisão operacional da equipe (seção 10.3). A matriz acadêmica registra a diferença de autoria e movimentação e preserva os dados observados para avaliação docente.
 
 **Evolução do processo:**
 
@@ -466,7 +371,7 @@ No semestre, as 1.273 notas das issues são todas notas de sistema; **não há c
 
 **Atualização das issues #274 e #275 (coleta de 29/11/2026):** às 15:01, antes da coleta, a #274 recebeu `workflow::Closed` e saiu de `workflow::Doing` (manteve também `workflow::Backlog`), e a #275 entrou em `workflow::Doing` (também com `workflow::Backlog`). As #276–#278 continuavam só com `workflow::Backlog`. A tabela 10.4 reflete a coleta de 28/11 e não foi reescrita.
 
-**GitHub técnico × GitLab acadêmico:** o GitHub `webkauadev/rede-de-apoio` guarda requisitos, artefatos, PRs e a documentação; o GitLab `projeto6` é a plataforma acadêmica obrigatória do processo Kanban (R67 §4–§5). Commits e PRs do GitHub **não** foram usados como evidência do processo acadêmico nesta seção.
+**GitHub técnico × GitLab acadêmico:** o GitHub `webkauadev/rede-de-apoio` guarda requisitos, artefatos, PRs e a documentação; o GitLab `projeto institucional` é a plataforma acadêmica obrigatória do processo Kanban (R67 §4–§5). Commits e PRs do GitHub **não** foram usados como evidência do processo acadêmico nesta seção.
 
 **Limitações das evidências individuais:** a coleta mostra eventos registrados, não esforço nem qualidade; a contribuição técnica por integrante no GitHub não foi medida; a validação acadêmica das tarefas não está registrada. As métricas do processo estão nas [seções 23.6–23.10](#236-coleta-consolidada-do-semestre-29112026).
 
@@ -474,59 +379,51 @@ No semestre, as 1.273 notas das issues são todas notas de sistema; **não há c
 
 Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDEX.yaml](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/01_REQUIREMENTS/REQUIREMENTS_INDEX.yaml), na ordem e com os identificadores originais. Títulos e descrições foram copiados literalmente da fonte, de forma automatizada.
 
-- **Prioridade e estabilidade:** a fonte não registra esses atributos, e nenhum valor é atribuído aqui.
+- **Prioridade e estabilidade:** as tabelas exibem a classificação técnica registrada em D-12. MoSCoW e estabilidade são dimensões separadas. Os registros canônicos não fixam esses valores.
 - **Análise de qualidade:** a análise documental das oito características (correção, precisão, completude, consistência, priorização, verificabilidade, modificabilidade e rastreabilidade) está em [caracteristicas_requisitos.md](caracteristicas_requisitos.md). Ela cobre RF, RNF e US e não é homologação.
-- **Responsável:** a fonte grafa "Rhuan"; aqui se exibe a grafia correta, Ruan, com a forma original indicada.
+- **Responsável:** a fonte grafa "R.N."; aqui se exibe a grafia correta, R.N., com a forma original indicada.
 - **Status `canonical_transversal`:** o requisito não tem User Story própria e não pode ser usado como segunda origem de uma US.
 
 **Rodada 4P:**
 - Ressalvas decididas: Q02 por D-08; Q01, Q03, Q04, Q06, Q07, Q08 e Q09 com interpretações registradas por D-10, sem alterar enunciados ([`caracteristicas_requisitos.md`, seção 7.3](caracteristicas_requisitos.md#73-interpretações-registradas-decisão-d-10-rodada-4p)).
-- Classificação técnica preliminar de prioridade (MoSCoW) e estabilidade preparada por D-12, sem validação ([seção 8.1](caracteristicas_requisitos.md#81-classificação-técnica-preliminar-decisão-d-12-rodada-4p)).
+- D-12 registra a classificação técnica de prioridade (MoSCoW) e estabilidade dos 33 requisitos. As classificações têm autoridade técnica própria, separada do cadastro canônico ([seção 8.1](caracteristicas_requisitos.md#81-classificação-técnica-decisão-d-12-rodada-4p)).
 
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L11**
->
-> **Insumo necessário:** validação do conjunto RF/RNF e da classificação preliminar com a cliente.
->
-> **Providência:** registrar a validação, com data e forma.
->
-> **Critério de conclusão:** validação registrada. Nenhuma prioridade é apresentada como acordada antes disso.
->
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
+**Validação dos requisitos com a cliente.** K.F., solicitante e integrante da equipe, declarou que conversou com a cliente e que a validação dos requisitos foi resolvida. Esse é um registro de declaração do integrante. A conversa e seu resultado não foram acompanhados de ata, assinatura, data confirmada, formulário ou nota nesta entrega. A avaliação institucional da cliente tem instrumento próprio.
 
 ### 11.1 Visão geral
 
-| RF | Título | Status | User Stories |
-|---|---|---|---|
-| [RF01](#rf01--cadastrar-conta-de-acesso) | Cadastrar conta de acesso | `canonical` | US-001 |
-| [RF02](#rf02--autenticar-se) | Autenticar-se | `canonical` | US-002 |
-| [RF03](#rf03--manter-perfil-da-pessoa-idosa) | Manter perfil da pessoa idosa | `canonical` | US-003, US-004 |
-| [RF04](#rf04--vinculardesvincular-membros) | Vincular/desvincular membros | `canonical` | US-005, US-006 |
-| [RF05](#rf05--gerenciar-papéis-acumuláveis-e-permissões) | Gerenciar papéis acumuláveis e permissões | `canonical` | US-007 |
-| [RF06](#rf06--gerenciar-plantões) | Gerenciar plantões | `canonical` | US-008 |
-| [RF07](#rf07--consultar-calendário-e-histórico-diário) | Consultar calendário e histórico diário | `canonical` | US-009, US-010 |
-| [RF08](#rf08--atribuir-plantonista) | Atribuir plantonista | `canonical` | US-011 |
-| [RF09](#rf09--solicitarregistrar-troca-de-plantão) | Solicitar/registrar troca de plantão | `canonical` | US-012, US-013 |
-| [RF10](#rf10--notificar-eventos-de-plantão) | Notificar eventos de plantão | `canonical` | US-014 |
-| [RF11](#rf11--registrar-diário) | Registrar diário | `canonical` | US-015 |
-| [RF12](#rf12--consultar-histórico) | Consultar histórico | `canonical` | US-016 |
-| [RF13](#rf13--identificar-autoria-e-datahora) | Identificar autoria e data/hora | `canonical_transversal` | — (transversal) |
-| [RF14](#rf14--cadastrar-medicamentos) | Cadastrar medicamentos | `canonical` | US-017 |
-| [RF15](#rf15--registrar-posologia-e-horários) | Registrar posologia e horários | `canonical` | US-018 |
-| [RF16](#rf16--registrar-administração-de-medicamento) | Registrar administração de medicamento | `canonical` | US-019 |
-| [RF17](#rf17--lembrete-obrigatório-de-cuidado-programado-ao-plantonista) | Lembrete obrigatório de cuidado programado ao plantonista | `canonical` | US-020 |
-| [RF18](#rf18--registrar-sintomas-e-intercorrências) | Registrar sintomas e intercorrências | `canonical` | US-021 |
-| [RF19](#rf19--registrar-consultas-e-recomendações) | Registrar consultas e recomendações | `canonical` | US-022 |
-| [RF20](#rf20--registrar-compromissos) | Registrar compromissos | `canonical` | US-023 |
-| [RF21](#rf21--gerenciar-tarefas) | Gerenciar tarefas | `canonical` | US-024, US-025 |
-| [RF22](#rf22--manter-contatos-importantes) | Manter contatos importantes | `canonical` | US-026 |
-| [RF23](#rf23--anexar-documentos-e-imagens) | Anexar documentos e imagens | `canonical` | US-027 |
-| [RF24](#rf24--consultar-informações-de-emergência) | Consultar informações de emergência | `canonical` | US-028 |
-| [RF25](#rf25--notificar-registrosações-realizados) | Notificar registros/ações realizados | `canonical` | US-029 |
-| [RF26](#rf26--alertar-atraso-após-15-minutos) | Alertar atraso após 15 minutos | `canonical` | US-030 |
-| [RF27](#rf27--preferências-de-notificações-opcionais) | Preferências de notificações opcionais | `canonical` | US-031 |
-| [RF28](#rf28--exportar-históricos-em-csv) | Exportar históricos em CSV | `canonical` | US-032 |
-| [RF29](#rf29--consultar-log-de-auditoria) | Consultar log de auditoria | `canonical` | US-033 |
-| [RF30](#rf30--permitir-acesso-de-consulta-à-pessoa-idosa) | Permitir acesso de consulta à Pessoa Idosa | `canonical` | US-036 |
+| RF | Título | Status | User Stories | Prioridade D-12 | Estabilidade D-12 |
+|---|---|---|---|---|---|
+| [RF01](#rf01--cadastrar-conta-de-acesso) | Cadastrar conta de acesso | `canonical` | US-001 | Must | Média |
+| [RF02](#rf02--autenticar-se) | Autenticar-se | `canonical` | US-002 | Must | Alta |
+| [RF03](#rf03--manter-perfil-da-pessoa-idosa) | Manter perfil da pessoa idosa | `canonical` | US-003, US-004 | Must | Alta |
+| [RF04](#rf04--vinculardesvincular-membros) | Vincular/desvincular membros | `canonical` | US-005, US-006 | Must | Alta |
+| [RF05](#rf05--gerenciar-papéis-acumuláveis-e-permissões) | Gerenciar papéis acumuláveis e permissões | `canonical` | US-007 | Must | Média |
+| [RF06](#rf06--gerenciar-plantões) | Gerenciar plantões | `canonical` | US-008 | Must | Média |
+| [RF07](#rf07--consultar-calendário-e-histórico-diário) | Consultar calendário e histórico diário | `canonical` | US-009, US-010 | Must | Alta |
+| [RF08](#rf08--atribuir-plantonista) | Atribuir plantonista | `canonical` | US-011 | Must | Alta |
+| [RF09](#rf09--solicitarregistrar-troca-de-plantão) | Solicitar/registrar troca de plantão | `canonical` | US-012, US-013 | Should | Baixa |
+| [RF10](#rf10--notificar-eventos-de-plantão) | Notificar eventos de plantão | `canonical` | US-014 | Should | Alta |
+| [RF11](#rf11--registrar-diário) | Registrar diário | `canonical` | US-015 | Must | Média |
+| [RF12](#rf12--consultar-histórico) | Consultar histórico | `canonical` | US-016 | Must | Alta |
+| [RF13](#rf13--identificar-autoria-e-datahora) | Identificar autoria e data/hora | `canonical_transversal` | — (transversal) | Must | Média |
+| [RF14](#rf14--cadastrar-medicamentos) | Cadastrar medicamentos | `canonical` | US-017 | Must | Média |
+| [RF15](#rf15--registrar-posologia-e-horários) | Registrar posologia e horários | `canonical` | US-018 | Should | Média |
+| [RF16](#rf16--registrar-administração-de-medicamento) | Registrar administração de medicamento | `canonical` | US-019 | Must | Média |
+| [RF17](#rf17--lembrete-obrigatório-de-cuidado-programado-ao-plantonista) | Lembrete obrigatório de cuidado programado ao plantonista | `canonical` | US-020 | Should | Média |
+| [RF18](#rf18--registrar-sintomas-e-intercorrências) | Registrar sintomas e intercorrências | `canonical` | US-021 | Should | Alta |
+| [RF19](#rf19--registrar-consultas-e-recomendações) | Registrar consultas e recomendações | `canonical` | US-022 | Should | Alta |
+| [RF20](#rf20--registrar-compromissos) | Registrar compromissos | `canonical` | US-023 | Should | Média |
+| [RF21](#rf21--gerenciar-tarefas) | Gerenciar tarefas | `canonical` | US-024, US-025 | Should | Alta |
+| [RF22](#rf22--manter-contatos-importantes) | Manter contatos importantes | `canonical` | US-026 | Could | Alta |
+| [RF23](#rf23--anexar-documentos-e-imagens) | Anexar documentos e imagens | `canonical` | US-027 | Could | Alta |
+| [RF24](#rf24--consultar-informações-de-emergência) | Consultar informações de emergência | `canonical` | US-028 | Should | Média |
+| [RF25](#rf25--notificar-registrosações-realizados) | Notificar registros/ações realizados | `canonical` | US-029 | Could | Média |
+| [RF26](#rf26--alertar-atraso-após-15-minutos) | Alertar atraso após 15 minutos | `canonical` | US-030 | Should | Alta |
+| [RF27](#rf27--preferências-de-notificações-opcionais) | Preferências de notificações opcionais | `canonical` | US-031 | Could | Alta |
+| [RF28](#rf28--exportar-históricos-em-csv) | Exportar históricos em CSV | `canonical` | US-032 | Could | Alta |
+| [RF29](#rf29--consultar-log-de-auditoria) | Consultar log de auditoria | `canonical` | US-033 | Should | Média |
+| [RF30](#rf30--permitir-acesso-de-consulta-à-pessoa-idosa) | Permitir acesso de consulta à Pessoa Idosa | `canonical` | US-036 | Should | Alta |
 
 ### 11.2 Especificação
 
@@ -534,7 +431,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir o cadastro de uma conta de acesso ao sistema para usuários autorizados. A conta deve permitir autenticação posterior e não deve expor informações sensíveis.
 - **Issue de origem:** #5
-- **Responsável registrado:** David
+- **Responsável registrado:** D.B.
 - **User Stories vinculadas:** [US-001](#us-001--cadastrar-conta)
 - **Status canônico:** `canonical`
 
@@ -542,7 +439,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir que um usuário com conta válida se autentique no aplicativo. Credenciais inválidas devem gerar feedback sem revelar dados sensíveis.
 - **Issue de origem:** #6
-- **Responsável registrado:** David
+- **Responsável registrado:** D.B.
 - **User Stories vinculadas:** [US-002](#us-002--entrar)
 - **Status canônico:** `canonical`
 
@@ -550,7 +447,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir cadastrar e atualizar os dados do perfil da pessoa idosa vinculada à rede de cuidado.
 - **Issue de origem:** #7
-- **Responsável registrado:** David
+- **Responsável registrado:** D.B.
 - **User Stories vinculadas:** [US-003](#us-003--cadastrar-pessoa-idosa), [US-004](#us-004--atualizar-perfil)
 - **Status canônico:** `canonical`
 
@@ -558,7 +455,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir vincular e desvincular membros da rede de cuidado sem apagar o histórico de ações já registradas.
 - **Issue de origem:** #8
-- **Responsável registrado:** David
+- **Responsável registrado:** D.B.
 - **User Stories vinculadas:** [US-005](#us-005--vincular-membro), [US-006](#us-006--desvincular-membro)
 - **Status canônico:** `canonical`
 
@@ -566,7 +463,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir gerenciar os papéis familiares de Principal, Apoio e Emergência, respeitando a existência de exatamente um Principal ativo. A permissão efetiva resulta da união das permissões positivas dos papéis acumulados, preservadas condições contextuais e restrições explícitas.
 - **Issue de origem:** #9
-- **Responsável registrado:** David
+- **Responsável registrado:** D.B.
 - **User Stories vinculadas:** [US-007](#us-007--gerenciar-papéis-acumuláveis)
 - **Status canônico:** `canonical`
 
@@ -574,7 +471,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir criar, alterar e cancelar plantões.
 - **Issue de origem:** #10
-- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Responsável registrado:** R.N. (registrado na fonte como "R.N.")
 - **User Stories vinculadas:** [US-008](#us-008--criaralterarcancelar-plantão)
 - **Status canônico:** `canonical`
 
@@ -582,7 +479,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir consultar a escala por calendário e acessar os detalhes/histórico de determinado dia.
 - **Issue de origem:** #11
-- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Responsável registrado:** R.N. (registrado na fonte como "R.N.")
 - **User Stories vinculadas:** [US-009](#us-009--consultar-escala-calendário), [US-010](#us-010--consultar-detalheshistórico-de-um-dia)
 - **Status canônico:** `canonical`
 
@@ -590,7 +487,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir atribuir o responsável por um intervalo de plantão. Plantonista Atual é condição temporária, não papel permanente.
 - **Issue de origem:** #12
-- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Responsável registrado:** R.N. (registrado na fonte como "R.N.")
 - **User Stories vinculadas:** [US-011](#us-011--atribuir-plantonista)
 - **Status canônico:** `canonical`
 
@@ -598,7 +495,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir solicitar, aceitar/recusar e registrar a troca de plantões entre usuários elegíveis.
 - **Issue de origem:** #13
-- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Responsável registrado:** R.N. (registrado na fonte como "R.N.")
 - **User Stories vinculadas:** [US-012](#us-012--solicitar-troca), [US-013](#us-013--responder-troca)
 - **Status canônico:** `canonical`
 
@@ -606,7 +503,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Notificar usuário afetado e Familiar Principal quando houver atribuição, alteração, cancelamento ou troca de plantão. A superfície é feedback transitório global com destino contextual em T04.
 - **Issue de origem:** #14
-- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Responsável registrado:** R.N. (registrado na fonte como "R.N.")
 - **User Stories vinculadas:** [US-014](#us-014--receber-avisos-de-mudanças-no-plantão)
 - **Status canônico:** `canonical`
 
@@ -614,7 +511,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir registrar ocorrências no Diário de Cuidados, com autoria, data/hora e preservação histórica.
 - **Issue de origem:** #15
-- **Responsável registrado:** David
+- **Responsável registrado:** D.B.
 - **User Stories vinculadas:** [US-015](#us-015--registrar-ocorrência-no-diário)
 - **Status canônico:** `canonical`
 
@@ -622,7 +519,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir consultar o histórico de registros de cuidado.
 - **Issue de origem:** #16
-- **Responsável registrado:** David
+- **Responsável registrado:** D.B.
 - **User Stories vinculadas:** [US-016](#us-016--consultar-histórico)
 - **Status canônico:** `canonical`
 
@@ -630,7 +527,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Todo registro relevante deve identificar autor e data/hora. É transversal e não deve ser usado como segunda origem de uma US.
 - **Issue de origem:** #17
-- **Responsável registrado:** Henrique
+- **Responsável registrado:** H.B.
 - **User Stories vinculadas:** — (requisito transversal, sem US própria)
 - **Status canônico:** `canonical_transversal`
 
@@ -638,7 +535,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir cadastrar medicamentos relacionados ao cuidado.
 - **Issue de origem:** #18
-- **Responsável registrado:** Henrique
+- **Responsável registrado:** H.B.
 - **User Stories vinculadas:** [US-017](#us-017--cadastrar-medicamento)
 - **Status canônico:** `canonical`
 
@@ -646,7 +543,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir registrar posologia e horários previstos de medicamentos.
 - **Issue de origem:** #19
-- **Responsável registrado:** Henrique
+- **Responsável registrado:** H.B.
 - **User Stories vinculadas:** [US-018](#us-018--registrar-posologiahorários)
 - **Status canônico:** `canonical`
 
@@ -654,7 +551,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir registrar uma administração de medicamento, incluindo executor e horário real quando aplicável.
 - **Issue de origem:** #20
-- **Responsável registrado:** Henrique
+- **Responsável registrado:** H.B.
 - **User Stories vinculadas:** [US-019](#us-019--registrar-administração-de-medicamento)
 - **Status canônico:** `canonical`
 
@@ -662,7 +559,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Enviar lembrete obrigatório no horário previsto ao usuário que estiver ocupando a condição de Plantonista Atual. A superfície é feedback transitório global com destino contextual em T05.
 - **Issue de origem:** #21
-- **Responsável registrado:** Henrique
+- **Responsável registrado:** H.B.
 - **User Stories vinculadas:** [US-020](#us-020--receber-lembrete-obrigatório)
 - **Status canônico:** `canonical`
 
@@ -670,7 +567,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir registrar sintomas e intercorrências espontâneas. Sintoma espontâneo não é classificado como atraso.
 - **Issue de origem:** #22
-- **Responsável registrado:** Henrique
+- **Responsável registrado:** H.B.
 - **User Stories vinculadas:** [US-021](#us-021--registrar-sintomaintercorrência)
 - **Status canônico:** `canonical`
 
@@ -678,7 +575,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir registrar consultas realizadas e recomendações relacionadas à saúde.
 - **Issue de origem:** #23
-- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Responsável registrado:** R.N. (registrado na fonte como "R.N.")
 - **User Stories vinculadas:** [US-022](#us-022--registrar-consultarecomendação)
 - **Status canônico:** `canonical`
 
@@ -686,7 +583,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir registrar compromissos planejados relacionados ao cuidado.
 - **Issue de origem:** #24
-- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Responsável registrado:** R.N. (registrado na fonte como "R.N.")
 - **User Stories vinculadas:** [US-023](#us-023--registrar-compromisso)
 - **Status canônico:** `canonical`
 
@@ -694,7 +591,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir criar, atribuir e concluir tarefas de cuidado.
 - **Issue de origem:** #25
-- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Responsável registrado:** R.N. (registrado na fonte como "R.N.")
 - **User Stories vinculadas:** [US-024](#us-024--criaratribuir-tarefa), [US-025](#us-025--concluir-tarefa)
 - **Status canônico:** `canonical`
 
@@ -702,7 +599,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir cadastrar e manter contatos importantes relacionados ao cuidado.
 - **Issue de origem:** #26
-- **Responsável registrado:** David
+- **Responsável registrado:** D.B.
 - **User Stories vinculadas:** [US-026](#us-026--manter-contatos-importantes)
 - **Status canônico:** `canonical`
 
@@ -710,7 +607,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir anexar documentos/imagens de forma contextual. Não criar área principal Documentos.
 - **Issue de origem:** #27
-- **Responsável registrado:** Henrique
+- **Responsável registrado:** H.B.
 - **User Stories vinculadas:** [US-027](#us-027--anexar-documentoimagem)
 - **Status canônico:** `canonical`
 
@@ -718,7 +615,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir consultar rapidamente informações importantes em situação de emergência.
 - **Issue de origem:** #28
-- **Responsável registrado:** David
+- **Responsável registrado:** D.B.
 - **User Stories vinculadas:** [US-028](#us-028--consultar-informações-de-emergência)
 - **Status canônico:** `canonical`
 
@@ -726,7 +623,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Notificar que um cuidado/ação foi registrado. Familiar Principal obrigatório; demais elegíveis configuráveis. A superfície é feedback transitório global com destino contextual em T05 ou T07.
 - **Issue de origem:** #29
-- **Responsável registrado:** Kauã
+- **Responsável registrado:** K.F.
 - **User Stories vinculadas:** [US-029](#us-029--receber-notificação-de-cuidado-realizado)
 - **Status canônico:** `canonical`
 
@@ -734,7 +631,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Alertar quando ação programada permanecer sem registro por 15 minutos. Sem registro não comprova que o cuidado não ocorreu. A superfície é feedback transitório global com destino contextual em T05 e pode refletir resumo operacional em T03.
 - **Issue de origem:** #30
-- **Responsável registrado:** Kauã
+- **Responsável registrado:** K.F.
 - **User Stories vinculadas:** [US-030](#us-030--receber-alerta-de-atraso-após-15-min)
 - **Status canônico:** `canonical`
 
@@ -742,7 +639,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir configurar apenas notificações opcionais. Eventos obrigatórios não podem ser desligados.
 - **Issue de origem:** #31
-- **Responsável registrado:** Kauã
+- **Responsável registrado:** K.F.
 - **User Stories vinculadas:** [US-031](#us-031--configurar-notificações-opcionais)
 - **Status canônico:** `canonical`
 
@@ -750,7 +647,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir ao Familiar Principal exportar, de forma contextual em T07, o histórico autorizado da Pessoa Idosa selecionada em CSV. A exportação deve ser auditada.
 - **Issue de origem:** #32
-- **Responsável registrado:** Kauã
+- **Responsável registrado:** K.F.
 - **User Stories vinculadas:** [US-032](#us-032--exportar-históricos-csv)
 - **Status canônico:** `canonical`
 
@@ -758,7 +655,7 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir consultar o log de auditoria conforme permissão, registrando usuário, categoria/papéis, pessoa idosa, data/hora, operação, recurso e resultado.
 - **Issue de origem:** #33
-- **Responsável registrado:** Kauã
+- **Responsável registrado:** K.F.
 - **User Stories vinculadas:** [US-033](#us-033--consultar-log-de-auditoria)
 - **Status canônico:** `canonical`
 
@@ -766,25 +663,25 @@ Transcrição fiel dos 30 requisitos funcionais canônicos de [REQUIREMENTS_INDE
 
 - **Descrição:** Permitir que a Pessoa Idosa use a mesma autenticação do aplicativo e consulte, em modo somente leitura, informações autorizadas relacionadas ao próprio cuidado, sem papéis familiares, sem Plantonista Atual, sem escrita/administração e sem exportação CSV na primeira versão.
 - **Issue de origem:** #34
-- **Responsável registrado:** David
+- **Responsável registrado:** D.B.
 - **User Stories vinculadas:** [US-036](#us-036--acessar-informações-do-próprio-cuidado)
 - **Status canônico:** `canonical`
 
 ## 12. Requisitos não funcionais
 
-Transcrição fiel dos 3 requisitos não funcionais canônicos de [REQUIREMENTS_INDEX.yaml](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/01_REQUIREMENTS/REQUIREMENTS_INDEX.yaml). Valem as mesmas regras do [capítulo 11](#11-requisitos-funcionais): sem prioridade atribuída e com o responsável normalizado.
+Transcrição fiel dos 3 requisitos não funcionais canônicos de [REQUIREMENTS_INDEX.yaml](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/01_REQUIREMENTS/REQUIREMENTS_INDEX.yaml). Valem as regras do [capítulo 11](#11-requisitos-funcionais) para a classificação técnica D-12 e a grafia dos nomes.
 
-| RNF | Título | Status | User Story de origem |
-|---|---|---|---|
-| [RNF01](#rnf01--controle-de-acesso-a-dados-pessoais-e-de-saúde) | Controle de acesso a dados pessoais e de saúde | `canonical` | US-035 |
-| [RNF02](#rnf02--imutabilidade-e-correção-versionada) | Imutabilidade e correção versionada | `canonical` | US-034 |
-| [RNF03](#rnf03--trilha-de-auditoria-rastreável-e-preservada) | Trilha de auditoria rastreável e preservada | `canonical_transversal` | — (transversal) |
+| RNF | Título | Status | User Story de origem | Prioridade D-12 | Estabilidade D-12 |
+|---|---|---|---|---|---|
+| [RNF01](#rnf01--controle-de-acesso-a-dados-pessoais-e-de-saúde) | Controle de acesso a dados pessoais e de saúde | `canonical` | US-035 | Must | Alta |
+| [RNF02](#rnf02--imutabilidade-e-correção-versionada) | Imutabilidade e correção versionada | `canonical` | US-034 | Must | Alta |
+| [RNF03](#rnf03--trilha-de-auditoria-rastreável-e-preservada) | Trilha de auditoria rastreável e preservada | `canonical_transversal` | — (transversal) | Must | Média |
 
 #### RNF01 — Controle de acesso a dados pessoais e de saúde
 
 - **Descrição:** Garantir acesso a informações pessoais e de saúde somente por usuários autorizados; tentativas não autorizadas devem ser bloqueadas e registradas.
 - **Issue de origem:** #35
-- **Responsável registrado:** Kauã
+- **Responsável registrado:** K.F.
 - **User Stories vinculadas:** [US-035](#us-035--bloquear-e-registrar-acesso-não-autorizado)
 - **Status canônico:** `canonical`
 
@@ -792,7 +689,7 @@ Transcrição fiel dos 3 requisitos não funcionais canônicos de [REQUIREMENTS_
 
 - **Descrição:** Registros de cuidado não são sobrescritos nem apagados; correções geram novo registro vinculado ao original, preservando autoria, data/hora e histórico.
 - **Issue de origem:** #82
-- **Responsável registrado:** Kauã
+- **Responsável registrado:** K.F.
 - **User Stories vinculadas:** [US-034](#us-034--corrigir-registro-sem-apagar-original)
 - **Status canônico:** `canonical`
 
@@ -800,7 +697,7 @@ Transcrição fiel dos 3 requisitos não funcionais canônicos de [REQUIREMENTS_
 
 - **Descrição:** Operações relevantes produzem trilha de auditoria preservada e rastreável; influencia RF29/US-033 sem se tornar segunda origem.
 - **Issue de origem:** #36
-- **Responsável registrado:** Kauã
+- **Responsável registrado:** K.F.
 - **User Stories vinculadas:** — (requisito transversal, sem US própria)
 - **Status canônico:** `canonical_transversal`
 - **Caráter transversal:** RNF03 influencia outras histórias e critérios, mas **não** é origem de nenhuma US.
@@ -827,42 +724,42 @@ Transcrição fiel das 36 User Stories de [USER_STORIES_INDEX.yaml](https://gith
 
 | US | Título | Origem | Responsável | Telas | Critérios |
 |---|---|---|---|---|---|
-| [US-001](#us-001--cadastrar-conta) | Cadastrar conta | RF01 | David | T02 | 3 |
-| [US-002](#us-002--entrar) | Entrar | RF02 | David | T01 | 3 |
-| [US-003](#us-003--cadastrar-pessoa-idosa) | Cadastrar pessoa idosa | RF03 | David | T12 | 3 |
-| [US-004](#us-004--atualizar-perfil) | Atualizar perfil | RF03 | David | T12 | 3 |
-| [US-005](#us-005--vincular-membro) | Vincular membro | RF04 | David | T13 | 3 |
-| [US-006](#us-006--desvincular-membro) | Desvincular membro | RF04 | David | T13 | 3 |
-| [US-007](#us-007--gerenciar-papéis-acumuláveis) | Gerenciar papéis acumuláveis | RF05 | David | T13 | 4 |
-| [US-008](#us-008--criaralterarcancelar-plantão) | Criar/alterar/cancelar plantão | RF06 | Ruan | T04 | 4 |
-| [US-009](#us-009--consultar-escala-calendário) | Consultar escala calendário | RF07 | Ruan | T04, T03 | 3 |
-| [US-010](#us-010--consultar-detalheshistórico-de-um-dia) | Consultar detalhes/histórico de um dia | RF07 | Henrique | T05 | 3 |
-| [US-011](#us-011--atribuir-plantonista) | Atribuir plantonista | RF08 | Ruan | T04, T13 | 4 |
-| [US-012](#us-012--solicitar-troca) | Solicitar troca | RF09 | Ruan | — | 3 |
-| [US-013](#us-013--responder-troca) | Responder troca | RF09 | Ruan | — | 3 |
-| [US-014](#us-014--receber-avisos-de-mudanças-no-plantão) | Receber avisos de mudanças no plantão | RF10 | Ruan | T04 | 4 |
-| [US-015](#us-015--registrar-ocorrência-no-diário) | Registrar ocorrência no diário | RF11 | Kauã | T06 | 4 |
-| [US-016](#us-016--consultar-histórico) | Consultar histórico | RF12 | Henrique | T07 | 3 |
-| [US-017](#us-017--cadastrar-medicamento) | Cadastrar medicamento | RF14 | Henrique | T08 | 3 |
-| [US-018](#us-018--registrar-posologiahorários) | Registrar posologia/horários | RF15 | Henrique | T08 | 3 |
-| [US-019](#us-019--registrar-administração-de-medicamento) | Registrar administração de medicamento | RF16 | Henrique | T08, T05 | 4 |
-| [US-020](#us-020--receber-lembrete-obrigatório) | Receber lembrete obrigatório | RF17 | Henrique | T03, T08, T09 | 4 |
-| [US-021](#us-021--registrar-sintomaintercorrência) | Registrar sintoma/intercorrência | RF18 | Henrique | T06, T05 | 4 |
-| [US-022](#us-022--registrar-consultarecomendação) | Registrar consulta/recomendação | RF19 | Henrique | T10 | 3 |
-| [US-023](#us-023--registrar-compromisso) | Registrar compromisso | RF20 | Ruan | T11, T05 | 3 |
-| [US-024](#us-024--criaratribuir-tarefa) | Criar/atribuir tarefa | RF21 | Ruan | T09 | 4 |
-| [US-025](#us-025--concluir-tarefa) | Concluir tarefa | RF21 | Ruan | T09, T05 | 3 |
-| [US-026](#us-026--manter-contatos-importantes) | Manter contatos importantes | RF22 | David | T14 | 3 |
-| [US-027](#us-027--anexar-documentoimagem) | Anexar documento/imagem | RF23 | Henrique | T06, T10 | 3 |
-| [US-028](#us-028--consultar-informações-de-emergência) | Consultar informações de emergência | RF24 | David | T15 | 3 |
-| [US-029](#us-029--receber-notificação-de-cuidado-realizado) | Receber notificação de cuidado realizado | RF25 | Kauã | T03 | 4 |
-| [US-030](#us-030--receber-alerta-de-atraso-após-15-min) | Receber alerta de atraso após 15 min | RF26 | Kauã | T03, T05, T09 | 4 |
-| [US-031](#us-031--configurar-notificações-opcionais) | Configurar notificações opcionais | RF27 | Kauã | T16 | 3 |
-| [US-032](#us-032--exportar-históricos-csv) | Exportar históricos CSV | RF28 | Kauã | T07 | 4 |
-| [US-033](#us-033--consultar-log-de-auditoria) | Consultar log de auditoria | RF29 | Kauã | T17 | 4 |
-| [US-034](#us-034--corrigir-registro-sem-apagar-original) | Corrigir registro sem apagar original | RNF02 | Kauã | T06, T07 | 4 |
-| [US-035](#us-035--bloquear-e-registrar-acesso-não-autorizado) | Bloquear e registrar acesso não autorizado | RNF01 | Kauã | T17 | 4 |
-| [US-036](#us-036--acessar-informações-do-próprio-cuidado) | Acessar informações do próprio cuidado | RF30 | David | T01, T02, T12 | 5 |
+| [US-001](#us-001--cadastrar-conta) | Cadastrar conta | RF01 | D.B. | T02 | 3 |
+| [US-002](#us-002--entrar) | Entrar | RF02 | D.B. | T01 | 3 |
+| [US-003](#us-003--cadastrar-pessoa-idosa) | Cadastrar pessoa idosa | RF03 | D.B. | T12 | 3 |
+| [US-004](#us-004--atualizar-perfil) | Atualizar perfil | RF03 | D.B. | T12 | 3 |
+| [US-005](#us-005--vincular-membro) | Vincular membro | RF04 | D.B. | T13 | 3 |
+| [US-006](#us-006--desvincular-membro) | Desvincular membro | RF04 | D.B. | T13 | 3 |
+| [US-007](#us-007--gerenciar-papéis-acumuláveis) | Gerenciar papéis acumuláveis | RF05 | D.B. | T13 | 4 |
+| [US-008](#us-008--criaralterarcancelar-plantão) | Criar/alterar/cancelar plantão | RF06 | R.N. | T04 | 4 |
+| [US-009](#us-009--consultar-escala-calendário) | Consultar escala calendário | RF07 | R.N. | T04, T03 | 3 |
+| [US-010](#us-010--consultar-detalheshistórico-de-um-dia) | Consultar detalhes/histórico de um dia | RF07 | H.B. | T05 | 3 |
+| [US-011](#us-011--atribuir-plantonista) | Atribuir plantonista | RF08 | R.N. | T04, T13 | 4 |
+| [US-012](#us-012--solicitar-troca) | Solicitar troca | RF09 | R.N. | — | 3 |
+| [US-013](#us-013--responder-troca) | Responder troca | RF09 | R.N. | — | 3 |
+| [US-014](#us-014--receber-avisos-de-mudanças-no-plantão) | Receber avisos de mudanças no plantão | RF10 | R.N. | T04 | 4 |
+| [US-015](#us-015--registrar-ocorrência-no-diário) | Registrar ocorrência no diário | RF11 | K.F. | T06 | 4 |
+| [US-016](#us-016--consultar-histórico) | Consultar histórico | RF12 | H.B. | T07 | 3 |
+| [US-017](#us-017--cadastrar-medicamento) | Cadastrar medicamento | RF14 | H.B. | T08 | 3 |
+| [US-018](#us-018--registrar-posologiahorários) | Registrar posologia/horários | RF15 | H.B. | T08 | 3 |
+| [US-019](#us-019--registrar-administração-de-medicamento) | Registrar administração de medicamento | RF16 | H.B. | T08, T05 | 4 |
+| [US-020](#us-020--receber-lembrete-obrigatório) | Receber lembrete obrigatório | RF17 | H.B. | T03, T08, T09 | 4 |
+| [US-021](#us-021--registrar-sintomaintercorrência) | Registrar sintoma/intercorrência | RF18 | H.B. | T06, T05 | 4 |
+| [US-022](#us-022--registrar-consultarecomendação) | Registrar consulta/recomendação | RF19 | H.B. | T10 | 3 |
+| [US-023](#us-023--registrar-compromisso) | Registrar compromisso | RF20 | R.N. | T11, T05 | 3 |
+| [US-024](#us-024--criaratribuir-tarefa) | Criar/atribuir tarefa | RF21 | R.N. | T09 | 4 |
+| [US-025](#us-025--concluir-tarefa) | Concluir tarefa | RF21 | R.N. | T09, T05 | 3 |
+| [US-026](#us-026--manter-contatos-importantes) | Manter contatos importantes | RF22 | D.B. | T14 | 3 |
+| [US-027](#us-027--anexar-documentoimagem) | Anexar documento/imagem | RF23 | H.B. | T06, T10 | 3 |
+| [US-028](#us-028--consultar-informações-de-emergência) | Consultar informações de emergência | RF24 | D.B. | T15 | 3 |
+| [US-029](#us-029--receber-notificação-de-cuidado-realizado) | Receber notificação de cuidado realizado | RF25 | K.F. | T03 | 4 |
+| [US-030](#us-030--receber-alerta-de-atraso-após-15-min) | Receber alerta de atraso após 15 min | RF26 | K.F. | T03, T05, T09 | 4 |
+| [US-031](#us-031--configurar-notificações-opcionais) | Configurar notificações opcionais | RF27 | K.F. | T16 | 3 |
+| [US-032](#us-032--exportar-históricos-csv) | Exportar históricos CSV | RF28 | K.F. | T07 | 4 |
+| [US-033](#us-033--consultar-log-de-auditoria) | Consultar log de auditoria | RF29 | K.F. | T17 | 4 |
+| [US-034](#us-034--corrigir-registro-sem-apagar-original) | Corrigir registro sem apagar original | RNF02 | K.F. | T06, T07 | 4 |
+| [US-035](#us-035--bloquear-e-registrar-acesso-não-autorizado) | Bloquear e registrar acesso não autorizado | RNF01 | K.F. | T17 | 4 |
+| [US-036](#us-036--acessar-informações-do-próprio-cuidado) | Acessar informações do próprio cuidado | RF30 | D.B. | T01, T02, T12 | 5 |
 
 Total: 36 User Stories e 125 critérios de aceite aprovados.
 
@@ -875,7 +772,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF01 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RNF01
 - **Issue:** #37
-- **Responsável registrado:** David
+- **Responsável registrado:** D.B.
 - **Telas registradas:** T02
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -892,7 +789,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF02 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RNF01
 - **Issue:** #38
-- **Responsável registrado:** David
+- **Responsável registrado:** D.B.
 - **Telas registradas:** T01
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -909,7 +806,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF03 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RN-001
 - **Issue:** #39
-- **Responsável registrado:** David
+- **Responsável registrado:** D.B.
 - **Telas registradas:** T12
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -926,7 +823,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF03 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RNF01
 - **Issue:** #40
-- **Responsável registrado:** David
+- **Responsável registrado:** D.B.
 - **Telas registradas:** T12
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -943,7 +840,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF04 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RN-001, RN-002, RN-004
 - **Issue:** #41
-- **Responsável registrado:** David
+- **Responsável registrado:** D.B.
 - **Telas registradas:** T13
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -960,7 +857,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF04 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RNF01, RN-008
 - **Issue:** #42
-- **Responsável registrado:** David
+- **Responsável registrado:** D.B.
 - **Telas registradas:** T13
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -977,7 +874,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF05 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RN-001, RN-002
 - **Issue:** #43
-- **Responsável registrado:** David
+- **Responsável registrado:** D.B.
 - **Telas registradas:** T13
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -994,7 +891,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Enunciado:** Como usuário autorizado, quero criar, alterar ou cancelar um plantão para manter a escala atualizada.
 - **Requisito de origem (único):** RF06 (`origin_status: confirmed`)
 - **Issue:** #44
-- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Responsável registrado:** R.N. (registrado na fonte como "R.N.")
 - **Telas registradas:** T04
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1011,7 +908,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Enunciado:** Como usuário autorizado, quero consultar a escala por calendário para visualizar os responsáveis por período.
 - **Requisito de origem (único):** RF07 (`origin_status: confirmed`)
 - **Issue:** #45
-- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Responsável registrado:** R.N. (registrado na fonte como "R.N.")
 - **Telas registradas:** T04, T03
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1027,7 +924,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Enunciado:** Como usuário autorizado, quero consultar os detalhes de um dia para verificar plantões, cuidados planejados e execuções.
 - **Requisito de origem (único):** RF07 (`origin_status: confirmed`)
 - **Issue:** #46
-- **Responsável registrado:** Henrique
+- **Responsável registrado:** H.B.
 - **Telas registradas:** T05
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1044,7 +941,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF08 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RN-003, RN-004
 - **Issue:** #47
-- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Responsável registrado:** R.N. (registrado na fonte como "R.N.")
 - **Telas registradas:** T04, T13
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1061,7 +958,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Enunciado:** Como usuário vinculado, quero solicitar uma troca de plantão para reorganizar uma responsabilidade atribuída.
 - **Requisito de origem (único):** RF09 (`origin_status: confirmed`)
 - **Issue:** #48
-- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Responsável registrado:** R.N. (registrado na fonte como "R.N.")
 - **Telas registradas:** — (nenhuma tela registrada na fonte)
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1077,7 +974,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Enunciado:** Como usuário envolvido, quero aceitar ou recusar uma troca para confirmar a nova organização do plantão.
 - **Requisito de origem (único):** RF09 (`origin_status: confirmed`)
 - **Issue:** #49
-- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Responsável registrado:** R.N. (registrado na fonte como "R.N.")
 - **Telas registradas:** — (nenhuma tela registrada na fonte)
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1094,7 +991,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF10 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** N01
 - **Issue:** #50
-- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Responsável registrado:** R.N. (registrado na fonte como "R.N.")
 - **Telas registradas:** T04
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1112,7 +1009,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF11 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RF13, RN-005, RN-010
 - **Issue:** #51
-- **Responsável registrado:** Kauã
+- **Responsável registrado:** K.F.
 - **Telas registradas:** T06
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1130,7 +1027,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF12 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RN-005, RN-006
 - **Issue:** #52
-- **Responsável registrado:** Henrique
+- **Responsável registrado:** H.B.
 - **Telas registradas:** T07
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1147,7 +1044,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF14 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RN-010
 - **Issue:** #53
-- **Responsável registrado:** Henrique
+- **Responsável registrado:** H.B.
 - **Telas registradas:** T08
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1164,7 +1061,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF15 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RN-010
 - **Issue:** #54
-- **Responsável registrado:** Henrique
+- **Responsável registrado:** H.B.
 - **Telas registradas:** T08
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1181,7 +1078,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF16 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RF13, RN-005, RN-010
 - **Issue:** #55
-- **Responsável registrado:** Henrique
+- **Responsável registrado:** H.B.
 - **Telas registradas:** T08, T05
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1199,7 +1096,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF17 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** N02, RN-003
 - **Issue:** #56
-- **Responsável registrado:** Henrique
+- **Responsável registrado:** H.B.
 - **Telas registradas:** T03, T08, T09
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1217,7 +1114,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF18 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RF13, RN-005
 - **Issue:** #57
-- **Responsável registrado:** Henrique
+- **Responsável registrado:** H.B.
 - **Telas registradas:** T06, T05
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1235,7 +1132,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF19 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RF13, RN-005
 - **Issue:** #58
-- **Responsável registrado:** Henrique
+- **Responsável registrado:** H.B.
 - **Telas registradas:** T10
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1251,7 +1148,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Enunciado:** Como usuário autorizado, quero registrar um compromisso para mantê-lo visível na rotina.
 - **Requisito de origem (único):** RF20 (`origin_status: confirmed`)
 - **Issue:** #59
-- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Responsável registrado:** R.N. (registrado na fonte como "R.N.")
 - **Telas registradas:** T11, T05
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1267,7 +1164,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Enunciado:** Como usuário autorizado, quero criar e atribuir uma tarefa para organizar ações de cuidado.
 - **Requisito de origem (único):** RF21 (`origin_status: confirmed`)
 - **Issue:** #60
-- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Responsável registrado:** R.N. (registrado na fonte como "R.N.")
 - **Telas registradas:** T09
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1284,7 +1181,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Enunciado:** Como usuário responsável, quero registrar uma tarefa como concluída para atualizar o histórico.
 - **Requisito de origem (único):** RF21 (`origin_status: confirmed`)
 - **Issue:** #61
-- **Responsável registrado:** Ruan (registrado na fonte como "Rhuan")
+- **Responsável registrado:** R.N. (registrado na fonte como "R.N.")
 - **Telas registradas:** T09, T05
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1301,7 +1198,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF22 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RNF01
 - **Issue:** #62
-- **Responsável registrado:** David
+- **Responsável registrado:** D.B.
 - **Telas registradas:** T14
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1318,7 +1215,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF23 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RNF01
 - **Issue:** #63
-- **Responsável registrado:** Henrique
+- **Responsável registrado:** H.B.
 - **Telas registradas:** T06, T10
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1335,7 +1232,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF24 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RNF01
 - **Issue:** #64
-- **Responsável registrado:** David
+- **Responsável registrado:** D.B.
 - **Telas registradas:** T15
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1352,7 +1249,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF25 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** N03
 - **Issue:** #65
-- **Responsável registrado:** Kauã
+- **Responsável registrado:** K.F.
 - **Telas registradas:** T03
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1370,7 +1267,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF26 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** N04
 - **Issue:** #66
-- **Responsável registrado:** Kauã
+- **Responsável registrado:** K.F.
 - **Telas registradas:** T03, T05, T09
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1388,7 +1285,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF27 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** N01, N02, N03, N04
 - **Issue:** #67
-- **Responsável registrado:** Kauã
+- **Responsável registrado:** K.F.
 - **Telas registradas:** T16
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1405,7 +1302,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF28 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RN-008, RN-011
 - **Issue:** #68
-- **Responsável registrado:** Kauã
+- **Responsável registrado:** K.F.
 - **Telas registradas:** T07
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1423,7 +1320,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF29 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RNF03, RN-008
 - **Issue:** #69
-- **Responsável registrado:** Kauã
+- **Responsável registrado:** K.F.
 - **Telas registradas:** T17
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1441,7 +1338,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RNF02 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RN-005, RN-006
 - **Issue:** #70
-- **Responsável registrado:** Kauã
+- **Responsável registrado:** K.F.
 - **Telas registradas:** T06, T07
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1459,7 +1356,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RNF01 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RNF03, RN-007, RN-008
 - **Issue:** #71
-- **Responsável registrado:** Kauã
+- **Responsável registrado:** K.F.
 - **Telas registradas:** T17
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1477,7 +1374,7 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 - **Requisito de origem (único):** RF30 (`origin_status: confirmed`)
 - **Referências citadas no snapshot dos critérios (não são origem):** RNF01, RNF03, RN-009
 - **Issue:** #72
-- **Responsável registrado:** David
+- **Responsável registrado:** D.B.
 - **Telas registradas:** T01, T02, T12
 - **Status:** conteúdo `complete`; critérios `approved`
 
@@ -1489,37 +1386,39 @@ Total: 36 User Stories e 125 critérios de aceite aprovados.
 4. Tentativas diretas de atingir recurso/rota não autorizada são bloqueadas e registradas conforme RNF01/RNF03.
 5. A Pessoa Idosa não recebe papéis familiares, não é Plantonista Atual e não obtém acesso a dados de outra Pessoa Idosa por meio da própria conta.
 
-### 13.3 Critérios complementares candidatos (Rodada 4P.2)
+<a id="133-critérios-complementares-candidatos-rodada-4p2"></a>
 
-> **Separados da baseline.** A baseline continua com **125 critérios aprovados** em US-001–US-036 (P01/#73). Os critérios abaixo foram **autorizados individualmente pelo usuário** (D-02, D-08, DC-01) e integrados como **candidatos** ao bloco `complementary_criteria` de `docs/01_REQUIREMENTS/ACCEPTANCE_CRITERIA.yaml`. Não são aprovação coletiva nem validação da cliente.
+### 13.3 Critérios complementares aprovados pela equipe
 
-| ID | US | Critério candidato | Regra |
+> **Critérios complementares da entrega.** O registro P01/#73 mantém 125 critérios em US-001–US-036. A equipe aprovou CC-01 a CC-03 para a especificação final, conforme declaração do responsável. Os três critérios conservam seus textos, IDs e origem no bloco complementar do registro.
+
+| ID | US | Critério complementar | Regra |
 |---|---|---|---|
 | CC-01 | US-012 | O solicitante consegue cancelar a própria solicitação enquanto ela estiver pendente e o plantão não estiver encerrado; o plantão não é alterado | RC-01 |
 | CC-02 | US-013 | Uma solicitação cuja versão do plantão deixou de ser válida, cujo plantão foi cancelado ou cujo plantão atingiu o horário final é invalidada e não pode mais ser aceita nem recusada; quem tentar responder recebe o resultado da invalidação | RC-02 |
 | CC-03 | US-012 | Só o responsável designado do plantão pode solicitar a troca, indicando um destinatário com vínculo ativo na mesma rede | RC-07 |
 
-**Contagem:** baseline de 125 aprovados + 3 candidatos = 128 na versão candidata à entrega, com a distinção preservada.
+**Contagem:** 125 critérios aprovados e 3 complementares aprovados pela equipe, identificados separadamente nesta edição.
 
 ## 14. Prototipagem
 
-Este capítulo apresenta o protótipo a partir do **snapshot versionado** no repositório. Ao longo do texto, distinguem-se quatro naturezas de informação:
+Este capítulo reúne o protótipo vigente para demonstração e as evidências históricas do repositório. As quatro categorias abaixo identificam a origem e o alcance da evidência.
 
 - **Capturado:** existe como imagem PNG no snapshot de 2026-10-09.
 - **Documentado:** descrito como estrutura ou comportamento no catálogo, no Site Map ou no arquivo de integridade, sem captura própria no snapshot.
 - **TARGET:** arquitetura de navegação alvo declarada no Site Map.
-- **Pendente de validação:** depende de conferência no Figma atual, que **não** foi acessado nesta rodada.
+- **Inspeção do protótipo vigente:** leitura estrutural dos frames e das reações selecionadas, com observação visual pontual nas seções 14.8 e 15.8. A execução interativa fica fora dessa evidência.
 
 ### 14.1 Arquivo e página do protótipo
 
-- **Arquivo Figma:** `tcyj2fkTXei2CJbqaRxqCp`.
-- **Página canônica:** `Fluxo Final` (`5926:1014`), [link de referência](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1014).
-- **Owner pages:** as páginas por integrante (`david`, `rhuan`, `henrique`, `kaua`) e os frames `LEGADO —` são histórico ou fonte de migração, e não base do protótipo ([catálogo](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/03_INFORMATION_ARCHITECTURE/SCREENS_CATALOG.md)).
-- **Figma ao vivo:** o arquivo não foi acessado nesta rodada. As informações abaixo vêm de fontes versionadas.
+- **Demonstração vigente da M3:** Figma de trabalho, página 8098:3326. A UX-02 está parcialmente aplicada.
+- **Baseline visual histórica:** Fluxo Final, página 5926:1014, preservada no arquivo canônico.
+- **Owner pages:** as páginas por integrante (`D.B.`, `R.N.`, `H.B.`, `K.F.`) e os frames `LEGADO —` são histórico ou fonte de migração, e não base do protótipo ([catálogo](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/03_INFORMATION_ARCHITECTURE/SCREENS_CATALOG.md)).
+- **Evidências da demonstração:** conferência estrutural de frames e reações e inspeção visual pontual, conforme 14.8 e 15.8. As seções 14.2–14.7 registram capturas e leituras históricas. A execução interativa dos percursos não foi comprovada.
 
 ### 14.2 Snapshot versionado
 
-| Item | Valor ([README do snapshot](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/README.md) e [índice JSON](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/SCREENSHOTS_INDEX.json)) |
+| Item | Valor (README do snapshot e índice JSON) |
 |---|---|
 | Data da captura | 2026-10-09 |
 | Origem | Exportação direta dos frames canônicos da página `Fluxo Final` |
@@ -1538,7 +1437,7 @@ Este capítulo apresenta o protótipo a partir do **snapshot versionado** no rep
 - O snapshot é de 2026-10-09. Correções visuais posteriores, como as do PR #127 (**não mesclado**), não estão refletidas nele.
 - A conferência entre o snapshot e o Figma atual foi feita na Rodada 4L ([seção 14.7](#147-conferência-do-protótipo-com-o-figma-atual-rodada-4l)).
 
-**No pacote acadêmico (Rodada 4K):** os 26 PNG do snapshot foram copiados, com SHA-256 idêntico, para [`img/prototipo/`](img/prototipo/), e o Site Map do Figma (frame `5003:42`) foi exportado para [`img/sitemap/`](img/sitemap/SiteMap_5003-42.png). As versões atuais e as variantes corrigidas estão descritas na seção 14.7. Detalhes em [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md).
+**No pacote acadêmico (Rodada 4K):** os 26 PNG do snapshot foram copiados, com SHA-256 idêntico, para `img/prototipo/`, e o Site Map do Figma (frame `5003:42`) foi exportado para [`img/sitemap/`](img/sitemap/SiteMap_5003-42.png). As versões atuais e as variantes corrigidas estão descritas na seção 14.7. Detalhes em [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md).
 
 ![Site Map — Figma 5003:42](img/sitemap/SiteMap_5003-42.png)
 
@@ -1563,23 +1462,23 @@ Nome e finalidade conforme o catálogo. A coluna "Estados documentados" lista os
 
 | Tela | Nome | Finalidade (catálogo) | Node baseline | Estados documentados no catálogo | Capturado no snapshot |
 |---|---|---|---|---|---|
-| T01 | Login | Autentica uma conta válida, incluindo a Pessoa Idosa com conta própria (RF30/US-036). | `5926:1016` | Default, Credenciais inválidas, Loading | [baseline](img/prototipo/T01.png), [T01-CREDENCIAIS-INVALIDAS](img/prototipo/T01-CREDENCIAIS-INVALIDAS.png) |
-| T02 | Cadastro de Conta | Cria a conta de acesso. | `5926:1070` | Default, Validation Error, Loading | [baseline](img/prototipo/T02.png) |
-| T03 | Home / Visão Geral do Cuidado | Resumo operacional pós-autenticação. | `5926:1151` | Default, Loading, N02, N03, N04 | [baseline](img/prototipo/T03.png), [T03-PESSOA-IDOSA](img/prototipo/T03-PESSOA-IDOSA.png) |
-| T04 | Calendário de Cuidados | Organiza e consulta a escala de cuidado/plantões. | `5926:1261` | Semana, Dia | [baseline](img/prototipo/T04.png) |
-| T05 | Detalhamento do Dia | Consolida o planejado e o registrado em um dia. | `5926:1420` | Default, Empty, Loading, Atraso, Corrigido, Detalhe | [baseline](img/prototipo/T05.png) |
-| T06 | Diário de Cuidados | Linha cronológica de ocorrências/registros de cuidado. | `5926:1542` | Normal, Empty, Loading, Success; overlays de novo registro e de validação | [baseline](img/prototipo/T06.png), [T06-NOVO-REGISTRO](img/prototipo/T06-NOVO-REGISTRO.png) |
-| T07 | Histórico de Cuidados | Consulta o histórico preservado, abre detalhes, permite correção vinculada e exportação CSV contextual. | `5926:1712` | Default, Empty, Loading, Detalhe (E11), Correção (E12), Correção concluída, Exportando (E13), Exportação concluída | [baseline](img/prototipo/T07.png) |
-| T08 | Medicamentos | Consulta e cadastra medicamentos/rotina. | `5926:1801` | Lista, Empty, Cadastrado; overlays de cadastro e de validação | [baseline](img/prototipo/T08.png), [T08-CADASTRAR-MEDICAMENTO](img/prototipo/T08-CADASTRAR-MEDICAMENTO.png) |
-| T09 | Tarefas | Organiza tarefas de cuidado, criação/atribuição e conclusão. | `5926:1886` | Default, Empty, Loading, Tarefa criada, Tarefa concluída (E18); overlays de nova tarefa e de validação | [baseline](img/prototipo/T09.png), [T09-NOVA-TAREFA](img/prototipo/T09-NOVA-TAREFA.png) |
-| T10 | Consultas e Recomendações | Registra consultas realizadas, recomendações de saúde e anexos contextuais (E10). | `5926:1993` | Default, Empty, Loading, Success; overlays de novo registro, validação e anexo | [baseline](img/prototipo/T10.png), [T10-NOVO-REGISTRO](img/prototipo/T10-NOVO-REGISTRO.png) |
-| T11 | Compromissos | Consulta e registra compromissos planejados relacionados ao cuidado. | `5926:2060` | Default, Empty, Loading, Success; overlays de novo compromisso e de validação | [baseline](img/prototipo/T11.png), [T11-NOVO-COMPROMISSO](img/prototipo/T11-NOVO-COMPROMISSO.png) |
-| T12 | Perfil da Pessoa Idosa | Cadastra, visualiza e edita o perfil da pessoa idosa; é ponto de configuração do acesso próprio da Pessoa Idosa (RF30/US-036). | `5926:2126` | Visualização, Cadastro, Edição, Success, Validation Error; acesso da Pessoa Idosa: não configurado, convite, convite enviado, ativo | [baseline](img/prototipo/T12.png) |
-| T13 | Rede de Cuidado | Gerencia membros, papéis familiares acumuláveis e transferência do Familiar Principal. | `5926:2160` | Default, Loading, Vincular (E22), Validation Error, Vínculo concluído, Gerenciar papéis (E24), Papéis atualizados, Transferir Principal (E25), Transferência concluída, Desvincular (E23), Desvinculado | [baseline](img/prototipo/T13.png), [T13-PESSOA-IDOSA](img/prototipo/T13-PESSOA-IDOSA.png) |
-| T14 | Contatos Importantes | — (o catálogo não traz descrição textual; registra US-026/RF22 e os estados) | `5926:2229` | Default, Empty, Loading, Success, Adicionar, Validation Error, Editar, Alteração salva | [baseline](img/prototipo/T14.png) |
-| T15 | Informações de Emergência | Consulta rápida, não é área de edição livre. | `5926:2278` | Default, Loading, Empty | [baseline](img/prototipo/T15.png) |
-| T16 | Preferências de Notificações | Configura somente notificações opcionais; eventos obrigatórios não podem ser desligados. | `5926:2310` | Default, Alteração salva | [baseline](img/prototipo/T16.png) |
-| T17 | Auditoria | Exibe trilha de auditoria autorizada e representa bloqueio de acesso não autorizado. | `5926:2379` | Default, Loading, Empty, Detalhe, Forbidden (E27) | [baseline](img/prototipo/T17.png), [T17-ACESSO-NEGADO](img/prototipo/T17-ACESSO-NEGADO.png) |
+| T01 | Login | Autentica uma conta válida, incluindo a Pessoa Idosa com conta própria (RF30/US-036). | `5926:1016` | Default, Credenciais inválidas, Loading | baseline, T01-CREDENCIAIS-INVALIDAS |
+| T02 | Cadastro de Conta | Cria a conta de acesso. | `5926:1070` | Default, Validation Error, Loading | baseline |
+| T03 | Home / Visão Geral do Cuidado | Resumo operacional pós-autenticação. | `5926:1151` | Default, Loading, N02, N03, N04 | baseline, T03-PESSOA-IDOSA |
+| T04 | Calendário de Cuidados | Organiza e consulta a escala de cuidado/plantões. | `5926:1261` | Semana, Dia | baseline |
+| T05 | Detalhamento do Dia | Consolida o planejado e o registrado em um dia. | `5926:1420` | Default, Empty, Loading, Atraso, Corrigido, Detalhe | baseline |
+| T06 | Diário de Cuidados | Linha cronológica de ocorrências/registros de cuidado. | `5926:1542` | Normal, Empty, Loading, Success; overlays de novo registro e de validação | baseline, T06-NOVO-REGISTRO |
+| T07 | Histórico de Cuidados | Consulta o histórico preservado, abre detalhes, permite correção vinculada e exportação CSV contextual. | `5926:1712` | Default, Empty, Loading, Detalhe (E11), Correção (E12), Correção concluída, Exportando (E13), Exportação concluída | baseline |
+| T08 | Medicamentos | Consulta e cadastra medicamentos/rotina. | `5926:1801` | Lista, Empty, Cadastrado; overlays de cadastro e de validação | baseline, T08-CADASTRAR-MEDICAMENTO |
+| T09 | Tarefas | Organiza tarefas de cuidado, criação/atribuição e conclusão. | `5926:1886` | Default, Empty, Loading, Tarefa criada, Tarefa concluída (E18); overlays de nova tarefa e de validação | baseline, T09-NOVA-TAREFA |
+| T10 | Consultas e Recomendações | Registra consultas realizadas, recomendações de saúde e anexos contextuais (E10). | `5926:1993` | Default, Empty, Loading, Success; overlays de novo registro, validação e anexo | baseline, T10-NOVO-REGISTRO |
+| T11 | Compromissos | Consulta e registra compromissos planejados relacionados ao cuidado. | `5926:2060` | Default, Empty, Loading, Success; overlays de novo compromisso e de validação | baseline, T11-NOVO-COMPROMISSO |
+| T12 | Perfil da Pessoa Idosa | Cadastra, visualiza e edita o perfil da pessoa idosa; é ponto de configuração do acesso próprio da Pessoa Idosa (RF30/US-036). | `5926:2126` | Visualização, Cadastro, Edição, Success, Validation Error; acesso da Pessoa Idosa: não configurado, convite, convite enviado, ativo | baseline |
+| T13 | Rede de Cuidado | Gerencia membros, papéis familiares acumuláveis e transferência do Familiar Principal. | `5926:2160` | Default, Loading, Vincular (E22), Validation Error, Vínculo concluído, Gerenciar papéis (E24), Papéis atualizados, Transferir Principal (E25), Transferência concluída, Desvincular (E23), Desvinculado | baseline, T13-PESSOA-IDOSA |
+| T14 | Contatos Importantes | — (o catálogo não traz descrição textual; registra US-026/RF22 e os estados) | `5926:2229` | Default, Empty, Loading, Success, Adicionar, Validation Error, Editar, Alteração salva | baseline |
+| T15 | Informações de Emergência | Consulta rápida, não é área de edição livre. | `5926:2278` | Default, Loading, Empty | baseline |
+| T16 | Preferências de Notificações | Configura somente notificações opcionais; eventos obrigatórios não podem ser desligados. | `5926:2310` | Default, Alteração salva | baseline |
+| T17 | Auditoria | Exibe trilha de auditoria autorizada e representa bloqueio de acesso não autorizado. | `5926:2379` | Default, Loading, Empty, Detalhe, Forbidden (E27) | baseline, T17-ACESSO-NEGADO |
 
 O índice JSON usa títulos ligeiramente diferentes em dois casos: T02 ("Cadastro de conta") e T03 ("Home"). O Site Map abrevia T07 ("Histórico") e T16 ("Preferências"). Adota-se o nome do catálogo.
 
@@ -1587,12 +1486,12 @@ O índice JSON usa títulos ligeiramente diferentes em dois casos: T02 ("Cadastr
 
 | | | |
 |---|---|---|
-| ![T01 — Login](img/prototipo/T01.png)<br>T01 — Login | ![T02 — Cadastro de Conta](img/prototipo/T02.png)<br>T02 — Cadastro de Conta | ![T03 — Home / Visão Geral do Cuidado](img/prototipo/T03.png)<br>T03 — Home / Visão Geral do Cuidado |
-| ![T04 — Calendário de Cuidados](img/prototipo/T04.png)<br>T04 — Calendário de Cuidados | ![T05 — Detalhamento do Dia](img/prototipo/T05.png)<br>T05 — Detalhamento do Dia | ![T06 — Diário de Cuidados](img/prototipo/T06.png)<br>T06 — Diário de Cuidados |
-| ![T07 — Histórico de Cuidados](img/prototipo/T07.png)<br>T07 — Histórico de Cuidados | ![T08 — Medicamentos](img/prototipo/T08.png)<br>T08 — Medicamentos | ![T09 — Tarefas](img/prototipo/T09.png)<br>T09 — Tarefas |
-| ![T10 — Consultas e Recomendações](img/prototipo/T10.png)<br>T10 — Consultas e Recomendações | ![T11 — Compromissos](img/prototipo/T11.png)<br>T11 — Compromissos | ![T12 — Perfil da Pessoa Idosa](img/prototipo/T12.png)<br>T12 — Perfil da Pessoa Idosa |
-| ![T13 — Rede de Cuidado](img/prototipo/T13.png)<br>T13 — Rede de Cuidado | ![T14 — Contatos Importantes](img/prototipo/T14.png)<br>T14 — Contatos Importantes | ![T15 — Informações de Emergência](img/prototipo/T15.png)<br>T15 — Informações de Emergência |
-| ![T16 — Preferências de Notificações](img/prototipo/T16.png)<br>T16 — Preferências de Notificações | ![T17 — Auditoria](img/prototipo/T17.png)<br>T17 — Auditoria |  |
+| T01 — Login<br>T01 — Login | T02 — Cadastro de Conta<br>T02 — Cadastro de Conta | T03 — Home / Visão Geral do Cuidado<br>T03 — Home / Visão Geral do Cuidado |
+| T04 — Calendário de Cuidados<br>T04 — Calendário de Cuidados | T05 — Detalhamento do Dia<br>T05 — Detalhamento do Dia | T06 — Diário de Cuidados<br>T06 — Diário de Cuidados |
+| T07 — Histórico de Cuidados<br>T07 — Histórico de Cuidados | T08 — Medicamentos<br>T08 — Medicamentos | T09 — Tarefas<br>T09 — Tarefas |
+| T10 — Consultas e Recomendações<br>T10 — Consultas e Recomendações | T11 — Compromissos<br>T11 — Compromissos | T12 — Perfil da Pessoa Idosa<br>T12 — Perfil da Pessoa Idosa |
+| T13 — Rede de Cuidado<br>T13 — Rede de Cuidado | T14 — Contatos Importantes<br>T14 — Contatos Importantes | T15 — Informações de Emergência<br>T15 — Informações de Emergência |
+| T16 — Preferências de Notificações<br>T16 — Preferências de Notificações | T17 — Auditoria<br>T17 — Auditoria |  |
 
 ### 14.5 Estados críticos capturados
 
@@ -1600,21 +1499,21 @@ Os 9 estados abaixo foram escolhidos e exportados no snapshot. Eles **não** cob
 
 | Estado | Tela | Título (índice JSON) | Node de origem | Imagem |
 |---|---|---|---|---|
-| `T06-NOVO-REGISTRO` | T06 | Novo registro em Bottom Sheet | `5977:7182` | [PNG](img/prototipo/T06-NOVO-REGISTRO.png) |
-| `T08-CADASTRAR-MEDICAMENTO` | T08 | Cadastrar medicamento em Bottom Sheet | `5967:6307` | [PNG](img/prototipo/T08-CADASTRAR-MEDICAMENTO.png) |
-| `T09-NOVA-TAREFA` | T09 | Nova tarefa em Bottom Sheet | `5974:6252` | [PNG](img/prototipo/T09-NOVA-TAREFA.png) |
-| `T10-NOVO-REGISTRO` | T10 | Nova consulta em Bottom Sheet | `5974:35902` | [PNG](img/prototipo/T10-NOVO-REGISTRO.png) |
-| `T11-NOVO-COMPROMISSO` | T11 | Novo compromisso em Bottom Sheet | `5974:36062` | [PNG](img/prototipo/T11-NOVO-COMPROMISSO.png) |
-| `T03-PESSOA-IDOSA` | T03 | Home da Pessoa Idosa (somente leitura) | `5948:5317` | [PNG](img/prototipo/T03-PESSOA-IDOSA.png) |
-| `T13-PESSOA-IDOSA` | T13 | Rede de Cuidado da Pessoa Idosa (somente leitura) | `5948:6516` | [PNG](img/prototipo/T13-PESSOA-IDOSA.png) |
-| `T01-CREDENCIAIS-INVALIDAS` | T01 | Credenciais inválidas | `5926:32076` | [PNG](img/prototipo/T01-CREDENCIAIS-INVALIDAS.png) |
-| `T17-ACESSO-NEGADO` | T17 | Acesso negado à auditoria | `5926:37017` | [PNG](img/prototipo/T17-ACESSO-NEGADO.png) |
+| `T06-NOVO-REGISTRO` | T06 | Novo registro em Bottom Sheet | `5977:7182` | PNG |
+| `T08-CADASTRAR-MEDICAMENTO` | T08 | Cadastrar medicamento em Bottom Sheet | `5967:6307` | PNG |
+| `T09-NOVA-TAREFA` | T09 | Nova tarefa em Bottom Sheet | `5974:6252` | PNG |
+| `T10-NOVO-REGISTRO` | T10 | Nova consulta em Bottom Sheet | `5974:35902` | PNG |
+| `T11-NOVO-COMPROMISSO` | T11 | Novo compromisso em Bottom Sheet | `5974:36062` | PNG |
+| `T03-PESSOA-IDOSA` | T03 | Home da Pessoa Idosa (somente leitura) | `5948:5317` | PNG |
+| `T13-PESSOA-IDOSA` | T13 | Rede de Cuidado da Pessoa Idosa (somente leitura) | `5948:6516` | PNG |
+| `T01-CREDENCIAIS-INVALIDAS` | T01 | Credenciais inválidas | `5926:32076` | PNG |
+| `T17-ACESSO-NEGADO` | T17 | Acesso negado à auditoria | `5926:37017` | PNG |
 
 | | | |
 |---|---|---|
-| ![Novo registro em Bottom Sheet](img/prototipo/T06-NOVO-REGISTRO.png)<br>`T06-NOVO-REGISTRO` | ![Cadastrar medicamento em Bottom Sheet](img/prototipo/T08-CADASTRAR-MEDICAMENTO.png)<br>`T08-CADASTRAR-MEDICAMENTO` | ![Nova tarefa em Bottom Sheet](img/prototipo/T09-NOVA-TAREFA.png)<br>`T09-NOVA-TAREFA` |
-| ![Nova consulta em Bottom Sheet](img/prototipo/T10-NOVO-REGISTRO.png)<br>`T10-NOVO-REGISTRO` | ![Novo compromisso em Bottom Sheet](img/prototipo/T11-NOVO-COMPROMISSO.png)<br>`T11-NOVO-COMPROMISSO` | ![Home da Pessoa Idosa (somente leitura)](img/prototipo/T03-PESSOA-IDOSA.png)<br>`T03-PESSOA-IDOSA` |
-| ![Rede de Cuidado da Pessoa Idosa (somente leitura)](img/prototipo/T13-PESSOA-IDOSA.png)<br>`T13-PESSOA-IDOSA` | ![Credenciais inválidas](img/prototipo/T01-CREDENCIAIS-INVALIDAS.png)<br>`T01-CREDENCIAIS-INVALIDAS` | ![Acesso negado à auditoria](img/prototipo/T17-ACESSO-NEGADO.png)<br>`T17-ACESSO-NEGADO` |
+| Novo registro em Bottom Sheet<br>`T06-NOVO-REGISTRO` | Cadastrar medicamento em Bottom Sheet<br>`T08-CADASTRAR-MEDICAMENTO` | Nova tarefa em Bottom Sheet<br>`T09-NOVA-TAREFA` |
+| Nova consulta em Bottom Sheet<br>`T10-NOVO-REGISTRO` | Novo compromisso em Bottom Sheet<br>`T11-NOVO-COMPROMISSO` | Home da Pessoa Idosa (somente leitura)<br>`T03-PESSOA-IDOSA` |
+| Rede de Cuidado da Pessoa Idosa (somente leitura)<br>`T13-PESSOA-IDOSA` | Credenciais inválidas<br>`T01-CREDENCIAIS-INVALIDAS` | Acesso negado à auditoria<br>`T17-ACESSO-NEGADO` |
 
 ### 14.6 Notificações N01–N04 no protótipo
 
@@ -1631,38 +1530,38 @@ Os estados N02–N04 da T03 estão **documentados** no catálogo e na integridad
 
 ### 14.7 Conferência do protótipo com o Figma atual (Rodada 4L)
 
-**Método:** em 28/11/2026, cada um dos 17 frames de tela e dos 9 estados do snapshot foi exportado do Figma (arquivo `tcyj2fkTXei2CJbqaRxqCp`, página `Fluxo Final`, `5926:1014`), só por leitura, no mesmo tamanho de 390×844, e comparado pixel a pixel com a captura de 09/10/2026 (diferença por canal acima de 24). As diferenças foram inspecionadas visualmente. **Nenhum teste de navegação foi executado**; a conferência é visual e estática.
+**Método:** em 28/11/2026, cada um dos 17 frames de tela e dos 9 estados do snapshot foi exportado do Figma (arquivo `arquivo institucional`, página `Fluxo Final`, `5926:1014`), só por leitura, no mesmo tamanho de 390×844, e comparado pixel a pixel com a captura de 09/10/2026 (diferença por canal acima de 24). As diferenças foram inspecionadas visualmente. **Nenhum teste de navegação foi executado**; a conferência é visual e estática.
 
-**Resultado:** 11 dos 26 frames estão idênticos ao snapshot. Os outros 15 mudaram só nas fotografias ilustrativas da Pessoa Idosa (avatar e, na T03, uma foto de fundo); não há mudança de texto, estrutura ou componentes visível. As versões atuais dos frames alterados estão em [`img/prototipo/atual-2026-11-28/`](img/prototipo/atual-2026-11-28/); as capturas históricas foram preservadas em `img/prototipo/`.
+**Resultado:** 11 dos 26 frames estão idênticos ao snapshot. Os outros 15 mudaram só nas fotografias ilustrativas da Pessoa Idosa (avatar e, na T03, uma foto de fundo); não há mudança de texto, estrutura ou componentes visível. As versões atuais dos frames alterados estão em `img/prototipo/atual-2026-11-28/`; as capturas históricas foram preservadas em `img/prototipo/`.
 
 | ID | Frame (Fluxo Final) | Versão histórica | Versão atual | Alteração observada | Estado de validação |
 |---|---|---|---|---|---|
-| T01 — Login | [`5926:1016`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1016) | [snapshot 09/10](img/prototipo/T01.png) | igual ao snapshot | Sem alteração (idêntica pixel a pixel) (0 px) | Conferida; não homologada academicamente |
-| T02 — Cadastro de conta | [`5926:1070`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1070) | [snapshot 09/10](img/prototipo/T02.png) | igual ao snapshot | Sem alteração (idêntica pixel a pixel) (0 px) | Conferida; não homologada academicamente |
-| T03 — Home | [`5926:1151`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1151) | [snapshot 09/10](img/prototipo/T03.png) | [atual 28/11](img/prototipo/atual-2026-11-28/T03.png) | Foto do cabeçalho substituída e foto de fundo acrescentada atrás dos cartões; textos e estrutura iguais (38440 px) | Conferida; não homologada academicamente |
-| T04 — Calendário de Cuidados | [`5926:1261`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1261) | [snapshot 09/10](img/prototipo/T04.png) | [atual 28/11](img/prototipo/atual-2026-11-28/T04.png) | Foto da Pessoa Idosa no cabeçalho substituída (790 px) | Conferida; não homologada academicamente |
-| T05 — Detalhamento do Dia | [`5926:1420`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1420) | [snapshot 09/10](img/prototipo/T05.png) | igual ao snapshot | Sem alteração (idêntica pixel a pixel) (0 px) | Conferida; não homologada academicamente |
-| T06 — Diário de Cuidados | [`5926:1542`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1542) | [snapshot 09/10](img/prototipo/T06.png) | [atual 28/11](img/prototipo/atual-2026-11-28/T06.png) | Foto da Pessoa Idosa no cabeçalho substituída (790 px) | Conferida; não homologada academicamente |
-| T07 — Histórico de Cuidados | [`5926:1712`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1712) | [snapshot 09/10](img/prototipo/T07.png) | [atual 28/11](img/prototipo/atual-2026-11-28/T07.png) | Foto da Pessoa Idosa no cabeçalho substituída (790 px) | Conferida; não homologada academicamente |
-| T08 — Medicamentos | [`5926:1801`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1801) | [snapshot 09/10](img/prototipo/T08.png) | [atual 28/11](img/prototipo/atual-2026-11-28/T08.png) | Foto da Pessoa Idosa no cabeçalho substituída (790 px) | Conferida; não homologada academicamente |
-| T09 — Tarefas | [`5926:1886`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1886) | [snapshot 09/10](img/prototipo/T09.png) | [atual 28/11](img/prototipo/atual-2026-11-28/T09.png) | Foto da Pessoa Idosa no cabeçalho substituída (790 px) | Conferida; não homologada academicamente |
-| T10 — Consultas e Recomendações | [`5926:1993`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1993) | [snapshot 09/10](img/prototipo/T10.png) | [atual 28/11](img/prototipo/atual-2026-11-28/T10.png) | Foto da Pessoa Idosa no cabeçalho substituída (790 px) | Conferida; não homologada academicamente |
-| T11 — Compromissos | [`5926:2060`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-2060) | [snapshot 09/10](img/prototipo/T11.png) | [atual 28/11](img/prototipo/atual-2026-11-28/T11.png) | Foto da Pessoa Idosa no cabeçalho substituída (790 px) | Conferida; não homologada academicamente |
-| T12 — Perfil da Pessoa Idosa | [`5926:2126`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-2126) | [snapshot 09/10](img/prototipo/T12.png) | [atual 28/11](img/prototipo/atual-2026-11-28/T12.png) | Foto de perfil da Pessoa Idosa substituída (5439 px) | Conferida; não homologada academicamente |
-| T13 — Rede de Cuidado | [`5926:2160`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-2160) | [snapshot 09/10](img/prototipo/T13.png) | [atual 28/11](img/prototipo/atual-2026-11-28/T13.png) | Foto da Pessoa Idosa no cartão de perfil substituída (1496 px) | Conferida; não homologada academicamente |
-| T14 — Contatos Importantes | [`5926:2229`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-2229) | [snapshot 09/10](img/prototipo/T14.png) | [atual 28/11](img/prototipo/atual-2026-11-28/T14.png) | Foto da Pessoa Idosa no cartão de contexto substituída (1237 px) | Conferida; não homologada academicamente |
-| T15 — Informações de Emergência | [`5926:2278`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-2278) | [snapshot 09/10](img/prototipo/T15.png) | [atual 28/11](img/prototipo/atual-2026-11-28/T15.png) | Foto da Pessoa Idosa no cartão de contexto substituída (1237 px) | Conferida; não homologada academicamente |
-| T16 — Preferências de Notificações | [`5926:2310`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-2310) | [snapshot 09/10](img/prototipo/T16.png) | igual ao snapshot | Sem alteração (idêntica pixel a pixel) (0 px) | Conferida; não homologada academicamente |
-| T17 — Auditoria | [`5926:2379`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-2379) | [snapshot 09/10](img/prototipo/T17.png) | [atual 28/11](img/prototipo/atual-2026-11-28/T17.png) | Foto da Pessoa Idosa no cartão de contexto substituída (1237 px) | Conferida; não homologada academicamente |
-| T06-NOVO-REGISTRO — Novo registro em Bottom Sheet | [`5977:7182`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5977-7182) | [snapshot 09/10](img/prototipo/T06-NOVO-REGISTRO.png) | igual ao snapshot | Sem alteração (idêntica pixel a pixel) (0 px) | Conferida; não homologada academicamente |
-| T08-CADASTRAR-MEDICAMENTO — Cadastrar medicamento em Bottom Sheet | [`5967:6307`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5967-6307) | [snapshot 09/10](img/prototipo/T08-CADASTRAR-MEDICAMENTO.png) | igual ao snapshot | Sem alteração (idêntica pixel a pixel) (0 px) | Conferida; não homologada academicamente |
-| T09-NOVA-TAREFA — Nova tarefa em Bottom Sheet | [`5974:6252`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5974-6252) | [snapshot 09/10](img/prototipo/T09-NOVA-TAREFA.png) | igual ao snapshot | Sem alteração (idêntica pixel a pixel) (0 px) | Conferida; não homologada academicamente |
-| T10-NOVO-REGISTRO — Nova consulta em Bottom Sheet | [`5974:35902`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5974-35902) | [snapshot 09/10](img/prototipo/T10-NOVO-REGISTRO.png) | igual ao snapshot | Sem alteração (idêntica pixel a pixel) (0 px) | Conferida; não homologada academicamente |
-| T11-NOVO-COMPROMISSO — Novo compromisso em Bottom Sheet | [`5974:36062`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5974-36062) | [snapshot 09/10](img/prototipo/T11-NOVO-COMPROMISSO.png) | igual ao snapshot | Sem alteração (idêntica pixel a pixel) (0 px) | Conferida; não homologada academicamente |
-| T03-PESSOA-IDOSA — Home da Pessoa Idosa (somente leitura) | [`5948:5317`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5948-5317) | [snapshot 09/10](img/prototipo/T03-PESSOA-IDOSA.png) | [atual 28/11](img/prototipo/atual-2026-11-28/T03-PESSOA-IDOSA.png) | Foto da Pessoa Idosa no cabeçalho substituída (790 px) | Conferida; não homologada academicamente |
-| T13-PESSOA-IDOSA — Rede de Cuidado da Pessoa Idosa (somente leitura) | [`5948:6516`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5948-6516) | [snapshot 09/10](img/prototipo/T13-PESSOA-IDOSA.png) | [atual 28/11](img/prototipo/atual-2026-11-28/T13-PESSOA-IDOSA.png) | Foto da Pessoa Idosa no cartão de perfil substituída (1496 px) | Conferida; não homologada academicamente |
-| T01-CREDENCIAIS-INVALIDAS — Credenciais inválidas | [`5926:32076`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-32076) | [snapshot 09/10](img/prototipo/T01-CREDENCIAIS-INVALIDAS.png) | igual ao snapshot | Sem alteração (idêntica pixel a pixel) (0 px) | Conferida; não homologada academicamente |
-| T17-ACESSO-NEGADO — Acesso negado à auditoria | [`5926:37017`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-37017) | [snapshot 09/10](img/prototipo/T17-ACESSO-NEGADO.png) | igual ao snapshot | Sem alteração (idêntica pixel a pixel) (0 px) | Conferida; não homologada academicamente |
+| T01 — Login | `5926:1016` | snapshot 09/10 | igual ao snapshot | Sem alteração (idêntica pixel a pixel) (0 px) | Conferida; não homologada academicamente |
+| T02 — Cadastro de conta | `5926:1070` | snapshot 09/10 | igual ao snapshot | Sem alteração (idêntica pixel a pixel) (0 px) | Conferida; não homologada academicamente |
+| T03 — Home | `5926:1151` | snapshot 09/10 | atual 28/11 | Foto do cabeçalho substituída e foto de fundo acrescentada atrás dos cartões; textos e estrutura iguais (38440 px) | Conferida; não homologada academicamente |
+| T04 — Calendário de Cuidados | `5926:1261` | snapshot 09/10 | atual 28/11 | Foto da Pessoa Idosa no cabeçalho substituída (790 px) | Conferida; não homologada academicamente |
+| T05 — Detalhamento do Dia | `5926:1420` | snapshot 09/10 | igual ao snapshot | Sem alteração (idêntica pixel a pixel) (0 px) | Conferida; não homologada academicamente |
+| T06 — Diário de Cuidados | `5926:1542` | snapshot 09/10 | atual 28/11 | Foto da Pessoa Idosa no cabeçalho substituída (790 px) | Conferida; não homologada academicamente |
+| T07 — Histórico de Cuidados | `5926:1712` | snapshot 09/10 | atual 28/11 | Foto da Pessoa Idosa no cabeçalho substituída (790 px) | Conferida; não homologada academicamente |
+| T08 — Medicamentos | `5926:1801` | snapshot 09/10 | atual 28/11 | Foto da Pessoa Idosa no cabeçalho substituída (790 px) | Conferida; não homologada academicamente |
+| T09 — Tarefas | `5926:1886` | snapshot 09/10 | atual 28/11 | Foto da Pessoa Idosa no cabeçalho substituída (790 px) | Conferida; não homologada academicamente |
+| T10 — Consultas e Recomendações | `5926:1993` | snapshot 09/10 | atual 28/11 | Foto da Pessoa Idosa no cabeçalho substituída (790 px) | Conferida; não homologada academicamente |
+| T11 — Compromissos | `5926:2060` | snapshot 09/10 | atual 28/11 | Foto da Pessoa Idosa no cabeçalho substituída (790 px) | Conferida; não homologada academicamente |
+| T12 — Perfil da Pessoa Idosa | `5926:2126` | snapshot 09/10 | atual 28/11 | Foto de perfil da Pessoa Idosa substituída (5439 px) | Conferida; não homologada academicamente |
+| T13 — Rede de Cuidado | `5926:2160` | snapshot 09/10 | atual 28/11 | Foto da Pessoa Idosa no cartão de perfil substituída (1496 px) | Conferida; não homologada academicamente |
+| T14 — Contatos Importantes | `5926:2229` | snapshot 09/10 | atual 28/11 | Foto da Pessoa Idosa no cartão de contexto substituída (1237 px) | Conferida; não homologada academicamente |
+| T15 — Informações de Emergência | `5926:2278` | snapshot 09/10 | atual 28/11 | Foto da Pessoa Idosa no cartão de contexto substituída (1237 px) | Conferida; não homologada academicamente |
+| T16 — Preferências de Notificações | `5926:2310` | snapshot 09/10 | igual ao snapshot | Sem alteração (idêntica pixel a pixel) (0 px) | Conferida; não homologada academicamente |
+| T17 — Auditoria | `5926:2379` | snapshot 09/10 | atual 28/11 | Foto da Pessoa Idosa no cartão de contexto substituída (1237 px) | Conferida; não homologada academicamente |
+| T06-NOVO-REGISTRO — Novo registro em Bottom Sheet | `5977:7182` | snapshot 09/10 | igual ao snapshot | Sem alteração (idêntica pixel a pixel) (0 px) | Conferida; não homologada academicamente |
+| T08-CADASTRAR-MEDICAMENTO — Cadastrar medicamento em Bottom Sheet | `5967:6307` | snapshot 09/10 | igual ao snapshot | Sem alteração (idêntica pixel a pixel) (0 px) | Conferida; não homologada academicamente |
+| T09-NOVA-TAREFA — Nova tarefa em Bottom Sheet | `5974:6252` | snapshot 09/10 | igual ao snapshot | Sem alteração (idêntica pixel a pixel) (0 px) | Conferida; não homologada academicamente |
+| T10-NOVO-REGISTRO — Nova consulta em Bottom Sheet | `5974:35902` | snapshot 09/10 | igual ao snapshot | Sem alteração (idêntica pixel a pixel) (0 px) | Conferida; não homologada academicamente |
+| T11-NOVO-COMPROMISSO — Novo compromisso em Bottom Sheet | `5974:36062` | snapshot 09/10 | igual ao snapshot | Sem alteração (idêntica pixel a pixel) (0 px) | Conferida; não homologada academicamente |
+| T03-PESSOA-IDOSA — Home da Pessoa Idosa (somente leitura) | `5948:5317` | snapshot 09/10 | atual 28/11 | Foto da Pessoa Idosa no cabeçalho substituída (790 px) | Conferida; não homologada academicamente |
+| T13-PESSOA-IDOSA — Rede de Cuidado da Pessoa Idosa (somente leitura) | `5948:6516` | snapshot 09/10 | atual 28/11 | Foto da Pessoa Idosa no cartão de perfil substituída (1496 px) | Conferida; não homologada academicamente |
+| T01-CREDENCIAIS-INVALIDAS — Credenciais inválidas | `5926:32076` | snapshot 09/10 | igual ao snapshot | Sem alteração (idêntica pixel a pixel) (0 px) | Conferida; não homologada academicamente |
+| T17-ACESSO-NEGADO — Acesso negado à auditoria | `5926:37017` | snapshot 09/10 | igual ao snapshot | Sem alteração (idêntica pixel a pixel) (0 px) | Conferida; não homologada academicamente |
 
 **Página de correções e versões coexistentes:**
 
@@ -1670,9 +1569,35 @@ Os estados N02–N04 da T03 estão **documentados** no catálogo e na integridad
 |---|---|---|---|
 | A — Fluxo Final | Arquivo canônico, `5926:1014` | Descrita acima | Fonte visual vigente segundo o `CLAUDE.md`; sem homologação acadêmica |
 | B — Correções (canônico) | Arquivo canônico, `6223:6270` | 15 das 17 telas idênticas à versão A. A T04 tem os botões "Solicitar troca" e "Responder troca" (E06/E07) e a T08 tem "Registrar administração" (E16); a página também tem uma seção "M2 · FECHAMENTO AUD-M2-013 — E06 E07 E16" e seções marcadas `LEGACY` e `NON-CANONICAL` | Nenhum registro de aprovação localizado; o `STATUS-CORRECOES-M2.md` da `main` (16/10) ainda diz que o AUD-M2-013 "não [foi] implementado no protótipo" |
-| C — Correções (trabalho) | Arquivo `ljFSoPfNcvDgZtdR2sHmti`, `6223:6270` | Difere da versão B na T03 (sem foto de fundo), na T04 (botão "Gerenciar plantões" em vez de E06/E07) e na T08 (sem ação de administração) | "Homologado pelo solicitante para demonstração/entrega acadêmica, com ressalva", em 16/10/2026, segundo o PR #127 (**não mesclado**); não é homologação acadêmica |
+| C — Correções (trabalho) | Arquivo `arquivo institucional`, `6223:6270` | Difere da versão B na T03 (sem foto de fundo), na T04 (botão "Gerenciar plantões" em vez de E06/E07) e na T08 (sem ação de administração) | "Homologado pelo solicitante para demonstração/entrega acadêmica, com ressalva", em 16/10/2026, segundo o PR #127 (**não mesclado**); não é homologação acadêmica |
 
-As variantes T04 e T08 das versões B e C estão em [`img/prototipo/correcoes-auditoria/`](img/prototipo/correcoes-auditoria/) como **evidência**, não como versão final. Frames `LEGACY`, `NON-CANONICAL`, o rascunho CL-03 e o laboratório de navegação não foram incorporados. **Qual versão representa o protótipo final é decisão da equipe** (L17).
+As variantes T04 e T08 das versões B e C estão em `img/prototipo/correcoes-auditoria/` como **evidência**, não como versão final. Frames `LEGACY`, `NON-CANONICAL`, o rascunho CL-03 e o laboratório de navegação não foram incorporados. A seleção para a demonstração da M3 está registrada na seção 14.8.
+
+### 14.8 Protótipo de trabalho vigente
+
+A página M3 — Protótipo Candidato · Rodada 4P é a referência para a demonstração da M3. Os registros de 14.1–14.7 documentam a baseline e sua evolução. As capturas da 4P.4 preservam uma edição anterior à UX-02. A conferência do Figma vigente foi por leitura dos frames e reações.
+
+| Tela | Nome | Frame vigente |
+|---|---|---|
+| T01 | Login | 8103:18210 |
+| T02 | Cadastro | 8103:18239 |
+| T03 | Home | 8103:18276 |
+| T04 | Calendário | 8098:3328 |
+| T05 | Detalhamento do dia | 8103:18308 |
+| T06 | Diário | 8098:4621 |
+| T07 | Histórico | 8098:5162 |
+| T08 | Medicamentos | 8098:5329 |
+| T09 | Tarefas | 8098:5544 |
+| T10 | Consultas | 8098:6153 |
+| T11 | Compromissos | 8098:5857 |
+| T12 | Pessoa Idosa | 8103:18375 |
+| T13 | Rede de cuidado | 8103:18409 |
+| T14 | Contatos | 8103:18444 |
+| T15 | Emergência | 8098:6332 |
+| T16 | Preferências | 8103:18463 |
+| T17 | Auditoria | 8098:6381 |
+
+A Home da Pessoa Idosa é o ponto de partida de consulta do próprio cuidado. Permissões e estados pertinentes estão nas seções anteriores e na matriz de permissões. A UX-02 está parcialmente aplicada. Na leitura visual pontual, T03 mostrou plantonista, próximo cuidado, rotina e atividade recente em blocos próprios. T10 mostrou autoria e anexo, e T16 mostrou os avisos obrigatórios do perfil Familiar Principal sem controles de desligamento.
 
 ## 15. Fluxos do protótipo
 
@@ -1721,7 +1646,7 @@ O [Site Map](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a
 | Navegação secundária | `AppHeader / Root → Configurações → Settings / Management Sheet`, com destinos T12–T17. |
 | Headers | `AppHeader / Root` (título, contexto da Pessoa Idosa e ação de Configurações) e `AppHeader / Back` (voltar e título explícito). |
 
-**Natureza:** o próprio Site Map registra que o mapeamento final do wiring "deve ser validado contra os frames atuais" e que a seção "define hierarquia visual/IA, não cria requisito funcional". O TARGET é, portanto, **planejado/documentado**; sua correspondência com o Figma atual está **pendente de validação**.
+**Natureza:** o próprio Site Map registra que o mapeamento final do wiring "deve ser validado contra os frames atuais" e que a seção "define hierarquia visual/IA, não cria requisito funcional". O TARGET é, portanto, **planejado/documentado**; a leitura estrutural dos percursos selecionados no Figma de trabalho consta da seção 15.8.
 
 **Observação de terminologia:** na fonte, "TARGET" está associado à "revisão Material 3" (sistema de design), e não à Milestone 3. Esta documentação reproduz o rótulo da fonte sem reinterpretá-lo.
 
@@ -1800,32 +1725,17 @@ O [arquivo de integridade](https://github.com/webkauadev/rede-de-apoio/blob/51bb
 
 ### 15.6 Limitações e divergências
 
-| # | Ponto | Fontes | Situação |
-|---|---|---|---|
-| 1 | Destino de N03 | Integridade: T07; catálogo: T05/T07 | Divergência registrada, não resolvida. Na página de correções do arquivo canônico existe o estado `T03 — Home / notification_n03_registered`, um feedback transitório na Home, que não decide o destino. |
-| 2 | Telas da US-012 e da US-013 | O catálogo associa as duas à T04 (E03–E07); o `USER_STORIES_INDEX.yaml` não registra tela para elas | Divergência entre fontes, **pendente**, registrada sem inferência de vínculo. Na Rodada 4L, a T04 da versão B (página de correções do arquivo canônico) mostra entradas para E06/E07, ausentes no Fluxo Final e na versão homologada no PR #127 (seção 14.7). Não corresponde à ressalva Q09, que trata da US-020 e da US-029 (destinos de navegação × campo `screens`). |
-| 3 | Tabela de aplicação de estados | O [SCREEN_STATES.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/03_INFORMATION_ARCHITECTURE/SCREEN_STATES.md) ainda marca T16/T17 como "pendente P08/P01" e as demais telas como "pendente P09"; a integridade registra que nenhum gate P01–P09 permanece aberto, e o catálogo lista estados para todas as telas | A tabela de `SCREEN_STATES.md` parece desatualizada. Prevalecem o catálogo e a integridade para o inventário de estados. Atualizar a fonte fica para decisão da equipe. |
-| 4 | Transições completas (nenhum teste de navegação executado nesta documentação) | O snapshot é estático; o catálogo documenta wiring só para T01, T02, T03, T04, T12, T16 (permanência ao salvar) e para os CTAs de Bottom Sheet | As transições entre as demais telas e estados estão **pendentes de validação** no Figma atual. |
-| 5 | Figma atual e versões | Conferido na Rodada 4L (seção 14.7) | Snapshot e Fluxo Final atual coincidem salvo fotos ilustrativas. Coexistem três versões (A, B e C); E06/E07 (T04) e E16 (T08) só aparecem na versão B, e o registro da `main` ainda diz que o AUD-M2-013 não foi implementado no protótipo. **Escolher a versão definitiva é decisão da equipe.** |
-| 6 | Rótulo "TARGET" | O Site Map associa TARGET à "revisão Material 3" | Reproduzido sem reinterpretação como meta da Milestone 3. |
+Os vínculos T04/E06 e T04/E07 para US-012 e US-013 são evidências do catálogo e do Figma. O índice canônico das histórias é preservado. O catálogo e a matriz de estados prevalecem para o inventário atual de estados sobre a tabela resumida histórica de SCREEN_STATES. O destino canônico de N03 é T05 ou T07 conforme o registro. O Site Map TARGET documenta a arquitetura de informação. O wiring demonstrativo vigente está nos links de 14.8 e nos percursos de 15.8.
 
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L17 (parcial)**
->
-> **Decidido na Rodada 4P (D-13):** versão B como candidata; destino de N03 já definido pela regra canônica; superfícies de US-012/US-013 em T04, E06 e E07; correções R4O-01 a R4O-10 no protótipo candidato ([seção 15.7](#157-protótipo-candidato--rodada-4p)).
->
-> **Insumo necessário:** revisão e teste humano do protótipo candidato antes de oficializá-lo. Os estados candidatos já estão registrados em `SCREEN_STATES.md` na branch do PR #140 (Rodada 4P.2); falta a aprovação coletiva.
->
-> **Critério de conclusão:** divergências decididas e registradas, com a versão definitiva oficializada.
->
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
+<a id="157-protótipo-candidato--rodada-4p"></a>
 
-### 15.7 Protótipo candidato — Rodada 4P
+### 15.7 Página de demonstração — adaptação da Rodada 4P
 
-Decisões D-09 e D-13, autorizadas pelo usuário. A versão B foi adotada como **candidata** à versão definitiva, **não oficial** até a revisão e o teste. Os PRs #127 e #137 não foram mesclados.
+Decisões D-09 e D-13, autorizadas pelo usuário. A versão B serviu de origem histórica para a página de trabalho usada na demonstração acadêmica. Os PRs #127 e #137 não foram mesclados.
 
-- **Onde:** arquivo Figma de trabalho `ljFSoPfNcvDgZtdR2sHmti`, página [`M3 — Protótipo Candidato · Rodada 4P` (`8098:3326`)](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8098-3326).
+- **Onde:** arquivo Figma de trabalho `arquivo institucional`, página `M3 — Protótipo Candidato · Rodada 4P` (`8098:3326`).
 - **Origem:** página `Fluxo Final — CORREÇÕES AUDITORIA` desse arquivo (`6223:6270`), **preservada sem alteração**: os textos e as reações dos originais foram conferidos depois das edições.
-- **O que não foi tocado:** o arquivo protegido `tcyj2fkTXei2CJbqaRxqCp`, inclusive o `Fluxo Final` canônico e a seção `6495:9547` (E06-P, E07-409, E16 do PR #137).
+- **O que não foi tocado:** o arquivo protegido `arquivo institucional`, inclusive o `Fluxo Final` canônico e a seção `6495:9547` (E06-P, E07-409, E16 do PR #137).
 - **Escopo:** só as telas e estados necessários; 26 frames clonados e 2 estados novos; as 17 telas não foram redesenhadas.
 
 | Achado | Correção executada (frame candidato) | Regra representada |
@@ -1858,7 +1768,7 @@ Decisões D-09 e D-13, autorizadas pelo usuário. A versão B foi adotada como *
 **Limitações:**
 - Os dados de pessoas, medicamentos e eventos são fictícios de demonstração; os papéis exibidos em T17 também.
 - Os frames E06-P, E07-409 e E16 do PR #137 não existem no arquivo de trabalho e não foram copiados do arquivo protegido.
-- A versão candidata depende de revisão e teste antes de ser oficializada (L17).
+- A página 8098:3326 é a referência de demonstração da especificação aprovada pela equipe. A inspeção registrada é estrutural.
 
 > **Atualização das Rodadas 4P.1 a 4P.4 (registro histórico acima preservado):** E07-409 e E16-H, E16-Co, E16-V e E16-N foram reconstruídos e a N01 no aceite foi restaurada (4P.1, seção 15.7.1); a jornada da Pessoa Idosa entrou com ponto de partida próprio (4P.2, seção 15.7.2); na 4P.4 os pontos de partida ficaram em **nove, um por jornada** (o duplicado "Flow 2" da Pessoa Idosa foi removido e o início foi nomeado), e as telas foram exportadas para consulta fora do Figma (seção 15.7.3).
 
@@ -1901,7 +1811,7 @@ Ter todas as rotas restantes válidas **não** comprovava cobertura funcional.
 | 7 | E07 → conflito 409 | Resposta concorrente rejeitada; 409 como resultado | Sim (PR #137, arquivo protegido) | Ausente | Sim (reconstruído) | E07-409 (`8106:12570`) | Recuperado, reconstruído |
 | 8 | Solicitação enviada → Cancelar | CANCELADA, sem N01 (RC-01) | — (regra nova) | Sim | Sim | `8099:4437` | Preservado |
 | 9 | E07 → solicitação invalidada | Resposta rejeitada; CANCELADA invalidada (RC-02) | — (regra nova) | Sim | Sim | `8099:4571` | Preservado |
-| 10 | Gerenciar → E03–E05 → N01 de criação, alteração, atribuição e cancelamento | Avisos de mudança de plantão | Sim | Ausente | Sim | Estados `T04 — N01 / …` copiados | Recuperado |
+| 10 | Gerenciar → E03–E05 → telas demonstrativas de N01 | Wiring histórico dos avisos de mudança de plantão. Os gatilhos funcionais de N01 estão na especificação U-12/U-15 | Sim | Ausente | Sim | Estados `T04 — N01 / …` copiados | Recuperado |
 | 11 | T08 → Detalhe → E16 → Administração registrada | Registrar administração como fato realizado | Sim | Ausente | Sim | Overlays E16 e estados copiados | Recuperado |
 | 12 | Administração registrada → E16-H → E16-Co → E16-V | Histórico e correção versionada da administração | Sim (PR #137) | Ausente | Sim (reconstruído) | `8106:12637`, `8106:12704`, `8106:12771` | Recuperado, reconstruído |
 | 13 | E16 → E16-N | Acesso negado, sem registro nem N03 | Sim (PR #137) | Ausente | Sim (reconstruído) | `8106:12838` | Recuperado, reconstruído |
@@ -1915,7 +1825,7 @@ Ter todas as rotas restantes válidas **não** comprovava cobertura funcional.
 - **Estrutural:** leitura das reações no Figma e comparação das arestas por mapa explícito de IDs. **Nenhuma navegação ao vivo foi executada** no modo de apresentação.
 - **Fora do fecho:** a seção "Pessoa Idosa — read only" e os estados não alcançáveis a partir das 17 telas continuam só na página de origem, preservada.
 
-**Checklist curto para teste humano (antes de oficializar a versão candidata):**
+**Roteiro histórico de teste humano da Rodada 4P.1 (execução não comprovada):**
 1. Abrir o fluxo "Entrada — T01 Login", entrar e percorrer a barra de navegação nas quatro áreas.
 2. Abrir Configurações e visitar T12–T17.
 3. Como solicitante: T04 → Gerenciar → trocar → enviar → cancelar solicitação.
@@ -1928,14 +1838,14 @@ Ter todas as rotas restantes válidas **não** comprovava cobertura funcional.
 #### 15.7.2 Jornada da Pessoa Idosa e referência única por jornada (Rodada 4P.2)
 
 **Pessoa Idosa (RF30/US-036):**
-- **O que foi copiado:** a jornada somente leitura da versão B (seção `PESSOA IDOSA — READ ONLY`, 16 frames), mais um estado de leitura (versão corrigida do histórico), para a página candidata. Início em [`8113:27936`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8113-27936), ponto de partida "Pessoa Idosa — somente leitura".
+- **O que foi copiado:** a jornada somente leitura da versão B (seção `PESSOA IDOSA — READ ONLY`, 16 frames), mais um estado de leitura (versão corrigida do histórico), para a página candidata. Início em `8113:27936`, ponto de partida "Pessoa Idosa — somente leitura".
 - **Restrições de leitura:** as nove rotas de ações de escrita **ocultas** no original (exportar CSV, editar perfil, configurar acesso, vincular, gerenciar papéis, desvincular, adicionar contato) foram **removidas** na cópia. As 97 rotas restantes ficam todas dentro da jornada da Pessoa Idosa, sem nenhuma ligação com fluxos de escrita (verificado). Nenhuma ação de escrita visível foi encontrada.
 - **Correções da 4P reaplicadas:** tipos do diário, ficha de emergência textual, apresentação do medicamento e recomendação.
 - **Matriz de permissões:** T16 e T17 continuam indisponíveis à Pessoa Idosa.
 
-**Referência única por jornada (versão candidata à entrega):** todas as jornadas ficam na página candidata (`8098:3326`), cada uma com seu ponto de partida. A página `Fluxo Final — CORREÇÕES AUDITORIA` (arquivo de trabalho) e o arquivo protegido continuam como **origem histórica**, não como referência de demonstração.
+**Referência das jornadas de demonstração:** as jornadas documentadas nesta seção ficam na página de trabalho (`8098:3326`), cada uma com seu ponto de partida. A página `Fluxo Final — CORREÇÕES AUDITORIA` (arquivo de trabalho) e o arquivo protegido continuam como **origem histórica**, não como referência de demonstração.
 
-| Jornada | Ponto de partida (página candidata) | Frame inicial |
+| Jornada | Ponto de partida na página de demonstração | Frame inicial |
 |---|---|---|
 | Entrada e navegação principal | 4P.1 · Entrada — T01 Login | `8103:18210` |
 | Troca — solicitante | 4P · Troca — solicitante | `8098:3328` |
@@ -1947,29 +1857,44 @@ Ter todas as rotas restantes válidas **não** comprovava cobertura funcional.
 | Auditoria | 4P · Auditoria | `8098:6381` |
 | Pessoa Idosa — somente leitura | 4P.2 · Pessoa Idosa — somente leitura | `8113:27936` |
 
-**Teste humano continua obrigatório** antes de oficializar a versão candidata (checklist da seção 15.7.1, mais um passo: abrir "Pessoa Idosa — somente leitura" e confirmar que nenhuma ação de escrita aparece).
+A conferência documentada da jornada da Pessoa Idosa foi estrutural. O roteiro da seção 15.7.1 inclui a verificação interativa da ausência de ações de escrita, sem registro de execução nesta entrega.
 
-#### 15.7.3 Exportações do protótipo candidato (Rodada 4P.4)
+<a id="1573-exportações-do-protótipo-candidato-rodada-4p4"></a>
+
+#### 15.7.3 Exportações históricas da Rodada 4P.4
 
 As 17 telas base e os estados relevantes das nove jornadas foram exportados em PNG 1× (390×844), para que o pacote permita consultar as alterações sem depender do Figma. O nome de cada arquivo termina no Node ID do frame na página `8098:3326`. **Não houve teste ao vivo**: as rotas foram conferidas estruturalmente (984/984 arestas na 4P.1) e o teste humano continua obrigatório (L17).
 
 | Grupo | Arquivos | Exportações |
 |---|---:|---|
-| Telas base (T01–T17) | 17 | [T01](img/prototipo/candidato-4p4/T01_8103-18210.png) · [T02](img/prototipo/candidato-4p4/T02_8103-18239.png) · [T03](img/prototipo/candidato-4p4/T03_8103-18276.png) · [T04](img/prototipo/candidato-4p4/T04_8098-3328.png) · [T05](img/prototipo/candidato-4p4/T05_8103-18308.png) · [T06](img/prototipo/candidato-4p4/T06_8098-4621.png) · [T07](img/prototipo/candidato-4p4/T07_8098-5162.png) · [T08](img/prototipo/candidato-4p4/T08_8098-5329.png) · [T09](img/prototipo/candidato-4p4/T09_8098-5544.png) · [T10](img/prototipo/candidato-4p4/T10_8098-6153.png) · [T11](img/prototipo/candidato-4p4/T11_8098-5857.png) · [T12](img/prototipo/candidato-4p4/T12_8103-18375.png) · [T13](img/prototipo/candidato-4p4/T13_8103-18409.png) · [T14](img/prototipo/candidato-4p4/T14_8103-18444.png) · [T15](img/prototipo/candidato-4p4/T15_8098-6332.png) · [T16](img/prototipo/candidato-4p4/T16_8103-18463.png) · [T17](img/prototipo/candidato-4p4/T17_8098-6381.png) |
-| J2 · Troca — solicitante | 3 | [J2-01-E06-solicitar-troca](img/prototipo/candidato-4p4/J2-01-E06-solicitar-troca_8098-3592.png) · [J2-02-troca-pendente](img/prototipo/candidato-4p4/J2-02-troca-pendente_8098-3702.png) · [J2-03-troca-cancelada-solicitante](img/prototipo/candidato-4p4/J2-03-troca-cancelada-solicitante_8099-4437.png) |
-| J3 · Troca — destinatária (inclui N01, invalidação e 409) | 7 | [J3-01-troca-recebida](img/prototipo/candidato-4p4/J3-01-troca-recebida_8098-3909.png) · [J3-02-E07-responder](img/prototipo/candidato-4p4/J3-02-E07-responder_8098-4105.png) · [J3-03-troca-aceita](img/prototipo/candidato-4p4/J3-03-troca-aceita_8098-4215.png) · [J3-04-troca-recusada](img/prototipo/candidato-4p4/J3-04-troca-recusada_8098-4412.png) · [J3-05-N01-aceite](img/prototipo/candidato-4p4/J3-05-N01-aceite_8103-18748.png) · [J3-06-resposta-rejeitada-invalidada](img/prototipo/candidato-4p4/J3-06-resposta-rejeitada-invalidada_8099-4571.png) · [J3-07-E07-409-conflito](img/prototipo/candidato-4p4/J3-07-E07-409-conflito_8106-12570.png) |
-| J4 · Medicamentos, posologia, administração e correção versionada | 8 | [J4-01-E15-posologia-horario](img/prototipo/candidato-4p4/J4-01-E15-posologia-horario_8103-20598.png) · [J4-02-E16-registrar-administracao](img/prototipo/candidato-4p4/J4-02-E16-registrar-administracao_8103-22395.png) · [J4-03-administracao-registrada](img/prototipo/candidato-4p4/J4-03-administracao-registrada_8103-22615.png) · [J4-04-E16-H-historico](img/prototipo/candidato-4p4/J4-04-E16-H-historico_8106-12637.png) · [J4-05-E16-Co-corrigir](img/prototipo/candidato-4p4/J4-05-E16-Co-corrigir_8106-12704.png) · [J4-06-E16-V-historico-versionado](img/prototipo/candidato-4p4/J4-06-E16-V-historico-versionado_8106-12771.png) · [J4-07-E16-N-acesso-negado](img/prototipo/candidato-4p4/J4-07-E16-N-acesso-negado_8106-12838.png) · [J4-08-form-medicamento-apresentacao](img/prototipo/candidato-4p4/J4-08-form-medicamento-apresentacao_8098-5501.png) |
-| J5 · Diário e correção | 3 | [J5-01-form-diario-tipos](img/prototipo/candidato-4p4/J5-01-form-diario-tipos_8098-5055.png) · [J5-02-T07-corrigir-registro](img/prototipo/candidato-4p4/J5-02-T07-corrigir-registro_8103-19037.png) · [J5-03-T07-versao-corrigida](img/prototipo/candidato-4p4/J5-03-T07-versao-corrigida_8103-19051.png) |
-| J6 · Tarefas e compromissos (formulários corrigidos) | 2 | [J6-01-form-nova-tarefa-responsavel-opcional](img/prototipo/candidato-4p4/J6-01-form-nova-tarefa-responsavel-opcional_8098-5794.png) · [J6-02-form-novo-compromisso](img/prototipo/candidato-4p4/J6-02-form-novo-compromisso_8098-6064.png) |
-| J7 · Consultas e recomendações (formulários separados) | 2 | [J7-01-form-registrar-consulta](img/prototipo/candidato-4p4/J7-01-form-registrar-consulta_8098-6266.png) · [J7-02-form-registrar-recomendacao](img/prototipo/candidato-4p4/J7-02-form-registrar-recomendacao_8098-6299.png) |
-| J8 · Auditoria | 1 | [J8-01-T17-auditoria-detalhe](img/prototipo/candidato-4p4/J8-01-T17-auditoria-detalhe_8103-19404.png) |
-| J9 · Pessoa Idosa — somente leitura | 6 | [J9-01-PI-T03-inicio](img/prototipo/candidato-4p4/J9-01-PI-T03-inicio_8113-27936.png) · [J9-02-PI-T04-semana](img/prototipo/candidato-4p4/J9-02-PI-T04-semana_8113-27968.png) · [J9-03-PI-T08-medicamentos](img/prototipo/candidato-4p4/J9-03-PI-T08-medicamentos_8113-28302.png) · [J9-04-PI-T07-versao-corrigida-leitura](img/prototipo/candidato-4p4/J9-04-PI-T07-versao-corrigida-leitura_8113-28567.png) · [J9-05-PI-T15-emergencia](img/prototipo/candidato-4p4/J9-05-PI-T15-emergencia_8113-28492.png) · [J9-06-PI-T12-perfil](img/prototipo/candidato-4p4/J9-06-PI-T12-perfil_8113-28404.png) |
+| Telas base (T01–T17) | 17 | T01 · T02 · T03 · T04 · T05 · T06 · T07 · T08 · T09 · T10 · T11 · T12 · T13 · T14 · T15 · T16 · T17 |
+| J2 · Troca — solicitante | 3 | J2-01-E06-solicitar-troca · J2-02-troca-pendente · J2-03-troca-cancelada-solicitante |
+| J3 · Troca — destinatária (inclui N01, invalidação e 409) | 7 | J3-01-troca-recebida · J3-02-E07-responder · J3-03-troca-aceita · J3-04-troca-recusada · J3-05-N01-aceite · J3-06-resposta-rejeitada-invalidada · J3-07-E07-409-conflito |
+| J4 · Medicamentos, posologia, administração e correção versionada | 8 | J4-01-E15-posologia-horario · J4-02-E16-registrar-administracao · J4-03-administracao-registrada · J4-04-E16-H-historico · J4-05-E16-Co-corrigir · J4-06-E16-V-historico-versionado · J4-07-E16-N-acesso-negado · J4-08-form-medicamento-apresentacao |
+| J5 · Diário e correção | 3 | J5-01-form-diario-tipos · J5-02-T07-corrigir-registro · J5-03-T07-versao-corrigida |
+| J6 · Tarefas e compromissos (formulários corrigidos) | 2 | J6-01-form-nova-tarefa-responsavel-opcional · J6-02-form-novo-compromisso |
+| J7 · Consultas e recomendações (formulários separados) | 2 | J7-01-form-registrar-consulta · J7-02-form-registrar-recomendacao |
+| J8 · Auditoria | 1 | J8-01-T17-auditoria-detalhe |
+| J9 · Pessoa Idosa — somente leitura | 6 | J9-01-PI-T03-inicio · J9-02-PI-T04-semana · J9-03-PI-T08-medicamentos · J9-04-PI-T07-versao-corrigida-leitura · J9-05-PI-T15-emergencia · J9-06-PI-T12-perfil |
 
 **Evidências cobertas:** cancelamento pelo solicitante e invalidação (J2-03, J3-06); conflito como resultado (J3-07, E07-409); N01 no aceite (J3-05); administração de medicamento (J4-02, J4-03); correção versionada (J4-05, J4-06, J5-02, J5-03); posologia e horários (J4-01); jornada da Pessoa Idosa (J9); formulários corrigidos (J4-08, J5-01, J6, J7). Registro estruturado: `docs/07_AI_CONTEXT/SCREEN_REGISTRY.yaml` (`candidate_prototype_4p4`) e `STATE_MATRIX.yaml` (`candidate_states_4p4`).
 
+### 15.8 Complementações da demonstração 4P.5, 4P.6 e 4P.6.1
+
+**Troca contínua (4P.5).** Juliana abre seu plantão, gerencia a escala, abre Solicitar troca, escolhe Marina e envia. A solicitação fica pendente com Juliana responsável. Pelo seletor, Marina abre a solicitação recebida, responde e aceita. A N01 precede o estado aceito. Voltar para Juliana mantém Marina responsável.
+
+- Envio e solicitação pendente: 8098:3328 → 8098:3530 → 8098:3592 → 8098:3702.
+- Alternância, resposta e aceite: 8157:13789 → 8098:3909 → 8098:4105 → 8103:18748 → 8098:4215.
+- Volta para Juliana: 8157:13857 → 8157:13594. A recusa segue para 8098:4412 e mantém Juliana responsável.
+- Consistência posterior (4P.6.1): Dia na visão de Marina e Dia na visão de Juliana mostram Marina como responsável. O seletor é demonstrativo e o protótipo usa estados predefinidos, sem autenticação ou persistência global.
+
+**Administração e correção (4P.6 e 4P.6.1).** O caminho inicia na lista, abre a posologia e registra a execução demonstrativa. As ligações incluem 8098:5329 → 8103:21895 → 8103:22395 → 8103:22615 → 8106:12637 → 8106:12704 → 8106:12771. O histórico contextual do registro ADM-001 original também encaminha ao histórico ou à correção. No histórico versionado, Rever histórico abre T07 com registro vinculado e Fechar abre T08 com administração corrigida. O original e a versão vinculada representam uma única administração. A autoria e a autorização para corrigir continuam sujeitas às regras do projeto.
+
+**Alcance da verificação.** A inspeção confirmou os IDs dos 17 frames base e dos estados listados nesta seção, assim como as ligações de navegação acima. Modo de apresentação, acionamento dos hotspots e reprodução funcional completa não foram executados nesta conferência.
+
 ## 16. Modelo lógico e físico do banco de dados
 
-> **Versões (Rodada 4P.4).** A **V1.1 candidata (MIG-01)** é a versão técnica candidata principal da entrega: 34 tabelas, 310 colunas, 81 FKs, 56 CHECKs, 156 índices, seis vistas EER e modelo Workbench sincronizado, validada em MySQL 8.0.46 e 8.4.11 (seção 16.6). A **V1** continua preservada como histórico (34 tabelas, 305 colunas, 79 FKs, 50 CHECKs), e as seções 16.1 a 16.5 descrevem essa versão. A adoção definitiva da V1.1 depende da aprovação coletiva (merge do PR #140).
+> **Versões da entrega.** A V1.1 MIG-01 foi adotada pelo solicitante como modelo executável acadêmico. Tem 34 tabelas, 310 colunas, 81 FKs, 56 CHECKs, 156 índices, seis vistas EER e Workbench sincronizado, com evidências em MySQL 8.0.46 e 8.4.11. A V1 está preservada como histórico. O [PR #140](https://github.com/webkauadev/rede-de-apoio/pull/140) estava aberto em Draft na conferência DOC-FINAL.3. A adoção para a M3, a integração do PR e a homologação docente têm registros distintos. A seção 16.7 identifica a projeção da monitoria.
 
 Este capítulo usa exclusivamente artefatos já versionados. **Nenhum SQL, modelo `.mwb`, diagrama ou script foi alterado, e nenhum MySQL foi executado nesta documentação.** Hierarquia das fontes:
 
@@ -2050,45 +1975,47 @@ Nomes e contagens conferidos com o relatório nativo e com o [workbench_vistas.j
 
 **Geral** (34 tabelas / 79 conexões): todas as 34 tabelas e 79 relações.
 
-![Diagrama Workbench V1.1 candidata — Geral](img/banco/v1-1-candidata/diagrama_geral.png)
+![Diagrama Workbench V1.1 MIG-01 — Geral](img/banco/v1-1-candidata/diagrama_geral.png)
 
-*Geral — exportação nativa do Workbench V1.1 candidata (81 conexões na V1.1 candidata); [SVG](img/banco/v1-1-candidata/diagrama_geral.svg). V1 histórica: [PNG](img/banco/diagrama_geral.png) · [SVG](img/banco/diagrama_geral.svg).*
+*Geral — exportação nativa do Workbench V1.1 MIG-01 (81 conexões na V1.1 MIG-01); [SVG](img/banco/v1-1-candidata/diagrama_geral.svg). V1 histórica: [PNG](img/banco/diagrama_geral.png) · [SVG](img/banco/diagrama_geral.svg).*
 
 **Identidade e rede** (10 tabelas / 14 conexões): `usuario`, `pessoa_idosa`, `rede_cuidado`, `membro_rede`, `atribuicao_papel_familiar`, `convite_cadastro_cuidador`, `habilitacao_acesso_idoso`, `sessao_usuario`, `cadastro_rate_limit`, `login_rate_limit`.
 
-![Diagrama Workbench V1.1 candidata — Identidade e rede](img/banco/v1-1-candidata/diagrama_identidade_rede.png)
+![Diagrama Workbench V1.1 MIG-01 — Identidade e rede](img/banco/v1-1-candidata/diagrama_identidade_rede.png)
 
-*Identidade e rede — exportação nativa do Workbench V1.1 candidata (14 conexões, iguais à V1); [SVG](img/banco/v1-1-candidata/diagrama_identidade_rede.svg). V1 histórica: [PNG](img/banco/diagrama_identidade_rede.png) · [SVG](img/banco/diagrama_identidade_rede.svg).*
+*Identidade e rede — exportação nativa do Workbench V1.1 MIG-01 (14 conexões, iguais à V1); [SVG](img/banco/v1-1-candidata/diagrama_identidade_rede.svg). V1 histórica: [PNG](img/banco/diagrama_identidade_rede.png) · [SVG](img/banco/diagrama_identidade_rede.svg).*
 
 **Agenda e tarefas** (11 tabelas / 30 conexões): `usuario`, `pessoa_idosa`, `rede_cuidado`, `membro_rede`, `plantao`, `solicitacao_troca_plantao`, `historico_plantao`, `tarefa`, `conclusao_tarefa`, `compromisso`, `ocorrencia_programada`.
 
-![Diagrama Workbench V1.1 candidata — Agenda e tarefas](img/banco/v1-1-candidata/diagrama_agenda_tarefas.png)
+![Diagrama Workbench V1.1 MIG-01 — Agenda e tarefas](img/banco/v1-1-candidata/diagrama_agenda_tarefas.png)
 
-*Agenda e tarefas — exportação nativa do Workbench V1.1 candidata (32 conexões na V1.1 candidata (+2 da MIG-01)); [SVG](img/banco/v1-1-candidata/diagrama_agenda_tarefas.svg). V1 histórica: [PNG](img/banco/diagrama_agenda_tarefas.png) · [SVG](img/banco/diagrama_agenda_tarefas.svg).*
+*Agenda e tarefas — exportação nativa do Workbench V1.1 MIG-01 (32 conexões na V1.1 MIG-01 (+2 da MIG-01)); [SVG](img/banco/v1-1-candidata/diagrama_agenda_tarefas.svg). V1 histórica: [PNG](img/banco/diagrama_agenda_tarefas.png) · [SVG](img/banco/diagrama_agenda_tarefas.svg).*
 
 **Medicação** (10 tabelas / 22 conexões): `usuario`, `pessoa_idosa`, `rede_cuidado`, `membro_rede`, `medicamento`, `regime_medicamento`, `horario_regime`, `ocorrencia_programada`, `administracao_medicamento`, `correcao_administracao_medicamento`.
 
-![Diagrama Workbench V1.1 candidata — Medicação](img/banco/v1-1-candidata/diagrama_medicacao.png)
+![Diagrama Workbench V1.1 MIG-01 — Medicação](img/banco/v1-1-candidata/diagrama_medicacao.png)
 
-*Medicação — exportação nativa do Workbench V1.1 candidata (22 conexões, iguais à V1); [SVG](img/banco/v1-1-candidata/diagrama_medicacao.svg). V1 histórica: [PNG](img/banco/diagrama_medicacao.png) · [SVG](img/banco/diagrama_medicacao.svg).*
+*Medicação — exportação nativa do Workbench V1.1 MIG-01 (22 conexões, iguais à V1); [SVG](img/banco/v1-1-candidata/diagrama_medicacao.svg). V1 histórica: [PNG](img/banco/diagrama_medicacao.png) · [SVG](img/banco/diagrama_medicacao.svg).*
 
 **Diário e consultas** (11 tabelas / 25 conexões): `usuario`, `pessoa_idosa`, `rede_cuidado`, `membro_rede`, `registro_cuidado`, `correcao_registro_cuidado`, `consulta`, `correcao_consulta`, `recomendacao`, `anexo`, `compromisso`.
 
-![Diagrama Workbench V1.1 candidata — Diário e consultas](img/banco/v1-1-candidata/diagrama_diario_consultas.png)
+![Diagrama Workbench V1.1 MIG-01 — Diário e consultas](img/banco/v1-1-candidata/diagrama_diario_consultas.png)
 
-*Diário e consultas — exportação nativa do Workbench V1.1 candidata (25 conexões, iguais à V1); [SVG](img/banco/v1-1-candidata/diagrama_diario_consultas.svg). V1 histórica: [PNG](img/banco/diagrama_diario_consultas.png) · [SVG](img/banco/diagrama_diario_consultas.svg).*
+*Diário e consultas — exportação nativa do Workbench V1.1 MIG-01 (25 conexões, iguais à V1); [SVG](img/banco/v1-1-candidata/diagrama_diario_consultas.svg). V1 histórica: [PNG](img/banco/diagrama_diario_consultas.png) · [SVG](img/banco/diagrama_diario_consultas.svg).*
 
 **Suporte técnico** (10 tabelas / 20 conexões): `usuario`, `pessoa_idosa`, `rede_cuidado`, `membro_rede`, `contato_importante`, `informacao_emergencia`, `preferencia_notificacao`, `entrega_tecnica_notificacao`, `auditoria`, `idempotencia_comando`.
 
-![Diagrama Workbench V1.1 candidata — Suporte técnico](img/banco/v1-1-candidata/diagrama_suporte_tecnico.png)
+![Diagrama Workbench V1.1 MIG-01 — Suporte técnico](img/banco/v1-1-candidata/diagrama_suporte_tecnico.png)
 
-*Suporte técnico — exportação nativa do Workbench V1.1 candidata (20 conexões, iguais à V1); [SVG](img/banco/v1-1-candidata/diagrama_suporte_tecnico.svg). V1 histórica: [PNG](img/banco/diagrama_suporte_tecnico.png) · [SVG](img/banco/diagrama_suporte_tecnico.svg).*
+*Suporte técnico — exportação nativa do Workbench V1.1 MIG-01 (20 conexões, iguais à V1); [SVG](img/banco/v1-1-candidata/diagrama_suporte_tecnico.svg). V1 histórica: [PNG](img/banco/diagrama_suporte_tecnico.png) · [SVG](img/banco/diagrama_suporte_tecnico.svg).*
 
 Os diagramas panorâmicos exigem zoom para leitura integral. Para inspeção técnica, prefira o SVG ou o `.mwb`.
 
 ### 16.3 Modelo lógico
 
-**DB-G — recorte seletivo de persistência** ([DB-G.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/modelagem-geral/DB-G.md); Figma, frame [`6435:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6435-3326)):
+**Consulta do DER e do script.** A leitura global da V1.1 parte da [vista geral do EER](img/banco/v1-1-candidata/diagrama_geral.svg), detalhada nas vistas temáticas da seção 16.2 e no [modelo editável](arquivos/workbench/v1-1-candidata/rede_de_apoio_v1_1_candidata.mwb). O [DDL integral V1.1](arquivos/sql/v1-1-candidata/01_schema_completo_v1_1_candidata.sql) é o equivalente ao dump estrutural do template. Recria o esquema sem dados de operação.
+
+**DB-G — recorte seletivo de persistência** ([DB-G.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/modelagem-geral/DB-G.md); Figma, frame `6435:3326`):
 
 - **Finalidade:** perspectiva didática com **17 das 34 tabelas** reais, PKs e FKs destacadas, em quatro agrupamentos:
   - Identidade e Rede: `usuario`, `pessoa_idosa`, `rede_cuidado`, `membro_rede`, `atribuicao_papel_familiar`;
@@ -2102,9 +2029,9 @@ Os diagramas panorâmicos exigem zoom para leitura integral. Para inspeção té
   - a origem de `ocorrencia_programada` é exclusiva (XOR) e depende de CHECK;
   - a troca tem três FKs compostas com papéis distintos.
 - **Não substitui** o modelo físico integral: a fonte manda validar cada PK/FK contra o SQL e não usar o DB-G para engenharia reversa.
-- **Pendente,** segundo a fonte: legibilidade em projetor, ligações entre domínios representadas apenas em texto e comparação independente com o SQL V1 completo.
+- **Limite do recorte histórico:** parte das relações entre domínios está descrita em texto. A vista EER geral e as evidências V1.1 são as referências para o modelo integral.
 
-**EER-G — referência ao modelo nativo integral** ([EER-G.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/modelagem-geral/EER-G.md); Figma, frame [`6438:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6438-3326)):
+**EER-G — referência ao modelo nativo integral** ([EER-G.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/modelagem-geral/EER-G.md); Figma, frame `6438:3326`):
 
 - **Finalidade:** prancha-índice para localizar o EER geral e o `.mwb`.
 - A fonte declara que a prancha "é um índice/acesso ao artefato original, **não** uma cópia do EER geral" e que "o EER canônico já existia antes da modelagem geral".
@@ -2129,40 +2056,44 @@ Os diagramas panorâmicos exigem zoom para leitura integral. Para inspeção té
 
 | ID | Domínio | Node ID | Figma | Captura histórica |
 |---|---|---|---|---|
-| DB-A | A | `6259:3484` | [abrir frame](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6259-3484) | [6259-3484.png](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6259-3484.png) |
-| EER-A | A | `6238:3578` | [abrir frame](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6238-3578) | [6238-3578.png](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6238-3578.png) |
-| DB-B | B | `6266:3484` | [abrir frame](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6266-3484) | [6266-3484.png](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6266-3484.png) |
-| EER-B | B | `6268:3484` | [abrir frame](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6268-3484) | [6268-3484.png](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6268-3484.png) |
-| DB-C1 | C | `6275:3484` | [abrir frame](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6275-3484) | [6275-3484.png](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6275-3484.png) |
-| EER-C1 | C | `6278:3484` | [abrir frame](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6278-3484) | [6278-3484.png](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6278-3484.png) |
-| DB-C2 | C | `6276:3484` | [abrir frame](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6276-3484) | [6276-3484.png](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6276-3484.png) |
-| EER-C2 | C | `6278:3565` | [abrir frame](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6278-3565) | [6278-3565.png](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6278-3565.png) |
-| DB-D | D | `6287:3485` | [abrir frame](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6287-3485) | [6287-3485.png](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6287-3485.png) |
-| EER-D | D | `6288:3484` | [abrir frame](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6288-3484) | [6288-3484.png](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6288-3484.png) |
+| DB-A | A | `6259:3484` | abrir frame | [6259-3484.png](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6259-3484.png) |
+| EER-A | A | `6238:3578` | abrir frame | [6238-3578.png](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6238-3578.png) |
+| DB-B | B | `6266:3484` | abrir frame | [6266-3484.png](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6266-3484.png) |
+| EER-B | B | `6268:3484` | abrir frame | [6268-3484.png](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6268-3484.png) |
+| DB-C1 | C | `6275:3484` | abrir frame | [6275-3484.png](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6275-3484.png) |
+| EER-C1 | C | `6278:3484` | abrir frame | [6278-3484.png](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6278-3484.png) |
+| DB-C2 | C | `6276:3484` | abrir frame | [6276-3484.png](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6276-3484.png) |
+| EER-C2 | C | `6278:3565` | abrir frame | [6278-3565.png](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6278-3565.png) |
+| DB-D | D | `6287:3485` | abrir frame | [6287-3485.png](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6287-3485.png) |
+| EER-D | D | `6288:3484` | abrir frame | [6288-3484.png](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6288-3484.png) |
 
-> **Correções visuais candidatas (complemento da Rodada 4P.4):** DB-A-C ([`PNG`](img/uml/m3-4p4/DB-A-C_8129-3326.png)), DB-C1-C ([`PNG`](img/uml/m3-4p4/DB-C1-C_8129-3414.png)) e DB-C2-C ([`PNG`](img/uml/m3-4p4/DB-C2-C_8129-3479.png)) reposicionam multiplicidades que se sobrepunham a tabelas ou eram atravessadas por conectores; sem mudança semântica. Inventário: [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md).
+> **Correções visuais adotadas (Rodada 4P.4):** DB-A-C ([`PNG`](img/uml/m3-4p4/DB-A-C_8129-3326.png)), DB-C1-C ([`PNG`](img/uml/m3-4p4/DB-C1-C_8129-3414.png)) e DB-C2-C ([`PNG`](img/uml/m3-4p4/DB-C2-C_8129-3479.png)) reposicionam multiplicidades que se sobrepunham a tabelas ou eram atravessadas por conectores; sem mudança semântica. Inventário: AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md.
 
 Os domínios A, B e C são os mesmos dos capítulos 18–20. O domínio D reúne a governança e o suporte técnico. Nenhuma dessas capturas é usada como figura principal deste capítulo, porque as figuras da seção 16.2 vêm das exportações nativas vigentes.
 
-### 16.5 Limitações e pendências
+<a id="165-limitações-e-pendências"></a>
+
+### 16.5 Limites e evidências da modelagem
 
 - Homologação acadêmica do modelo de dados: **não localizada** nas fontes consultadas.
-- Revalidação das cardinalidades: **feita pelos agentes na Rodada 4N** ([revisão técnica, seção 5](REVISAO_TECNICA_UML_E_BANCO_M3.md#5-revalidação-das-79-chaves-estrangeiras-l23)). As 79 FKs têm SQL = `.mwb`, sem divergência nos recortes DB da M2, nos slides 13–17 e nas multiplicidades dos CL. Em `fk_conclusao_tarefa`, o Workbench mostra 0..*, mas a cardinalidade efetiva é 0..1 (`uq_conclusao_ciclo` + `ck_conclusao_ciclo`). Não é revisão docente.
-- **Dicionário de dados (decisão D-14, Rodada 4P):** o dicionário preliminar fica classificado como **histórico**, e a referência do modelo físico atual é [DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md). A conferência contra o SQL V1 foi concluída na Rodada 4J em [DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md). Divergências com o dicionário preliminar (proposta de 2026-10-09): 26 de 27 entidades com tabela de mesmo nome; a D18 com correspondência candidata nas três correções tipadas; 8 tabelas do SQL sem entidade de mesmo nome; 1 PK com nome diferente (C01); e identificadores do texto sem coluna de mesma grafia em 19 das 26 entidades com tabela. **Pendente:** decidir se o dicionário preliminar será atualizado ou aposentado, e se a análise do PR #126 será aceita.
+- Revalidação das cardinalidades: **feita pelos agentes na Rodada 4N** (revisão técnica, seção 5). As 79 FKs têm SQL = `.mwb`, sem divergência nos recortes DB da M2, nos slides 13–17 e nas multiplicidades dos CL. Em `fk_conclusao_tarefa`, o Workbench mostra 0..*, mas a cardinalidade efetiva é 0..1 (`uq_conclusao_ciclo` + `ck_conclusao_ciclo`). Não é revisão docente.
+- **Dicionário de dados (decisão D-14, Rodada 4P):** o dicionário de 09/10 é histórico. O [dicionário conferido na Rodada 4J](DICIONARIO_DE_DADOS_V1.md) descreve a V1 ratificada e identifica o delta MIG-01. A estrutura física integral da V1.1 adotada consta da extração MySQL indicada na seção 16.6. Divergências com o dicionário preliminar (proposta de 2026-10-09): 26 de 27 entidades com tabela de mesmo nome; a D18 com correspondência candidata nas três correções tipadas; 8 tabelas do SQL sem entidade de mesmo nome; 1 PK com nome diferente (C01); e identificadores do texto sem coluna de mesma grafia em 19 das 26 entidades com tabela. O dicionário preliminar permanece como histórico. As associações do PR #126 são registradas como análise.
 - Vínculo RN/RF/US ↔ tabelas: análise do PR #126 conferida e reaproveitada em [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md); não é fonte canônica enquanto o PR não for decidido.
 - Leitura dos diagramas panorâmicos em projetor: não verificada.
 - As evidências de execução são de 2026-10-13 (MySQL) e 2026-10-16 (Workbench) e não foram reexecutadas nesta documentação. Apenas as contagens textuais foram reconferidas em 2026-11-28.
 
 > ✅ **PENDÊNCIAS L22 e L23 — RESOLVIDAS COM EVIDÊNCIA (Rodada 4P):**
-> - **L22:** dicionário preliminar classificado como histórico; `DICIONARIO_DE_DADOS_V1.md` é a referência física atual; PR #126 como fonte analítica, sem merge (D-14).
-> - **L23:** cardinalidades revalidadas na Rodada 4N (79 FKs, auditadas pelo ChatGPT). A estrutura física V1 não mudou desde então; a MIG-01 gerou a V1.1 **candidata**, validada à parte (seção 16.6), sem alterar a V1.
+> - **L22:** D-14 classifica o dicionário preliminar como histórico e o PR #126 como fonte analítica. O dicionário da V1 descreve a base histórica e o delta. A extração integral da V1.1 adotada está na seção 16.6.
+> - **L23:** cardinalidades revalidadas na Rodada 4N (79 FKs na V1). A MIG-01 foi então validada como V1.1 e adotada para a entrega (seção 16.6). A V1 original permanece como evidência histórica.
 > - A leitura em projetor fica na L29.
 
-### 16.6 Versão física candidata V1.1 — MIG-01 (Rodadas 4P.2 e 4P.3)
+<a id="166-versão-física-candidata-v11--mig-01-rodadas-4p2-e-4p3"></a>
+
+### 16.6 Versão física V1.1 MIG-01 adotada na M3
 
 **Por que é necessária:** a V1 não representa as regras de cancelamento e invalidação sem perda semântica. CANCELADA reúne quatro causas, e reutilizar `respondido_por_membro_id`/`respondida_em` misturaria encerramento com resposta. Daí o delta **MIG-01**, isolado em `entrega/sql-eer/v1-1-candidata-mig01/` e copiado para [`arquivos/sql/v1-1-candidata/`](arquivos/sql/v1-1-candidata/README.md). A V1 histórica (SQL e `.mwb`) **não foi alterada**.
 
-| Medida | V1 histórica | V1.1 candidata |
+| Medida | V1 histórica | V1.1 MIG-01 adotada |
 |---|---:|---:|
 | Tabelas | 34 | 34 |
 | Chaves estrangeiras | 79 | 81 |
@@ -2201,9 +2132,24 @@ Os domínios A, B e C são os mesmos dos capítulos 18–20. O domínio D reúne
 - **V1 histórica:** SQL, `.mwb`, `estrutura_fisica.json` e as seis exportações de `img/banco/` continuam descrevendo a V1 (34/79/50), sem alteração.
 - **Recorte DB-B:** está no Figma protegido e continua sendo o recorte V1.
 - **Aplicação:** não alterada.
-- **Adoção:** a V1.1 substitui a V1 só após a aprovação coletiva.
+- **Adoção acadêmica:** V1.1 MIG-01 é o modelo executável selecionado para a M3. A designação candidata nos nomes históricos preserva sua procedência. O DDL, o Workbench e as validações citados correspondem à V1.1. A projeção da monitoria tem status próprio na seção 16.7.
 
-> **Recortes relacionais candidatos (Rodada 4P.4):** DB-B ([`PNG`](img/uml/m3-4p4/DB-B-C_8120-3326.png), 5 colunas e 2 FKs da MIG-01), DB-G ([`PNG`](img/uml/m3-4p4/DB-G-C_8122-3326.png), 81 relações) e EER-G ([`PNG`](img/uml/m3-4p4/EER-G-C_8122-3453.png), 81 FKs e `.mwb` V1.1), no Figma de trabalho (página `8117:3326`). Multiplicidades das novas relações: `membro_rede` e `usuario` 0..1 — 0..* `solicitacao_troca_plantao` (colunas anuláveis), iguais às do Workbench V1.1.
+> **Recortes relacionais adotados (Rodada 4P.4):** DB-B ([`PNG`](img/uml/m3-4p4/DB-B-C_8120-3326.png), 5 colunas e 2 FKs da MIG-01), DB-G ([`PNG`](img/uml/m3-4p4/DB-G-C_8122-3326.png), 81 relações) e EER-G ([`PNG`](img/uml/m3-4p4/EER-G-C_8122-3453.png), 81 FKs e `.mwb` V1.1), no Figma de trabalho (página `8117:3326`). Multiplicidades das novas relações: `membro_rede` e `usuario` 0..1 — 0..* `solicitacao_troca_plantao` (colunas anuláveis), iguais às do Workbench V1.1.
+
+### 16.7 Revisão estrutural discutida na monitoria
+
+| Contagem | V1.1 MIG-01 executada | Projeção acadêmica apresentada |
+|---|---:|---:|
+| Tabelas | 34 | 33 |
+| Colunas | 310 | 289 |
+| Restrições UNIQUE, excluídas PKs | 44 | 26 |
+| Chaves estrangeiras | 81 | 79 |
+| Restrições CHECK | 56 | 55 |
+| Índices, incluídos PKs e únicos | 156 | Sem total físico aferido |
+
+A V1.1 tem [script de criação integral](arquivos/sql/v1-1-candidata/01_schema_completo_v1_1_candidata.sql), [extração física](arquivos/sql/v1-1-candidata/estrutura_fisica_v1_1.json), dicionário e Workbench editável. O script é a referência para recriar a estrutura sem dados operacionais. O DER/EER, a nulabilidade, as referências, as restrições e os testes de integridade dessa versão estão nas seções 16.2, 16.3 e 16.6. A contagem usa tabelas e colunas da extração, FKs por tabela e nome, CHECKs individuais e índices distintos por tabela e nome.
+
+Os recortes da apresentação discutem PKs compostas onde o escopo é a rede, remoção de UNIQUE e referências à pessoa idosa redundantes, simplificação das tabelas de correções versionadas, retirada da tabela de infraestrutura de idempotência e divisão de responsabilidades entre aplicação e banco. Os totais 33/289/26/79/55 são de uma projeção informada no fechamento. A apresentação é a evidência da discussão acadêmica. A V1.1 é a evidência de execução física. Para validar fisicamente a projeção seria necessário um DDL integral revisado, uma extração de MySQL e um Workbench correspondente reaberto e comparado.
 
 ## 17. Diagramas de atividades
 
@@ -2247,13 +2193,13 @@ A L18 resolveu a recuperação das exportações; isso **não** é homologação
 
 **Natureza da UML nesta disciplina:** segundo o material de aula "UML — Modelagem do Sistema" (HTML fornecido pela equipe ao ChatGPT, não versionado neste repositório), a UML é usada como **esboço seletivo para comunicação**: um diagrama incompleto não é necessariamente defeituoso, desde que o conteúdo apresentado esteja correto e cumpra sua finalidade. Por isso, nenhuma classe foi criada só para representar tabelas do SQL, e ausência de classe de domínio não significa ausência de tabela física. O PDF e a transcrição da aula de UML continuam não localizados (L05).
 
-**Revisão técnica da Rodada 4N:** UC-G, CL-G, SQ-G, AT-G e AUD-M2-013 foram revisados em [REVISAO_TECNICA_UML_E_BANCO_M3.md](REVISAO_TECNICA_UML_E_BANCO_M3.md#3-revisão-uml-l20). Não há erro no que está desenhado. Lacunas: máquinas de estados (L19), cenário de replay idempotente sem sequência e conferência tela → atributo.
+**Revisão técnica da Rodada 4N:** UC-G, CL-G, SQ-G, AT-G e AUD-M2-013 foram revisados em REVISAO_TECNICA_UML_E_BANCO_M3.md. Não há erro no que está desenhado. Lacunas: máquinas de estados (L19), cenário de replay idempotente sem sequência e conferência tela → atributo.
 
 > ✅ **PENDÊNCIAS L20 e L32 — RESOLVIDAS COM EVIDÊNCIA (Rodada 4P):** a revisão das pendências UML está registrada (revisão técnica, seções 3, 9 e 14), e o formato editável foi decidido em D-16 (SQL, `.mwb`, PNG, links editáveis do Figma e SVG das pranchas da 4P; PNG não é editável). A confirmação do formato pelo professor é a pergunta P-05, e a leitura em projetor fica na L29.
 
 ### 17.2 AT-G — Atividades gerais do cuidado colaborativo
 
-- **Modelo editável:** Figma, frame [`6431:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6431-3326), 3800×3920 px, página Modelagem Geral (`6430:3326`).
+- **Modelo editável:** Figma, frame `6431:3326`, 3800×3920 px, página Modelagem Geral (`6430:3326`).
 - **Especificação:** [AT-G.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/modelagem-geral/AT-G.md).
 - **Situação no manifesto:** `revisado_sem_homologacao`.
 
@@ -2279,26 +2225,26 @@ A L18 resolveu a recuperação das exportações; isso **não** é homologação
 - Não há PNG versionado do AT-G; a evidência é a especificação e o frame no Figma.
 - A especificação registra que o diagrama representa o fluxo principal "sem prometer" que todos os caminhos estão navegáveis no protótipo (AUD-M2-013).
 - A trilha cobre a solicitação de **escrita**, não a consulta isolada da Pessoa Idosa.
-- **Pendente,** segundo a própria fonte: validar com a equipe e o professor a semântica das raias, a distinção entre realização do cuidado e registro do fato, e a visibilidade em projetor.
+- **Alcance da prancha:** as raias organizam as responsabilidades e o fluxo distingue a realização do cuidado de seu registro. A evidência disponível é a prancha e sua especificação. A leitura em projetor e a avaliação docente não foram verificadas nesta revisão.
 
 ### 17.3 Outros diagramas de atividades e máquinas de estados
 
 - **Atividades:** o AT-G é o único diagrama de atividades do acervo. Entre os 19 artefatos da M2 não há diagrama de atividades, e o [índice da M2](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/implementacao-figma/INDICE-APRESENTACAO-MILESTONE-2.md) registra que "nenhum novo diagrama de atividades ou máquinas de estados está previsto".
-- **Máquinas de estados (Rodada 4P, decisão D-01; revisadas na 4P.1):** quatro máquinas produzidas no Figma de trabalho, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`), conforme as especificações finais da [revisão técnica §14](REVISAO_TECNICA_UML_E_BANCO_M3.md#14-especificações-finais-da-rodada-4p). O AT-G continua **não** sendo uma máquina de estados.
+- **Máquinas de estados (Rodada 4P, decisão D-01; revisadas na 4P.1):** quatro máquinas produzidas no Figma de trabalho, página `M3 — Complementação UML · Rodada 4P` (`8092:3326`), conforme as especificações finais da revisão técnica §14. O AT-G continua **não** sendo uma máquina de estados.
 
 | Máquina | Classe · atributo | Estados representados | Frame | Exportações |
 |---|---|---|---|---|
-| MT-01 | `SolicitacaoTrocaPlantao.status` | PENDENTE, ACEITA, RECUSADA, CANCELADA (cancelamento manual e invalidação automática, RC-01/RC-02) | [`8093:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8093-3326) | [PNG](img/uml/m3-4p/MT-01_8093-3326.png) · [SVG](img/uml/m3-4p/MT-01_8093-3326.svg) |
-| MT-02 | `Tarefa.status` | PENDENTE, CONCLUIDA, CANCELADA (só no contexto de DB-028) | [`8094:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8094-3326) | [PNG](img/uml/m3-4p/MT-02_8094-3326.png) · [SVG](img/uml/m3-4p/MT-02_8094-3326.svg) |
-| MT-03 | `Plantao.situacao` | AGENDADO, CANCELADO; "encerrado" como condição derivada; CONCLUIDO reservado, não desenhado | [`8095:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8095-3326) | [PNG](img/uml/m3-4p/MT-03_8095-3326.png) · [SVG](img/uml/m3-4p/MT-03_8095-3326.svg) |
-| MT-04 | `Anexo.estadoTecnico` | PENDENTE, VALIDADO, REJEITADO (estado técnico) | [`8095:3364`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8095-3364) | [PNG](img/uml/m3-4p/MT-04_8095-3364.png) · [SVG](img/uml/m3-4p/MT-04_8095-3364.svg) |
+| MT-01 | `SolicitacaoTrocaPlantao.status` | PENDENTE, ACEITA, RECUSADA, CANCELADA (cancelamento manual e invalidação automática, RC-01/RC-02) | `8093:3326` | [PNG](img/uml/m3-4p/MT-01_8093-3326.png) · [SVG](img/uml/m3-4p/MT-01_8093-3326.svg) |
+| MT-02 | `Tarefa.status` | PENDENTE, CONCLUIDA, CANCELADA (só no contexto de DB-028) | `8094:3326` | [PNG](img/uml/m3-4p/MT-02_8094-3326.png) · [SVG](img/uml/m3-4p/MT-02_8094-3326.svg) |
+| MT-03 | `Plantao.situacao` | AGENDADO, CANCELADO; "encerrado" como condição derivada; CONCLUIDO reservado, não desenhado | `8095:3326` | [PNG](img/uml/m3-4p/MT-03_8095-3326.png) · [SVG](img/uml/m3-4p/MT-03_8095-3326.svg) |
+| MT-04 | `Anexo.estadoTecnico` | PENDENTE, VALIDADO, REJEITADO (estado técnico) | `8095:3364` | [PNG](img/uml/m3-4p/MT-04_8095-3364.png) · [SVG](img/uml/m3-4p/MT-04_8095-3364.svg) |
 
 - **Ausências justificadas:** `RedeCuidado` tem um único estado alcançável na V1, porque ENCERRADA está reservado e fora do escopo (D-04). `Auditoria.resultado` classifica um evento imutável, sem transições.
 - **Notação:** a transição inicial não tem gatilho nem guarda (pré-condições em nota, Rodada 4P.1); as demais setas têm evento, guarda e efeito; MT-01 TR-5 inclui o encerramento temporal (DC-01) em linha contínua; operações rejeitadas (409, 403, replay) ficam em nota, não como transições; não há estados inalcançáveis.
-- **Natureza:** as regras candidatas estão em [DECISOES_E_REGRAS_CANDIDATAS_M3.md](DECISOES_E_REGRAS_CANDIDATAS_M3.md), autorizadas pelo usuário e **integradas como candidatas** na branch do PR #140 (Rodada 4P.2). Ainda **não** têm aprovação coletiva (merge após revisão). Os diagramas não são homologados.
+- A aprovação das decisões técnicas e funcionais da especificação final foi confirmada pelo responsável pelo projeto em nome da equipe. A homologação docente, a avaliação institucional da cliente e a situação do PR #140 têm registros próprios. O [registro de decisões](DECISOES_E_REGRAS_CANDIDATAS_M3.md) identifica as regras e os artefatos desta edição.
 - **Decisão tomada (Rodada 4P, D-01):** produzir as máquinas de troca, tarefa, plantão e anexo, em vez de registrar "não aplicável" (a antiga decisão D2 do PR #139, não mesclado, fica superada).
-- **Fundamentação (Rodada 4N):** pela regra da aula (procurar `status`, `situacao` ou `estado`), seis classes têm atributo de ciclo de vida. A recomendação é produzir as máquinas de `SolicitacaoTrocaPlantao` e `Tarefa`, e a de `Plantao` depois que a equipe decidir o evento de CONCLUIDO, além de justificar `RedeCuidado`, `Anexo` e `Auditoria`. Detalhes em [REVISAO_TECNICA_UML_E_BANCO_M3.md](REVISAO_TECNICA_UML_E_BANCO_M3.md#4-máquinas-de-estados-l19); nenhum diagrama foi criado.
-- **Especificações preliminares (Rodada 4O):** estados, eventos, guardas, efeitos, autorização e origem de cada transição de troca (MT-01), tarefa (MT-02), plantão (MT-03, depois da decisão sobre CONCLUIDO) e anexo (MT-04), com a justificativa para rede e auditoria, em [REVISAO_TECNICA_UML_E_BANCO_M3.md](REVISAO_TECNICA_UML_E_BANCO_M3.md#10-especificações-preliminares-das-máquinas-de-estados). Um 409 é tratado como operação rejeitada, sem transição. As decisões estão na pauta D-01 a D-05 de [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#g1-decisões-da-equipe).
+- **Fundamentação (Rodada 4N):** pela regra da aula (procurar `status`, `situacao` ou `estado`), seis classes têm atributo de ciclo de vida. A recomendação é produzir as máquinas de `SolicitacaoTrocaPlantao` e `Tarefa`, e a de `Plantao` depois que a equipe decidir o evento de CONCLUIDO, além de justificar `RedeCuidado`, `Anexo` e `Auditoria`. Detalhes em REVISAO_TECNICA_UML_E_BANCO_M3.md; nenhum diagrama foi criado.
+- **Especificações preliminares (Rodada 4O):** estados, eventos, guardas, efeitos, autorização e origem de cada transição de troca (MT-01), tarefa (MT-02), plantão (MT-03, depois da decisão sobre CONCLUIDO) e anexo (MT-04), com a justificativa para rede e auditoria, em REVISAO_TECNICA_UML_E_BANCO_M3.md. Um 409 é tratado como operação rejeitada, sem transição. As decisões estão na pauta D-01 a D-05 de PENDENCIAS_PARA_EQUIPE.md.
 
 > ✅ **PENDÊNCIA L19 — RESOLVIDA COM EVIDÊNCIA (Rodada 4P):** decisão D-01 registrada e máquinas MT-01 a MT-04 produzidas, com ausências justificadas. Leitura em projetor: L29.
 
@@ -2308,16 +2254,16 @@ Quatro diagramas de sequência: três por domínio, da M2, e um geral, da Modela
 
 | ID | Domínio | Interação | Frame Figma | Evidência visual |
 |---|---|---|---|---|
-| SQ-01 | A — Pessoas, Identidade e Rede | Sequência — Autenticação e autorização | [`6257:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6257-3484) | [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6257-3484.png) |
-| SQ-02 | B — Organização dos Cuidados | Sequência — Troca de plantão | [`6265:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6265-3484) | [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6265-3484.png) |
-| SQ-03 | C — Registros e Acompanhamento | Sequência — Administração de medicamento | [`6273:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6273-3484) | [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6273-3484.png) |
-| SQ-G | Geral (todos os domínios) | Sequência integrada do registro do cuidado | [`6433:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6433-3326) | Sem PNG versionado; especificação em [SQ-G.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/modelagem-geral/SQ-G.md) |
+| SQ-01 | A — Pessoas, Identidade e Rede | Sequência — Autenticação e autorização | `6257:3484` | [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6257-3484.png) |
+| SQ-02 | B — Organização dos Cuidados | Sequência — Troca de plantão | `6265:3484` | [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6265-3484.png) |
+| SQ-03 | C — Registros e Acompanhamento | Sequência — Administração de medicamento | `6273:3484` | [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6273-3484.png) |
+| SQ-G | Geral (todos os domínios) | Sequência integrada do registro do cuidado | `6433:3326` | Sem PNG versionado; especificação em [SQ-G.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/modelagem-geral/SQ-G.md) |
 
 ### 18.1 SQ-01 — Autenticação e autorização
 
 - **Domínio:** A — Pessoas, Identidade e Rede.
 - **Título no índice da M2:** Sequência — Autenticação e autorização.
-- **Modelo editável:** Figma, frame [`6257:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6257-3484), página da apresentação da M2 (`6103:3636`).
+- **Modelo editável:** Figma, frame `6257:3484`, página da apresentação da M2 (`6103:3636`).
 - **Evidência visual:** [`6257-3484.png`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6257-3484.png), captura histórica de 2026-10-16.
 - **Objetivo:** representar a interação de autenticação e autorização do domínio A.
 - **Correções registradas depois da captura** ([STATUS](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/STATUS-CORRECOES-M2.md)):
@@ -2326,17 +2272,17 @@ Quatro diagramas de sequência: três por domínio, da M2, e um geral, da Modela
   - AUD-M2-010: a assinatura `Auditoria.registrarEvento(resultado, contextoSanitizado)` foi reconciliada com o SQ-01 no CL-03.
 - **Situação:** correções técnicas registradas; homologação acadêmica não comprovada.
 
-![SQ-01 — versão candidata corrigida (Rodada 4P.4)](img/uml/m3-4p4/SQ-01-C_8134-3326.png)
+![SQ-01 — revisão 4P.4 adotada](img/uml/m3-4p4/SQ-01-C_8134-3326.png)
 
-*SQ-01 — versão candidata da Rodada 4P.4, frame [`8134:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8134-3326) no Figma de trabalho; [SVG](img/uml/m3-4p4/SQ-01-C_8134-3326.svg) · [PNG](img/uml/m3-4p4/SQ-01-C_8134-3326.png); auditoria em [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md). Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6257-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/SQ-01_6257-3484.png).*
+*SQ-01 — revisão 4P.4 adotada, frame `8134:3326` no Figma de trabalho; [SVG](img/uml/m3-4p4/SQ-01-C_8134-3326.svg) · [PNG](img/uml/m3-4p4/SQ-01-C_8134-3326.png); auditoria em AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md. Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6257-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/SQ-01_6257-3484.png).*
 
-> **Correção visual candidata (complemento da Rodada 4P.4):** SQ-01-C, frame [`8134:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8134-3326) no Figma de trabalho, corrige sobreposições e conectores do original sem mudança semântica; exportações [`PNG`](img/uml/m3-4p4/SQ-01-C_8134-3326.png) e [`SVG`](img/uml/m3-4p4/SQ-01-C_8134-3326.svg). Inventário: [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md).
+> **Correção visual adotada (Rodada 4P.4):** SQ-01-C, frame `8134:3326` no Figma de trabalho, corrige sobreposições e conectores do original sem mudança semântica; exportações [`PNG`](img/uml/m3-4p4/SQ-01-C_8134-3326.png) e [`SVG`](img/uml/m3-4p4/SQ-01-C_8134-3326.svg). Inventário: AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md.
 
 ### 18.2 SQ-02 — Troca de plantão
 
 - **Domínio:** B — Organização dos Cuidados.
 - **Título no índice da M2:** Sequência — Troca de plantão.
-- **Modelo editável:** Figma, frame [`6265:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6265-3484), página da apresentação da M2 (`6103:3636`).
+- **Modelo editável:** Figma, frame `6265:3484`, página da apresentação da M2 (`6103:3636`).
 - **Evidência visual:** [`6265-3484.png`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6265-3484.png), captura histórica de 2026-10-16.
 - **Objetivo:** representar a troca de plantão, coerente com a decisão V1 de troca de responsável de um plantão (DB-006, ver [capítulo 4](#4-concepção-do-sistema)).
 - **Correções registradas depois da captura** ([STATUS](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/STATUS-CORRECOES-M2.md)):
@@ -2344,17 +2290,17 @@ Quatro diagramas de sequência: três por domínio, da M2, e um geral, da Modela
   - AUD-M2-006: revalidação de versão e contexto na resposta, e novo operando `alt` de conflito 409. Mantêm-se seis lifelines e a versão esperada.
 - **Limitação declarada:** "validação ainda é de modelagem, não prova de concorrência de backend". A auditoria também não demonstrou um fluxo navegável de solicitar e responder troca no protótipo (AUD-M2-013).
 
-![SQ-02 — versão candidata corrigida (Rodada 4P.4)](img/uml/m3-4p4/SQ-02-C_8119-3326.png)
+![SQ-02 — revisão 4P.4 adotada](img/uml/m3-4p4/SQ-02-C_8119-3326.png)
 
-*SQ-02 — versão candidata da Rodada 4P.4, frame [`8119:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8119-3326) no Figma de trabalho; [SVG](img/uml/m3-4p4/SQ-02-C_8119-3326.svg) · [PNG](img/uml/m3-4p4/SQ-02-C_8119-3326.png); auditoria em [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md). Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6265-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/SQ-02_6265-3484.png).*
+*SQ-02 — revisão 4P.4 adotada, frame `8119:3326` no Figma de trabalho; [SVG](img/uml/m3-4p4/SQ-02-C_8119-3326.svg) · [PNG](img/uml/m3-4p4/SQ-02-C_8119-3326.png); auditoria em AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md. Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6265-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/SQ-02_6265-3484.png).*
 
-> **Versão candidata (Rodada 4P.4):** guardas de aceite e recusa exigem a solicitação PENDENTE; o 409 vale para quem está autorizado e encontra a solicitação não pendente ou a versão obsoleta (devolve o estado atual); o 403 nega e audita quem não tem vínculo vigente, sem expor a solicitação; atualização condicional `WHERE status = PENDENTE` e nota de referência para cancelamento (RC-01) e invalidação (RC-02, DC-01). Frame [`8119:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8119-3326) no Figma de trabalho (página `8117:3326`); exportações [`PNG`](img/uml/m3-4p4/SQ-02-C_8119-3326.png) e [`SVG`](img/uml/m3-4p4/SQ-02-C_8119-3326.svg). O original permanece no Figma canônico; regras candidatas, sem aprovação coletiva.
+> **Revisão adotada (Rodada 4P.4):** guardas de aceite e recusa exigem a solicitação PENDENTE; o 409 vale para quem está autorizado e encontra a solicitação não pendente ou a versão obsoleta (devolve o estado atual); o 403 nega e audita quem não tem vínculo vigente, sem expor a solicitação; atualização condicional `WHERE status = PENDENTE` e nota de referência para cancelamento (RC-01) e invalidação (RC-02, DC-01). Frame `8119:3326` no Figma de trabalho (página `8117:3326`); exportações [`PNG`](img/uml/m3-4p4/SQ-02-C_8119-3326.png) e [`SVG`](img/uml/m3-4p4/SQ-02-C_8119-3326.svg). O original permanece no Figma canônico; a especificação desta revisão tem aprovação da equipe.
 
 ### 18.3 SQ-03 — Administração de medicamento
 
 - **Domínio:** C — Registros e Acompanhamento.
 - **Título no índice da M2:** Sequência — Administração de medicamento.
-- **Modelo editável:** Figma, frame [`6273:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6273-3484), página da apresentação da M2 (`6103:3636`).
+- **Modelo editável:** Figma, frame `6273:3484`, página da apresentação da M2 (`6103:3636`).
 - **Evidência visual:** [`6273-3484.png`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6273-3484.png), captura histórica de 2026-10-16.
 - **Objetivo:** representar o registro de administração de medicamento no domínio C.
 - **Correções registradas depois da captura** ([STATUS](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/STATUS-CORRECOES-M2.md)):
@@ -2362,15 +2308,15 @@ Quatro diagramas de sequência: três por domínio, da M2, e um geral, da Modela
   - AUD-M2-010: a assinatura `AdministracaoMedicamento.registrar(realizadaEm, autor)` foi reconciliada entre o CL-03 e o SQ-03.
 - **Limitação:** a auditoria não demonstrou um fluxo navegável de registrar administração no protótipo (AUD-M2-013).
 
-![SQ-03 — versão candidata corrigida (Rodada 4P.4)](img/uml/m3-4p4/SQ-03-C_8135-3326.png)
+![SQ-03 — revisão 4P.4 adotada](img/uml/m3-4p4/SQ-03-C_8135-3326.png)
 
-*SQ-03 — versão candidata da Rodada 4P.4, frame [`8135:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8135-3326) no Figma de trabalho; [SVG](img/uml/m3-4p4/SQ-03-C_8135-3326.svg) · [PNG](img/uml/m3-4p4/SQ-03-C_8135-3326.png); auditoria em [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md). Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6273-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/SQ-03_6273-3484.png).*
+*SQ-03 — revisão 4P.4 adotada, frame `8135:3326` no Figma de trabalho; [SVG](img/uml/m3-4p4/SQ-03-C_8135-3326.svg) · [PNG](img/uml/m3-4p4/SQ-03-C_8135-3326.png); auditoria em AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md. Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6273-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/SQ-03_6273-3484.png).*
 
-> **Correção visual candidata (complemento da Rodada 4P.4):** SQ-03-C, frame [`8135:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8135-3326) no Figma de trabalho, corrige sobreposições e conectores do original sem mudança semântica; exportações [`PNG`](img/uml/m3-4p4/SQ-03-C_8135-3326.png) e [`SVG`](img/uml/m3-4p4/SQ-03-C_8135-3326.svg). Inventário: [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md).
+> **Correção visual adotada (Rodada 4P.4):** SQ-03-C, frame `8135:3326` no Figma de trabalho, corrige sobreposições e conectores do original sem mudança semântica; exportações [`PNG`](img/uml/m3-4p4/SQ-03-C_8135-3326.png) e [`SVG`](img/uml/m3-4p4/SQ-03-C_8135-3326.svg). Inventário: AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md.
 
 ### 18.4 SQ-G — Sequência integrada do registro do cuidado
 
-- **Modelo editável:** Figma, frame [`6433:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6433-3326), 4850×3600 px.
+- **Modelo editável:** Figma, frame `6433:3326`, 4850×3600 px.
 - **Especificação:** [SQ-G.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/modelagem-geral/SQ-G.md). **Situação no manifesto:** `revisado_sem_homologacao`.
 - **Cenário:** rede operacional e leitura do detalhamento do dia autorizada. É uma interação focal que atravessa agenda, autorização, administração de medicação e governança; não cobre a criação da rede nem todo o uso do sistema.
 - **Estrutura:** 7 participantes, 15 mensagens (M01–M15) mais o retorno M09R, um fragmento `alt` (nova execução válida × acesso negado ou contexto inválido) e 9 barras de ativação.
@@ -2380,21 +2326,21 @@ Quatro diagramas de sequência: três por domínio, da M2, e um geral, da Modela
 **Limitações da evidência:**
 
 - Os serviços de controle são **inferência arquitetural**; não comprovam código implementado. Agenda, Autorização e Auditoria não constam como lifelines do SQ-03.
-- **Pendente,** segundo a fonte: revisão independente de guardas, retornos e critérios Gherkin. Leitura negada, replay idempotente, 409 e indisponibilidade de auditoria são cenários não desenhados.
-- **Replay idempotente (Rodada 4O):** especificação preliminar das alternativas (primeira execução, repetição, payload diferente, conflito e negação), com os limites das restrições SQL, em [REVISAO_TECNICA_UML_E_BANCO_M3.md](REVISAO_TECNICA_UML_E_BANCO_M3.md#12-especificação-preliminar--sequência-de-replay-idempotente-e-conflito-de-payload). O diagrama depende da decisão D-06.
+- **Alcance da sequência:** guardas e retornos são documentados para o cenário focal. Leitura negada, replay idempotente, conflito 409 e indisponibilidade da auditoria estão fora deste recorte. A prancha registra modelagem, sem evidência de execução funcional.
+- **Replay idempotente (Rodada 4O):** especificação preliminar das alternativas (primeira execução, repetição, payload diferente, conflito e negação), com os limites das restrições SQL, em REVISAO_TECNICA_UML_E_BANCO_M3.md. A decisão D-06 autorizou a produção do SQ-IDEM, apresentado na seção 18.5.
 - A leitura em projetor não foi testada.
 - Não há PNG versionado.
 
 ### 18.5 SQ-IDEM — Conclusão idempotente de tarefa (Rodada 4P)
 
-- **Modelo editável:** Figma de trabalho, frame [`8096:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8096-3326), página `M3 — Complementação UML · Rodada 4P`.
+- **Modelo editável:** Figma de trabalho, frame `8096:3326`, página `M3 — Complementação UML · Rodada 4P`.
 - **Exportações:** [`img/uml/m3-4p/SQ-IDEM_8096-3326.png`](img/uml/m3-4p/SQ-IDEM_8096-3326.png) (4096 px no lado maior, limite do exportador) e [SVG](img/uml/m3-4p/SQ-IDEM_8096-3326.svg).
-- **Especificação:** [revisão técnica §14.6](REVISAO_TECNICA_UML_E_BANCO_M3.md#146-sq-idem--conclusão-idempotente-de-tarefa); ordem harmonizada RC-06 (decisão D-06).
+- **Especificação:** revisão técnica §14.6; ordem harmonizada RC-06 (decisão D-06).
 - **Estrutura:**
   - 7 participantes; Serviço de Tarefas como inferência; registro de idempotência como estrutura técnica.
   - 18 mensagens e três fragmentos `alt` aninhados: negação; replay legítimo; chave reutilizada; chave nova, com já concluída, conflito de versão e primeira execução.
 - **Revisão da Rodada 4P.2:** o operando C1 passou a cobrir tarefa em estado final (CONCLUIDA **ou CANCELADA**), mesmo com versão esperada válida; a transação é encerrada em todos os ramos (A/B sem escrita, C1/C2 ROLLBACK, C3 COMMIT).
-- **Revisão da Rodada 4P.1 (limites transacionais):** BEGIN em 6; reserva atômica da chave na mesma transação (9, proposta técnica); revalidação da autorização após o bloqueio (10); ROLLBACK nos ramos C1/C2, que desfaz a reserva, de modo que nenhum comando fica EM_ANDAMENTO por rejeição ordinária; COMMIT em 16 (ver [revisão técnica §15.4](REVISAO_TECNICA_UML_E_BANCO_M3.md#154-sq-idem--limites-transacionais)).
+- **Revisão da Rodada 4P.1 (limites transacionais):** BEGIN em 6; reserva atômica da chave na mesma transação (9, proposta técnica); revalidação da autorização após o bloqueio (10); ROLLBACK nos ramos C1/C2, que desfaz a reserva, de modo que nenhum comando fica EM_ANDAMENTO por rejeição ordinária; COMMIT em 16 (ver revisão técnica §15.4).
 - **Regras representadas:**
   - a autorização vigente é revalidada **antes** de revelar o resultado armazenado;
   - o replay legítimo é detectado **antes** da rejeição por versão;
@@ -2408,16 +2354,16 @@ Quatro diagramas de classes: três por domínio e um núcleo integrado. Nenhuma 
 
 | ID | Domínio | Perspectiva | Frame Figma | Evidência visual |
 |---|---|---|---|---|
-| CL-01 | A — Pessoas, Identidade e Rede | Classes — Pessoas, Identidade e Rede | [`6255:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6255-3484) | [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6255-3484.png) |
-| CL-02 | B — Organização dos Cuidados | Classes — Organização dos Cuidados | [`6263:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6263-3484) | [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6263-3484.png) |
-| CL-03 | C — Registros e Acompanhamento | Classes — Registros, Saúde e Rastreabilidade | [`6272:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6272-3484) | [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6272-3484.png) |
-| CL-G | Geral (todos os domínios) | Núcleo conceitual integrado de classes | [`6434:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6434-3326) | Sem PNG versionado; especificação em [CL-G.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/modelagem-geral/CL-G.md) |
+| CL-01 | A — Pessoas, Identidade e Rede | Classes — Pessoas, Identidade e Rede | `6255:3484` | [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6255-3484.png) |
+| CL-02 | B — Organização dos Cuidados | Classes — Organização dos Cuidados | `6263:3484` | [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6263-3484.png) |
+| CL-03 | C — Registros e Acompanhamento | Classes — Registros, Saúde e Rastreabilidade | `6272:3484` | [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6272-3484.png) |
+| CL-G | Geral (todos os domínios) | Núcleo conceitual integrado de classes | `6434:3326` | Sem PNG versionado; especificação em [CL-G.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/modelagem-geral/CL-G.md) |
 
 ### 19.1 CL-01 — Pessoas, Identidade e Rede
 
 - **Domínio:** A — Pessoas, Identidade e Rede.
 - **Título no índice da M2:** Classes — Pessoas, Identidade e Rede.
-- **Modelo editável:** Figma, frame [`6255:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6255-3484), página da apresentação da M2 (`6103:3636`).
+- **Modelo editável:** Figma, frame `6255:3484`, página da apresentação da M2 (`6103:3636`).
 - **Evidência visual:** [`6255-3484.png`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6255-3484.png), captura histórica de 2026-10-16.
 - **Propósito:** modelo conceitual do domínio A.
 - **Classes citadas nas fontes consultadas** (lista não exaustiva): `Usuario`, `PessoaIdosa`, `RedeCuidado`, `MembroRede` e `AtribuicaoPapelFamiliar`, pela coluna de origem CL01-R01 a CL01-R05 do CL-G; `ContatoImportante`, pelo AUD-M2-007.
@@ -2426,33 +2372,33 @@ Quatro diagramas de classes: três por domínio e um núcleo integrado. Nenhuma 
   - AUD-M2-007: `ContatoImportante.telefone: String` obrigatório.
   - AUD-M2-008: ajustes de rótulos.
 
-![CL-01 — versão candidata corrigida (Rodada 4P.4)](img/uml/m3-4p4/CL-01-C_8126-3326.png)
+![CL-01 — revisão 4P.4 adotada](img/uml/m3-4p4/CL-01-C_8126-3326.png)
 
-*CL-01 — versão candidata da Rodada 4P.4, frame [`8126:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8126-3326) no Figma de trabalho; [SVG](img/uml/m3-4p4/CL-01-C_8126-3326.svg) · [PNG](img/uml/m3-4p4/CL-01-C_8126-3326.png); auditoria em [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md). Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6255-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/CL-01_6255-3484.png).*
+*CL-01 — revisão 4P.4 adotada, frame `8126:3326` no Figma de trabalho; [SVG](img/uml/m3-4p4/CL-01-C_8126-3326.svg) · [PNG](img/uml/m3-4p4/CL-01-C_8126-3326.png); auditoria em AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md. Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6255-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/CL-01_6255-3484.png).*
 
-> **Correção visual candidata (complemento da Rodada 4P.4):** CL-01-C, frame [`8126:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8126-3326) no Figma de trabalho, corrige sobreposições e conectores do original sem mudança semântica; exportações [`PNG`](img/uml/m3-4p4/CL-01-C_8126-3326.png) e [`SVG`](img/uml/m3-4p4/CL-01-C_8126-3326.svg). Inventário: [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md).
+> **Correção visual adotada (Rodada 4P.4):** CL-01-C, frame `8126:3326` no Figma de trabalho, corrige sobreposições e conectores do original sem mudança semântica; exportações [`PNG`](img/uml/m3-4p4/CL-01-C_8126-3326.png) e [`SVG`](img/uml/m3-4p4/CL-01-C_8126-3326.svg). Inventário: AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md.
 
 ### 19.2 CL-02 — Organização dos Cuidados
 
 - **Domínio:** B — Organização dos Cuidados.
 - **Título no índice da M2:** Classes — Organização dos Cuidados.
-- **Modelo editável:** Figma, frame [`6263:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6263-3484), página da apresentação da M2 (`6103:3636`).
+- **Modelo editável:** Figma, frame `6263:3484`, página da apresentação da M2 (`6103:3636`).
 - **Evidência visual:** [`6263-3484.png`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6263-3484.png), captura histórica de 2026-10-16.
 - **Propósito:** modelo conceitual do domínio B.
 - **Classes citadas nas fontes consultadas** (lista não exaustiva): `MembroRede`, `Plantao`, `SolicitacaoTrocaPlantao`, `Tarefa` e `ConclusaoTarefa`, pela coluna de origem CL02-R01 a CL02-R06 do CL-G.
 - **Correção AUD-M2-001** ([STATUS](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/STATUS-CORRECOES-M2.md)): multiplicidades da troca. Solicitante e destinatário: `1` junto a MembroRede e `0..*` junto à Solicitação. Respondente: `0..1` junto a MembroRede e `0..*` junto à Solicitação. Houve também ajustes visuais (AUD-M2-008).
 
-![CL-02 — versão candidata corrigida (Rodada 4P.4)](img/uml/m3-4p4/CL-02-C_8117-3327.png)
+![CL-02 — revisão 4P.4 adotada](img/uml/m3-4p4/CL-02-C_8117-3327.png)
 
-*CL-02 — versão candidata da Rodada 4P.4, frame [`8117:3327`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8117-3327) no Figma de trabalho; [SVG](img/uml/m3-4p4/CL-02-C_8117-3327.svg) · [PNG](img/uml/m3-4p4/CL-02-C_8117-3327.png); auditoria em [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md). Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6263-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/CL-02_6263-3484.png).*
+*CL-02 — revisão 4P.4 adotada, frame `8117:3327` no Figma de trabalho; [SVG](img/uml/m3-4p4/CL-02-C_8117-3327.svg) · [PNG](img/uml/m3-4p4/CL-02-C_8117-3327.png); auditoria em AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md. Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6263-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/CL-02_6263-3484.png).*
 
-> **Versão candidata (Rodada 4P.4):** `SolicitacaoTrocaPlantao` ganha os metadados e a autoria do encerramento `[0..1]` (MIG-01) e as operações `cancelar()` e `invalidar(motivo)`. Frame [`8117:3327`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8117-3327) no Figma de trabalho (página `8117:3326`); exportações [`PNG`](img/uml/m3-4p4/CL-02-C_8117-3327.png) e [`SVG`](img/uml/m3-4p4/CL-02-C_8117-3327.svg). O original permanece no Figma canônico; regras candidatas, sem aprovação coletiva.
+> **Revisão adotada (Rodada 4P.4):** `SolicitacaoTrocaPlantao` ganha os metadados e a autoria do encerramento `[0..1]` (MIG-01) e as operações `cancelar()` e `invalidar(motivo)`. Frame `8117:3327` no Figma de trabalho (página `8117:3326`); exportações [`PNG`](img/uml/m3-4p4/CL-02-C_8117-3327.png) e [`SVG`](img/uml/m3-4p4/CL-02-C_8117-3327.svg). O original permanece no Figma canônico; a especificação desta revisão tem aprovação da equipe.
 
 ### 19.3 CL-03 — Registros, Saúde e Rastreabilidade
 
 - **Domínio:** C — Registros e Acompanhamento.
 - **Título no índice da M2:** Classes — Registros, Saúde e Rastreabilidade.
-- **Modelo editável:** Figma, frame [`6272:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6272-3484), página da apresentação da M2 (`6103:3636`).
+- **Modelo editável:** Figma, frame `6272:3484`, página da apresentação da M2 (`6103:3636`).
 - **Evidência visual:** [`6272-3484.png`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6272-3484.png), captura histórica de 2026-10-16.
 - **Propósito:** modelo conceitual do domínio C.
 - **Classes citadas nas fontes consultadas** (lista não exaustiva): `Medicamento`, `RegimeMedicamento`, `HorarioRegime`, `OcorrenciaProgramada`, `AdministracaoMedicamento`, `RegistroCuidado` e `CorrecaoRegistro`, pela coluna de origem CL03-R01 a CL03-R05 do CL-G; `Auditoria`, pelo AUD-M2-010.
@@ -2460,15 +2406,15 @@ Quatro diagramas de classes: três por domínio e um núcleo integrado. Nenhuma 
   - AUD-M2-010: assinaturas reconciliadas com SQ-01 e SQ-03.
   - AUD-M2-008: desalinhamentos residuais do CL-03 "ainda sujeitos a conferência".
 
-![CL-03 — versão candidata corrigida (Rodada 4P.4)](img/uml/m3-4p4/CL-03-C_8127-3326.png)
+![CL-03 — revisão 4P.4 adotada](img/uml/m3-4p4/CL-03-C_8127-3326.png)
 
-*CL-03 — versão candidata da Rodada 4P.4, frame [`8127:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8127-3326) no Figma de trabalho; [SVG](img/uml/m3-4p4/CL-03-C_8127-3326.svg) · [PNG](img/uml/m3-4p4/CL-03-C_8127-3326.png); auditoria em [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md). Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6272-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/CL-03_6272-3484.png).*
+*CL-03 — revisão 4P.4 adotada, frame `8127:3326` no Figma de trabalho; [SVG](img/uml/m3-4p4/CL-03-C_8127-3326.svg) · [PNG](img/uml/m3-4p4/CL-03-C_8127-3326.png); auditoria em AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md. Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6272-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/CL-03_6272-3484.png).*
 
-> **Correção visual candidata (complemento da Rodada 4P.4):** CL-03-C, frame [`8127:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8127-3326) no Figma de trabalho, corrige sobreposições e conectores do original sem mudança semântica; exportações [`PNG`](img/uml/m3-4p4/CL-03-C_8127-3326.png) e [`SVG`](img/uml/m3-4p4/CL-03-C_8127-3326.svg). Inventário: [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md).
+> **Correção visual adotada (Rodada 4P.4):** CL-03-C, frame `8127:3326` no Figma de trabalho, corrige sobreposições e conectores do original sem mudança semântica; exportações [`PNG`](img/uml/m3-4p4/CL-03-C_8127-3326.png) e [`SVG`](img/uml/m3-4p4/CL-03-C_8127-3326.svg). Inventário: AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md.
 
 ### 19.4 CL-G — Núcleo conceitual integrado de classes
 
-- **Modelo editável:** Figma, frame [`6434:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6434-3326), 4930×3780 px.
+- **Modelo editável:** Figma, frame `6434:3326`, 4930×3780 px.
 - **Especificação:** [CL-G.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/modelagem-geral/CL-G.md). **Situação no manifesto:** `revisado_sem_homologacao`.
 - **Estrutura:** 16 classes, 18 associações e 36 valores de multiplicidade (13 relações preexistentes e 5 incluídas na quarta rodada de auditoria, em 27/10/2026).
 - **Classes:** `Usuario`, `PessoaIdosa`, `RedeCuidado`, `MembroRede`, `AtribuicaoPapelFamiliar`, `Plantao`, `SolicitacaoTrocaPlantao`, `Tarefa`, `ConclusaoTarefa`, `Medicamento`, `RegimeMedicamento`, `HorarioRegime`, `OcorrenciaProgramada`, `AdministracaoMedicamento`, `RegistroCuidado` e `CorrecaoRegistro`.
@@ -2501,27 +2447,27 @@ Quatro diagramas de classes: três por domínio e um núcleo integrado. Nenhuma 
 - O modelo é **seletivo**: `ContatoImportante`, `Compromisso`, `Consulta`, `Anexo` e outras classes do catálogo original não foram incorporadas, e seus vínculos não são representados.
 - A relação `Tarefa–OcorrenciaProgramada` depende de decisão de derivação conceitual (DB-029) e não foi desenhada.
 - O diagrama de classes não é o DER; associações não foram criadas por coincidência de chave estrangeira.
-- **Pendente,** segundo o termo e o README da Modelagem Geral: revisão acadêmica externa da semântica das multiplicidades e das classes omitidas do recorte.
+- **Alcance de CL-G:** as multiplicidades registram a semântica do recorte. A documentação identifica as classes omitidas e conserva a avaliação acadêmica como ato institucional.
 - Não há PNG versionado.
 
-> **Versão candidata (Rodada 4P.4):** só `SolicitacaoTrocaPlantao` muda (encerramento resumido, `cancelar()` e `invalidar()`); as 16 classes e 18 associações são preservadas. Frame [`8121:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8121-3326) no Figma de trabalho (página `8117:3326`); exportações [`PNG`](img/uml/m3-4p4/CL-G-C_8121-3326.png) e [`SVG`](img/uml/m3-4p4/CL-G-C_8121-3326.svg). O original permanece no Figma canônico; regras candidatas, sem aprovação coletiva.
+> **Revisão adotada (Rodada 4P.4):** só `SolicitacaoTrocaPlantao` muda (encerramento resumido, `cancelar()` e `invalidar()`); as 16 classes e 18 associações são preservadas. Frame `8121:3326` no Figma de trabalho (página `8117:3326`); exportações [`PNG`](img/uml/m3-4p4/CL-G-C_8121-3326.png) e [`SVG`](img/uml/m3-4p4/CL-G-C_8121-3326.svg). O original permanece no Figma canônico; a especificação desta revisão tem aprovação da equipe.
 
 ## 20. Diagramas de casos de uso
 
-Quatro diagramas de casos de uso: três por domínio e uma visão sistêmica. Este capítulo trata dos **diagramas**. A especificação textual dos casos de uso (fluxos, pré e pós-condições) é assunto do [capítulo 21](#21-especificação-dos-casos-de-uso), ainda pendente. Para a natureza das evidências, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).
+Quatro diagramas de casos de uso: três por domínio e uma visão sistêmica. Este capítulo trata dos **diagramas**. A especificação textual dos casos de uso (fluxos, pré e pós-condições) é assunto do [capítulo 21](#21-especificação-dos-casos-de-uso). Para a natureza das evidências, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720).
 
 | ID | Domínio | Finalidade | Frame Figma | Evidência visual |
 |---|---|---|---|---|
-| UC-01 | A — Pessoas, Identidade e Rede | Casos de Uso — Pessoas, Identidade e Rede | [`6250:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6250-3484) | [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6250-3484.png) |
-| UC-02 | B — Organização dos Cuidados | Casos de Uso — Organização dos Cuidados | [`6262:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6262-3484) | [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6262-3484.png) |
-| UC-03 | C — Registros e Acompanhamento | Casos de Uso — Registros e Acompanhamento | [`6270:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6270-3484) | [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6270-3484.png) |
-| UC-G | Geral (todos os domínios) | Visão sistêmica de casos de uso essenciais | [`6432:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6432-3326) | Sem PNG versionado; especificação em [UC-G.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/modelagem-geral/UC-G.md) |
+| UC-01 | A — Pessoas, Identidade e Rede | Casos de Uso — Pessoas, Identidade e Rede | `6250:3484` | [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6250-3484.png) |
+| UC-02 | B — Organização dos Cuidados | Casos de Uso — Organização dos Cuidados | `6262:3484` | [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6262-3484.png) |
+| UC-03 | C — Registros e Acompanhamento | Casos de Uso — Registros e Acompanhamento | `6270:3484` | [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6270-3484.png) |
+| UC-G | Geral (todos os domínios) | Visão sistêmica de casos de uso essenciais | `6432:3326` | Sem PNG versionado; especificação em [UC-G.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/modelagem-geral/UC-G.md) |
 
 ### 20.1 UC-01 — Pessoas, Identidade e Rede
 
 - **Domínio:** A — Pessoas, Identidade e Rede.
 - **Título no índice da M2:** Casos de Uso — Pessoas, Identidade e Rede.
-- **Modelo editável:** Figma, frame [`6250:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6250-3484), página da apresentação da M2 (`6103:3636`).
+- **Modelo editável:** Figma, frame `6250:3484`, página da apresentação da M2 (`6103:3636`).
 - **Evidência visual:** [`6250-3484.png`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6250-3484.png), captura histórica de 2026-10-16.
 - **Finalidade:** casos de uso do domínio A.
 - **Origem documental:** contrato UC-01 em `docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/` (não reproduzido nesta rodada).
@@ -2535,38 +2481,38 @@ Quatro diagramas de casos de uso: três por domínio e uma visão sistêmica. Es
 
 - **Domínio:** B — Organização dos Cuidados.
 - **Título no índice da M2:** Casos de Uso — Organização dos Cuidados.
-- **Modelo editável:** Figma, frame [`6262:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6262-3484), página da apresentação da M2 (`6103:3636`).
+- **Modelo editável:** Figma, frame `6262:3484`, página da apresentação da M2 (`6103:3636`).
 - **Evidência visual:** [`6262-3484.png`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6262-3484.png), captura histórica de 2026-10-16.
 - **Finalidade:** casos de uso do domínio B.
 - **Origem documental:** contrato UC-02 em `docs/uml/especificacao-para-figma/dominio-B-organizacao/`.
 - **Correção registrada depois da captura:** AUD-M2-008, correção visual dos desvios de UC02-C10 ([STATUS](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/STATUS-CORRECOES-M2.md)).
 - **Uso posterior:** o UC-G usa o UC-02 como base para o caso *Solicitar troca de plantão*.
 
-![UC-02 — versão candidata corrigida (Rodada 4P.4)](img/uml/m3-4p4/UC-02-C_8118-3326.png)
+![UC-02 — revisão 4P.4 adotada](img/uml/m3-4p4/UC-02-C_8118-3326.png)
 
-*UC-02 — versão candidata da Rodada 4P.4, frame [`8118:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8118-3326) no Figma de trabalho; [SVG](img/uml/m3-4p4/UC-02-C_8118-3326.svg) · [PNG](img/uml/m3-4p4/UC-02-C_8118-3326.png); auditoria em [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md). Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6262-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/UC-02_6262-3484.png).*
+*UC-02 — revisão 4P.4 adotada, frame `8118:3326` no Figma de trabalho; [SVG](img/uml/m3-4p4/UC-02-C_8118-3326.svg) · [PNG](img/uml/m3-4p4/UC-02-C_8118-3326.png); auditoria em AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md. Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6262-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/UC-02_6262-3484.png).*
 
-> **Versão candidata (Rodada 4P.4):** novo caso "Cancelar a própria solicitação pendente" (fluxo A-C1 de U-16; só o solicitante autorizado, RC-01) e a regra automática NT-02 (invalidação), que não é caso de uso. Frame [`8118:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8118-3326) no Figma de trabalho (página `8117:3326`); exportações [`PNG`](img/uml/m3-4p4/UC-02-C_8118-3326.png) e [`SVG`](img/uml/m3-4p4/UC-02-C_8118-3326.svg). O original permanece no Figma canônico; regras candidatas, sem aprovação coletiva.
+> **Revisão adotada (Rodada 4P.4):** novo caso "Cancelar a própria solicitação pendente" (fluxo A-C1 de U-16; só o solicitante autorizado, RC-01) e a regra automática NT-02 (invalidação), que não é caso de uso. Frame `8118:3326` no Figma de trabalho (página `8117:3326`); exportações [`PNG`](img/uml/m3-4p4/UC-02-C_8118-3326.png) e [`SVG`](img/uml/m3-4p4/UC-02-C_8118-3326.svg). O original permanece no Figma canônico; a especificação desta revisão tem aprovação da equipe.
 
 ### 20.3 UC-03 — Registros e Acompanhamento
 
 - **Domínio:** C — Registros e Acompanhamento.
 - **Título no índice da M2:** Casos de Uso — Registros e Acompanhamento.
-- **Modelo editável:** Figma, frame [`6270:3484`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6270-3484), página da apresentação da M2 (`6103:3636`).
+- **Modelo editável:** Figma, frame `6270:3484`, página da apresentação da M2 (`6103:3636`).
 - **Evidência visual:** [`6270-3484.png`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6270-3484.png), captura histórica de 2026-10-16.
 - **Finalidade:** casos de uso do domínio C.
 - **Origem documental:** contrato UC-03 em `docs/uml/especificacao-para-figma/dominio-C-registros/`.
 - **Correção registrada depois da captura:** AUD-M2-008, correção visual de quatro relações ([STATUS](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/STATUS-CORRECOES-M2.md)).
 
-![UC-03 — versão candidata corrigida (Rodada 4P.4)](img/uml/m3-4p4/UC-03-C_8136-3326.png)
+![UC-03 — revisão 4P.4 adotada](img/uml/m3-4p4/UC-03-C_8136-3326.png)
 
-*UC-03 — versão candidata da Rodada 4P.4, frame [`8136:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8136-3326) no Figma de trabalho; [SVG](img/uml/m3-4p4/UC-03-C_8136-3326.svg) · [PNG](img/uml/m3-4p4/UC-03-C_8136-3326.png); auditoria em [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md). Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6270-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/UC-03_6270-3484.png).*
+*UC-03 — revisão 4P.4 adotada, frame `8136:3326` no Figma de trabalho; [SVG](img/uml/m3-4p4/UC-03-C_8136-3326.svg) · [PNG](img/uml/m3-4p4/UC-03-C_8136-3326.png); auditoria em AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md. Evidência histórica: [captura de 16/10/2026](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/auditoria-final/evidencias/6270-3484.png?raw=true) (manifesto da auditoria M2; pode não refletir correções posteriores, ver a [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)) · [exportação do original M2](img/uml/m2/UC-03_6270-3484.png).*
 
-> **Correção visual candidata (complemento da Rodada 4P.4):** UC-03-C, frame [`8136:3326`](https://www.figma.com/design/ljFSoPfNcvDgZtdR2sHmti/?node-id=8136-3326) no Figma de trabalho, corrige sobreposições e conectores do original sem mudança semântica; exportações [`PNG`](img/uml/m3-4p4/UC-03-C_8136-3326.png) e [`SVG`](img/uml/m3-4p4/UC-03-C_8136-3326.svg). Inventário: [AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md](AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md).
+> **Correção visual adotada (Rodada 4P.4):** UC-03-C, frame `8136:3326` no Figma de trabalho, corrige sobreposições e conectores do original sem mudança semântica; exportações [`PNG`](img/uml/m3-4p4/UC-03-C_8136-3326.png) e [`SVG`](img/uml/m3-4p4/UC-03-C_8136-3326.svg). Inventário: AUDITORIA_INDIVIDUAL_DIAGRAMAS_4P4.md.
 
 ### 20.4 UC-G — Visão sistêmica de casos de uso essenciais
 
-- **Modelo editável:** Figma, frame [`6432:3326`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=6432-3326), 5000×3540 px.
+- **Modelo editável:** Figma, frame `6432:3326`, 5000×3540 px.
 - **Especificação:** [UC-G.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/modelagem-geral/UC-G.md). **Situação no manifesto:** `revisado_sem_homologacao`.
 - **Estrutura:** 4 atores selecionados e 16 casos de uso com 16 associações representativas.
 - **Notação:** sem `include`, `extend` ou generalização; Plantonista Atual não é ator; N01–N04 são consequências, não casos de uso.
@@ -2582,14 +2528,14 @@ Quatro diagramas de casos de uso: três por domínio e uma visão sistêmica. Es
 
 - O posicionamento por linha não significa exclusividade.
 - A prancha **não** substitui UC-01 a UC-03 e **não** cobre as 36 US: o termo de 27/10/2026 a descreve como "16 casos de uso executivos, não cobertura integral de 36 US".
-- **Pendente,** segundo a fonte: validação completa das 16 associações e de sua cobertura RF/US.
+- **Alcance de UC-G:** a prancha registra 16 objetivos de síntese. A seção 22.4 documenta a relação com os casos de domínio. A cobertura RF/US é conferida nas matrizes e nos contratos por domínio.
 - Não há PNG versionado.
 
-> **Rodada 4P.4 — omissão didática justificada:** UC-G, SQ-G e AT-G não detalham a troca de plantão e não ganharam versão candidata; a troca está no UC-02, no SQ-02, no CL-02 candidatos e nas máquinas MT-01 e MT-03.
+> **Rodada 4P.4 — omissão didática justificada:** UC-G, SQ-G e AT-G não detalham a troca de plantão e não ganharam versão candidata; a troca está nas revisões 4P.4 de UC-02, SQ-02 e CL-02 e nas máquinas MT-01 e MT-03.
 
 ## 21. Especificação dos casos de uso
 
-**Situação: documentado (32 de 32 casos especificados), com lacunas e pendências registradas.** A Rodada 4D.1 fez o **inventário e a rastreabilidade** dos casos de uso (seções 21.1–21.5). A Rodada 4D.2-A acrescentou a **especificação formal dos 11 casos do domínio A** ([seção 21.6](#216-especificação-formal--domínio-a-pessoas-identidade-e-rede)), a partir dos critérios de aceite aprovados (P01/#73) e das regras de negócio. A Rodada 4D.2-B acrescentou o domínio B ([seção 21.7](#217-especificação-formal--domínio-b-organização-dos-cuidados)). A Rodada 4D.2-C1 acrescentou a primeira parte do domínio C, U-22 a U-26 ([seção 21.8](#218-especificação-formal--domínio-c-parte-1-diário-histórico-e-medicamentos)). A Rodada 4D.2-C2 concluiu o domínio C, de U-28 a U-36 ([seção 21.9](#219-especificação-formal--domínio-c-parte-2-registros-e-governança)), e corrigiu duas formulações da seção 21.8 (U-24 e U-26). Os **32 casos inventariados estão formalmente especificados**. As lacunas da seção 21.5 e as pendências de cada caso continuam em aberto, e nada disso constitui implementação, teste ou homologação acadêmica.
+Os 32 casos dos três domínios são especificados nas seções 21.6–21.9. A seção 21.5 registra a resolução das lacunas do inventário. Os identificadores retirados são preservados como lacunas intencionais de numeração.
 
 ### 21.1 Método
 
@@ -2625,25 +2571,25 @@ Quatro diagramas de casos de uso: três por domínio e uma visão sistêmica. Es
 | U-06 | Desvincular membro da rede | UC-01 | Familiar Principal (UC01-C07) | Revogar acesso futuro preservando histórico. |
 | U-07 | Gerenciar papéis familiares | UC-01 | Familiar Principal (UC01-C08) | Atribuir/revogar papéis acumuláveis; preservar restrições e Principal único. |
 | U-08 | Transferir Familiar Principal | UC-01 | Familiar Principal (UC01-C13) | Transferir a responsabilidade de Principal de forma atômica, mantendo exatamente um Principal ativo. É objetivo próprio de gestão, sem ponto de extensão documentado em U-07. |
-| U-09 | Manter contato importante | UC-01 | Usuário Autorizado (UC01-C09) | Consultar e incluir/alterar contato segundo contexto autorizado. |
+| U-09 | Manter contato importante | UC-01 | Usuário Autorizado (UC01-C09) | Consultar no contexto autorizado. A manutenção cabe ao Familiar Principal conforme O-24. |
 | U-10 | Consultar informações de emergência | UC-01 | Usuário Autorizado (UC01-C10); Pessoa Idosa (UC01-C11) | Consultar informação autorizada; não amplia edição/administração. |
 | U-11 | Consultar o próprio cuidado | UC-01 | Pessoa Idosa (UC01-C12) | Consultar somente recursos autorizados do próprio perfil, sem escrita, administração ou CSV. |
-| U-12 | Gerenciar plantões | UC-02 | Usuário Autorizado (UC02-C01) | Criar, alterar ou cancelar plantão; escala reflete operação. |
+| U-12 | Gerenciar plantões | UC-02 | Usuário Autorizado (UC02-C01) | Familiar Principal cria, altera ou cancela plantão conforme O-02 e DC-01. A escala reflete a operação. |
 | U-13 | Consultar escala de cuidados | UC-02 | Usuário Autorizado (UC02-C02) | Ver responsáveis por período autorizado. |
 | U-14 | Consultar detalhamento do dia | UC-02 | Usuário Autorizado (UC02-C03) | Ver plantões, cuidados planejados e execuções autorizadas. |
-| U-15 | Atribuir responsável ao plantão | UC-02 | Usuário Autorizado (UC02-C04) | Associar responsável ao intervalo; condição Plantonista Atual existe só enquanto ativo. |
-| U-16 | Solicitar troca de plantão | UC-02 | Usuário Vinculado (UC02-C05) | Solicitar reorganização de responsabilidade vinculada ao plantão. |
+| U-15 | Atribuir responsável ao plantão | UC-02 | Usuário Autorizado (UC02-C04) | Familiar Principal atribui a Familiar ou Profissional com vínculo ativo (O-03). A condição de Plantonista Atual vale no intervalo ativo. |
+| U-16 | Solicitar troca de plantão | UC-02 | Usuário Vinculado (UC02-C05) | Solicitar troca de responsabilidade. A-C1 documenta o cancelamento da própria solicitação no escopo aprovado pela equipe de RC-01 e CC-01. |
 | U-17 | Responder troca de plantão | UC-02 | Usuário Envolvido (UC02-C06) | Aceitar ou recusar solicitação; só aceite aplica troca. |
 | U-19 | Registrar compromisso | UC-02 | Usuário Autorizado (UC02-C09) | Registrar compromisso planejado do cuidado. |
-| U-20 | Criar e atribuir tarefa | UC-02 | Usuário Autorizado (UC02-C10) | Criar tarefa e atribuir responsável elegível. |
-| U-21 | Concluir tarefa | UC-02 | Usuário Responsável (UC02-C11) | Responsável registra conclusão. |
+| U-20 | Criar e atribuir tarefa | UC-02 | Usuário Autorizado (UC02-C10) | O Familiar Principal cria e atribui a tarefa. O responsável é opcional e, se informado, tem vínculo ativo (O-08). |
+| U-21 | Concluir tarefa | UC-02 | Usuário Responsável (UC02-C11) | O-09 registra a autorização do Familiar Principal e condiciona os demais perfis de escrita à atribuição como responsável. |
 | U-22 | Registrar ocorrência no diário | UC-03 | Usuário com Permissão Efetiva (UC03-C01) | Registrar autoria/data-hora; original imutável. |
 | U-23 | Consultar histórico de cuidados | UC-03 | Usuário Autorizado (UC03-C02); Pessoa Idosa (UC03-C03) | Consultar registros autorizados sem alterá-los. |
 | U-24 | Cadastrar medicamento | UC-03 | Usuário com Permissão Efetiva (UC03-C04) | Incluir medicamento no cuidado autorizado. |
 | U-25 | Registrar posologia e horários | UC-03 | Usuário com Permissão Efetiva (UC03-C05) | Associar posologia/horários a medicamento. |
 | U-26 | Registrar administração de medicamento | UC-03 | Usuário com Permissão Efetiva (UC03-C06) | Registrar fato realizado com autoria/data-hora e imutabilidade. |
 | U-28 | Registrar sintoma ou intercorrência | UC-03 | Usuário com Permissão Efetiva (UC03-C08) | Registrar fato espontâneo sem classificá-lo como atraso. |
-| U-29 | Registrar consulta ou recomendação | UC-03 | Usuário com Permissão Efetiva (UC03-C09) | Registrar informação de saúde preservada. |
+| U-29 | Registrar consulta ou recomendação | UC-03 | Usuário com Permissão Efetiva (UC03-C09) | Registrar informação de saúde preservando autoria e data/hora, conforme O-17. |
 | U-30 | Anexar documento ou imagem | UC-03 | Usuário com Permissão Efetiva (UC03-C10) | Anexar a registro compatível com mesma autorização. |
 | U-33 | Configurar notificações opcionais | UC-03 | Usuário Autorizado (UC03-C15) | Não desliga eventos obrigatórios. |
 | U-34 | Exportar histórico em CSV | UC-03 | Familiar Principal (UC03-C16) | Exportar contexto autorizado, com auditoria. |
@@ -2673,7 +2619,7 @@ Quatro diagramas de casos de uso: três por domínio e uma visão sistêmica. Es
 
 O título do contrato do UC-03 é "Registros, Acompanhamento e Governança"; o índice da M2 usa "Registros e Acompanhamento" ([capítulo 20](#20-diagramas-de-casos-de-uso)).
 
-**UC-G — cobertura executiva, não integral.** O UC-G seleciona 16 objetivos para leitura executiva. A própria fonte declara que ele "não substitui UC-01–03", que o posicionamento "não significa exclusividade" e que a validação da cobertura RF/US está pendente. O próprio `UC-G.md` **não identifica os casos por `U-XX`**; sua única referência é que *Solicitar troca de plantão* foi "baseado em UC-02". Uma fonte complementar, a [MATRIZ-RASTREABILIDADE-2026-10-27.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/modelagem-geral/MATRIZ-RASTREABILIDADE-2026-10-27.md), **documenta a correspondência** entre os 16 objetivos e casos dos domínios ([seção 22.4](#224-casos-de-uso-e-notas)). Essa correspondência é DOCUMENTADA: não prova homologação acadêmica nem cobertura integral, e o posicionamento dos objetivos não implica herança, exclusividade de ator ou autorização automática. Nenhum caso foi acrescentado ao UC-G.
+**UC-G — cobertura executiva, não integral.** O UC-G seleciona 16 objetivos para leitura executiva. A própria fonte declara que ele "não substitui UC-01–03", que o posicionamento "não significa exclusividade" e que sua cobertura RF/US tem alcance de síntese. O próprio `UC-G.md` **não identifica os casos por `U-XX`**; sua única referência é que *Solicitar troca de plantão* foi "baseado em UC-02". Uma fonte complementar, a [MATRIZ-RASTREABILIDADE-2026-10-27.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/modelagem-geral/MATRIZ-RASTREABILIDADE-2026-10-27.md), **documenta a correspondência** entre os 16 objetivos e casos dos domínios ([seção 22.4](#224-casos-de-uso-e-notas)). Essa correspondência é DOCUMENTADA: não prova homologação acadêmica nem cobertura integral, e o posicionamento dos objetivos não implica herança, exclusividade de ator ou autorização automática. Nenhum caso foi acrescentado ao UC-G.
 
 | Ator (UC-G) | Objetivos selecionados (texto da fonte) |
 |---|---|
@@ -2682,7 +2628,9 @@ O título do contrato do UC-03 é "Registros, Acompanhamento e Governança"; o �
 | Profissional da Saúde | Cadastrar medicamento; registrar administração; registrar consulta; anexar documento, sempre no domínio permitido |
 | Pessoa Idosa | Consultar próprio perfil; consultar próprio cuidado; consultar histórico; consultar emergência — exclusivamente leitura |
 
-### 21.4 Matriz preliminar de rastreabilidade
+<a id="214-matriz-preliminar-de-rastreabilidade"></a>
+
+### 21.4 Rastreabilidade dos casos de uso
 
 `Caso de uso → Domínio → Atores → RF → US → Fonte`. Só aparecem vínculos expressamente documentados. As regras de negócio (RN) e as referências `CA #` citadas na fonte aparecem à parte.
 
@@ -2695,7 +2643,7 @@ O título do contrato do UC-03 é "Registros, Acompanhamento e Governança"; o �
 | U-05 Vincular membro à rede | A — Pessoas, Identidade e Rede | Familiar Principal | RF04 | US-005 | — | [UC-01](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md) |
 | U-06 Desvincular membro da rede | A — Pessoas, Identidade e Rede | Familiar Principal | RF04 | US-006 | — | [UC-01](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md) |
 | U-07 Gerenciar papéis familiares | A — Pessoas, Identidade e Rede | Familiar Principal | RF05 | US-007 | — | [UC-01](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md) |
-| U-08 Transferir Familiar Principal | A — Pessoas, Identidade e Rede | Familiar Principal | Não identificado na fonte | US-007 | RN-001 | [UC-01](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md) |
+| U-08 Transferir Familiar Principal | A — Pessoas, Identidade e Rede | Familiar Principal | RF05 via US-007 (D-11) | US-007 | RN-001 | [UC-01](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md) |
 | U-09 Manter contato importante | A — Pessoas, Identidade e Rede | Usuário Autorizado | RF22 | US-026 | — | [UC-01](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md) |
 | U-10 Consultar informações de emergência | A — Pessoas, Identidade e Rede | Usuário Autorizado; Pessoa Idosa | RF24 | US-028, US-036 | — | [UC-01](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md) |
 | U-11 Consultar o próprio cuidado | A — Pessoas, Identidade e Rede | Pessoa Idosa | RF30 | US-036 | — | [UC-01](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/especificacao-para-figma/dominio-A-pessoas-rede/UC-01.md) |
@@ -2745,11 +2693,13 @@ O título do contrato do UC-03 é "Registros, Acompanhamento e Governança"; o �
 | Citados apenas em notas | RF10, RF17, RF25, RF26, RNF01 | 5 |
 | Não citados em nenhuma linha | RF13, RNF03 | 2 |
 
-### 21.5 Lacunas a esclarecer antes da especificação completa
+<a id="215-lacunas-a-esclarecer-antes-da-especificação-completa"></a>
 
-Lacunas registradas na Rodada 4D.1, **antes** da especificação formal. A especificação dos 32 casos foi concluída nas seções 21.6–21.9; a lacuna 8 foi tratada nelas, e as lacunas 1–7 foram **decididas na Rodada 4P** (decisão D-11; tabela abaixo).
+### 21.5 Decisões sobre o inventário de casos de uso
 
-| # | Lacuna | Evidência | O que esclarecer |
+Registro histórico dos pontos identificados antes da especificação formal. A especificação dos 32 casos foi concluída nas seções 21.6–21.9; a lacuna 8 foi tratada nelas, e as lacunas 1–7 foram **decididas na Rodada 4P** (decisão D-11; tabela abaixo).
+
+| # | Questão no inventário histórico | Evidência | Pergunta registrada à época |
 |---|---|---|---|
 | 1 | IDs ausentes U-18, U-27, U-31, U-32 | Numeração dos três contratos | Confirmar se foram retirados, como as conexões "retiradas", ou reservados. |
 | 2 | Colisão do ID de nota `NT-01` | UC-02 (N01) e UC-03 (N02) | Definir uma convenção única antes de citar notas na especificação. |
@@ -2805,7 +2755,7 @@ Especificação dos 11 casos do UC-01 (Rodada 4D.2-A). Os domínios B e C estão
 | Objetivo | Criar conta para uso posterior; não concede papel/permissão por si. `[UC-01]` |
 | Ator principal | A-01 Pessoa Elegível ao Cadastro `[UC-01]`. A US-001 designa o ator como "usuário autorizado". |
 | Atores secundários | Nenhum documentado. |
-| Pré-condições | (1) O ator ainda não é uma conta autenticada `[UC-01]`. (2) O ator é elegível ou autorizado ao cadastro `[UC-01]` `[US-001 CA1]`. O critério de elegibilidade não está definido (ressalva Q01). |
+| Pré-condições | (1) O ator ainda não é uma conta autenticada `[UC-01]`. (2) O ator é elegível ou autorizado ao cadastro `[UC-01]` `[US-001 CA1]`. O cadastro do cuidador exige convite individual autorizado, conforme DEC-AUTH-001. |
 | Evento de início | O ator inicia o cadastro de conta em T02 `[US-001 CA1]`. |
 | RF/US | RF01 / US-001 |
 | Critérios utilizados | US-001 CA1, CA2, CA3 |
@@ -2826,10 +2776,10 @@ Especificação dos 11 casos do UC-01 (Rodada 4D.2-A). Os domínios B e C estão
 - A conta não recebe acesso além das permissões atribuídas ao usuário. `[US-001 CA2]`
 - A conta não expõe informações sensíveis. `[RF01]`
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
-- **Q01:** quem autoriza o cadastro não está definido.
-- **Conta da Pessoa Idosa:** a V1 prevê conta própria, com senha definida pelo titular por convite temporário de uso único `[V1]`, e a whitelist permite T02 "quando aplicável ao fluxo da própria conta" `[MP]`. O UC-01, porém, não associa a Pessoa Idosa (A-06) à U-01. O vínculo precisa ser confirmado.
+- **Q01:** a [DEC-AUTH-001](https://github.com/webkauadev/rede-de-apoio/issues/37#issuecomment-6092864135) define o convite individual do cuidador. A habilitação da Pessoa Idosa segue DB-017 e RF30.
+- **Conta da Pessoa Idosa:** a V1 prevê conta própria, com senha definida pelo titular por convite temporário de uso único `[V1]`, e a whitelist permite T02 "quando aplicável ao fluxo da própria conta" `[MP]`. O UC-01 representa a consulta própria em U-11 e não estende a associação de U-01 ao ator A-06.
 - Os campos da conta não estão especificados.
 
 #### U-02 — Autenticar-se
@@ -2863,7 +2813,7 @@ Especificação dos 11 casos do UC-01 (Rodada 4D.2-A). Os domínios B e C estão
 - O usuário autenticado acessa apenas o que sua categoria, papéis e contexto permitem. `[US-002 CA2]`
 - A autenticação, por si só, não concede acesso ao cuidado. `[UC-01]` `[UR]`
 
-**Fontes e pendências:** as fontes consultadas não especificam a forma do feedback, a política de tentativas nem a duração do acesso autenticado.
+**Fontes e limites da especificação:** as fontes consultadas não especificam a forma do feedback, a política de tentativas nem a duração do acesso autenticado.
 
 #### U-03 — Cadastrar perfil da Pessoa Idosa
 
@@ -2901,7 +2851,7 @@ Especificação dos 11 casos do UC-01 (Rodada 4D.2-A). Os domínios B e C estão
 - Após a constituição válida, a rede tem exatamente um Familiar Principal ativo e ao menos um Profissional. `[RN-001]` `[V1]`
 - Sem constituição, nenhum papel ou leitura é concedido. `[V1-bootstrap]`
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
 - A **constituição atômica da rede** não aparece como caso de uso próprio no UC-01; é tratada apenas como condição.
 - O UC-01 cita a "decisão V1 B3", cujo documento de origem (`DECISOES_V1_HOMOLOGADAS.md`) não foi consultado nesta rodada. Foi usada apenas a exceção registrada em `BUSINESS_RULES.md`.
@@ -2935,7 +2885,7 @@ Especificação dos 11 casos do UC-01 (Rodada 4D.2-A). Os domínios B e C estão
 
 **Pós-condições:** as consultas autorizadas ao perfil refletem os dados atualizados. `[US-004 CA2]`
 
-**Fontes e pendências:** os campos editáveis e as validações não estão especificados.
+**Fontes e limites da especificação:** os campos editáveis e as validações não estão especificados.
 
 #### U-05 — Vincular membro à rede
 
@@ -2969,7 +2919,7 @@ Especificação dos 11 casos do UC-01 (Rodada 4D.2-A). Os domínios B e C estão
 - O membro integra a rede com permissões de sua categoria e papéis. `[US-005 CA2]`
 - Permanece exatamente um Familiar Principal ativo. `[RN-001]`
 
-**Fontes e pendências:** a forma de identificar ou convidar o membro não foi especificada nas fontes consultadas.
+**Fontes e limites da especificação:** a forma de identificar ou convidar o membro não foi especificada nas fontes consultadas.
 
 #### U-06 — Desvincular membro da rede
 
@@ -3004,7 +2954,7 @@ Especificação dos 11 casos do UC-01 (Rodada 4D.2-A). Os domínios B e C estão
 - O membro não tem acesso futuro pelo vínculo encerrado. `[US-006 CA2]`
 - O histórico anterior permanece. `[US-006 CA3]`
 
-**Fontes e pendências:** o snapshot dos critérios da US-006 cita RN-008 (auditoria de operações relevantes). Se o desvínculo é registrado na trilha de auditoria, depende de RN-008 enumerar essa operação, o que corresponde à ressalva Q03.
+**Fontes e limites da especificação:** o snapshot dos critérios da US-006 cita RN-008 (auditoria de operações relevantes). A delimitação Q03 é tratada por D-10, RN-008 e AUDIT_RULES. O registro depende das operações e dos eventos cobertos por essas fontes.
 
 #### U-07 — Gerenciar papéis familiares
 
@@ -3043,7 +2993,7 @@ O resultado de interface das exceções não é especificado.
 - Permanece exatamente um Principal ativo. `[US-007 CA3]`
 - Não há notificação duplicada por acúmulo. `[US-007 CA4]`
 
-**Fontes e pendências:** nenhuma específica além das gerais do domínio.
+**Fontes e limites da especificação:** nenhuma específica além das gerais do domínio.
 
 #### U-08 — Transferir Familiar Principal
 
@@ -3054,7 +3004,7 @@ O resultado de interface das exceções não é especificado.
 | Atores secundários | Nenhum documentado. O Familiar que recebe o papel não é registrado como ator. |
 | Pré-condições | (1) O ator é o Familiar Principal ativo da rede. `[RN-001]` (2) O destinatário pertence à categoria Familiar; Profissional da Saúde e Pessoa Idosa não recebem papéis familiares. `[RN-004]` `[RN-009]` |
 | Evento de início | O ator inicia a transferência do papel Principal em T13. A gestão de papéis ocorre em T13 `[US-007 CA1]`, e a matriz lista "transferir Principal" entre as ações da T13 `[MP]`. |
-| RF/US | RF: **Não identificado na fonte** (lacuna 3 da [seção 21.5](#215-lacunas-a-esclarecer-antes-da-especificação-completa)) / US-007 |
+| RF/US | RF05 via US-007, conforme D-11. O contrato original UC-01 cita US-007 e RN-001 sem citar RF05 diretamente. |
 | Critérios utilizados | US-007 CA1, CA2 e CA3, compartilhados com U-07 |
 
 **Fluxo principal:**
@@ -3075,9 +3025,9 @@ O resultado de interface das exceções não é especificado.
 
 **Pós-condições:** a rede tem exatamente um Familiar Principal ativo, o destinatário. `[US-007 CA3]` `[RN-001]`
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
-- O **RF não está identificado na fonte**. A US-007 tem origem canônica RF05, já vinculada à U-07, e a atribuição não foi feita por inferência.
+- O contrato original não citava RF05 diretamente. A decisão D-11 documentou o vínculo de U-08 a RF05 pela origem canônica de US-007, também vinculada a U-07.
 - A situação do Principal anterior (se permanece membro ou se mantém outros papéis) não está documentada.
 - Outros critérios de elegibilidade do destinatário, além da categoria, não estão documentados.
 
@@ -3086,9 +3036,9 @@ O resultado de interface das exceções não é especificado.
 | Campo | Especificação |
 |---|---|
 | Objetivo | Consultar e incluir/alterar contato segundo contexto autorizado. `[UC-01]` |
-| Ator principal | A-04 Usuário Autorizado `[UC-01]` `[US-026]` |
+| Ator principal | A-04 Usuário Autorizado, rótulo do contrato `[UC-01]`. A matriz aprovada pela equipe O-24 reserva a manutenção ao Familiar Principal. |
 | Atores secundários | Nenhum documentado. |
-| Pré-condições | O ator possui acesso à Pessoa Idosa e à rede dos contatos. `[US-026 CA3]` |
+| Pré-condições | O ator possui acesso à Pessoa Idosa e à rede dos contatos. Para incluir ou alterar, O-24 exige o papel de Familiar Principal no contexto autorizado. `[US-026 CA3]` |
 | Evento de início | O ator acessa os contatos importantes em T14. `[US-026 CA1]` |
 | RF/US | RF22 / US-026 |
 | Critérios utilizados | US-026 CA1, CA2, CA3 |
@@ -3097,11 +3047,11 @@ O resultado de interface das exceções não é especificado.
 
 1. O ator consulta os contatos importantes em T14. `[US-026 CA1]` `[RF22]`
 2. A consulta fica restrita aos contatos da Pessoa Idosa e da rede às quais o ator tem acesso. `[US-026 CA3]`
-3. Se o ator tiver permissão de manutenção, inclui ou altera contatos conforme seu contexto autorizado. `[US-026 CA2]`
+3. O Familiar Principal inclui ou altera contatos no contexto autorizado, conforme O-24. `[US-026 CA2]`
 
 **Fluxos alternativos:**
 
-- **A1 — Somente consulta:** sem permissão de manutenção, o caso se encerra na consulta, nos passos 1–2. `[US-026 CA1]` `[US-026 CA2]`
+- **A1 — Somente consulta:** familiares de Apoio ou Emergência e Profissionais consultam os contatos dentro do acesso autorizado. A Pessoa Idosa consulta T14 somente em leitura do próprio cuidado. `[US-026 CA1]` `[US-026 CA2]`
 
 **Exceções:**
 
@@ -3109,9 +3059,9 @@ O resultado de interface das exceções não é especificado.
 
 **Pós-condições:** os contatos incluídos ou alterados pertencem à Pessoa Idosa e à rede autorizadas. `[US-026 CA2]` `[US-026 CA3]`
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
-- A matriz de permissões não define quem tem "permissão de manutenção" de contatos.
+- O-24, na matriz aprovada pela equipe, especifica a manutenção pelo Familiar Principal em T14. As regras de leitura e de composição de papéis continuam regidas pela matriz de permissões.
 - A exclusão de contato não está documentada; o critério cita apenas incluir e alterar.
 - A whitelist permite à Pessoa Idosa ler a T14, sem adicionar nem editar `[MP]` `[EA]`, mas o UC-01 não associa A-06 à U-09.
 
@@ -3143,7 +3093,7 @@ O resultado de interface das exceções não é especificado.
 
 **Pós-condições:** nenhuma informação é alterada pela consulta. `[US-028 CA3]`
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
 - Na V1, a edição da T15 é exclusiva do Familiar Principal vigente `[MP]`, mas o UC-01 não traz caso de uso de manutenção das informações de emergência; o RF24 trata apenas de consulta.
 - "Rapidamente", no RF24, não é mensurável (ressalva Q06).
@@ -3181,11 +3131,11 @@ O resultado de interface das exceções não é especificado.
 - Nenhum registro é criado ou alterado. `[US-036 CA3]`
 - A Pessoa Idosa não recebe papéis familiares, não é Plantonista Atual e não obtém acesso a dados de outra Pessoa Idosa. `[US-036 CA5]` `[RN-009]`
 
-**Fontes e pendências:** nenhuma específica. A leitura por tela segue a whitelist `[MP]` `[EA]`.
+**Fontes e limites da especificação:** nenhuma específica. A leitura por tela segue a whitelist `[MP]` `[EA]`.
 
 #### Síntese — domínio A
 
-| Caso | RF/US | Critérios usados | Pendências principais |
+| Caso | RF/US | Critérios usados | Limites da especificação |
 |---|---|---|---|
 | U-01 | RF01 / US-001 | US-001 CA1–CA3 | Q01; vínculo da conta da Pessoa Idosa com U-01; campos |
 | U-02 | RF02 / US-002, US-036 | US-002 CA1–CA3; US-036 CA1 | Feedback, tentativas e duração do acesso não especificados |
@@ -3194,8 +3144,8 @@ O resultado de interface das exceções não é especificado.
 | U-05 | RF04 / US-005 | US-005 CA1–CA3 | Forma de identificar ou convidar o membro |
 | U-06 | RF04 / US-006 | US-006 CA1–CA3 | Tratamento das pendências futuras; auditoria do desvínculo (Q03) |
 | U-07 | RF05 / US-007 | US-007 CA1–CA4 | — |
-| U-08 | Não identificado / US-007 | US-007 CA2–CA3 | RF ausente; situação do Principal anterior; elegibilidade do destinatário |
-| U-09 | RF22 / US-026 | US-026 CA1–CA3 | Quem mantém contatos; exclusão; leitura da Pessoa Idosa sem associação |
+| U-08 | RF05 via US-007 (D-11) | US-007 CA1–CA3 | Transferência atômica; regras do titular anterior e do destinatário nas fontes citadas |
+| U-09 | RF22 / US-026 | US-026 CA1–CA3 | O-24 (aprovada pela equipe): incluir e alterar só pelo Familiar Principal. Leitura conforme acesso, inclusive em T14 no modo Pessoa Idosa. Exclusão fora do recorte. |
 | U-10 | RF24 / US-028, US-036 | US-028 CA1–CA3; US-036 CA2 | Edição da T15 sem caso de uso; Q06 |
 | U-11 | RF30 / US-036 | US-036 CA1–CA5 | — |
 
@@ -3215,7 +3165,7 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 
 - **Plantões (RN-003, DB-005):** plantões de registros diferentes podem coincidir, e cada registro de plantão tem um responsável `[DB-005]` `[V1]`. A sobreposição **não** é tratada como conflito. A condição de Plantonista Atual é temporária e decorre do intervalo ativo; não é perfil nem papel `[RN-003]`. Pode haver de 0 a N Plantonistas Atuais na rede no mesmo instante `[DB-005]`.
 - **N01:** evento automático em atribuição, alteração, cancelamento ou troca de plantão, com o usuário afetado e o Familiar Principal como destinatários obrigatórios `[N01]` `[US-014 CA1]` `[US-014 CA2]`. A superfície é o feedback transitório global, e a navegação, quando existir, abre a T04 `[US-014 CA3]` `[US-014 CA4]`. O UC-02 o registra como **nota de sistema NT-01**, não como caso de uso: receber N01 não é ação iniciada pelo destinatário `[UC-02]`.
-- **Permissões:** os rótulos de ator do UC-02 ("Usuário Autorizado", "Usuário Vinculado", "Usuário Envolvido", "Usuário Responsável") **não** concedem autorização por si. A matriz de permissões não define explicitamente quem gerencia plantões, atribui responsáveis, registra compromissos ou cria tarefas; isso fica como pendência comum do domínio. A Pessoa Idosa não administra plantões nem tarefas `[RN-009]` e, em T04, T05, T09 e T11, tem apenas leitura `[MP]`.
+- **Permissões:** a matriz O-01 a O-29 define a autorização por operação. Os rótulos de ator do UC-02 identificam participantes. A Pessoa Idosa consulta T04, T05, T09 e T11 dentro da lista de leitura autorizada.
 
 #### U-12 — Gerenciar plantões
 
@@ -3224,7 +3174,7 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 | Objetivo | Criar, alterar ou cancelar plantão; escala reflete operação. `[UC-02]` |
 | Ator principal | Usuário Autorizado (conexão UC02-C01) `[UC-02]` |
 | Atores secundários | Nenhum documentado. |
-| Pré-condições | O ator está autenticado (U-02) e autorizado para a operação na rede. `[US-008 CA1]` A regra de autorização específica não está definida (pendência comum). |
+| Pré-condições | O ator está autenticado (U-02) e autorizado para a operação na rede. `[US-008 CA1]` A matriz aprovada pela equipe O-02 reserva a gestão ao Familiar Principal na própria rede. Alteração e cancelamento ordinários são bloqueados a partir de `fim_em` (DC-01). |
 | Evento de início | O ator inicia a criação, alteração ou cancelamento de um plantão em T04. `[US-008 CA1]` `[US-008 CA2]` `[US-008 CA3]` |
 | RF/US | RF06 / US-008 |
 | Critérios utilizados | US-008 CA1, CA2, CA3, CA4; referência à N01: US-014 CA1 |
@@ -3250,9 +3200,9 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 - A escala reflete a criação, a alteração ou o cancelamento. `[US-008 CA4]`
 - As alterações efetivas de plantão são registradas em histórico próprio, append-only, separado da auditoria. `[DB-022]`
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
-- Quem pode gerenciar plantões não está definido na matriz (pendência comum).
+- O-02 registra a autorização, a verificação da versão esperada (DEC-S03) e a invalidação das solicitações afetadas por nova versão (RC-02). DC-01 estabelece o limite temporal.
 - A criação de plantão não consta entre os gatilhos de N01, salvo quando envolve atribuição (U-15).
 - Campos do plantão e validações do intervalo não estão especificados.
 
@@ -3282,7 +3232,7 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 
 **Pós-condições:** nenhuma alteração de dados; a consulta é de leitura. `[US-009 CA1]`
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
 - As telas registradas são T04 e T03 (capítulo 13), mas o critério não nomeia a tela da visualização de calendário.
 - A Pessoa Idosa tem leitura da T04 `[MP]` `[EA]`, mas o UC-02 não a associa à U-13.
@@ -3313,7 +3263,7 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 
 **Pós-condições:** nenhuma alteração de dados nem ampliação de permissão de escrita. `[US-010 CA3]`
 
-**Fontes e pendências:** a Pessoa Idosa tem leitura da T05, sem ação de escrita `[MP]` `[EA]`, mas o UC-02 não a associa à U-14.
+**Fontes e limites da especificação:** a Pessoa Idosa tem leitura da T05, sem ação de escrita `[MP]` `[EA]`, mas o UC-02 não a associa à U-14.
 
 #### U-15 — Atribuir responsável ao plantão
 
@@ -3322,7 +3272,7 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 | Objetivo | Associar responsável ao intervalo; condição Plantonista Atual existe só enquanto ativo. `[UC-02]` |
 | Ator principal | Usuário Autorizado (conexão UC02-C04) `[UC-02]` |
 | Atores secundários | Nenhum documentado. O responsável atribuído não é registrado como ator. |
-| Pré-condições | (1) O plantão existe (U-12). (2) O ator está autorizado a atribuir; a regra específica não está definida (pendência comum). `[US-011 CA1]` |
+| Pré-condições | O plantão existe (U-12) e seu intervalo não terminou (DC-01). O Familiar Principal atribui o plantão a um Familiar ou Profissional da Saúde com vínculo ativo na rede, conforme O-03. `[US-011 CA1]` |
 | Evento de início | O ator inicia a atribuição de um responsável a um plantão. `[US-011 CA1]` |
 | RF/US | RF08 / US-011 |
 | Critérios utilizados | US-011 CA1, CA2, CA3, CA4; referência à N01: US-014 CA1, CA2 |
@@ -3350,9 +3300,9 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 - A condição de Plantonista Atual existe só durante o intervalo ativo. `[US-011 CA3]`
 - A alteração efetiva fica no histórico do plantão. `[DB-022]`
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
-- Os critérios de "responsável elegível" além da categoria (US-011 CA3) não estão definidos nas fontes consultadas.
+- O-03, na matriz aprovada pela equipe, exige vínculo ativo na rede e elegibilidade como Familiar ou Profissional da Saúde. O Familiar Principal realiza a atribuição antes do término do plantão (DC-01).
 - A tela da atribuição não é nomeada no critério; as telas registradas são T04 e T13 (capítulo 13).
 
 #### U-16 — Solicitar troca de plantão
@@ -3362,10 +3312,10 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 | Objetivo | Solicitar reorganização de responsabilidade vinculada ao plantão. `[UC-02]` |
 | Ator principal | Usuário Vinculado (conexão UC02-C05) `[UC-02]` |
 | Atores secundários | Nenhum documentado. |
-| Pré-condições | (1) O ator é usuário vinculado à rede. `[US-012 CA1]` (2) Existe a responsabilidade de plantão a reorganizar. `[US-012 CA2]` |
+| Pré-condições | Conforme D-08, RC-07 e O-04, o solicitante é o responsável designado, com vínculo ativo na rede. O plantão está AGENDADO e ainda não atingiu o fim do intervalo (DC-01). O destinatário é outro membro elegível com vínculo ativo na mesma rede, Familiar ou Profissional da Saúde. |
 | Evento de início | O ator solicita troca de uma responsabilidade de plantão. `[US-012 CA1]` |
 | RF/US | RF09 / US-012 |
-| Critérios utilizados | US-012 CA1, CA2, CA3; referência cruzada: US-013 CA3 |
+| Critérios utilizados | US-012 CA1, CA2, CA3; referência cruzada: US-013 CA3. CC-01 é complementar e aprovado pela equipe, aplicável a A-C1. |
 
 **Fluxo principal:**
 
@@ -3374,21 +3324,24 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 3. Na V1, a troca é de **responsável de um plantão**: não há permuta bilateral entre plantões nem troca cruzada automática. `[DB-006]` `[V1]`
 4. A solicitação fica disponível para resposta pela U-17. `[US-012 CA3]`
 
-**Fluxos alternativos:** nenhum documentado.
+**Fluxos alternativos:**
+
+- **A-C1 — Cancelar a própria solicitação (RC-01 e CC-01).** Somente o solicitante original, com vínculo ativo na rede, pode cancelar a própria solicitação em estado `PENDENTE` antes do fim do plantão (O-07, DC-01). O sistema revalida essas condições atomicamente, sem guarda de versão do plantão para esse comando. Na confirmação, registra `CANCELADA` com motivo `CANCELADA_SOLICITANTE`, autor, instante, origem humana e auditoria. O responsável e o plantão permanecem como estavam, sem emissão de N01. A jornada estrutural documenta a ação e o estado J2-03 na [seção 15.7](#157-protótipo-candidato--rodada-4p).
 
 **Exceções:**
 
 - **X1 — Ator não vinculado ou sem autorização:** o acesso negado é bloqueado e auditado. `[MP]` `[RNF01]`
 - **X2 — Pessoa Idosa:** não troca nem administra plantão. `[MP]` `[EA]`
+- **X3 — Cancelamento fora das condições de A-C1:** se o ator não for o solicitante autorizado, a solicitação não estiver pendente ou o plantão tiver terminado, o comando é rejeitado sem transição por cancelamento manual (RC-01, O-07 e DC-01).
 
 **Pós-condições:**
 
-- Existe uma solicitação pendente vinculada ao plantão. `[US-012 CA2]` `[US-012 CA3]`
-- A organização do plantão **não** muda até a resposta (U-17). `[US-013 CA3]`
+- No envio, existe uma solicitação pendente vinculada ao plantão. `[US-012 CA2]` `[US-012 CA3]`
+- A organização do plantão só muda mediante aceite efetivo (U-17). No cancelamento A-C1, a solicitação fica cancelada pelo solicitante e o plantão permanece intacto. `[US-013 CA3]` RC-01, CC-01.
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
-- **Elegibilidade (Q02, em aberto):** quem pode solicitar a troca e quem pode ser o novo responsável não está definido. DB-006 decide a natureza e o controle de versão, não a elegibilidade.
+- **Elegibilidade (Q02):** D-08, RC-07 e O-04 permitem ao responsável designado solicitar inclusive para um plantão futuro enquanto estiver AGENDADO e não encerrado. DC-01 bloqueia a solicitação após o fim do intervalo. A Pessoa Idosa permanece fora da elegibilidade. Essas condições integram a especificação aprovada pela equipe da M3.
 - A US-012 não tem tela registrada no índice de US (divergência registrada na [seção 15.6](#156-limitações-e-divergências)).
 
 #### U-17 — Responder troca de plantão
@@ -3398,7 +3351,7 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 | Objetivo | Aceitar ou recusar solicitação; só aceite aplica troca. `[UC-02]` |
 | Ator principal | Usuário Envolvido (conexão UC02-C06) `[UC-02]` |
 | Atores secundários | Nenhum documentado. |
-| Pré-condições | Existe uma solicitação de troca pendente (U-16). `[US-012 CA3]` |
+| Pré-condições | Conforme O-05, o ator é o destinatário elegível da solicitação, com vínculo ativo na mesma rede. A solicitação está PENDENTE (U-16), a versão esperada é válida e o plantão ainda não terminou. As condições são revalidadas atomicamente no aceite e na recusa (O-05, DB-006, DC-01). |
 | Evento de início | O ator escolhe aceitar ou recusar a solicitação. `[US-013 CA1]` `[US-013 CA2]` |
 | RF/US | RF09 / US-013 |
 | Critérios utilizados | US-013 CA1, CA2, CA3; referência cruzada: US-012 CA3; referência à N01: US-014 CA1, CA2 |
@@ -3424,10 +3377,10 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 - No aceite, o plantão tem o novo responsável, e a alteração efetiva fica no histórico do plantão. `[US-013 CA3]` `[DB-022]`
 - Na recusa ou no conflito, a organização do plantão não muda. `[US-013 CA3]` `[DB-006]`
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
-- **Elegibilidade (Q02, em aberto):** quem é "usuário envolvido" apto a responder não está definido.
-- Se a recusa dispara N01 não está documentado; N01 cita "troca" sem distinguir aceite de recusa.
+- **Elegibilidade (Q02):** O-05, na matriz aprovada pela equipe, reserva a resposta ao destinatário elegível. A designação como solicitante ou o vínculo à rede por si só não autoriza responder.
+- **N01:** o aceite efetivo altera o responsável e dispara a notificação de mudança de plantão para o usuário afetado e o Familiar Principal. A recusa mantém o responsável e não dispara N01 por troca, conforme a jornada documentada na seção 15.7.1 e RF10/US-014.
 - A US-013 não tem tela registrada no índice de US.
 
 #### U-19 — Registrar compromisso
@@ -3437,7 +3390,7 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 | Objetivo | Registrar compromisso planejado do cuidado. `[UC-02]` |
 | Ator principal | Usuário Autorizado (conexão UC02-C09) `[UC-02]` |
 | Atores secundários | Nenhum documentado. |
-| Pré-condições | O ator está autorizado para o contexto do cuidado; a regra específica não está definida (pendência comum). `[US-023 CA3]` |
+| Pré-condições | Conforme a matriz aprovada pela equipe O-11 e DC-02, o ator é Familiar Principal ou Familiar de Apoio/Emergência autorizado naquele contexto por ser Plantonista Atual ou ter responsabilidade atribuída. Profissional da Saúde e Pessoa Idosa não registram compromissos genéricos. |
 | Evento de início | O ator inicia o registro de um compromisso. `[US-023 CA1]` |
 | RF/US | RF20 / US-023 |
 | Critérios utilizados | US-023 CA1, CA2, CA3 |
@@ -3457,9 +3410,9 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 
 **Pós-condições:** o compromisso fica visível na T11 e nos contextos de dia aplicáveis. `[US-023 CA2]`
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
-- Quem pode registrar compromissos não está definido; não está documentado se o compromisso é "registro" para fins da RN-010.
+- A autorização para registrar compromissos segue O-11, que aplica RN-010 ao contexto, e DC-02, que exclui compromissos genéricos do registro pelo Profissional da Saúde.
 - Edição de compromisso não está documentada nesta US.
 - O cadastro em T11 usa Bottom Sheet (capítulo 14), mas o critério não nomeia a tela de entrada.
 
@@ -3470,7 +3423,7 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 | Objetivo | Criar tarefa e atribuir responsável elegível. `[UC-02]` |
 | Ator principal | Usuário Autorizado (conexão UC02-C10) `[UC-02]` |
 | Atores secundários | Nenhum documentado. |
-| Pré-condições | O ator está autorizado a criar tarefas na rede; a regra específica não está definida (pendência comum). `[US-024 CA1]` |
+| Pré-condições | O Familiar Principal tem autorização para criar e atribuir tarefas na própria rede, conforme O-08. Se for informado, o responsável precisa de vínculo ativo nessa rede. `[US-024 CA1]` |
 | Evento de início | O ator inicia a criação de uma tarefa em T09. `[US-024 CA1]` |
 | RF/US | RF21 / US-024 |
 | Critérios utilizados | US-024 CA1, CA2, CA3, CA4 |
@@ -3478,7 +3431,7 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 **Fluxo principal:**
 
 1. O ator cria uma tarefa em T09. `[US-024 CA1]` `[RF21]`
-2. O ator atribui a tarefa a um responsável elegível. `[US-024 CA2]`
+2. Quando designa alguém, o ator atribui a tarefa a um responsável com vínculo ativo, conforme O-08. `[US-024 CA2]`
 3. A tarefa passa a ficar visível na organização de cuidados, com o responsável atribuído. `[US-024 CA3]`
 
 **Fluxos alternativos:**
@@ -3495,7 +3448,7 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 - A tarefa existe e, quando atribuída, está associada a um responsável. `[US-024 CA3]` `[DB-007]`
 - A conclusão é tratada separadamente pela U-21. `[US-024 CA4]`
 
-**Fontes e pendências:** os critérios de "responsável elegível" e os campos da tarefa não estão definidos.
+**Fontes e limites da especificação:** a matriz aprovada pela equipe O-08 e DB-007 definem que o responsável é opcional e que, quando designado, precisa de vínculo ativo. Os campos restantes são tratados no modelo e no registro de tela T09.
 
 #### U-21 — Concluir tarefa
 
@@ -3504,14 +3457,14 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 | Objetivo | Responsável registra conclusão. `[UC-02]` |
 | Ator principal | Usuário Responsável (conexão UC02-C11) `[UC-02]` |
 | Atores secundários | Nenhum documentado. |
-| Pré-condições | (1) A tarefa existe e tem o ator como responsável. `[US-025 CA1]` (2) A tarefa ainda não foi concluída, porque há uma única conclusão por tarefa. `[DB-007]` |
-| Evento de início | O responsável registra a tarefa como concluída. `[US-025 CA1]` |
+| Pré-condições | A tarefa existe no contexto autorizado. O-09, na matriz aprovada pela equipe, autoriza o Familiar Principal e condiciona a operação por Apoio, Emergência ou Profissional da Saúde à atribuição como responsável da tarefa. O fluxo de US-025 CA1 é a conclusão pelo responsável. Para uma nova conclusão a tarefa deve estar aberta à conclusão, observados DB-007 e DB-032. |
+| Evento de início | Início do registro de conclusão de tarefa, conforme a autorização aplicável. `[US-025 CA1]` |
 | RF/US | RF21 / US-025 |
 | Critérios utilizados | US-025 CA1, CA2, CA3 |
 
 **Fluxo principal:**
 
-1. O usuário responsável registra a tarefa como concluída. `[US-025 CA1]` `[RF21]`
+1. Na jornada de US-025, o usuário responsável registra a tarefa como concluída, observadas as permissões de O-09. `[US-025 CA1]` `[RF21]`
 2. O sistema aceita um único commit de conclusão para a tarefa e o ciclo. `[DB-032]` `[DB-007]`
 3. O estado da tarefa passa a refletir que ela foi concluída. `[US-025 CA2]`
 4. A conclusão passa a compor o histórico ou contexto de cuidado correspondente. `[US-025 CA3]`
@@ -3523,7 +3476,7 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 **Exceções:**
 
 - **X1 — Tentativa conflitante:** um segundo comando conflitante para a mesma tarefa resulta em 409, e a conclusão já registrada permanece única. `[DB-032]`
-- **X2 — Reabertura:** não existe na V1; a tarefa concluída não reabre, e uma futura reabertura exige nova decisão. `[DB-007]` `[V1]`
+- **X2 — Reabertura:** a tarefa concluída permanece encerrada na V1. `[DB-007]` `[V1]`
 - **X3 — Ator sem autorização ou Pessoa Idosa:** o acesso negado é bloqueado e auditado `[MP]`; a Pessoa Idosa não conclui tarefa `[RN-009]` `[EA]`.
 
 **Pós-condições:**
@@ -3531,27 +3484,27 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 - A tarefa fica concluída, com uma única conclusão. `[US-025 CA2]` `[DB-007]`
 - A conclusão integra o histórico de cuidado. `[US-025 CA3]`
 
-**Fontes e pendências:** o executor da conclusão é um papel próprio na modelagem (CL-G R18, [seção 19.4](#194-cl-g--núcleo-conceitual-integrado-de-classes)). Se outra pessoa além do responsável pode concluir não está documentado.
+**Fontes e limites da especificação:** o executor da conclusão é um papel próprio na modelagem (CL-G R18, [seção 19.4](#194-cl-g--núcleo-conceitual-integrado-de-classes)). A matriz aprovada pela equipe O-09 distingue o Familiar Principal e, quando forem o responsável atribuído, os papéis de Apoio/Emergência e o Profissional da Saúde. DB-007 e DB-032 registram a conclusão única.
 
 #### Síntese — domínio B
 
-| Caso | RF/US | Critérios usados | Decisões aplicadas | Pendências principais |
+| Caso | RF/US | Critérios usados | Decisões aplicadas | Limites da especificação |
 |---|---|---|---|---|
-| U-12 | RF06 / US-008 | US-008 CA1–CA4 | DB-005, DB-022, N01 | Quem gerencia plantões; criação fora dos gatilhos de N01; campos |
+| U-12 | RF06 / US-008 | US-008 CA1–CA4 | DB-005, DB-022, N01; O-02, DC-01 e RC-02 (aprovação da equipe) | Familiar Principal cria, altera e cancela na própria rede. Alteração e cancelamento ordinários são bloqueados ao fim do plantão. A criação só gera N01 quando envolve um dos gatilhos previstos, como atribuição. |
 | U-13 | RF07 / US-009 | US-009 CA1–CA3 | — | Tela não nomeada no critério; leitura da Pessoa Idosa sem associação |
 | U-14 | RF07 / US-010 | US-010 CA1–CA3 | — | Leitura da Pessoa Idosa sem associação |
-| U-15 | RF08 / US-011 | US-011 CA1–CA4 | DB-005, DB-022, N01 | Elegibilidade do responsável; tela não nomeada |
-| U-16 | RF09 / US-012 | US-012 CA1–CA3 | DB-006 | Q02 (elegibilidade); sem tela no índice |
-| U-17 | RF09 / US-013 | US-013 CA1–CA3 | DB-006, DB-022, N01 | Q02; N01 na recusa; sem tela no índice |
-| U-19 | RF20 / US-023 | US-023 CA1–CA3 | — | Quem registra; edição; tela de entrada |
-| U-20 | RF21 / US-024 | US-024 CA1–CA4 | DB-007 | Elegibilidade do responsável; campos |
-| U-21 | RF21 / US-025 | US-025 CA1–CA3 | DB-007, DB-032 | Quem além do responsável pode concluir |
+| U-15 | RF08 / US-011 | US-011 CA1–CA4 | DB-005, DB-022, N01; O-03 e DC-01 (aprovação da equipe) | Familiar Principal atribui a Familiar ou Profissional com vínculo ativo antes do fim do plantão. T04 e T13 estão no índice. |
+| U-16 | RF09 / US-012 | US-012 CA1–CA3; CC-01 (complementar aprovado pela equipe) | DB-006; D-08, RC-07, O-04, RC-01, O-07 e DC-01 (aprovação da equipe) | Responsável designado solicita a outro membro elegível enquanto o plantão está agendado e não encerrado. Em A-C1, só o solicitante autorizado cancela a própria solicitação pendente antes do fim, sem N01 nem alteração do plantão. T04/E06 é referência documentada. |
+| U-17 | RF09 / US-013 | US-013 CA1–CA3 | DB-006, DB-022, N01; O-05 e DC-01 (aprovação da equipe) | Só o destinatário elegível responde, com validação atômica. Aceite efetivo dispara N01, recusa mantém o plantão sem N01 por troca. T04/E07 documentado fora do campo de tela do índice |
+| U-19 | RF20 / US-023 | US-023 CA1–CA3 | RN-010; O-11 e DC-02 (aprovação da equipe) | Registro por Familiar Principal ou Apoio/Emergência quando elegível. T11 é a entrada demonstrada. Edição não especificada nesta US |
+| U-20 | RF21 / US-024 | US-024 CA1–CA4 | DB-007; O-08 (aprovação da equipe) | Familiar Principal cria e atribui na própria rede. O responsável é opcional e precisa de vínculo ativo quando informado. |
+| U-21 | RF21 / US-025 | US-025 CA1–CA3 | DB-007, DB-032; O-09 (aprovação da equipe) | Familiar Principal autorizado por O-09. Apoio, Emergência e Profissional da Saúde só quando atribuídos à tarefa. Conclusão única, sem reabertura. |
 
-**Pendência comum do domínio B:** a [matriz de permissões](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/02_BUSINESS_RULES/PERMISSIONS_MATRIX.md) não atribui explicitamente as operações de gerenciar plantões, atribuir responsável, registrar compromisso e criar tarefa a categorias ou papéis. Os atores do UC-02 são rótulos e **não** foram convertidos em autorização universal.
+**Autorizações do domínio B.** A [matriz por operação O-01 a O-29](DECISOES_E_REGRAS_CANDIDATAS_M3.md) cobre gestão de plantões, atribuição, compromissos e tarefas. DC-01 define o bloqueio e a invalidação no encerramento temporal. DC-02 preserva o registro profissional em seu domínio autorizado e exclui diário de rotina e compromissos genéricos. DC-03 distingue configuração do plano de medicação e administração realizada por Apoio ou Emergência, quando elegíveis. A seção 22.11 registra a procedência dessas deliberações.
 
 **Rodada 4P (decisão D-07):** matriz de permissões por operação (O-01 a O-29) em [DECISOES_E_REGRAS_CANDIDATAS_M3.md, seção 4](DECISOES_E_REGRAS_CANDIDATAS_M3.md#4-matriz-de-permissões-por-operação-d-07). Os rótulos "Usuário Autorizado" deste capítulo correspondem às operações O-02 a O-17.
 
-> ✅ **PENDÊNCIA L13 — RESOLVIDA COM EVIDÊNCIA (Rodada 4P.1):** matriz por operação O-01 a O-29 registrada, sem operação sensível pendente. DC-02 e DC-03 foram decididas pelo usuário (não conceder diário de rotina e compromissos genéricos ao Profissional; não conceder configuração do plano de medicação a Apoio/Emergência). A integração à matriz canônica segue por PR próprio, sem alterar o critério da pendência.
+A matriz por operação e DC-01 a DC-03 resolvem a lacuna documental L13. A classificação das decisões na branch de trabalho está registrada nas fontes.
 
 ### 21.8 Especificação formal — domínio C, parte 1: Diário, histórico e medicamentos
 
@@ -3609,7 +3562,7 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 - A ocorrência fica registrada com autoria e data/hora e preservada historicamente. `[US-015 CA2]` `[RF11]`
 - A ocorrência é imutável. `[US-015 CA3]`
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
 - Os campos da ocorrência não estão especificados.
 - Se o registro de ocorrência no diário dispara N03 não está documentado. O UC-03 associa a N03 à U-26, e a US-029 fala em "cuidado registrado como realizado".
@@ -3643,7 +3596,7 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 
 **Pós-condições:** nenhum registro é alterado pela consulta. `[US-016 CA2]`
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
 - A exportação CSV a partir da T07 é o caso U-34, e a correção é o U-36, ambos na seção 21.9.
 - Filtros e ordenação do histórico não estão especificados.
@@ -3678,9 +3631,9 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 - O medicamento integra a informação de medicação do cuidado. `[US-017 CA2]`
 - Os objetivos de registrar posologia e horários e de registrar a administração estão especificados separadamente, nas U-25 e U-26. `[UC-03]` Essa separação de objetivos **não** determina formulários diferentes nem impede uma interface integrada.
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
-- Se cadastrar medicamento é "registro de saúde do domínio" do Profissional ou "registro compatível com o cuidado" do Principal (RN-010) não está explicitado; nenhuma exclusividade foi atribuída.
+- A matriz aprovada pela equipe O-12 e DC-03 atribui o cadastro ao Familiar Principal e ao Profissional da Saúde com vínculo e autorização para o recurso. Apoio e Emergência não configuram o plano de medicação.
 - Os campos do medicamento não estão especificados.
 - A edição de medicamento cadastrado não está documentada nesta US.
 
@@ -3691,7 +3644,7 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 | Objetivo | Associar posologia/horários a medicamento. `[UC-03]` |
 | Ator principal | Usuário com Permissão Efetiva (conexão UC03-C05) `[UC-03]` |
 | Atores secundários | Nenhum documentado. |
-| Pré-condições | (1) O medicamento está cadastrado (U-24). `[US-018 CA3]` (2) O ator tem permissão efetiva de escrita. `[US-018 CA1]` `[RN-010]` |
+| Pré-condições | O medicamento está cadastrado (U-24). Segundo O-13 e DC-03, o ator é Familiar Principal ou Profissional da Saúde vinculado e autorizado para o recurso. |
 | Evento de início | O ator inicia o registro de posologia ou horários de um medicamento. `[US-018 CA1]` `[US-018 CA2]` |
 | RF/US | RF15 / US-018 |
 | Critérios utilizados | US-018 CA1, CA2, CA3; referência à N02: US-020 CA1, CA2, CA3 |
@@ -3724,11 +3677,11 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 - Posologia e horários ficam associados ao medicamento. `[US-018 CA3]`
 - Existem ocorrências programadas que **não** constituem fato de execução: o planejado é distinto do realizado. `[DB-029]` `[V1-med]`
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
 - Os campos e o formato da posologia não estão especificados. Nenhuma dose, unidade ou regra clínica foi definida.
 - A designação do responsável por cada ocorrência não é especificada neste caso.
-- A permissão para posologia segue a mesma pendência da U-24 (RN-010).
+- Conforme a matriz aprovada pela equipe O-13 e DC-03, o Familiar Principal e o Profissional da Saúde vinculado e autorizado podem definir posologia e horários. Apoio e Emergência podem registrar a administração nas condições de O-14, sem acesso à configuração do plano.
 
 #### U-26 — Registrar administração de medicamento
 
@@ -3774,21 +3727,21 @@ Valem as convenções e a natureza do texto da [seção 21.6](#216-especificaç�
 - A administração realizada fica registrada, imutável, com autoria e data/hora, no histórico. `[US-019 CA2]` `[US-019 CA3]` `[US-019 CA4]`
 - A ocorrência programada, se houver, tem no máximo uma administração confirmada. `[DB-011]` `[DB-021]`
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
-- **Q04 (em aberto):** o RF16 cita "executor e horário real quando aplicável", e os critérios garantem "autoria e data/hora". A distinção entre executor e autor e entre horário real e horário do registro não foi resolvida.
+- **Q04 (interpretação registrada em D-10):** executor e autor são papéis distintos. O executor é registrado opcionalmente quando a pessoa que administrou difere de quem registrou. O horário real da administração corresponde a realizadaEm, enquanto registradaEm identifica o horário do registro.
 - **Ausência de registro:** não comprova omissão `[DB-011]`, e a N04 (atraso após 15 minutos) não é diagnóstico clínico `[N04]`. A N04 pertence à US-030 (seção 21.9).
 - A forma de selecionar a ocorrência programada, quando houver, não está especificada.
 
 #### Síntese — domínio C, parte 1
 
-| Caso | RF/US | Critérios usados | Decisões e notas | Pendências principais |
+| Caso | RF/US | Critérios usados | Decisões e notas | Limites da especificação |
 |---|---|---|---|---|
 | U-22 | RF11 / US-015 | US-015 CA1–CA4 | RN-005, RN-006, RN-010 | Campos; N03 a partir do diário não documentado |
 | U-23 | RF12 / US-016, US-036 | US-016 CA1–CA3; US-036 CA2–CA3 | RN-006 | Filtros; CSV (U-34) e correção (U-36) na seção 21.9 |
-| U-24 | RF14 / US-017 | US-017 CA1–CA3 | RN-010, DB-010 | Categoria de escrita para medicamento; campos; edição |
-| U-25 | RF15 / US-018 | US-018 CA1–CA3; US-020 CA1–CA3 (N02) | DB-010, DB-029, DB-030, DB-033, NT-01 (N02) | Formato da posologia; designação do responsável |
-| U-26 | RF16 / US-019 | US-019 CA1–CA4 | DB-011, DB-021, RN-005, NT-02 (N03) | Q04; resposta à segunda administração; seleção da ocorrência |
+| U-24 | RF14 / US-017 | US-017 CA1–CA3 | RN-010, DB-010 | Autorização: O-12 e DC-03. Formato dos campos e edição fora do recorte. |
+| U-25 | RF15 / US-018 | US-018 CA1–CA3; US-020 CA1–CA3 (N02) | DB-010, DB-029, DB-030, DB-033, NT-01 (N02) | Autorização: O-13 e DC-03. Formato clínico e designação da ocorrência fora deste caso. |
+| U-26 | RF16 / US-019 | US-019 CA1–CA4 | DB-011, DB-021, RN-005, NT-02 (N03) | Q04 interpretada em D-10: executor opcional quando distinto do autor; realizadaEm e registradaEm têm sentidos distintos. |
 
 ### 21.9 Especificação formal — domínio C, parte 2: Registros e governança
 
@@ -3851,7 +3804,7 @@ Valem as convenções da [seção 21.6](#216-especificação-formal--domínio-a-
 - O fato espontâneo fica registrado com autoria e data/hora, no histórico, imutável. `[US-021 CA2]` `[US-021 CA4]`
 - Nenhum status de atraso é atribuído ao fato. `[US-021 CA3]`
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
 - O registro **não** constitui diagnóstico, triagem nem decisão clínica; nenhuma fonte atribui ao sistema essa função.
 - Os campos do registro não estão especificados.
@@ -3864,7 +3817,7 @@ Valem as convenções da [seção 21.6](#216-especificação-formal--domínio-a-
 | Objetivo | Registrar informação de saúde preservada. `[UC-03]` |
 | Ator principal | Usuário com Permissão Efetiva (conexão UC03-C09) `[UC-03]` |
 | Atores secundários | Nenhum documentado. |
-| Pré-condições | O ator tem permissão efetiva de escrita no contexto autorizado. `[US-022 CA1]` `[RN-010]` |
+| Pré-condições | O ator possui permissão efetiva para T10. O-17 autoriza o Familiar Principal no contexto da rede, o Familiar de Apoio ou de Emergência quando Plantonista Atual ou com responsabilidade operacional atribuída, e o Profissional da Saúde vinculado no domínio autorizado. `[US-022 CA1]` `[RN-010]` |
 | Evento de início | O ator inicia o registro de uma consulta ou recomendação em T10. `[US-022 CA1]` |
 | RF/US | RF19 / US-022 |
 | Critérios utilizados | US-022 CA1, CA2, CA3; obrigação transversal NT-04: US-035 CA1, CA2 |
@@ -3888,9 +3841,9 @@ Valem as convenções da [seção 21.6](#216-especificação-formal--domínio-a-
 
 **Pós-condições:** a consulta ou recomendação fica registrada com autoria e data/hora, sem sobrescrita direta. `[US-022 CA2]` `[US-022 CA3]`
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
-- A RN-010 atribui ao Profissional da Saúde os "registros de saúde do seu domínio"; a fonte não explicita se a consulta também pode ser registrada por familiares nas condições de escrita.
+- RN-010 estabelece a permissão efetiva de escrita. O-17 explicita como a matriz aprovada pela equipe a aplica a consultas e recomendações, inclusive aos perfis familiares. A Pessoa Idosa conserva o acesso somente de leitura ao próprio cuidado, conforme a whitelist.
 - Nenhum vínculo obrigatório entre consulta, compromisso e recomendação foi criado.
 - Os campos não estão especificados.
 
@@ -3924,7 +3877,7 @@ Valem as convenções da [seção 21.6](#216-especificação-formal--domínio-a-
 
 **Pós-condições:** o anexo fica associado ao registro original, com acesso restrito à autorização desse registro e contexto. `[US-027 CA2]` `[US-027 CA3]`
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
 - A RF23 determina a anexação contextual, sem área principal "Documentos".
 - Os tipos e tamanhos de arquivo não estão especificados.
@@ -3938,7 +3891,7 @@ Valem as convenções da [seção 21.6](#216-especificação-formal--domínio-a-
 | Objetivo | Não desliga eventos obrigatórios. `[UC-03]` |
 | Ator principal | Usuário Autorizado (conexão UC03-C15) `[UC-03]` |
 | Atores secundários | Nenhum documentado. |
-| Pré-condições | O ator está autenticado e tem acesso à T16; a T16 não está disponível à Pessoa Idosa. `[US-031 CA1]` `[MP]` `[EA]` |
+| Pré-condições | O ator está autenticado e tem acesso autorizado à T16. Para configurar preferências, deve ser elegível a receber N03 ou N04 como opcional no próprio contexto, conforme O-27 e RF27. A Pessoa Idosa não acessa T16. Para o Familiar Principal, N03 e N04 são obrigatórias e aparecem em consulta, sem opção de desligar. |
 | Evento de início | O ator abre as preferências de notificação em T16. `[US-031 CA1]` |
 | RF/US | RF27 / US-031 |
 | Critérios utilizados | US-031 CA1, CA2, CA3; referência ao modo Pessoa Idosa: US-036 CA4 |
@@ -3961,10 +3914,10 @@ Valem as convenções da [seção 21.6](#216-especificação-formal--domínio-a-
 - As preferências opcionais ficam atualizadas e as entregas obrigatórias permanecem ativas. `[US-031 CA1]` `[US-031 CA2]`
 - Papéis acumulados não duplicam notificações. `[RN-002]`
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
-- Quais notificações são opcionais por contexto não está enumerado nas fontes consultadas; N03 e N04 são configuráveis apenas para os "demais elegíveis".
-- Quem é "usuário autorizado" para a T16 não está definido na matriz.
+- Pela matriz aprovada pela equipe O-27, somente N03 e N04 podem ser configuradas, pelo próprio Familiar ou Profissional da Saúde quando elegível ao recebimento opcional. As entregas obrigatórias aplicáveis permanecem ativas (RF27).
+- A Pessoa Idosa não acessa T16. O Familiar Principal pode consultar suas preferências e avisos obrigatórios. N03 e N04 são obrigatórias para esse papel, de modo que o estado demonstrado de T16 não oferece edição ou ação de salvar.
 - N03 e N04 permanecem notas de sistema, não casos de uso.
 
 #### U-34 — Exportar histórico em CSV
@@ -3996,7 +3949,7 @@ Valem as convenções da [seção 21.6](#216-especificação-formal--domínio-a-
 - O arquivo CSV contém apenas o histórico autorizado. `[US-032 CA2]`
 - A exportação consta na trilha de auditoria. `[US-032 CA3]`
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
 - As colunas, o formato e o período do CSV não estão especificados.
 - A exportação por outro ator exige nova decisão (escopo V1).
@@ -4029,11 +3982,11 @@ Valem as convenções da [seção 21.6](#216-especificação-formal--domínio-a-
 
 **Pós-condições:** nenhum evento é alterado pela consulta. `[US-033 CA1]` `[RNF03]`
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
 - A auditoria guarda um snapshot **mínimo** de categoria e papéis, sem conteúdo clínico, tokens, senha ou cópia integral de registros. `[DB-024]`
 - A auditoria é retida sem expiração automática enquanto não houver política aprovada. `[DB-023]`
-- **Q08 (em aberto):** o RF29 diz "conforme permissão", e o ator da US-033 é o Familiar Principal.
+- **Q08 (interpretação registrada em D-10 e O-28):** a consulta à T17 pertence ao Familiar Principal autorizado, no escopo de dados permitido. O-28 mantém sua classificação na matriz aprovada pela equipe e explicita o ator já indicado em US-033.
 - Filtros e período da consulta não estão especificados.
 
 #### U-36 — Corrigir registro
@@ -4070,7 +4023,7 @@ Valem as convenções da [seção 21.6](#216-especificação-formal--domínio-a-
 - O original permanece intacto, e a correção vinculada pode ser identificada no histórico. `[US-034 CA2]` `[US-016 CA3]`
 - Autoria, data/hora e histórico das versões ficam preservados. `[US-034 CA3]`
 
-**Fontes e pendências:**
+**Fontes e limites da especificação:**
 
 - Se sintomas e intercorrências (U-28) usam a revisão tipada do Diário não está documentado.
 - A correção de anexos exige nova decisão (DB-013).
@@ -4078,14 +4031,14 @@ Valem as convenções da [seção 21.6](#216-especificação-formal--domínio-a-
 
 #### Síntese — domínio C, parte 2
 
-| Caso | RF/US | Critérios usados | Decisões e notas | Pendências principais |
+| Caso | RF/US | Critérios usados | Decisões e notas | Limites da especificação |
 |---|---|---|---|---|
 | U-28 | RF18 / US-021 | US-021 CA1–CA4 | RN-005, RN-010, N04 (não é atraso) | Campos; revisão tipada do sintoma |
-| U-29 | RF19 / US-022 | US-022 CA1–CA3 | DB-008, DB-009, RN-010 | Quem registra consulta além do Profissional; campos |
+| U-29 | RF19 / US-022 | US-022 CA1–CA3 | DB-008, DB-009, RN-010; O-17 (aprovação da equipe) | Familiar Principal no escopo da rede, Apoio ou Emergência quando Plantonista Atual ou com responsabilidade atribuída, e Profissional da Saúde vinculado no domínio autorizado. T10 é somente leitura para a Pessoa Idosa. |
 | U-30 | RF23 / US-027 | US-027 CA1–CA3 | DB-013 | Tipos e tamanhos de arquivo; correção de anexo |
-| U-33 | RF27 / US-031 | US-031 CA1–CA3 | N01–N04 obrigatórias | Lista de opcionais por contexto; quem acessa a T16 |
+| U-33 | RF27 / US-031 | US-031 CA1–CA3 | RF27, N03, N04; O-27 (aprovação da equipe) | Preferências próprias de N03/N04 quando opcionais. Pessoa Idosa sem acesso a T16; Familiar Principal consulta entregas obrigatórias sem opção de desligar |
 | U-34 | RF28 / US-032 | US-032 CA1–CA4 | RN-008, RN-011 | Colunas e formato do CSV |
-| U-35 | RF29 / US-033 | US-033 CA1–CA4 | RN-008, DB-023, DB-024 | Q08; filtros |
+| U-35 | RF29 / US-033 | US-033 CA1–CA4 | RN-008, DB-023, DB-024 | D-10 e O-28: consulta pelo Familiar Principal autorizado. Filtros e período fora do recorte. |
 | U-36 | RNF02 / US-034 | US-034 CA1–CA4 | RN-005, RN-006, DB-008, DB-036 | Revisão do sintoma; anexos; justificativa |
 
 #### Encerramento da especificação dos casos de uso
@@ -4098,11 +4051,13 @@ Valem as convenções da [seção 21.6](#216-especificação-formal--domínio-a-
 | C — parte 2 | 21.9 | 7 (U-28–U-30, U-33–U-36) |
 | **Total** | | **32 de 32** |
 
-A especificação formal cobre os 32 casos inventariados. As **lacunas da [seção 21.5](#215-lacunas-a-esclarecer-antes-da-especificação-completa)** e as pendências registradas em cada caso **continuam em aberto**. Esta especificação é documental: não declara implementação, testes nem homologação acadêmica, e não encerra as demais entregas da M3.
+A especificação acadêmica cobre os 32 casos inventariados. A-C1 integra U-16 como fluxo aprovado pela equipe, vinculado a RC-01, O-07, DC-01 e CC-01. A [seção 21.5](#215-lacunas-a-esclarecer-antes-da-especificação-completa) registra D-11 para os itens 1–7 e o tratamento do item 8 nas seções 21.6–21.9. As notas por caso delimitam as fontes, a abrangência do protótipo e aspectos de implementação que a especificação não comprova.
+
+As [matrizes de conformidade](CONFORMIDADE_DISCIPLINA.md) completam a [cobertura do template](CONFORMIDADE_TEMPLATE.md). O [catálogo da entrega](CATALOGO_ARTEFATOS.md) permite consultar os artefatos por versão.
+
+**Leitura das especificações.** Os casos identificam a finalidade, os participantes, a condição inicial, a ação iniciadora, o resultado e os fluxos aplicáveis. Onde uma reação automática ou uma restrição não corresponde a uma interação iniciada por ator, a cobertura fica nas notas sistêmicas NT-B01 e NT-C01–NT-C04. A ausência de caso próprio nesses pontos decorre da decisão D-11.
 
 ## 22. Matrizes de rastreabilidade
-
-**Situação: parcialmente documentado.** A Rodada 4E.1 (seções 22.1–22.6) cobre a cadeia `Requisito ↔ User Story ↔ Tela/Estado ↔ Caso de Uso/Nota`. A Rodada 4E.2 (seções 22.7–22.9) acrescenta classes e banco, distinguindo vínculos documentados, candidatos e ausentes. Os vínculos diretos classe ↔ US/tabela e os componentes continuam sem comprovação.
 
 ### 22.1 Método e fontes
 
@@ -4112,7 +4067,7 @@ As matrizes foram geradas e conferidas automaticamente a partir das fontes abaix
 |---|---|---|
 | **APROVADO** | Vínculo canônico do GitHub | [REQUIREMENTS_INDEX.yaml](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/01_REQUIREMENTS/REQUIREMENTS_INDEX.yaml); [USER_STORIES_INDEX.yaml](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/01_REQUIREMENTS/USER_STORIES_INDEX.yaml) (origem e telas, declaradas canônicas no índice); [TRACEABILITY_MATRIX.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/03_INFORMATION_ARCHITECTURE/TRACEABILITY_MATRIX.md) ("fonte canônica"); critérios aprovados (P01/#73) |
 | **DOCUMENTADO** | Registrado em contrato ou matriz de modelagem, **sem aprovação canônica** | Contratos UC-01/02/03 (status "PRONTA PARA VALIDAÇÃO"), via [capítulo 21](#21-especificação-dos-casos-de-uso); [MATRIZ-RASTREABILIDADE-2026-10-27.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/modelagem-geral/MATRIZ-RASTREABILIDADE-2026-10-27.md) (aceite documental do solicitante, com ressalvas, e não homologação acadêmica) |
-| **CANDIDATO** | Proposta de cobertura **a validar**, nunca promovida a vínculo aprovado | [matriz-rastreabilidade.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/matriz-rastreabilidade.md) ("'Candidato' é proposta de cobertura a validar") |
+| **HISTÓRICO** | Cobertura sugerida na matriz original, anterior à configuração adotada | [matriz-rastreabilidade.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/matriz-rastreabilidade.md) (classificação da fonte) |
 | **AUSENTE** | Não identificado na fonte | — |
 
 **Bidirecionalidade:**
@@ -4132,9 +4087,9 @@ Colunas:
 - **Origem** e **Telas (índice)**: APROVADO, do índice de US.
 - **Tela/ação (TM)**: APROVADO, coluna do `TRACEABILITY_MATRIX.md` para o requisito de origem.
 - **Caso/nota**: DOCUMENTADO, contratos via capítulo 21.
-- **Caso candidato (UML)**: CANDIDATO, não homologado.
+- **Caso da matriz UML inicial:** comparação histórica com a especificação adotada.
 
-| US | Origem | Telas (índice) | Tela/ação (TM) | Caso de uso / nota | Caso candidato (UML) | Situação / ressalva |
+| US | Origem | Telas (índice) | Tela/ação (TM) | Caso de uso / nota | Caso na matriz UML histórica | Situação / ressalva |
 |---|---|---|---|---|---|---|
 | US-001 | RF01 | T02 | T02 | U-01 | Cadastrar conta | Origem e telas APROVADAS; caso DOCUMENTADO |
 | US-002 | RF02 | T01 | T01 | U-02 | Autenticar-se | Origem e telas APROVADAS; caso DOCUMENTADO |
@@ -4142,20 +4097,20 @@ Colunas:
 | US-004 | RF03 | T12 | T12 | U-04 | Atualizar perfil | Origem e telas APROVADAS; caso DOCUMENTADO |
 | US-005 | RF04 | T13 | T13 | U-05 | Vincular membro | Origem e telas APROVADAS; caso DOCUMENTADO |
 | US-006 | RF04 | T13 | T13 | U-06 | Desvincular membro | Origem e telas APROVADAS; caso DOCUMENTADO |
-| US-007 | RF05 | T13 | T13/E24/E25 | U-07, U-08 | Gerenciar papéis familiares | Origem e telas APROVADAS; caso DOCUMENTADO; US em múltiplos casos; U-08 cita a US-007 sem RF explícito |
+| US-007 | RF05 | T13 | T13/E24/E25 | U-07, U-08 | Gerenciar papéis familiares | Origem e telas APROVADAS; caso DOCUMENTADO; US em múltiplos casos; U-08 → US-007 → RF05 (D-11) |
 | US-008 | RF06 | T04 | T04 | U-12 | Gerenciar plantões | Origem e telas APROVADAS; caso DOCUMENTADO |
 | US-009 | RF07 | T04, T03 | T04, T05 | U-13 | Consultar calendário | Origem e telas APROVADAS; caso DOCUMENTADO |
 | US-010 | RF07 | T05 | T04, T05 | U-14 | Consultar detalhe do dia | Origem e telas APROVADAS; caso DOCUMENTADO |
 | US-011 | RF08 | T04, T13 | T04/E05 | U-15 | Atribuir responsável a plantão | Origem e telas APROVADAS; caso DOCUMENTADO |
 | US-012 | RF09 | AUSENTE no índice | E06, E07 | U-16 | Solicitar troca de plantão | Origem APROVADA; caso DOCUMENTADO; tela ausente no índice; o TM indica ação E06, E07 |
 | US-013 | RF09 | AUSENTE no índice | E06, E07 | U-17 | Responder troca de plantão | Origem APROVADA; caso DOCUMENTADO; tela ausente no índice; o TM indica ação E06, E07 |
-| US-014 | RF10 | T04 | N01 → T04 | Nota UC-02/NT-01 (N01) | Notificar mudança de plantão | Origem APROVADA; nota DOCUMENTADA; o candidato UML trata como caso; os contratos tratam como nota de sistema |
+| US-014 | RF10 | T04 | N01 → T04 | Nota UC-02/NT-01 (N01) | Notificar mudança de plantão | Origem APROVADA; nota DOCUMENTADA; a matriz UML inicial trata como caso; os contratos tratam como nota de sistema |
 | US-015 | RF11 | T06 | T06 | U-22 | Registrar no diário | Origem e telas APROVADAS; caso DOCUMENTADO |
 | US-016 | RF12 | T07 | T07 | U-23 | Consultar histórico | Origem e telas APROVADAS; caso DOCUMENTADO |
 | US-017 | RF14 | T08 | T08 | U-24 | Cadastrar medicamento | Origem e telas APROVADAS; caso DOCUMENTADO |
 | US-018 | RF15 | T08 | T08 | U-25 | Definir posologia e horários | Origem e telas APROVADAS; caso DOCUMENTADO |
 | US-019 | RF16 | T08, T05 | T08/E16 | U-26 | Registrar administração | Origem e telas APROVADAS; caso DOCUMENTADO |
-| US-020 | RF17 | T03, T08, T09 | N02 → T05 | Nota UC-03/NT-01 (N02) | Receber lembrete programado | Origem APROVADA; nota DOCUMENTADA; o candidato UML trata como caso; os contratos tratam como nota de sistema |
+| US-020 | RF17 | T03, T08, T09 | N02 → T05 | Nota UC-03/NT-01 (N02) | Receber lembrete programado | Origem APROVADA; nota DOCUMENTADA; a matriz UML inicial trata como caso; os contratos tratam como nota de sistema |
 | US-021 | RF18 | T06, T05 | T06/T05 | U-28 | Registrar sintoma/intercorrência | Origem e telas APROVADAS; caso DOCUMENTADO |
 | US-022 | RF19 | T10 | T10 | U-29 | Registrar consulta/recomendação | Origem e telas APROVADAS; caso DOCUMENTADO |
 | US-023 | RF20 | T11, T05 | T11 | U-19 | Registrar compromisso | Origem e telas APROVADAS; caso DOCUMENTADO |
@@ -4164,13 +4119,13 @@ Colunas:
 | US-026 | RF22 | T14 | T14 | U-09 | Manter contato importante | Origem e telas APROVADAS; caso DOCUMENTADO |
 | US-027 | RF23 | T06, T10 | E10 | U-30 | Anexar documento/imagem | Origem e telas APROVADAS; caso DOCUMENTADO |
 | US-028 | RF24 | T15 | T15 | U-10 | Consultar emergência | Origem e telas APROVADAS; caso DOCUMENTADO |
-| US-029 | RF25 | T03 | N03 → T05/T07 | Nota UC-03/NT-02 (N03) | Notificar cuidado realizado | Origem APROVADA; nota DOCUMENTADA; o candidato UML trata como caso; os contratos tratam como nota de sistema |
-| US-030 | RF26 | T03, T05, T09 | N04 → T05; resumo possível em T03 | Nota UC-03/NT-03 (N04) | Alertar atraso de cuidado | Origem APROVADA; nota DOCUMENTADA; o candidato UML trata como caso; os contratos tratam como nota de sistema |
+| US-029 | RF25 | T03 | N03 → T05/T07 | Nota UC-03/NT-02 (N03) | Notificar cuidado realizado | Origem APROVADA; nota DOCUMENTADA; a matriz UML inicial trata como caso; os contratos tratam como nota de sistema |
+| US-030 | RF26 | T03, T05, T09 | N04 → T05; resumo possível em T03 | Nota UC-03/NT-03 (N04) | Alertar atraso de cuidado | Origem APROVADA; nota DOCUMENTADA; a matriz UML inicial trata como caso; os contratos tratam como nota de sistema |
 | US-031 | RF27 | T16 | T16 | U-33 | Configurar preferências | Origem e telas APROVADAS; caso DOCUMENTADO |
 | US-032 | RF28 | T07 | T07/E13 — Familiar Principal | U-34 | Exportar histórico CSV | Origem e telas APROVADAS; caso DOCUMENTADO |
 | US-033 | RF29 | T17 | T17 | U-35 | Consultar auditoria | Origem e telas APROVADAS; caso DOCUMENTADO |
 | US-034 | RNF02 | T06, T07 | E12 | U-36 | Corrigir registro | Origem e telas APROVADAS; caso DOCUMENTADO |
-| US-035 | RNF01 | T17 | E27/T17 | Nota UC-03/NT-04 (Bloqueio/auditoria (RNF01)) | Bloquear acesso não autorizado | Origem APROVADA; nota DOCUMENTADA; o candidato UML trata como caso; os contratos tratam como nota de sistema |
+| US-035 | RNF01 | T17 | E27/T17 | Nota UC-03/NT-04 (Bloqueio/auditoria (RNF01)) | Bloquear acesso não autorizado | Origem APROVADA; nota DOCUMENTADA; a matriz UML inicial trata como caso; os contratos tratam como nota de sistema |
 | US-036 | RF30 | T01, T02, T12 | T01/T02 + T12 + estados read-only autorizados | U-02, U-10, U-11, U-23 | Consultar próprio cuidado | Origem e telas APROVADAS; caso DOCUMENTADO; US em múltiplos casos |
 
 ### 22.3 Matriz reversa: requisito → US
@@ -4183,7 +4138,7 @@ O vínculo requisito → US é APROVADO e idêntico no índice de requisitos e n
 | RF02 | RF | US-002 | T01 | U-02 | — |
 | RF03 | RF | US-003, US-004 | T12 | U-03, U-04 | — |
 | RF04 | RF | US-005, US-006 | T13 | U-05, U-06 | — |
-| RF05 | RF | US-007 | T13/E24/E25 | U-07, U-08 | o TM associa RF05 a E25 (Transferir Principal), mas o contrato não liga U-08 ao RF05 (ver 22.6) |
+| RF05 | RF | US-007 | T13/E24/E25 | U-07, U-08 | D-11 liga U-08 a RF05 via US-007. E25 consta do TM |
 | RF06 | RF | US-008 | T04 | U-12 | — |
 | RF07 | RF | US-009, US-010 | T04, T05 | U-13, U-14 | — |
 | RF08 | RF | US-011 | T04/E05 | U-15 | — |
@@ -4226,7 +4181,7 @@ O vínculo requisito → US é APROVADO e idêntico no índice de requisitos e n
 | U-05 Vincular membro à rede | UC-01 | RF04 | US-005 | UCG-02 | 21.6 |
 | U-06 Desvincular membro da rede | UC-01 | RF04 | US-006 | UCG-02 | 21.6 |
 | U-07 Gerenciar papéis familiares | UC-01 | RF05 | US-007 | UCG-02 | 21.6 |
-| U-08 Transferir Familiar Principal | UC-01 | Não identificado na fonte | US-007 | UCG-02 | 21.6 |
+| U-08 Transferir Familiar Principal | UC-01 | RF05, via US-007 (D-11) | US-007 | UCG-02 | 21.6 |
 | U-09 Manter contato importante | UC-01 | RF22 | US-026 | — (não exibido no UC-G) | 21.6 |
 | U-10 Consultar informações de emergência | UC-01 | RF24 | US-028, US-036 | UCG-16 | 21.6 |
 | U-11 Consultar o próprio cuidado | UC-01 | RF30 | US-036 | UCG-13, UCG-14 | 21.6 |
@@ -4367,42 +4322,42 @@ Os estados de configuração do acesso da Pessoa Idosa (não configurado, convit
 
 **Vínculos por situação:**
 
-| Vínculo | APROVADO | DOCUMENTADO | CANDIDATO | AUSENTE |
+| Vínculo | APROVADO | DOCUMENTADO | HISTÓRICO | AUSENTE |
 |---|---:|---:|---:|---:|
 | US → requisito de origem | 36 | — | — | 0 |
 | Requisito → tela/ação (TM) | 33 | — | — | 0 |
 | US → tela (índice) | 48 (em 34 US) | — | — | 2 US (US-012, US-013) |
 | E-XX → requisito (TM) | 10 | — | — | 17 |
 | Caso → US | — | 35 | — | 0 |
-| Caso → RF | — | 31 | — | 1 (U-08) |
+| Caso → requisito (RF/RNF) | — | 32 casos, incluído U-08 via US-007 (D-11) | — | 0 |
 | Nota → US | — | 5 | — | 0 |
 | Objetivo UC-G → caso | — | 22 (16 objetivos) | — | 0 |
 | US → caso candidato (matriz UML) | — | — | 36 | — |
-| US → classes, dados e cenários candidatos (matriz UML) | — | — | 36 linhas, não consolidadas | — |
+| US → classes, dados e cenários candidatos (matriz UML) | — | — | 36 linhas históricas da matriz UML | — |
 
-**Divergências entre fontes** (registradas, não corrigidas):
+**Diferenças de escopo entre fontes e tratamento:**
 
 | # | Divergência | Fontes | Tratamento |
 |---|---|---|---|
-| 1 | **Correspondência UC-G ↔ U-XX existe na fonte.** A seção 21.3 e a lacuna 7 da 21.5 dizem que o UC-G não registra correspondência, com base só no `UC-G.md`. A matriz de 27/10 a registra para os 16 objetivos. | `UC-G.md` × MATRIZ-RASTREABILIDADE-2026-10-27 | Adotada a matriz de 27/10 (DOCUMENTADO). Texto das seções 21.3 e 21.5 corrigido na Rodada 4E.2. |
+| 1 | **Correspondência UC-G ↔ U-XX existe na fonte.** O contrato UC-G não indica os IDs de origem. A matriz de 27/10 registra a correspondência para os 16 objetivos. | `UC-G.md` × MATRIZ-RASTREABILIDADE-2026-10-27 | Adotada a matriz de 27/10 (DOCUMENTADO). Texto das seções 21.3 e 21.5 corrigido na Rodada 4E.2. |
 | 2 | **US-012 e US-013 sem tela no índice**, mas o TM as associa à T04 (Tela → US) e às ações E06/E07. | Índice de US × TM | Mantidas como AUSENTE no índice e APROVADO no TM; sem inferência. |
 | 3 | **Tela → US difere entre o índice e o TM** em 4 telas: T04: só TM US-012/US-013; T05: só TM US-020/US-034; T06: só índice US-034; T09: só índice US-020/US-030. | Índice de US × TM | Registrado. O TM inclui contextos ("suporte", "contexto") que o índice não lista, e vice-versa. |
-| 4 | **RF05 ↔ transferência de Principal.** O TM associa RF05 a T13/E24/**E25 (Transferir Principal)**, enquanto o contrato UC-01 não cita RF para a U-08. | TM × UC-01 | Evidência **indireta** para resolver a lacuna 3 da 21.5. RF05 **não** foi atribuído à U-08 sem decisão. |
+| 4 | **RF05 ↔ transferência de Principal.** O contrato original UC-01 cita US-007 e RN-001. O TM associa RF05 a T13/E24/E25. | TM × UC-01 × D-11 | D-11 estabelece U-08 → US-007 → RF05. A ausência de citação direta é histórica. |
 | 5 | **Notificações e bloqueio como casos candidatos.** A matriz UML lista US-014, US-020, US-029, US-030, US-035 com "caso de uso candidato", e os contratos os tratam como notas de sistema ou restrição. | Matriz UML × UC-02/UC-03 | Prevalecem os contratos; candidatos não promovidos. |
 | 6 | **Destino de N03:** T07 na integridade do protótipo; T05/T07 no catálogo e no TM. | Seção 15.6 | Já registrada; mantida. |
 | 7 | **Lacunas conscientes do UC-G** (U-01, U-02, U-08, U-21, U-33, U-35) × casos sem objetivo correspondente pelo mapeamento (U-01, U-02, U-09, U-15, U-17, U-19, U-20, U-21, U-25, U-33, U-35). | MATRIZ-RASTREABILIDADE-2026-10-27 | Registrada na 22.4; o UC-G não prova cobertura integral. |
 
-**Vínculos candidatos que exigem validação:**
+**Registros históricos de modelagem:**
 
 - Os 36 "casos de uso candidatos", as classes ou conceitos candidatos, os cenários de sequência, atividade ou estado candidatos e os dados persistentes candidatos da matriz UML.
 - Nenhum desses vínculos foi promovido. A própria fonte adverte que a coluna de classes "não garante classe final, atributo, cardinalidade ou tabela" e que os dados candidatos precisam ser conferidos no modelo e no SQL vigentes.
 
-**Limitações registradas na Rodada 4E.1 (classes, componentes e tabelas):** as seções 22.7–22.9 (Rodada 4E.2) trataram classes e banco; componentes e os vínculos diretos continuam pendentes (L24).
+**Granularidade dos vínculos:** as seções 22.7–22.9 e a matriz técnica documentam as relações de domínio e os vínculos analíticos. Vínculos diretos com classes, tabelas e componentes só são afirmados quando a fonte sustenta essa correspondência.
 
-- **Classes:** não há matriz aprovada US ou caso → classe. O CL-G e os CL-0x são seletivos e de modelagem (capítulo 19).
-- **Tabelas:** não há matriz aprovada US ou RN → tabela. O vínculo RN/RF/US ↔ tabelas está no PR #126 (Draft, não mesclado), e o DB-G é um recorte de 17 tabelas (capítulo 16).
+- **Classes:** os vínculos caso/US → classe são documentados por agrupamento. O CL-G e os CL-0x são recortes seletivos e suas correspondências explícitas constam da matriz técnica.
+- **Tabelas:** as associações RN/RF/US ↔ tabela são analíticas conforme D-14, com origem no PR #126. O DB-G representa um recorte de 17 tabelas. A descrição física da V1.1 consta do capítulo 16.
 - **Componentes:** a cadeia oficial do TM termina em "Componente"; o mapeamento semântico tela → componente foi consolidado na Rodada 4J em [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md).
-- **Conclusão:** esta seção cobre requisito, US, tela/estado e caso/nota. Classes e banco estão nas seções 22.7–22.8, com vínculos ainda candidatos; a cobertura ponta a ponta está na [seção 22.9](#229-cobertura-e-lacunas-ponta-a-ponta) e **não** é completa.
+- **Conclusão:** a [seção 22.9](#229-cobertura-e-lacunas-ponta-a-ponta) consolida a cobertura documental aceita para a entrega. D-14 estabelece a procedência histórica do dicionário anterior e o uso analítico do PR #126. D-15 aceita a granularidade por grupo e as quatro omissões justificadas de classe. Cada vínculo conserva sua classificação, seja canônica, documentada, por grupo, analítica, histórica ou não aplicável.
 
 ### 22.7 Matriz de classes e conceitos
 
@@ -4473,7 +4428,7 @@ As tabelas e relações das seções 22.7.2 e 22.8 não foram alteradas, e nenhu
 
 **Classes deliberadamente excluídas do CL-G** (matriz de 27/10): `ContatoImportante`, `InformacaoEmergencia`, `Compromisso`, `Consulta`, `Recomendacao`, `Anexo`, `Auditoria`. Suas relações não são representadas como se os nós estivessem presentes.
 
-**22.7.3 Conceitos e dados candidatos por US** (CANDIDATO, não promovidos)
+**22.7.3 Conceitos e dados da matriz UML histórica**
 
 A [matriz-rastreabilidade.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/matriz-rastreabilidade.md) propõe, por US, "classes/conceitos candidatos" e "dados persistentes candidatos". A própria fonte adverte que a coluna de classes "não garante classe final, atributo, cardinalidade ou tabela" e que os dados devem ser conferidos no SQL vigente. Os termos abaixo são reproduzidos literalmente, **sem** correspondência automática com as classes do CL-G nem com as tabelas do SQL.
 
@@ -4563,7 +4518,7 @@ Coluna "FKs (filha / pai)": quantas FKs a tabela declara e quantas a referenciam
 | `tarefa` | `001_rede_de_apoio_schema.sql` | sim | 3 / 2 | Agenda e tarefas | Plantões e Tarefas | — |
 | `usuario` | `001_rede_de_apoio_schema.sql` | sim | 0 / 31 | Identidade e rede, Agenda e tarefas, Medicação, Diário e consultas, Suporte técnico | Identidade e Rede | — |
 
-Totais conferidos na V1 histórica: 34 tabelas (34 blocos `CREATE TABLE` no SQL = 34 do manifesto), 34 com `PRIMARY KEY`, 79 FKs no manifesto e 79 ocorrências de `FOREIGN KEY` no SQL. Na V1.1 candidata: 81 FKs (seção 16.6). Todas as tabelas aparecem no diagrama Geral.
+Totais conferidos na V1 histórica: 34 tabelas (34 blocos `CREATE TABLE` no SQL = 34 do manifesto), 34 com `PRIMARY KEY`, 79 FKs no manifesto e 79 ocorrências de `FOREIGN KEY` no SQL. Na V1.1 MIG-01 adotada: 81 FKs (seção 16.6). Todas as tabelas aparecem no diagrama Geral.
 
 **22.8.2 Recorte DB-G (17 tabelas)**
 
@@ -4582,7 +4537,7 @@ Totais conferidos na V1 histórica: 34 tabelas (34 blocos `CREATE TABLE` no SQL 
 
 - **DOCUMENTADO** (coluna física citada na fonte, FK conferida no SQL): as 5 relações R14–R18 da seção 22.7.2 e a relação derivada `Tarefa — OcorrenciaProgramada` (`fk_ocorrencia_tarefa`).
 - **AUSENTE** (sem fonte explícita): a correspondência entre cada uma das 16 classes do CL-G e uma tabela. CL-G e DB-G selecionam recortes paralelos, com nomes semelhantes (por exemplo, `Plantao` e `plantao`, `CorrecaoRegistro` e `correcao_registro_cuidado`), mas **nenhuma fonte consultada declara essa correspondência** para todos os pares. A semelhança de nome não foi tratada como vínculo.
-- **CANDIDATO:** os "dados persistentes candidatos" por US (22.7.3), em linguagem livre e sem nomes de tabela verificados.
+- **HISTÓRICO:** os "dados persistentes candidatos" por US (22.7.3), em linguagem livre e sem nomes de tabela verificados.
 
 ### 22.9 Cobertura e lacunas ponta a ponta
 
@@ -4591,62 +4546,47 @@ Totais conferidos na V1 histórica: 34 tabelas (34 blocos `CREATE TABLE` no SQL 
 | Requisito → US | 31 de 33 requisitos com US de origem; RF13 e RNF03 transversais, sem US | APROVADO |
 | US → caso de uso ou nota sistêmica | 36 de 36: 31 em casos de uso, 5 só em notas sistêmicas | DOCUMENTADO |
 | Caso → classe | 36 de 36 US ligadas a classes **por grupo** na especificação UML (`00-matriz-rastreabilidade.md`); nenhum vínculo item a item | DOCUMENTADO POR GRUPO (Rodada 4J) |
-| US → conceitos candidatos | 36 linhas na matriz UML | CANDIDATO |
+| US → conceitos candidatos | 36 linhas na matriz UML histórica | HISTÓRICO |
 | Relações entre classes (CL-G) | 18 relações e 16 classes | DOCUMENTADO |
 | Relação CL-G → FK física | 5 de 18 (R14–R18) com coluna citada na fonte e FK conferida; 13 sem evidência física citada | DOCUMENTADO / AUSENTE |
-| Classe → tabela | 23 classes dos CL-01/02/03 (incluindo as 16 do CL-G) com tabela citada na própria especificação; 7 tabelas declaradas fora do modelo de domínio; 4 tabelas sem classe | DOCUMENTADO / NÃO APLICÁVEL / LACUNA (Rodada 4J) |
-| Tabelas verificadas no SQL | 34 de 34 (CREATE TABLE, PK e manifesto); 79 FKs na V1, 81 na V1.1 candidata | DOCUMENTADO |
-| US → tabela | 36 de 36 pelo requisito de origem, na análise do PR #126 conferida contra as fontes vigentes; 36 linhas de dados candidatos na matriz UML | ANALÍTICO (não canônico) / CANDIDATO |
-| Requisito → classe → tabela, ponta a ponta | Cadeia montada por elos de naturezas diferentes (canônico, documentado por grupo, analítico); nenhuma cadeia aprovada | PARCIAL |
+| Classe → tabela | 23 classes dos CL-01/02/03 (incluindo as 16 do CL-G) com tabela citada na própria especificação; 7 tabelas declaradas fora do modelo de domínio; 4 omissões justificadas de classe | DOCUMENTADO / NÃO APLICÁVEL / OMISSÃO ACEITA (D-15) |
+| Tabelas verificadas no SQL | 34 de 34 (CREATE TABLE, PK e manifesto); 79 FKs na V1, 81 na V1.1 MIG-01 | DOCUMENTADO |
+| US → tabela | 36 de 36 pelo requisito de origem, na análise do PR #126 conferida contra as fontes vigentes; 36 linhas de dados candidatos na matriz UML | ANALÍTICO / HISTÓRICO |
+| Requisito → classe → tabela, ponta a ponta | Cadeia consolidada por elos canônicos, documentados por grupo e analíticos | COBERTURA DOCUMENTAL (D-14 e D-15) |
 | Tela → componente | 17 de 17 telas com componentes semânticos (`COMPONENT_MAP.yaml`); IDs de instância não verificados | DOCUMENTADO (semântico, Rodada 4J) |
 
-**Sem comprovação direta:**
-
-- Qualquer cadeia completa requisito → US → caso → classe → tabela.
-- O vínculo caso ↔ classe item a item: a fonte só agrupa.
-- A aprovação dos vínculos classe ↔ tabela citados na especificação CL-0x, que está "pronta para validação".
-- O vínculo RN/RF/US ↔ tabelas, que é análise do PR #126 (Draft, não mesclado), conferida mas não canônica.
-- A ligação entre componentes de interface e classes ou tabelas: nenhuma fonte a registra.
-
-**Limites:**
-
-- A existência das 34 tabelas e das FKs (79 na V1, 81 na V1.1 candidata) comprova **estrutura física**. Não comprova que telas, serviços, autorização ou controles de acesso funcionam, nem que a implementação atende aos requisitos.
-- As relações CL-G e DB-G são recortes documentados e **não** provam cobertura integral nem homologação acadêmica.
-- A matriz do capítulo 22 continua **parcial**.
-
-> ✅ **PENDÊNCIAS L24 e L28 — RESOLVIDAS COM EVIDÊNCIA (Rodada 4P):**
-> - **Estrutura aprovada pelo usuário (D-15):** matriz por grupo, com justificativa individual das 4 tabelas sem classe e sem correspondência artificial classe ↔ tabela.
-> - **Vínculos com fonte explícita:** FK ↔ associação (24/24) e tela → atributo (17/17 telas).
-> - **Limites:** a aceitação da estrutura **não** homologa cada vínculo e não é aprovação coletiva da equipe.
+**Escopo acordado da rastreabilidade.** D-14 preserva o dicionário preliminar como histórico e o PR #126 como fonte analítica. D-15 aceita a relação caso → classe por agrupamento e as quatro omissões de classe justificadas na matriz técnica. Relações de interface com classes ou tabelas só são documentadas quando há fonte. Os 24 vínculos FK ↔ associação com fonte explícita foram conferidos. As 17 telas e as 49 informações tela → atributo pertencem à conferência histórica, com tratamento por achado na seção 9 da matriz técnica. A cobertura documental e a validação física da V1.1 têm alcances próprios.
 
 ### 22.10 Matriz técnica consolidada (Rodada 4J)
 
-[MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md) reúne, para as 36 US, os elos requisito → US → caso → classe → tabela e tela → componente, com a natureza de cada vínculo: DOCUMENTADA, DOCUMENTADA POR GRUPO, ANALÍTICA (PR #126, conferida), CANDIDATA, NÃO APLICÁVEL ou LACUNA. Nenhum vínculo foi criado, e o PR #126 não foi promovido a fonte canônica.
+[MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md) reúne, para as 36 US, os elos requisito → US → caso → classe → tabela e tela → componente, com a natureza de cada vínculo: DOCUMENTADA, DOCUMENTADA POR GRUPO, ANALÍTICA (PR #126, conferida), HISTÓRICA, NÃO APLICÁVEL ou LACUNA. Nenhum vínculo foi criado, e o PR #126 não foi promovido a fonte canônica.
 
 - **Tabelas sem classe:** a UML da disciplina é esboço seletivo (ver [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720)); as quatro tabelas sem classe não recebem correspondência inventada.
 - **Correção desta rodada:** as seções 22.7.1 e 22.9 diziam que não havia vínculo documentado caso → classe nem classe → tabela. A especificação UML da M2 (`docs/uml/especificacao-para-figma/`) os registra: por grupo, na matriz de elementos, e por classe, na coluna "Evidência" dos CL-01/02/03. Esses arquivos estão "prontos para validação", não homologados.
-- **Cobertura:** US → caso de uso ou nota sistêmica 36/36, sendo **31 com caso de uso e 5 só com nota sistêmica** (US-014, US-020, US-029, US-030, US-035; redação corrigida na Rodada 4O); tela → atributo 17/17 telas (49 informações classificadas, [matriz técnica, seção 9](MATRIZ_RASTREABILIDADE_TECNICA.md#9-tela--atributo-rodada-4o)); US → classe 36/36 por grupo; tabela → classe 23/34, com 7 não aplicáveis e 4 lacunas; tela → componente 17/17.
+- **Cobertura:** US → caso de uso ou nota sistêmica 36/36, sendo **31 com caso de uso e 5 só com nota sistêmica** (US-014, US-020, US-029, US-030, US-035; redação corrigida na Rodada 4O); tela → atributo 17/17 telas (49 informações classificadas, [matriz técnica, seção 9](MATRIZ_RASTREABILIDADE_TECNICA.md#9-tela--atributo-rodada-4o)); US → classe 36/36 por grupo; tabela → classe 23/34, com 7 não aplicáveis e 4 omissões de classe aceitas em D-15; tela → componente 17/17.
 
 ### 22.11 Rastreabilidade dos artefatos da Rodada 4P
 
-| Artefato | Requisitos e US | Casos de uso | Regras e decisões | SQL | Telas (protótipo candidato) |
+| Artefato | Requisitos e US | Casos de uso | Regras e decisões | SQL | Telas (protótipo de demonstração) |
 |---|---|---|---|---|---|
-| MT-01 · troca | RF09, RF10 · US-012, US-013 (+ CC-01 a CC-03 candidatos) | U-16, U-17 | DB-006, DB-022; RC-01, RC-02, RC-07 | `solicitacao_troca_plantao`, `ck_troca_status`; MIG-01 na V1.1 candidata (`ck_troca_enc_*`, `fk_troca_encerrada_*`) | T04, E06, E07, solicitação cancelada, resposta invalidada |
+| MT-01 · troca | RF09, RF10 · US-012, US-013 (+ CC-01 a CC-03 aprovados pela equipe) | U-16, U-17 | DB-006, DB-022; RC-01, RC-02, RC-07 | `solicitacao_troca_plantao`, `ck_troca_status`; V1.1 MIG-01 adotada (`ck_troca_enc_*`, `fk_troca_encerrada_*`) | T04, E06, E07, solicitação cancelada, resposta invalidada |
 | MT-02 · tarefa | RF21 · US-024, US-025, US-006 | U-20, U-21, U-06 | DB-007, DB-028, DB-032; RC-05 | `tarefa`, `conclusao_tarefa`, `ck_tarefa_status` | T09, nova tarefa |
 | MT-03 · plantão | RF06, RF08, RF10 · US-008, US-011, US-013 | U-12, U-15, U-17 | DB-005, DB-011, DB-022; RC-03; DC-01 (decidida) | `plantao`, `historico_plantao`, `ck_plantao_situacao` | T04 |
 | MT-04 · anexo | RF23 · US-027 | U-30 | DB-013, DB-037 | `anexo`, `ck_anexo_estado`, `ck_anexo_pai` | T10, registrar consulta |
 | SQ-IDEM | RF21 · US-025 | U-21 | DB-021, DB-032, DB-038; RC-06 | `idempotencia_comando`, `uq_conclusao_ciclo`, `uq_conclusao_comando` | T09 |
 | Matriz O-01 a O-29 | RF05 e as US das operações | U-01 a U-36 (rótulos de ator) | RN-001–RN-011; D-05, D-07, D-08; DC-01 a DC-03 (decididas) | — | Superfícies da matriz canônica |
 
-**Contagens:** baseline de 125 critérios aprovados (36 US), inalterada; 3 critérios candidatos (CC-01 a CC-03) contados à parte; 32 casos de uso especificados; 31 US com caso de uso e 5 com nota sistêmica.
+**Contagens:** baseline de 125 critérios aprovados (36 US), inalterada; 3 critérios complementares aprovados pela equipe (CC-01 a CC-03) contados à parte; 32 casos de uso especificados; 31 US com caso de uso e 5 com nota sistêmica.
 
-### 22.12 Sincronização integral das fontes candidatas (Rodada 4P.4)
+<a id="2212-sincronização-integral-das-fontes-candidatas-rodada-4p4"></a>
 
-Cadeia completa das alterações introduzidas desde a Rodada 4P. Todas são candidatas: autorizadas individualmente pelo usuário, integradas na branch do PR #140, **sem** aprovação coletiva, validação da cliente ou homologação docente.
+### 22.12 Rastreabilidade das decisões aprovadas pela equipe
 
-| Fonte | Requisito · US · critério | Caso de uso | Classe e comportamento | Persistência (V1.1) | Interface (protótipo candidato) |
+A aprovação das decisões técnicas e funcionais da especificação final foi confirmada pelo responsável pelo projeto em nome da equipe. A homologação docente, a avaliação institucional da cliente e a situação do PR #140 têm registros próprios. A configuração vigente é rastreada dos requisitos à interface e à persistência.
+
+| Fonte | Requisito · US · critério | Caso de uso | Classe e comportamento | Persistência (V1.1) | Interface (protótipo de demonstração) |
 |---|---|---|---|---|---|
-| RC-01 · cancelamento pelo solicitante | RF09 · US-012 · CC-01 | U-16 (A-C1); UC-02 candidato | CL-02 candidato `cancelar()`; MT-01; SQ-02 candidato (nota ref) | `encerramento_motivo = CANCELADA_SOLICITANTE`, `ck_troca_enc_solicitante`, `fk_troca_encerrada_membro` | J2-03 (`8099:4437`) |
+| RC-01 · cancelamento pelo solicitante | RF09 · US-012 · CC-01 | U-16 (A-C1); revisão 4P.4 de UC-02 | revisão 4P.4 de CL-02 `cancelar()`; MT-01; revisão 4P.4 de SQ-02 (nota ref) | `encerramento_motivo = CANCELADA_SOLICITANTE`, `ck_troca_enc_solicitante`, `fk_troca_encerrada_membro` | J2-03 (`8099:4437`) |
 | RC-02 · invalidação por alteração ou cancelamento do plantão | RF09, RF10 · US-013 · CC-02 | U-17 (X-C2); NT-02 | `invalidar(motivo)`; MT-01 TR-5; MT-03 | `INVALIDADA_ALTERACAO/CANCELAMENTO`, `ck_troca_enc_comando`, `fk_troca_encerrada_usuario` | J3-06 (`8099:4571`) |
 | DC-01 · encerramento temporal | RF09 · US-013 · CC-02 | NT-02 | MT-01 TR-5; MT-03 (condição derivada) | `INVALIDADA_ENCERRAMENTO`, `ck_troca_enc_temporal`; varredura testada só em SQL | — (bloqueio lógico; sem tela própria) |
 | RC-03 · plantão encerrado é condição derivada | RF06, RF08 · US-008, US-011 | U-12, U-15 | MT-03 | `plantao.fim_em`, `ck_plantao_situacao` (CONCLUIDO reservado) | T04 ("Encerrado") |
@@ -4655,17 +4595,35 @@ Cadeia completa das alterações introduzidas desde a Rodada 4P. Todas são cand
 | RC-06 · ordem dos comandos idempotentes | RF21 · US-025 | U-21 | SQ-IDEM | `idempotencia_comando`, `uq_conclusao_comando` | T09 |
 | RC-07 · elegibilidade do solicitante | RF09 · US-012 · CC-03 | U-16 (pré-condição) | MT-01 (nota de pré-condição) | FKs compostas com `rede_id` | J2-01 (`8098:3592`) |
 | DC-02, DC-03 e matriz O-01 a O-29 | RF05 e US das operações | rótulos de ator dos casos | — | — | superfícies da matriz canônica |
-| MIG-01 | RF09, RF10 | U-16, U-17 | CL-02, CL-G e DB-B candidatos | 5 colunas, 2 índices, 6 CHECKs, 2 FKs; Workbench V1.1 com 0 diferenças | — |
+| MIG-01 | RF09, RF10 | U-16, U-17 | revisões 4P.4 de CL-02, CL-G e DB-B | 5 colunas, 2 índices, 6 CHECKs, 2 FKs; Workbench V1.1 com 0 diferenças | — |
 
-**Cobertura sem confusão:** 31 US estão vinculadas a casos de uso e 5 são cobertas por notas sistêmicas (seção 22.4); as fontes candidatas acima não mudam essa contagem. Baseline preservada: 30 RF, 3 RNF, 36 US, 125 critérios aprovados; 3 critérios complementares candidatos (CC-01 a CC-03) à parte. Matriz detalhada e situação atual dos achados tela × atributo: [MATRIZ_RASTREABILIDADE_TECNICA.md, seções 9.4 e 10](MATRIZ_RASTREABILIDADE_TECNICA.md#94-situação-atual-dos-achados-rodada-4p4).
+**Cobertura sem confusão:** 31 US estão vinculadas a casos de uso e 5 são cobertas por notas sistêmicas (seção 22.4); os complementos aprovados pela equipe não mudam essa contagem. Baseline preservada: 30 RF, 3 RNF, 36 US, 125 critérios aprovados; 3 critérios complementares aprovados pela equipe (CC-01 a CC-03) à parte. Matriz detalhada e situação atual dos achados tela × atributo: [MATRIZ_RASTREABILIDADE_TECNICA.md, seções 9.4 e 10](MATRIZ_RASTREABILIDADE_TECNICA.md#94-situação-atual-dos-achados-rodada-4p4).
 
 ## 23. Processos e métricas
 
-**Situação: parcialmente documentado.** As seções 23.1–23.5 registram a coleta das 24 issues da M3 em 28/11/2026 (Rodada 4I) e são **preservadas como registro histórico**. As seções 23.6–23.10 trazem a coleta consolidada do semestre em 29/11/2026 (Rodada 4M), que **prevalece** para a M3 onde os números diferem. O Throughput por fechamentos definitivos e o WIP foram calculados; Lead Time e Cycle Time por fechamentos definitivos continuam indisponíveis (L26).
+### Indicadores da defesa final — FSBoard
+
+A defesa utiliza três gráficos do portal institucional FSBoard. O cabeçalho de insights exibia **12/06 a 05/12/2026**, enquanto os filtros exibiam **13/06 a 06/12/2026**. A causa da diferença não foi estabelecida. Os números abaixo pertencem ao recorte exibido na defesa e não equivalem a fechamentos nativos no GitLab.
+
+| Semana | S36 | S37 | S42 | S43 | S46 | S47 | S48 | S49 | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Throughput | 16 | 54 | 77 | 19 | 3 | 9 | 9 | 3 | 190 |
+
+![Lead e Cycle Time por semana, reprodução do slide 22 da defesa](img/fsboard-lead-cycle-slide-22.png)
+
+Lead Time mede criação até feito e Cycle Time, Doing até feito, pela convenção apresentada no FSBoard. A figura reproduz a visualização de medianas semanais da defesa. Os valores individuais não foram transcritos a partir de estimativa visual.
+
+| Faixa de Lead Time | Até 2 dias | 2–5 dias | 5–10 dias | 10–20 dias | Acima de 20 dias |
+|---|---:|---:|---:|---:|---:|
+| Entregas | 11 | 70 | 47 | 62 | 0 |
+
+**P50: 5,3 dias. P85: 15,6 dias.** O quarto indicador obrigatório, WIP, vem do quadro GitLab. Na coleta consolidada de 29/11, houve **1 item em Doing**, máximo de **5** e média ponderada de **0,90** no semestre. A série e a janela estão nas seções 23.8–23.9. Os três gráficos do FSBoard na defesa não apresentam essa série. A coleta operacional própria de 01/12 foi identificada no fechamento como fonte distinta do FSBoard. A base acessível preserva as coletas de 28 e 29/11, reproduzidas nesta seção como histórico. A referência institucional para Throughput por encerramento está em R67 §6. No instantâneo de 29/11, não havia encerramentos nativos definitivos elegíveis. A série da defesa é identificada como observada no FSBoard, cuja correspondência com os eventos nativos não foi comprovada.
+
+**Apresentação definitiva.** A página Apresentação Final — M3 contém 25 slides. Os gráficos são os slides 21 a 23. As missões PM-01 a PM-05 foram concluídas conforme o handoff. O roteiro de H.B. foi estimado em cerca de **11min50s**. Trata-se de uma estimativa, sem cronometragem de ensaio registrada.
 
 ### 23.1 Fonte, período e população
 
-- **Fonte dos dados:** GitLab `projeto6`, via eventos de label (`resource_label_events`), eventos de estado (`resource_state_events`) e notas das issues, por GET autenticado. A exportação bruta não é publicada.
+- **Fonte dos dados:** GitLab `projeto institucional`, via eventos de label (`resource_label_events`), eventos de estado (`resource_state_events`) e notas das issues, por GET autenticado. A exportação bruta não é publicada.
 - **Momento da coleta:** 28/11/2026, por volta das 15:31 (UTC−4); reconferida sem alterações na missão M3-GITLAB-02. O último evento de label registrado é de 28/11, 12:44.
 - **Período:** 12/11/2026 até o momento da coleta, em America/Porto_Velho (UTC−4). As issues foram criadas em 11/11 no horário local, que corresponde a 12/11 em UTC.
 - **População:** as 24 issues #255–#278 da milestone "Milestone 3 (Final)".
@@ -4723,11 +4681,11 @@ Medem o tempo até a **label** `workflow::Closed`, que **não** é fechamento na
 
 ### 23.6 Coleta consolidada do semestre (29/11/2026)
 
-- **Fonte:** GitLab `projeto6` (id 492), por GET autenticado com paginação completa: issues em todos os estados, `resource_label_events`, `resource_state_events`, `resource_milestone_events` e notas. A exportação bruta não é publicada.
+- **Fonte:** GitLab `projeto institucional` (projeto institucional), por GET autenticado com paginação completa: issues em todos os estados, `resource_label_events`, `resource_state_events`, `resource_milestone_events` e notas. A exportação bruta não é publicada.
 - **Momento:** 29/11/2026, **15:34**, em America/Porto_Velho (UTC−4). Todas as datas e semanas ISO usam esse fuso, inclusive para a M1 e a M2.
 - **População:** 190 issues: M1 70, M2 96 e M3 24 (seção 10.6).
 - **Períodos:** as janelas das milestones no GitLab (M1 21/07–15/09, M2 16/09–20/10, M3 21/10–08/12/2026); a M3 está em andamento e foi medida até a coleta. O primeiro `workflow::Doing` do semestre é de 31/08/2026, 22:00.
-- **Agregados publicados:** [METRICAS_CONSOLIDADAS_SEMESTRE.md](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/08-metricas/METRICAS_CONSOLIDADAS_SEMESTRE.md) e [JSON](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/08-metricas/METRICAS_CONSOLIDADAS_SEMESTRE.json), no acervo do repositório; a seção 9 desse documento traz as correções de 29/11.
+- **Agregados publicados:** METRICAS_CONSOLIDADAS_SEMESTRE.md e JSON, no acervo do repositório; a seção 9 desse documento traz as correções de 29/11.
 
 ### 23.7 Fechamento nativo, reabertura e convenção operacional
 
@@ -4803,118 +4761,25 @@ Por essa convenção, o **Throughput por fechamentos definitivos é 0** no semes
 2. Os indicadores pela label medem o aceite da equipe, não a validação acadêmica.
 3. O Cycle Time auxiliar cobre 138 das 186 issues concluídas pelo quadro.
 4. As issues foram cadastradas em lote; o Lead Time inclui o tempo em fila desde o cadastro.
-5. A M3 está em andamento.
-6. O WIP atual pode mudar até a apresentação.
+5. A M3 estava em andamento na data dessa coleta.
+6. O WIP representa a posição do quadro na data da coleta.
 7. A coleta de 28/11 (seções 23.1–23.5) continua válida como registro do estado daquele dia.
 
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L26**
->
-> **Insumo necessário:** fechamentos nativos definitivos das tarefas validadas, para calcular Lead Time e Cycle Time oficiais e atualizar o Throughput (seções 23.7–23.8).
->
-> **Providência:** recalcular as métricas por nova coleta somente leitura depois dos fechamentos nativos.
->
-> **Critério de conclusão:** métricas oficiais calculadas com fonte e data.
->
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
+<a id="24-limitações-e-pendências"></a>
 
-## 24. Limitações e pendências
+## 24. Limitações e delimitação de escopo
 
-Este capítulo é um **registro de acompanhamento** das limitações e pendências já registradas nos capítulos anteriores e no README da entrega. **Não substitui** os capítulos acadêmicos incompletos, que têm seus próprios placeholders `🚧 EM CONSTRUÇÃO`. O controle central, com ações, tipos e checklist, está em [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md). Uma pendência só é dada como resolvida com evidência, e não foram atribuídos responsáveis nem prazos, porque as fontes não os registram.
+A edição pública apresenta a especificação, o modelo físico e as métricas agregadas. Capturas com retratos, dados nominativos e materiais institucionais de acesso controlado pertencem ao acervo acadêmico.
 
-Colunas das tabelas:
+A Milestone 3 documenta e demonstra o desenho do sistema em Fábrica de Software I. Aplicação executável, API, Swagger e implantação de produção ficam fora do escopo acadêmico desta entrega. O protótipo simula a experiência com dados demonstrativos, troca de perspectiva e estados ligados por navegação. A leitura de reações e destinos é evidência estrutural. O teste de apresentação dos percursos e a validação de uma futura aplicação são verificações distintas.
 
-- **Fonte:** a seção deste documento onde a pendência está registrada.
-- **Impacto:** o critério de avaliação da M3 afetado, conforme a pontuação conferida em [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md).
-- **Condição de resolução:** a evidência objetiva que encerra a pendência.
+A V1.1 MIG-01 é a versão física executável adotada para a M3. A revisão discutida na monitoria é uma projeção acadêmica, descrita na seção 16.7. A execução física documentada, os testes com dados sintéticos e a equivalência entre SQL e Workbench pertencem à V1.1. A evidência de modelagem não é evidência de prontidão operacional com dados de saúde reais.
 
-### 24.1 Fontes acadêmicas
+A conversa de validação dos requisitos consta como declaração do solicitante, integrante da equipe. Avaliação da cliente, autoavaliação coletiva, parecer do docente e submissão institucional dependem dos registros próprios da disciplina. Os instrumentos estão em [Instrumentos da M3](INSTRUMENTOS_M3.md). O registro de autoria do GitLab e a diferença entre indicadores do quadro e encerramento nativo estão nos capítulos 10 e 23.
 
-| ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
-|---|---|---|---|---|
-| L01 | **RESOLVIDA COM EVIDÊNCIA (Rodada 4H.1).** Critérios e pontuação da M3 conferidos nas Diretrizes GERAIS §9.1 (R67, cópia arquivada do AVA): Documentação do Projeto 40, Diagramas UML 20, Modelagem do Banco de Dados 10, Processos 5, Apresentação 15, Auto-avaliação 5, Nota do Cliente 5, total 100. Ressalva: a cópia arquivada pode não refletir alterações posteriores no AVA. | [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md); [README](README.md#objetivo-da-entrega-m3) | Todos os critérios | Conferência registrada em [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md) |
-| L02 | Datas conferidas no cronograma (R68): Monitoria 3 em 01/12/2026, Milestone 3 (Final) em 08/12/2026 e Avaliação da Fábrica em 15/12/2026. A própria fonte declara o calendário **não definitivo** ("Aguardando calendário definitivo"). | [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md); [README](README.md#situação-acadêmica) | Todos os critérios | Confirmação do calendário definitivo |
-| L03 | Não foi localizada, nas fontes consultadas, comprovação de homologação acadêmica. Documentação redigida, aceite documental do solicitante (27/10/2026) e encerramento operacional da M2 (PR #137, não mesclado) **não** equivalem a parecer ou nota do professor. | [Seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720); [README](README.md#situação-acadêmica) | Documentação, UML, Banco | Parecer ou nota do professor registrado |
-| L04 | O material de apresentação existente (índice e frames da M2) pertence à **M2**, e não à apresentação final da M3. **Rodada 4M:** a condição de fato foi superada, porque existe a apresentação consolidada da M3 (ver L29). Pelo critério original, a L04 é encerrada junto com a L29 e continua aberta. | [Seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720); [capítulos 18–20](#18-diagramas-de-sequência) | Apresentação | Ver L29 |
-| L05 | As diretrizes UML deste documento derivam de um PDF de aula (`diagramas/Aula_UML_60_Slides_Integral.pdf`) e de sua transcrição (`Aula_UML_Transcricao.md`), que **não estão versionados** no repositório; usa-se o resumo [`diretrizes-professor.md`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/diretrizes-professor.md). Rodada 4N: a fonte original ("UML — Modelagem do Sistema", Unidade 4) foi recuperada pelo ChatGPT, mas continua indisponível localmente; orientações verificadas e divergências com o resumo em [REVISAO_TECNICA_UML_E_BANCO_M3.md](REVISAO_TECNICA_UML_E_BANCO_M3.md#1-fontes-e-orientação-acadêmica-l05). | [Capítulo 25](#25-referências) | UML | PDF original disponível ou resumo validado pela equipe |
-
-### 24.2 Cliente e stakeholders
-
-| ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
-|---|---|---|---|---|
-| L06 | A RFP foi **localizada** (cópia arquivada do AVA, R69) e registrada em [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md). Falta decidir se uma cópia será versionada no repositório e confirmar que corresponde à versão vigente no AVA. | [Capítulo 6](#6-usuários-papéis-e-stakeholders); [FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md) | Documentação, Cliente | Decisão registrada e correspondência com o AVA confirmada |
-| L07 | A RFP identifica a cliente (**Giulia**, sem sobrenome ou contato) e o contexto dos cuidadores (filhos, cônjuges, cuidadores contratados), mas não lista os demais stakeholders. Dados completos da cliente e stakeholders continuam pendentes. Nenhum sobrenome, contato, nota ou assinatura foi registrado ou inventado. | [Capítulo 6](#6-usuários-papéis-e-stakeholders) | Documentação | Dados fornecidos e validados pela equipe com a cliente |
-| L08 | 🚧 EM CONSTRUÇÃO — Não foi localizada evidência verificável da avaliação da cliente nas fontes consultadas. A equipe deve informar se a avaliação já ocorreu e apresentar o registro, ou providenciar sua realização. | [README](README.md#situação-acadêmica) | Cliente | Avaliação real, com data e autoria |
-
-### 24.3 Requisitos e casos de uso
-
-| ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
-|---|---|---|---|---|
-| L09 | Ressalvas documentais **em aberto:** Q01, Q02 (elegibilidade da troca), Q03, Q04, Q06, Q07, Q08 e Q09. A Q05 e a natureza da troca (Q02-N) já foram esclarecidas por DB-030 e DB-006. **Resolvida na Rodada 4P:** Q02 decidida por D-08 e as demais com interpretação registrada por D-10. | [caracteristicas_requisitos.md, seção 7](caracteristicas_requisitos.md#7-ressalvas-e-ambiguidades-identificadas) | Documentação | Decisão registrada no GitHub para cada ressalva, mantendo ou alterando o texto aprovado por PR próprio |
-| L10 | Prioridade e estabilidade não estão atribuídas (D8). Nenhuma classificação foi criada. **Resolvida na Rodada 4P:** decisão D-12 registrada e classificação preliminar preparada; a validação continua com a L11. | [caracteristicas_requisitos.md, seção 8](caracteristicas_requisitos.md#8-pendências-de-priorização-e-estabilidade) | Documentação | Decisão expressa de Kauã registrada no GitHub |
-| L11 | A **correção** dos requisitos (aderência à necessidade da cliente) não pode ser comprovada documentalmente. | [caracteristicas_requisitos.md, seção 5](caracteristicas_requisitos.md#5-matriz-de-qualidade-dos-30-rf-e-3-rnf) | Documentação, Cliente | Validação dos requisitos com a cliente, registrada |
-| L12 | Restam 8 lacunas do inventário de casos de uso e as pendências registradas em cada especificação. Entre elas: IDs ausentes (U-18, U-27, U-31, U-32), colisão de `NT-01`, RF não identificado da U-08, cinco US só em notas, RF13 e RNF03 sem linha própria, códigos de ator e fluxos sem resultado de interface. **Resolvida na Rodada 4P:** lacunas 1–7 decididas (D-11, seção 21.5). | [Seção 21.5](#215-lacunas-a-esclarecer-antes-da-especificação-completa); [seções 21.6–21.9](#216-especificação-formal--domínio-a-pessoas-identidade-e-rede) | Documentação, UML | Decisão da equipe sobre cada lacuna; as que exigirem mudança de fonte, por PR próprio |
-| L13 | A matriz de permissões não atribui explicitamente as operações de plantões, tarefas, compromissos, medicamentos, consultas e preferências (T16) a categorias ou papéis. Rodada 4P: matriz O-01 a O-29 registrada como candidata (D-07); DC-02 e DC-03 pendentes. **Resolvida na Rodada 4P.1:** DC-02 e DC-03 decididas; matriz O-01 a O-29 sem pendência sensível. | [Seção 21.7](#217-especificação-formal--domínio-b-organização-dos-cuidados); [seções 21.8–21.9](#218-especificação-formal--domínio-c-parte-1-diário-histórico-e-medicamentos) | Documentação | Regra de permissão registrada no GitHub |
-| L14 | **RESOLVIDA COM EVIDÊNCIA (Rodada 4F.2).** A U-02 e a U-08 citavam `US-036 CA2` e `US-007 CA1` sem declará-los no campo "Critérios utilizados"; os dois campos da [seção 21.6](#216-especificação-formal--domínio-a-pessoas-identidade-e-rede) passaram a declará-los, sem alterar critérios nem fluxos. | Relatório da Rodada 4D.2-C2 (PR #140) | Documentação | Verificação automática: todos os critérios citados nos 32 casos estão declarados |
-| L15 | Sistemas similares, viabilidade e suposições de negócio, em três subitens. **L15-A (sistemas similares):** três sistemas comparados com fontes oficiais (Lotsa Helping Hands, Caring Village e CaringBridge), aguardando validação da equipe. **L15-B (viabilidade):** parcial; partes técnica, operacional e legal documentadas, econômica sem dados. **L15-C (suposições de negócio):** aberta. | [Capítulo 7](#7-abrangência-e-sistemas-similares); [capítulo 8](#8-suposições-e-dependências); [capítulo 9](#9-estudo-de-viabilidade) | Documentação | Os três subitens encerrados com fontes e validação da equipe |
-
-### 24.4 Protótipo e UML
-
-| ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
-|---|---|---|---|---|
-| L16 | **Resolvida com evidência (Rodada 4L):** os 26 frames do snapshot foram conferidos pixel a pixel com o Figma atual; 11 iguais e 15 só com fotos ilustrativas trocadas. Versões atuais exportadas. | [Seção 14.7](#147-conferência-do-protótipo-com-o-figma-atual-rodada-4l) | Documentação | Conferência registrada e vinculada |
-| L17 | Divergências do protótipo: **versão definitiva entre A, B e C (seção 14.7)**; destino de N03; telas de US-012/US-013; tabela desatualizada em `SCREEN_STATES.md`; transições não comprovadas; rótulo "TARGET". Rodada 4P: versão B como candidata e correções no protótipo candidato (seção 15.7); oficialização pendente. Rodada 4P.1: regressões recuperadas (984/984 arestas da versão B preservadas; fluxos do PR #137 reconstruídos), seção 15.7.1; a oficialização depende do teste humano. Rodada 4P.2: jornada da Pessoa Idosa incorporada e referência única por jornada (seção 15.7.2); continua dependente do teste humano. Rodada 4P.4: 49 exportações do protótipo candidato (seção 15.7.3), nove pontos de partida (um por jornada); teste humano pendente. | [Seção 15.6](#156-limitações-e-divergências) | Documentação | Decisão e correção das fontes por PR próprio |
-| L18 | **Resolvida com evidência (Rodada 4K):** as 6 pranchas gerais e os 19 diagramas por domínio foram exportados do Figma no estado atual (28/11/2026) para `img/uml/`, com node, data e verificação no [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md). As capturas de 16/10/2026 continuam como registro histórico. | [Seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720) | UML | Evidência atual vinculada |
-| L19 | Não há máquina de estados. A decisão D2 (escopo de atividades e estados) está pendente. A fundamentação técnica da Rodada 4N ([revisão técnica, seção 4](REVISAO_TECNICA_UML_E_BANCO_M3.md#4-máquinas-de-estados-l19)) identifica 6 classes com atributo de status, situação ou estado e recomenda máquinas para troca, tarefa e plantão. Rodada 4O: especificações preliminares MT-01 a MT-04 ([seção 10](REVISAO_TECNICA_UML_E_BANCO_M3.md#10-especificações-preliminares-das-máquinas-de-estados)); decisões D-01 a D-05. **Resolvida na Rodada 4P:** D-01 registrada e MT-01 a MT-04 produzidas (seção 17.3). | [Seção 17.3](#173-outros-diagramas-de-atividades-e-máquinas-de-estados) | UML | Decisão registrada, confrontada com o AVA |
-| L20 | Pendências declaradas pelas fontes UML: leitura em projetor; cobertura RF/US do UC-G; cenários 409 e de idempotência no SQ-G; classes omitidas do CL-G; fluxos navegáveis de troca e administração (AUD-M2-013). Revisão técnica registrada na Rodada 4N ([seção 3](REVISAO_TECNICA_UML_E_BANCO_M3.md#3-revisão-uml-l20)): sem erro no que está desenhado; faltam projetor e validação. Rodada 4O: tela → atributo concluído (R4N-08) e SQ-IDEM especificado; falta a leitura em projetor. **Resolvida na Rodada 4P:** revisão registrada (4N/4O/4P) e SQ-IDEM produzido; leitura em projetor na L29. | [Capítulos 17–20](#17-diagramas-de-atividades) | UML, Apresentação | Revisão independente e validação da equipe ou do professor |
-
-### 24.5 Banco de dados
-
-| ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
-|---|---|---|---|---|
-| L21 | Existem o SQL consolidado (34 tabelas; 79 FKs na V1 e 81 na V1.1 candidata) e os modelos Workbench (6 diagramas cada). A integridade estrutural, porém, **não** comprova regras de negócio, autorização, segurança nem comportamento da aplicação. | [Seção 16.1](#161-modelo-físico); [seção 16.2](#162-modelo-eer-editável) | Banco | Fora do escopo documental; exige testes de aplicação |
-| L22 | Dicionário físico das 34 tabelas produzido e conferido contra o SQL ([DICIONARIO_DE_DADOS_V1.md](DICIONARIO_DE_DADOS_V1.md), Rodada 4J), com as divergências do dicionário preliminar registradas. Falta decidir se o dicionário preliminar será atualizado ou aposentado e se a análise do PR #126 (Draft) será aceita. **Resolvida na Rodada 4P:** D-14 (dicionário preliminar histórico; PR #126 como fonte analítica). | [Seção 16.5](#165-limitações-e-pendências) | Banco | Decisão sobre o dicionário preliminar e o PR #126 registrada |
-| L23 | Revalidação independente das cardinalidades e leitura dos diagramas em projetor não foram localizadas nas fontes consultadas, nem comprovação de homologação acadêmica do modelo de dados. Rodada 4N: as 79 FKs foram revalidadas pelos agentes, sem divergência ([seção 5](REVISAO_TECNICA_UML_E_BANCO_M3.md#5-revalidação-das-79-chaves-estrangeiras-l23)); a leitura em projetor e a homologação continuam pendentes. **Resolvida na Rodada 4P:** revisão das 79 FKs registrada e auditada; leitura em projetor na L29. Rodada 4P.2: versão física candidata V1.1 (MIG-01) validada em MySQL descartável (seção 16.6); a revisão das 79 FKs vale para a V1. Rodada 4P.3: modelo Workbench V1.1 e seis vistas sincronizados com o SQL V1.1 (0 diferenças; 81/81 cardinalidades), MIG-01 revalidada em 8.0.46 e 8.4.11 (seção 16.6). | [Seção 16.5](#165-limitações-e-pendências) | Banco | Revisão independente ou parecer docente |
-| L24 | Vínculos consolidados em [MATRIZ_RASTREABILIDADE_TECNICA.md](MATRIZ_RASTREABILIDADE_TECNICA.md): US → caso de uso ou nota sistêmica (36/36), US → classe por grupo (36/36), classe → tabela documentada na especificação CL-0x, US → tabela analítica (PR #126) e tela → componente (17/17). Faltam aprovação, vínculo caso → classe item a item e decisão sobre 4 tabelas sem classe. Rodada 4O: tela → atributo acrescentado ([matriz técnica, seção 9](MATRIZ_RASTREABILIDADE_TECNICA.md#9-tela--atributo-rodada-4o)); decisão D-15. **Resolvida na Rodada 4P:** estrutura aprovada pelo usuário (D-15), sem homologação de cada vínculo. | [Seção 22.9](#229-cobertura-e-lacunas-ponta-a-ponta); [seção 22.10](#2210-matriz-técnica-consolidada-rodada-4j) | Documentação, UML, Banco | Matriz aprovada pela equipe, com decisão sobre o PR #126 |
-
-### 24.6 Processos e métricas
-
-| ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
-|---|---|---|---|---|
-| L25 | **Coleta de evidências concluída** (M3-GITLAB-01, 28/11/2026): 24 issues criadas pela conta de Kauã (decisão operacional do Manual V2), 19 assignees definidos pelos próprios integrantes, cada um movimentando só as suas tarefas, 0 comentários e 0 fechamentos nativos. **Regularização acadêmica pendente:** comentários com links, pareceres dos revisores, checklists, atribuição das #274–#278 e esclarecimento do professor sobre a criação concentrada (RFP §7). **Rodada 4M:** no semestre, a autoria está distribuída na M1 e concentrada numa só conta na M2 e na M3, com movimentação distribuída; não há comentários de usuário em nenhuma das 190 issues (seção 10.6). | [Capítulo 10](#10-metodologia-kanban); [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md) | Processos | Tarefas regularizadas e validadas; criação concentrada esclarecida |
-| L26 | **Métricas do semestre (coleta de 29/11/2026, seções 23.6–23.10):** 190 issues, 186 com label `Closed`, 0 fechadas nativamente; 1 fechamento nativo revertido (#34); Throughput por fechamentos definitivos = 0 (convenção operacional da equipe); indicadores auxiliares com denominadores (Lead Time 186; Cycle Time 138 de 186); WIP máximo 5, médio 0,90, atual 1. **Aguardam fechamento definitivo:** Lead Time e Cycle Time oficiais. Nenhum valor foi inventado. | [Capítulo 23](#23-processos-e-métricas) | Processos | Métricas oficiais recalculadas após fechamentos nativos definitivos |
-
-### 24.7 Entregáveis finais
-
-| ID | Pendência | Fonte | Impacto na M3 | Condição de resolução |
-|---|---|---|---|---|
-| L27 | Nenhum capítulo está sem redação. Os capítulos 6–10, 15–20, 22, 23 e 25 estão parcialmente documentados, e cada um tem suas pendências de origem. | [README](README.md#índice-e-situação-das-seções) | Documentação, UML, Banco, Processos | Pendências de origem encerradas |
-| L28 | As matrizes de rastreabilidade (capítulo 22) são parciais. **Resolvida na Rodada 4P:** junto com a L24. | [Capítulo 22](#22-matrizes-de-rastreabilidade) | Documentação | Ver L24 |
-| L29 | **Apresentação final da M3 (Rodada 4M):** a apresentação consolidada foi construída no Figma ([`Zd6KzeEU816Hubpjvr9nX3`, página `13:2`](https://www.figma.com/design/Zd6KzeEU816Hubpjvr9nX3/?node-id=13-2); reserva [`13:3`](https://www.figma.com/design/Zd6KzeEU816Hubpjvr9nX3/?node-id=13-3)): 23 slides principais e 15 de reserva, na identidade visual da M2 e da M3, com duração planejada de 14:10 e Henrique Bonatto como apresentador único. Há roteiro integral sincronizado com as notas ([roteiro](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/05-roteiros/ROTEIRO_HENRIQUE_M3_FINAL.md)), métricas do semestre (seções 23.6–23.10), demonstração do protótipo preparada com plano B oral e auditorias visuais e técnicas realizadas ([slides e notas](https://github.com/webkauadev/rede-de-apoio/blob/0a1c33fff36738f160bf88b66aa1d09b56290d2d/acervo/01-apresentacoes/m3-final-consolidada/TEXTOS_E_NOTAS.md)). Há também uma ferramenta privada de ensaio em HTML, aprovada pelo ChatGPT para uso em computador e não publicada, porque contém fotos da equipe. **Limitações:** duração não comprovada por ensaio; navegação do protótipo conferida só estruturalmente; sem teste em projetor; aprendizados reais da equipe ausentes (slide 22); responsividade limitada da ferramenta em celulares; apresentação não homologada. O [roteiro](APRESENTACAO_FINAL_M3_ROTEIRO.md) de 12 slides e o [HTML](APRESENTACAO_FINAL_M3.html) desta pasta são **versões históricas**. A exigência é a modelagem do banco de dados em 10 a 15 minutos, com descrição do produto, equipe, métricas, dificuldades e aprendizagem (R67 §8 e §8.3). Rodada 4P.4: apresentação atualizada (24 slides, 14:20 planejados), roteiro e HTML de ensaio regenerados; ensaio cronometrado e teste em projetor continuam pendentes. | [README](README.md#itens-fora-do-projetomd-pendentes) | Apresentação | Ensaio cronometrado dentro de 10–15 min, teste em projetor, aprendizados reais incorporados e aprovação da equipe registrados |
-| L30 | **Autoavaliação:** a exigência é uma autoavaliação/avaliação 360° **coletiva** por milestone, refletindo aprendizagem, dificuldades e participação de cada membro (R67 §9). Não foi localizada nas fontes consultadas. Nenhum texto foi redigido em nome da equipe. | [README](README.md#itens-fora-do-projetomd-pendentes) | Autoavaliação | Avaliação 360° coletiva preenchida pela equipe e vinculada |
-| L31 | **Avaliação da cliente:** ver L08. | [README](README.md#situação-acadêmica) | Cliente | Ver L08 |
-| L32 | **Materiais editáveis e imagens:** `img/` e `arquivos/` criados na Rodada 4K, com 66 arquivos (cópias íntegras e exportações atuais) e `SHA256SUMS`; ver [MANIFESTO_ENTREGA_ACADEMICA.md](MANIFESTO_ENTREGA_ACADEMICA.md). Falta decidir o formato editável de entrega (D6): hoje, Figma (link) para protótipo e UML, e `.mwb` e SQL para o banco. **Resolvida na Rodada 4P:** formato decidido (D-16); confirmação docente em P-05. | [README](README.md#itens-fora-do-projetomd-pendentes); [seção 17.1](#171-como-ler-as-evidências-uml-capítulos-1720) | UML, Apresentação | Decisão sobre o formato registrada |
-| L33 | **Licença:** indefinida. Não há `LICENSE`, e a licença MIT do modelo DoaÍ **não** se aplica a este projeto (D10). | [README](README.md#itens-fora-do-projetomd-pendentes) | Documentação | Decisão da equipe registrada |
-| L34 | **Issue #135** (vulnerabilidades na CI do aplicativo) está aberta. É limitação fora do escopo documental. | Issue #135 no GitHub | — | Fora do escopo desta entrega |
-| L35 | **Identificação da equipe:** nomes de exibição no GitLab institucional (David Balbino, Ruan Nogueira, Henrique Bonatto e Kauã Fernandes) registrados a partir dos dados de membros do projeto (coleta de 28/11/2026). Não foi confirmado que sejam os nomes completos; matrícula e contato não foram buscados nem inventados. | [README](README.md#equipe) | Documentação | Nomes completos confirmados pelos próprios integrantes |
-
-### 24.8 Síntese
-
-| Grupo | IDs rastreados | Abertos | Resolvidos com evidência |
-|---|---:|---:|---:|
-| Fontes acadêmicas | 5 | 4 | 1 (L01) |
-| Cliente e stakeholders | 3 | 3 | 0 |
-| Requisitos e casos de uso | 7 | 2 | 5 (L09, L10, L12, L13, L14) |
-| Protótipo e UML | 5 | 1 | 4 (L16, L18, L19, L20) |
-| Banco de dados | 4 | 1 | 3 (L22, L23, L24) |
-| Processos e métricas | 2 | 2 | 0 |
-| Entregáveis finais | 9 | 7 | 2 (L28, L32) |
-| **Total** | **35** | **20** | **15** |
-
-Os IDs são estáveis: L01, L14, L16 e L18, mais L09, L10, L12, L19, L20, L22, L23, L24, L28 e L32 (Rodada 4P) e L13 (Rodada 4P.1, com antes, depois e evidência em [PENDENCIAS_PARA_EQUIPE.md, seção H.3](PENDENCIAS_PARA_EQUIPE.md#h3-resultado-da-rodada-4p-29112026)), estão registradas com a situação "resolvida com evidência". A classificação operacional de cada pendência (categorias A–G), com próxima ação, dependências e prioridade, está em [PENDENCIAS_PARA_EQUIPE.md, seção F](PENDENCIAS_PARA_EQUIPE.md#f-classificação-operacional-rodada-4m) (Rodada 4M). L21 e L34 estão abertas como acompanhamento, fora do escopo documental. O controle de cada pendência está em [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md). As decisões D1–D10 do planejamento estão no [PR #139](https://github.com/webkauadev/rede-de-apoio/blob/2936b8b347e3aa99403e2e6181840d9692e4eed1/docs/08_MILESTONE/M3_2026/DECISOES_E_BLOQUEIOS.md), ainda não mesclado.
+O acervo de decisões e ressalvas das rodadas anteriores permanece em Histórico de controle documental e [Decisões aprovadas para a M3](DECISOES_E_REGRAS_CANDIDATAS_M3.md). A classificação histórica se refere à data de cada registro. As evidências e os resultados aplicáveis à entrega constam nas matrizes de conformidade.
 
 ## 25. Referências
-
-**Situação: parcialmente documentado.** São listadas **somente** as fontes efetivamente usadas nesta documentação, sem duplicatas. A lista foi gerada a partir dos links dos documentos da entrega (`projeto.md`, `README.md`, `caracteristicas_requisitos.md`), e cada caminho foi conferido no repositório. Os títulos são os do próprio arquivo (primeiro cabeçalho ou nome do arquivo); não se acrescentaram autores, datas, versões nem páginas que as fontes não registram.
 
 Os caminhos referem-se ao repositório [webkauadev/rede-de-apoio](https://github.com/webkauadev/rede-de-apoio), na `main` @ `51bb001`, base desta documentação. A formatação **não** declara conformidade com norma bibliográfica específica.
 
@@ -4957,8 +4822,8 @@ Os caminhos referem-se ao repositório [webkauadev/rede-de-apoio](https://github
 | R18 | Matriz de Rastreabilidade | [`docs/03_INFORMATION_ARCHITECTURE/TRACEABILITY_MATRIX.md`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/03_INFORMATION_ARCHITECTURE/TRACEABILITY_MATRIX.md) | Canônico | cap. 22 |
 | R19 | PROTOTYPE_INTEGRITY.yaml | [`docs/05_FIGMA/PROTOTYPE_INTEGRITY.yaml`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/05_FIGMA/PROTOTYPE_INTEGRITY.yaml) | Registry do protótipo (verificação de 2026-09-14) | cap. 14, cap. 15 |
 | R20 | SCREEN_REGISTRY.yaml | [`docs/07_AI_CONTEXT/SCREEN_REGISTRY.yaml`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/07_AI_CONTEXT/SCREEN_REGISTRY.yaml) | Registry canônico de telas | cap. 5 |
-| R21 | Capturas canônicas do Figma no GitHub — base de implementação | [`docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/README.md`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/README.md) | Snapshot histórico de 2026-10-09 | cap. 14 |
-| R22 | SCREENSHOTS_INDEX.json | [`docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/SCREENSHOTS_INDEX.json`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/SCREENSHOTS_INDEX.json) | Snapshot histórico de 2026-10-09 | cap. 14 |
+| R21 | Capturas canônicas do Figma no GitHub — base de implementação | `docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/README.md` | Snapshot histórico de 2026-10-09 | cap. 14 |
+| R22 | SCREENSHOTS_INDEX.json | `docs/10_IMPLEMENTACAO/FIGMA_SNAPSHOT/SCREENSHOTS_INDEX.json` | Snapshot histórico de 2026-10-09 | cap. 14 |
 
 ### 25.5 Decisões V1
 
@@ -4977,7 +4842,7 @@ Os caminhos referem-se ao repositório [webkauadev/rede-de-apoio](https://github
 | R28 | UC-02 — Casos de Uso: Organização dos Cuidados | [`docs/uml/especificacao-para-figma/dominio-B-organizacao/UC-02.md`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/especificacao-para-figma/dominio-B-organizacao/UC-02.md) | Contratos de domínio, "PRONTA PARA VALIDAÇÃO" (não homologados) | cap. 21 |
 | R29 | UC-03 — Casos de Uso: Registros, Acompanhamento e Governança | [`docs/uml/especificacao-para-figma/dominio-C-registros/UC-03.md`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/especificacao-para-figma/dominio-C-registros/UC-03.md) | Contratos de domínio, "PRONTA PARA VALIDAÇÃO" (não homologados) | cap. 21 |
 | R30 | Índice de montagem da apresentação — Milestone 2 | [`docs/uml/implementacao-figma/INDICE-APRESENTACAO-MILESTONE-2.md`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/implementacao-figma/INDICE-APRESENTACAO-MILESTONE-2.md) | Registro histórico da M2 | cap. 17 |
-| R31 | Matriz inicial de rastreabilidade UML | [`docs/uml/matriz-rastreabilidade.md`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/matriz-rastreabilidade.md) | CANDIDATO: proposta de cobertura a validar | cap. 22 |
+| R31 | Matriz inicial de rastreabilidade UML | [`docs/uml/matriz-rastreabilidade.md`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/matriz-rastreabilidade.md) | Registro candidato de cobertura na matriz inicial | cap. 22 |
 | R32 | AT-G — Atividades gerais do cuidado colaborativo | [`docs/uml/modelagem-geral/AT-G.md`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/modelagem-geral/AT-G.md) | Aceite documental do solicitante com ressalvas (2026-10-27); não é homologação acadêmica | cap. 17 |
 | R33 | CL-G — Núcleo conceitual integrado de classes | [`docs/uml/modelagem-geral/CL-G.md`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/modelagem-geral/CL-G.md) | Aceite documental do solicitante com ressalvas (2026-10-27); não é homologação acadêmica | cap. 19, cap. 22 |
 | R34 | DB-G — Recorte seletivo de persistência | [`docs/uml/modelagem-geral/DB-G.md`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/modelagem-geral/DB-G.md) | Aceite documental do solicitante com ressalvas (2026-10-27); não é homologação acadêmica | cap. 16, cap. 22 |
@@ -5021,14 +4886,14 @@ Os caminhos referem-se ao repositório [webkauadev/rede-de-apoio](https://github
 | Ref. | Fonte | Localização | Natureza / situação |
 |---|---|---|---|
 | R54 | Repositório GitHub canônico | [github.com/webkauadev/rede-de-apoio](https://github.com/webkauadev/rede-de-apoio) | Fonte canônica de requisitos e artefatos técnicos |
-| R55 | Arquivo Figma do projeto, página `Fluxo Final` (`5926:1014`) | [Figma `tcyj2fkTXei2CJbqaRxqCp`](https://www.figma.com/design/tcyj2fkTXei2CJbqaRxqCp/?node-id=5926-1014) | Fonte visual; **não acessada** nesta documentação, que usa o snapshot de 2026-10-09 (capítulo 14) |
+| R55 | Arquivo Figma do projeto, página `Fluxo Final` (`5926:1014`) | Figma `arquivo institucional` | Baseline visual histórica, com snapshots de outubro e conferência visual da Rodada 4L em novembro |
 | R56 | Planejamento da M3 (PR #139) | [ARQUITETURA_DA_DOCUMENTACAO_FINAL.md](https://github.com/webkauadev/rede-de-apoio/blob/2936b8b347e3aa99403e2e6181840d9692e4eed1/docs/08_MILESTONE/M3_2026/ARQUITETURA_DA_DOCUMENTACAO_FINAL.md) e [DECISOES_E_BLOQUEIOS.md](https://github.com/webkauadev/rede-de-apoio/blob/2936b8b347e3aa99403e2e6181840d9692e4eed1/docs/08_MILESTONE/M3_2026/DECISOES_E_BLOQUEIOS.md), revisão `2936b8b` | **PR não mesclado** (Draft) |
-| R57 | PRs citados como pendentes | [#126](https://github.com/webkauadev/rede-de-apoio/pull/126), [#127](https://github.com/webkauadev/rede-de-apoio/pull/127), [#137](https://github.com/webkauadev/rede-de-apoio/pull/137) | **Não mesclados**; não usados como evidência canônica |
+| R57 | PRs de referência histórica | [#126](https://github.com/webkauadev/rede-de-apoio/pull/126), [#127](https://github.com/webkauadev/rede-de-apoio/pull/127), [#137](https://github.com/webkauadev/rede-de-apoio/pull/137) | **Não mesclados**; não usados como evidência canônica |
 | R58 | Issue de segurança da CI | [#135](https://github.com/webkauadev/rede-de-apoio/issues/135) | Aberta; fora do escopo documental |
-| R59 | GitLab institucional | `fabrica-de-software-i-2026/projeto6` (id 492) | Evidência de processo; **consultado** em 28/11/2026, somente leitura (missões M3-GITLAB-01 e M3-GITLAB-02), nos capítulos 10 e 23 e em [RASTREABILIDADE_GITLAB_M3.md](RASTREABILIDADE_GITLAB_M3.md) |
+| R59 | GitLab institucional | `projeto institucional` (projeto institucional) | Evidência de processo; **consultado** em 28/11/2026, somente leitura (missões M3-GITLAB-01 e M3-GITLAB-02), nos capítulos 10 e 23 e em RASTREABILIDADE_GITLAB_M3.md |
 | R60 | RFP da cliente | Ver R69 | Localizada na cópia arquivada do AVA (R69); não versionada neste repositório (L06) |
 | R61 | Aula de UML (PDF e transcrição) | `diagramas/Aula_UML_60_Slides_Integral.pdf`; `Aula_UML_Transcricao.md` | Citados em `diretrizes-professor.md`; **não versionados** e não consultados diretamente |
-| R62 | Modelo de documentação acadêmica (DoaÍ) | Fornecido pela equipe; não versionado | Usado **apenas como estrutura**; seus dados e sua licença MIT **não** se aplicam a este projeto |
+| R62 | Modelo de documentação acadêmica (DoaÍ) | Reprodução textual em ca398d56 | Referência estrutural. O índice de procedência não confirma a licença original |
 | R63 | AVA da disciplina | Ver R67 e R68 | Exigências e datas conferidas na cópia arquivada (R67, R68); o ambiente oficial do AVA não foi acessado |
 
 ### 25.11 Sistemas similares (páginas oficiais consultadas em 2026-11-28)
@@ -5039,14 +4904,16 @@ Os caminhos referem-se ao repositório [webkauadev/rede-de-apoio](https://github
 | R65 | Caring Village — Caregiver App for Families | [caringvillage.com/app/](https://caringvillage.com/app/) | Página oficial; lida e usada no capítulo 7 |
 | R66 | CaringBridge — Free Online Tool for Sharing Health Updates | [support.caringbridge.org](https://support.caringbridge.org/) | Página oficial; fonte alternativa localizada e conferida pelo ChatGPT, lida e usada no capítulo 7 |
 
-### 25.12 Fontes acadêmicas do AVA (cópia arquivada consultada em 2026-11-28)
+<a id="2512-fontes-acadêmicas-do-ava-cópia-arquivada-consultada-em-2026-11-28"></a>
+
+### 25.12 Fontes acadêmicas do AVA
 
 | Ref. | Fonte | Localização | Natureza / situação |
 |---|---|---|---|
-| R67 | Diretrizes GERAIS de Trabalho em Equipe – Fábrica de Software | [`VitorBlan/AVA_offine` @ `de34036`, arquivo 150](https://github.com/VitorBlan/AVA_offine/blob/de340366f21ee1c3b7701f20b4fb71bd5012db01/FabricaDeSoftwareI_offline/arquivos/150_Diretrizes%20GERAIS%20de%20Trabalho%20em%20Equipe%20_%20Fa_brica%20de%20Software.html) | Cópia arquivada do AVA fornecida pela equipe; critérios, pontuação, apresentação, 360° e GitLab ([FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md)) |
-| R68 | Cronograma de Atividades — Fábrica de Software I · 2026/2 | [`VitorBlan/AVA_offine` @ `de34036`, arquivo 151](https://github.com/VitorBlan/AVA_offine/blob/de340366f21ee1c3b7701f20b4fb71bd5012db01/FabricaDeSoftwareI_offline/arquivos/151_Cronograma%20de%20Atividades%20_%20Fa_brica%20de%20Software%20I%20_2026-2_.html) | Cópia arquivada; calendário declarado não definitivo pela própria fonte |
-| R69 | RFP — Rede de Apoio a Cuidadores de Idosos · Fábrica de Software I | [`VitorBlan/AVA_offine` @ `de34036`, arquivo 155](https://github.com/VitorBlan/AVA_offine/blob/de340366f21ee1c3b7701f20b4fb71bd5012db01/FabricaDeSoftwareI_offline/arquivos/155_6%20RFP%20_%20Rede%20de%20Apoio%20a%20Cuidadores%20de%20Idosos.html) | Cópia arquivada; ponto de partida da elicitação, não define regras de negócio |
-| R70 | Oficina de Kanban no GitLab (Fábrica de Software I) — guia e slides | [`VitorBlan/AVA_offine` @ `de34036`, arquivo `194451_oficina-01-kanban-gitlab.zip`](https://github.com/VitorBlan/AVA_offine/blob/de340366f21ee1c3b7701f20b4fb71bd5012db01/FabricaDeSoftwareI_offline/arquivos/194451_oficina-01-kanban-gitlab.zip) (blob `87dfd08`) | Cópia arquivada de material da disciplina; definições operacionais de Cycle Time, Lead Time, Throughput e WIP usadas no capítulo 23 |
+| R67 | Diretrizes GERAIS de Trabalho em Equipe – Fábrica de Software | `VitorBlan/AVA_offine` @ `de34036`, arquivo 150 | Cópia arquivada do AVA fornecida pela equipe; critérios, pontuação, apresentação, 360° e GitLab ([FONTES_ACADEMICAS_AVA_M3.md](FONTES_ACADEMICAS_AVA_M3.md)) |
+| R68 | Cronograma de Atividades — Fábrica de Software I · 2026/2 | `VitorBlan/AVA_offine` @ `de34036`, arquivo 151 | Cópia arquivada; calendário declarado não definitivo pela própria fonte |
+| R69 | RFP — Rede de Apoio a Cuidadores de Idosos · Fábrica de Software I | `VitorBlan/AVA_offine` @ `de34036`, arquivo 155 | Cópia arquivada; ponto de partida da elicitação, não define regras de negócio |
+| R70 | Oficina de Kanban no GitLab (Fábrica de Software I) — guia e slides | `VitorBlan/AVA_offine` @ `de34036`, arquivo `194451_oficina-01-kanban-gitlab.zip` (blob `87dfd08`) | Cópia arquivada de material da disciplina; definições operacionais de Cycle Time, Lead Time, Throughput e WIP usadas no capítulo 23 |
 | R71 | PR #126 — Auditoria V1: regras de negócio × modelo MySQL (`AUDITORIA_REGRAS_NEGOCIO.md`, `MATRIZ_RF_RNF_US_TABELAS.md`, `MATRIZ_RASTREABILIDADE.json`) | [PR #126 @ `2808cf9`](https://github.com/webkauadev/rede-de-apoio/tree/2808cf9ca9ab6142bd8ca70724c110eff02ff6d9/docs/09_BANCO_DE_DADOS/AUDITORIA_REGRAS_V1) | Draft, não mesclado; análise conferida e reaproveitada na Rodada 4J, não canônica |
 | R72 | Especificação UML para Figma — matriz de elementos, mapeamento EER e CL-01/02/03 | [`docs/uml/especificacao-para-figma/`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/uml/especificacao-para-figma/README.md) | Versionada; "pronta para validação"; usada na matriz técnica |
 | R73 | Mapa de componentes | [`COMPONENT_MAP.yaml`](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/04_DESIGN_SYSTEM/COMPONENT_MAP.yaml) | Versionado; mapeamento semântico tela → componente |
@@ -5055,14 +4922,10 @@ Os caminhos referem-se ao repositório [webkauadev/rede-de-apoio](https://github
 
 **Referências não listadas:** normas e padrões apenas mencionados pelo modelo ou pelos registries (por exemplo, IEEE 830-1998 e Material Design 3) **não** foram consultados diretamente nesta documentação e, por isso, não aparecem como fontes utilizadas.
 
-**Pendente para concluir o capítulo:** confirmar o material de aula (L05) e definir o padrão bibliográfico a adotar. As fontes do AVA, a RFP e a oficina de Kanban foram incorporadas como cópias arquivadas (R67–R70).
+**Procedência das referências.** R67–R69 e a reprodução textual do DoaÍ foram consultadas diretamente em revisões fixadas na DOC-FINAL.1. R70 é material arquivado referenciado pelas evidências anteriores do projeto. O material de aula sobre UML é uma referência indireta, registrada a partir da descrição no acervo. O PDF e a transcrição não foram localizados. As referências informam título, localização, revisão quando disponível e natureza da evidência.
 
-> 🚧 **EM CONSTRUÇÃO — PENDÊNCIA L05**
->
-> **Insumo necessário:** PDF e transcrição da aula de UML e definição do padrão bibliográfico.
->
-> **Providência:** fornecer o material e decidir o padrão.
->
-> **Critério de conclusão:** referências confirmadas e localizáveis.
->
-> **Controle:** [PENDENCIAS_PARA_EQUIPE.md](PENDENCIAS_PARA_EQUIPE.md#b-registro-l01l35).
+### 25.13 Template e qualidade da especificação
+
+- Índice das referências acadêmicas, revisão ca398d5.
+- Projeto DoaÍ, reprodução textual, referência de estrutura, tabelas, campos e navegação.
+- Características dos requisitos, material complementar, referência para a revisão das oito características.

@@ -33,8 +33,8 @@ def blocos(html):
     return {m.group(1): m.group(2) for m in re.finditer(r'<script type="application/json" id="([a-z-]+)">(.*?)</script>', html, re.S)}
 
 
-off = OFF.read_text()
-web = (WEB / "index.html").read_text()
+off = OFF.read_text(encoding="utf-8")
+web = (WEB / "index.html").read_text(encoding="utf-8")
 bo, bw = blocos(off), blocos(web)
 do, dw = json.loads(bo["data"]), json.loads(bw["data"])
 
@@ -69,7 +69,7 @@ check("ativos.offline_igual_web_byte_a_byte", iguais)
 
 # 3. Segurança
 check("web.sem_script_inline_executavel", all('type="application/json"' in a for a in re.findall(r"<script(?![^>]*\bsrc=)([^>]*)>", web)))
-vj = json.loads((WEB / "vercel.json").read_text())
+vj = json.loads((WEB / "vercel.json").read_text(encoding="utf-8"))
 csp = next(h["value"] for r in vj["headers"] for h in r["headers"] if h["key"] == "Content-Security-Policy")
 check("web.csp_script_sem_unsafe_inline", "script-src 'self';" in csp and "'unsafe-inline'" not in csp.split("script-src")[1].split(";")[0])
 for nome, h in (("offline", off), ("web", web)):
@@ -84,7 +84,7 @@ carregados = set(re.findall(r'<(?:script|link|img|iframe)[^>]+(?:src|href)="(htt
 check("web.nenhum_recurso_externo_carregado", not carregados, str(carregados))
 
 # 4. Privacidade (informativo)
-alvos = [("web/index.html", web)] + [(f"web/assets/{n}", f.read_text(errors="ignore")) for n, f in arquivos.items() if f.suffix in (".svg", ".js")]
+alvos = [("web/index.html", web)] + [(f"web/assets/{n}", f.read_text(encoding="utf-8", errors="ignore")) for n, f in arquivos.items() if f.suffix in (".svg", ".js")]
 padroes = {
     "e-mail": r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}",
     "telefone_br": r"\(?\b\d{2}\)?\s?9?\d{4}-\d{4}\b",
@@ -100,8 +100,8 @@ for k, rx in padroes.items():
         for m in re.finditer(rx, txt):
             achados.append((nome, m.group(0)))
     priv[k] = sorted(set(achados))[:20]
-nomes_pessoas = ["David Balbino", "Ruan Nogueira", "Henrique Bonatto", "Kauã Fernandes", "Kaua Fernandes", "Giulia"]
-priv["nomes_reais_citados"] = {n: web.count(n) for n in nomes_pessoas}
+nomes_pessoas = ["D.B.", "R.N.", "H.B.", "K.F."]
+priv["iniciais_citadas"] = {n: web.count(n) for n in nomes_pessoas}
 priv["figma_file_keys"] = sorted(set(re.findall(r"figma\.com/design/([A-Za-z0-9]{10,})", web)))
 priv["hosts_externos_linkados"] = sorted(externos)
 check("privacidade.sem_credenciais_ou_caminhos_locais", not priv["token_credencial"] and not priv["caminho_local"] and not priv["sessao_claude"])

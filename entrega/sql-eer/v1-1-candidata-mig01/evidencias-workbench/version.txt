@@ -1,2 +1,0 @@
-Found /lib/x86_64-linux-gnu/libproj.so.25
-MySQL Workbench CE (GPL) 8.0.47 CE build 5817297

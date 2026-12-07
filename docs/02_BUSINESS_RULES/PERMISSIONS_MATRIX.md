@@ -84,11 +84,13 @@ A whitelist abaixo é a superfície máxima de UI que pode ser apresentada à Pe
 
 ## Restrição V1 complementar homologada
 
-Para **T15 — Informações de Emergência**, a ação de editar é exclusiva do **Familiar Principal vigente** da rede na V1. Familiares Apoio/Emergência, Profissional e Pessoa Idosa consultam somente conforme direito efetivo de leitura, sem inferir edição por terem permissão de criar outros tipos de registro. Demais regras P03/P05/P06 e RN-010 permanecem intactas. Fonte: [ratificação V1](../10_IMPLEMENTACAO/DECISOES_V1_HOMOLOGADAS.md).
+Para **T15 — Informações de Emergência**, a ação de editar é exclusiva do **Familiar Principal vigente** da rede na V1. Familiares Apoio/Emergência, Profissional e Pessoa Idosa consultam somente conforme direito efetivo de leitura, sem inferir edição por terem permissão de criar outros tipos de registro. Demais regras P03/P05/P06 e RN-010 permanecem intactas. Fonte: ratificação V1.
 
-## Matriz por operação — integração candidata (Rodada 4P.2)
+<a id="matriz-por-operação--integração-candidata-rodada-4p2"></a>
 
-> **Integração candidata — Rodada 4P.2 (2026-11-30).** Conteúdo integrado na branch `docs/m3-documentacao-base-20261128` (PR #140, Draft) a partir das decisões D-01–D-19 e DC-01–DC-03 e das regras RC-01–RC-07, **autorizadas individualmente pelo usuário (Kauã Fernandes)**. **Não** é aprovação coletiva da equipe, validação da cliente nem homologação docente; a baseline aprovada acima permanece inalterada. Origem e justificativa: [`entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md`](../../entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md).
+## Matriz por operação aprovada pela equipe
+
+> **Especificação acadêmica da M3.** A aprovação das decisões técnicas e funcionais da especificação final foi confirmada pelo responsável pelo projeto em nome da equipe. A homologação docente, a avaliação institucional da cliente e a situação do PR #140 têm registros próprios. A baseline anterior conserva seu conteúdo. Origem e justificativa: [`entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md`](../../entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md).
 
 **Fontes:** [matriz canônica de permissões](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/02_BUSINESS_RULES/PERMISSIONS_MATRIX.md) (MP), [regras de negócio](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/02_BUSINESS_RULES/BUSINESS_RULES.md) (RN), decisões DB, atores do índice de US e decisões D-05, D-07 e D-08.
 

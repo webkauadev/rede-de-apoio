@@ -1,0 +1,22 @@
+# Matriz de conformidade — Fábrica de Software I
+
+A aprovação das decisões técnicas e funcionais da especificação final foi confirmada pelo responsável pelo projeto em nome da equipe. Consulte o [registro de decisões](DECISOES_E_REGRAS_CANDIDATAS_M3.md).
+
+Fonte institucional de referência: [registro das diretrizes gerais R67, cronograma R68 e RFP R69](FONTES_ACADEMICAS_AVA_M3.md), conferidos diretamente pelo GitHub nas três cópias versionadas do AVA_offine em de340366. Esta conferência não inclui a edição atual do AVA oficial. A diretriz específica, se disponível no AVA oficial, prevalece. A cópia específica não foi localizada no material acessível. A [página pública da disciplina](https://wagner.dev.vilhena.ifro.edu.br/fabricai/) referencia um repositório-modelo, sem disponibilizar uma rubrica substituta. A matriz trata exclusivamente da FS I.
+
+| Critério | Fonte | Requisito da entrega | Capítulo | Artefato e caminho | Verificação | Resultado |
+|---|---|---|---|---|---|---|
+| Modelagem do Banco de Dados (10) | R67 §9.1 e R69 | Modelo lógico e físico consultável com evidência | 16 | [SQL](arquivos/sql/v1-1-candidata/01_schema_completo_v1_1_candidata.sql) · [catálogo](CATALOGO_ARTEFATOS.md) | Contagem na extração e consulta ao registro de reabertura e aos artefatos | V1.1 MIG-01 adotada na M3, com evidência física. A equipe aprovou o modelo adotado. A integração do PR, a homologação docente e a projeção da monitoria têm registros próprios |
+| Diagramas UML (20) | R67 §9.1, material da disciplina | Atividades, sequência, classes e casos de uso | 17–21 | [Catálogo](CATALOGO_ARTEFATOS.md) e figuras dos capítulos | Identificadores, referências e imagens do pacote verificados com a documentação | Artefatos documentados. Avaliação do conteúdo cabe ao docente |
+| Processos (5) | R67 §§2, 4–7 e R69 §7 | Kanban, quatro métricas, contribuições e registro oficial | 10, 23 | Evidências de tarefas · [slide 22](img/fsboard-lead-cycle-slide-22.png) | Throughput, Lead Time e Cycle Time na defesa, WIP na série GitLab e conferência da distinção entre label e encerramento nativo | Processo documentado. A autoria concentrada em M2/M3 diverge da criação individual exigida nas fontes. A movimentação distribuída e a decisão operacional constam do histórico. A avaliação cabe ao docente |
+| Documentação do Projeto (40) | R67 §9.1 e R69 | Documento integrado, requisitos, modelo e protótipo | 1–25 | [Projeto](projeto.md) · [matriz do template](CONFORMIDADE_TEMPLATE.md) · [portal](portal/dist/rede-de-apoio-portal.html) | Comparação com a reprodução DoaÍ e conferência final dos casos de uso, das autorizações candidatas, da rastreabilidade conforme D-14/D-15, do DDL e do portal | Documentação e evidências de consulta. A nota é institucional |
+| Apresentação (15) | R67 §§3 e 8.3, R69 §4 | Defesa entre 10 e 15 minutos, com conteúdo e ajustes de monitoria | 16, 23 | Apresentação definitiva | Metadados de 25 slides, leitura do gráfico e estimativa de 11min50s informada | Material disponível. Duração real e apresentação ao docente sem evidência nesta consolidação |
+| Autoavaliação (5) | R67 §9 | Autoavaliação 360° coletiva | 24 | [Instrumento da equipe](INSTRUMENTOS_M3.md#autoavaliação-360-coletiva--equipe) | Campos conferidos contra a diretriz arquivada | Preparada. Registro coletivo e nota dependem dos participantes |
+| Nota do Cliente (5) | R67 §9.1 | Avaliação institucional pela cliente | 11, 24 | [Instrumento da cliente](INSTRUMENTOS_M3.md#avaliação-institucional-da-cliente) | Distinção entre relato da validação e avaliação institucional | Preparada. Avaliação e nota dependem da cliente |
+| **Total** | **R67 §9.1** | **100 pontos previstos** | | | | **Pontuação não atribuída nesta documentação** |
+
+A confirmação da entrega acadêmica requer o registro oficial no GitLab institucional. O pacote local e o link de consulta do Figma são evidências distintas da submissão.
+
+## Calendário e registro institucional
+
+R68 indica, em calendário provisório, monitoria em 01/12, M3 em 08/12 e avaliação em 15/12/2026. R69 §4 e R67 §8.3 concentram a M3 da FS I na modelagem do banco e na apresentação entre 10 e 15 minutos. Implementação, deploy e documentação de API pertencem às fases posteriores. R67 §§4–7 e R69 §7 definem o GitLab como registro do trabalho, com tarefas criadas e movimentadas pelos integrantes e fluxo mínimo de To Do, Doing e Done. A referência institucional do Throughput usa o encerramento nativo. O valor mostrado no FSBoard e a observação do quadro são séries de escopos identificados no capítulo 23.

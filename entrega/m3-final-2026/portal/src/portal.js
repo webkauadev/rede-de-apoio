@@ -191,7 +191,7 @@
   /* ------------------------------------------------------------ navegação lateral, TOC, migalhas */
   const navCh = $("#nav-chapters");
   for (const c of DATA.chapters) navCh.appendChild(h("li", {}, `<a href="#${c.id}" data-ch="${c.n}"><span class="num">${c.n}</span><span>${esc(c.title)}</span></a>`));
-  $("#side-foot").innerHTML = `Gerado em ${esc(DATA.meta.gerado.replace("T", " ").slice(0, 16))} · branch <code>${esc(DATA.meta.branch)}</code>${DATA.meta.commit ? " · base <code>" + esc(DATA.meta.commit) + "</code>" : ""}<br>Versão candidata: aguarda aprovação coletiva (PR #140).`;
+  $("#side-foot").innerHTML = `Gerado em ${esc(DATA.meta.gerado.replace("T", " ").slice(0, 16))} · branch <code>${esc(DATA.meta.branch)}</code>${DATA.meta.commit ? " · base <code>" + esc(DATA.meta.commit) + "</code>" : ""}<br>Documentação acadêmica consolidada · Milestone 3.`;
   const tocEl = $("#toc"), crumbs = $("#crumbs");
   function setCrumbs(items) { crumbs.innerHTML = items.map((it, i) => (i ? '<span class="sep">›</span>' : "") + (it.href ? `<a href="${it.href}">${esc(it.t)}</a>` : `<span aria-current="page">${esc(it.t)}</span>`)).join(""); }
   function setActiveNav(route, ch) {
@@ -332,16 +332,16 @@
       <div class="stat"><b>${DATA.chapters.length}</b><span>capítulos</span></div>
       <div class="stat"><b>${tr.rf} + ${tr.rnf}</b><span>RF + RNF</span></div>
       <div class="stat"><b>${tr.us}</b><span>User Stories</span></div>
-      <div class="stat"><b>${tr.criterios}</b><span>critérios aprovados (+${tr.complementares} candidatos)</span></div>
+      <div class="stat"><b>${tr.criterios}</b><span>critérios aprovados (+${tr.complementares} complementares da M3)</span></div>
       <div class="stat"><b>${DATA.catalog.length}</b><span>diagramas atuais</span></div>
       <div class="stat"><b>${db.tabelas} · ${db.fks}</b><span>tabelas · FKs (V1.1)</span></div></div>
       <h2 style="font-size:20px;margin:28px 0 8px">Consulta interativa</h2>
       <div class="home-grid">
         <a class="home-tile" href="#/diagramas"><b>Central de diagramas</b><span>${DATA.catalog.length} artefatos atuais com zoom, tela cheia, download e histórico.</span></a>
-        <a class="home-tile" href="#/banco"><b>Banco de dados interativo</b><span>${db.tabelas} tabelas, ${db.colunas} colunas, ${db.fks} FKs, ${db.checks} CHECKs e ${db.indices} índices da V1.1 candidata.</span></a>
+        <a class="home-tile" href="#/banco"><b>Banco de dados interativo</b><span>${db.tabelas} tabelas, ${db.colunas} colunas, ${db.fks} FKs, ${db.checks} CHECKs e ${db.indices} índices da V1.1 MIG-01 adotada na M3.</span></a>
         <a class="home-tile" href="#/rastreabilidade"><b>Rastreabilidade</b><span>RF → US → critério → caso de uso → tela → classe → persistência.</span></a>
-        <a class="home-tile" href="#/prototipo"><b>Galeria do protótipo</b><span>17 telas base e as nove jornadas da versão candidata (capturas).</span></a>
-        <a class="home-tile" href="#/metricas"><b>Métricas</b><span>Throughput, Lead Time, Cycle Time e WIP consolidados do semestre.</span></a>
+        <a class="home-tile" href="#/prototipo"><b>Galeria do protótipo</b><span>17 telas base e nove jornadas de demonstração.</span></a>
+        <a class="home-tile" href="#/metricas"><b>Métricas</b><span>FSBoard na defesa e indicadores históricos de processo.</span></a>
       </div>
       <h2 style="font-size:20px;margin:28px 0 8px">Sumário</h2>
       <ol class="home-toc">${DATA.chapters.map((c) => `<li><a href="#${c.id}">${esc(c.title)}</a></li>`).join("")}</ol>`;
@@ -353,7 +353,7 @@
     const v = $("#view-diagramas");
     if (!built.dg) {
       built.dg = true;
-      v.innerHTML = `<div class="page-head"><h1>Central de diagramas</h1><p>${DATA.catalog.length} artefatos atuais da versão candidata, organizados por categoria e domínio. Versões históricas e originais preservados aparecem no histórico de cada artefato e não são contados como artefatos independentes.</p></div>
+      v.innerHTML = `<div class="page-head"><h1>Central de diagramas</h1><p>${DATA.catalog.length} artefatos da entrega, organizados por categoria e domínio. Versões históricas e originais preservados aparecem no histórico de cada artefato e não são contados como artefatos independentes.</p></div>
         <div class="dg"><div class="dg-filters">
           <div class="chips" id="dg-cats" role="group" aria-label="Categoria"></div>
           <label class="field">Domínio<select class="select" id="dg-dom"><option value="todos">Todos os domínios</option>${Object.entries(DATA.dominios).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")}</select></label>
@@ -386,14 +386,14 @@
     setCrumbs([{ t: "Início", href: "#/" }, { t: "Central de diagramas", href: "#/diagramas" }, { t: c.id }]);
     document.title = `${c.id} — Central de diagramas`;
     const d = $("#dg-detail");
-    const isCand = /candidat/i.test(c.estado);
+    const isAdopted = /adotad/i.test(c.estado);
     const strat = { A: "Estratégia A · reutilização vetorial", B: "Estratégia B · reconstrução programática", C: "Estratégia C · visualização nativa preservada", "A + B": "Estratégias A + B · SVG reutilizado e vista interativa reconstruída" }[c.estrategia] || c.estrategia;
     const tabs = [];
     if (c.a) tabs.push(["img", "Diagrama"]);
     if (c.interativo === "clg") tabs.push(["clg", "Vista interativa"]);
     if (c.interativo === "banco") tabs.push(["banco", "Explorador interativo"]);
     d.innerHTML = `<h1><span style="font-family:'Geist Mono',monospace;color:var(--primary)">${esc(c.id)}</span> · ${esc(c.titulo)}</h1>
-      <div class="badges"><span class="badge prim">${esc(DATA.categorias.find((x) => x[0] === c.categoria)[1])}</span><span class="badge">${esc(DATA.dominios[c.dominio] || c.dominio)}</span><span class="badge ${isCand ? "cand" : "ok"}">${esc(c.versao)}</span><span class="badge">${esc(strat)}</span></div>
+      <div class="badges"><span class="badge prim">${esc(DATA.categorias.find((x) => x[0] === c.categoria)[1])}</span><span class="badge">${esc(DATA.dominios[c.dominio] || c.dominio)}</span><span class="badge ${isAdopted ? "cand" : "ok"}">${esc(c.versao)}</span><span class="badge">${esc(strat)}</span></div>
       ${tabs.length > 1 ? `<div class="tabs" role="tablist">${tabs.map((t, i) => `<button class="tab" role="tab" type="button" data-t="${t[0]}" aria-selected="${i === 0}">${t[1]}</button>`).join("")}</div>` : ""}
       <div id="dg-view"></div>
       <div class="dg-meta"><div class="panel"><h2>Sobre o artefato</h2><dl class="kv">
@@ -427,7 +427,7 @@
     const vw = new Viewer(left, { svg, title: "CL-G interativo", extra: [{ label: "Especificação", href: "#" + (DATA.catalog.find((x) => x.id === "CL-G").spec_id || ""), icon: "doc" }] });
     vw.root.style.flex = "1";
     const C = DATA.clg; const byName = Object.fromEntries(C.classes.map((c) => [c.nome, c]));
-    const intro = () => { side.innerHTML = `<h3>CL-G interativo</h3><p class="note">Reconstrução programática do CL-G candidato a partir dos dados do frame <code>8121:3326</code>: ${C.classes.length} classes e ${C.associacoes.length} associações, com multiplicidades conferidas automaticamente na geração.</p><p>Selecione uma classe ou uma associação. Use <kbd>Tab</kbd> para percorrer as classes e <kbd>Enter</kbd> para selecionar.</p><p class="note">${esc(C.notas)}</p>`; };
+    const intro = () => { side.innerHTML = `<h3>CL-G interativo</h3><p class="note">Reconstrução programática do CL-G da revisão adotada a partir dos dados do frame <code>8121:3326</code>: ${C.classes.length} classes e ${C.associacoes.length} associações, com multiplicidades conferidas automaticamente na geração.</p><p>Selecione uma classe ou uma associação. Use <kbd>Tab</kbd> para percorrer as classes e <kbd>Enter</kbd> para selecionar.</p><p class="note">${esc(C.notas)}</p>`; };
     const clear = () => { svg.classList.remove("has-sel"); $$(".sel,.rel", svg).forEach((x) => x.classList.remove("sel", "rel")); };
     function selectClass(name, focus) {
       clear(); svg.classList.add("has-sel");
@@ -470,7 +470,7 @@
     if (!built.db) {
       built.db = true;
       const c = DB.counts;
-      v.innerHTML = `<div class="page-head"><h1>Banco de dados interativo · V1.1 candidata</h1><p>Derivado de <code>estrutura_fisica_v1_1.json</code> (extração do MySQL ${esc(DB.mysql || "")}). Selecione uma tabela para ver a própria tabela, as tabelas que ela referencia (à esquerda) e as que a referenciam (à direita). Em âmbar, os objetos da MIG-01.</p></div>
+      v.innerHTML = `<div class="page-head"><h1>Banco de dados interativo · V1.1 MIG-01</h1><p>Derivado de <code>estrutura_fisica_v1_1.json</code> (extração do MySQL ${esc(DB.mysql || "")}). Selecione uma tabela para ver a própria tabela, as tabelas que ela referencia (à esquerda) e as que a referenciam (à direita). Em âmbar, os objetos da MIG-01.</p></div>
         <div class="stats"><div class="stat"><b>${c.tabelas}</b><span>tabelas</span></div><div class="stat"><b>${c.colunas}</b><span>colunas</span></div><div class="stat"><b>${c.fks}</b><span>chaves estrangeiras</span></div><div class="stat"><b>${c.checks}</b><span>CHECKs</span></div><div class="stat"><b>${c.indices}</b><span>índices (PK, únicos e comuns)</span></div></div>
         <div class="db"><div><label class="field" style="margin-bottom:8px">Filtrar tabelas e colunas<input class="input" id="db-q" type="search" placeholder="nome da tabela ou coluna…"></label>
           <label class="field" style="margin-bottom:8px">Domínio (vistas do Workbench)<select class="select" id="db-dom"><option value="todos">Todos</option>${["Núcleo compartilhado"].concat(DB.views).filter((d) => DB.tables.some((t) => t.dom === d)).map((d) => `<option>${esc(d)}</option>`).join("")}</select></label>
@@ -633,11 +633,11 @@
       built.tr = true;
       const c = TR.counts;
       v.innerHTML = `<div class="page-head"><h1>Rastreabilidade</h1><p>RF → US → critério de aceite → caso de uso → tela → classe → persistência, a partir da matriz técnica (seção 3 de <code>MATRIZ_RASTREABILIDADE_TECNICA.md</code>), dos índices de requisitos e US e dos critérios aprovados. Nenhum vínculo é inferido pelo portal.</p></div>
-        <div class="stats"><div class="stat"><b>${c.rf}</b><span>RF</span></div><div class="stat"><b>${c.rnf}</b><span>RNF</span></div><div class="stat"><b>${c.us}</b><span>User Stories</span></div><div class="stat"><b>${c.criterios}</b><span>critérios aprovados</span></div><div class="stat"><b>${c.complementares}</b><span>critérios complementares candidatos</span></div></div>
+        <div class="stats"><div class="stat"><b>${c.rf}</b><span>RF</span></div><div class="stat"><b>${c.rnf}</b><span>RNF</span></div><div class="stat"><b>${c.us}</b><span>User Stories</span></div><div class="stat"><b>${c.criterios}</b><span>critérios aprovados</span></div><div class="stat"><b>${c.complementares}</b><span>critérios complementares aprovados pela equipe</span></div></div>
         <div class="tabs" role="tablist"><button class="tab" role="tab" type="button" data-m="us" aria-selected="true">Por User Story</button><button class="tab" role="tab" type="button" data-m="req" aria-selected="false">Por requisito</button></div>
         <div class="tr-filters"><label class="field">Buscar por identificador ou texto<input class="input" id="tr-q" type="search" placeholder="RF09, US-012, U-16, T04, plantao…" style="min-width:280px"></label>
         <label class="field">Domínio (diagrama de casos de uso)<select class="select" id="tr-dom"><option value="todos">Todos</option><option value="A">A · UC-01</option><option value="B">B · UC-02</option><option value="C">C · UC-03</option></select></label></div>
-        <div class="tr-legend"><span class="badge ok">direta</span> vínculo declarado explicitamente (DOCUMENTADA) <span class="badge prim">por grupo</span> declarado para um grupo, não item a item (parcial) <span class="badge warn">analítica</span> análise conferida, não declaração <span class="badge hist">nota sistêmica</span> notificação automática, sem caso de uso (omissão didática) <span class="badge cand">candidato</span> critério complementar</div>
+        <div class="tr-legend"><span class="badge ok">direta</span> vínculo declarado explicitamente (DOCUMENTADA) <span class="badge prim">por grupo</span> relação documentada por agrupamento <span class="badge warn">analítica</span> análise conferida, não declaração <span class="badge hist">nota sistêmica</span> notificação automática, sem caso de uso (omissão didática) <span class="badge prim">complementar</span> critério aprovado pela equipe</div>
         <div class="table-wrap" style="max-height:none"><table class="tr-table" id="tr-table"></table></div>`;
       $("#tr-q").addEventListener("input", (e) => { trState.q = e.target.value; trRender(); });
       $("#tr-dom").addEventListener("change", (e) => { trState.dom = e.target.value; trRender(); });
@@ -668,7 +668,7 @@
       <td class="tr-cell-ids">${l.nota ? `${esc(l.casos)} <span class="badge hist">nota sistêmica</span>` : `${esc(l.ucs.join(", "))} <span class="badge ok">direta</span>`}</td><td class="tr-cell-ids">${esc(l.telas)}</td><td>${esc(l.classes)} <span class="badge prim">por grupo</span></td><td class="tr-cell-ids">${l.tabelas.map((x) => /^[a-z_]+$/.test(x) ? `<a href="#/banco/${x}">${x}</a>` : esc(x)).join(", ")} <span class="badge warn">analítica</span></td></tr>` +
         (open ? `<tr class="det"><td colspan="7"><p><b>${l.us}</b> — ${esc(st.enunciado || "")}</p><p><b>Origem ${esc(l.origem)}</b>${rq.titulo ? " — " + esc(rq.titulo) : ""}${rq.desc ? `<br><span class="note">${esc(rq.desc)}</span>` : ""}</p>
         <b>Critérios de aceite aprovados (${l.criterios.length})</b><ol class="tr-crit">${l.criterios.map((c) => `<li>${esc(c)}</li>`).join("")}</ol>
-        ${l.complementares.length ? `<b>Critérios complementares candidatos</b><ul class="tr-crit">${l.complementares.map((c) => `<li><span class="badge cand">${c.id} · ${c.regra}</span> ${esc(c.texto)}</li>`).join("")}</ul>` : ""}
+        ${l.complementares.length ? `<b>Critérios complementares aprovados pela equipe</b><ul class="tr-crit">${l.complementares.map((c) => `<li><span class="badge cand">${c.id} · ${c.regra}</span> ${esc(c.texto)}</li>`).join("")}</ul>` : ""}
         <p><b>Casos de uso:</b> ${l.ucs.length ? l.ucs.map((u) => `${u}${l.ucnomes[u] ? " " + esc(l.ucnomes[u]) : ""}`).join("; ") : esc(l.casos)} · <b>Telas:</b> ${esc(l.telas)}</p></td></tr>` : "");
     }).join("")}</tbody>` + (rows.length ? "" : '<tbody><tr><td colspan="7" class="empty">Nenhuma US com esses filtros.</td></tr></tbody>');
     $$("tr.main", tb).forEach((r) => { const tog = () => { trState.open = trState.open === r.dataset.us ? null : r.dataset.us; trRender(); }; r.addEventListener("click", (e) => { if (e.target.closest("a")) return; tog(); }); r.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tog(); } }); });
@@ -678,10 +678,17 @@
   const PR = DATA.proto; const prState = { tab: "base" };
   function viewProto(arg) {
     const v = $("#view-prototipo");
+    if (PR.publico) {
+      v.innerHTML = `<div class="page-head"><h1>Protótipo da M3</h1><p>Catálogo das 17 telas e das jornadas de demonstração. As capturas ficam no acervo acadêmico.</p></div>
+        <ul class="proto-grid">${PR.base.map((t) => `<li><b>${esc(t.cod)}</b> ${esc(t.titulo)}</li>`).join("")}</ul>
+        <h2>Jornadas</h2><ul>${PR.jornadas.map((j) => `<li>${esc(j.nome)} · <code>${esc(j.node)}</code></li>`).join("")}</ul>`;
+      setCrumbs([{ t: "Início", href: "#/" }, { t: "Protótipo da M3" }]);
+      return;
+    }
     if (!built.pr) {
       built.pr = true;
-      v.innerHTML = `<div class="page-head"><h1>Galeria do protótipo candidato</h1><p>17 telas base e os estados exportados das nove jornadas (página <code>8098:3326</code> do Figma de trabalho), em PNG 390×844.</p></div>
-        <div class="banner" role="note"><div><strong>Capturas estáticas, não o protótipo.</strong> Esta galeria permite ampliar e percorrer as telas exportadas. A navegação interativa real só existe no Figma: use “Abrir a jornada no Figma” (requer internet e acesso ao arquivo). O protótipo candidato ainda depende de teste humano.</div></div>
+      v.innerHTML = `<div class="page-head"><h1>Galeria de capturas do protótipo</h1><p>17 telas base e os estados exportados das nove jornadas (página <code>8098:3326</code> do Figma de trabalho), em PNG 390×844.</p></div>
+        <div class="banner" role="note"><div><strong>Capturas estáticas, não o protótipo.</strong> Esta galeria permite ampliar e percorrer as telas exportadas. A navegação interativa real só existe no Figma: use “Abrir a jornada no Figma” (requer internet e acesso ao arquivo). A página 8098:3326 é a referência da demonstração. A documentação registra conferência estrutural e inspeção visual pontual.</div></div>
         <div class="tabs" role="tablist" id="pr-tabs"><button class="tab" role="tab" type="button" data-t="base" aria-selected="true">Telas base (${PR.base.length})</button>${PR.jornadas.map((j) => `<button class="tab" role="tab" type="button" data-t="${j.id}" aria-selected="false">${j.id} · ${esc(j.nome.split(" (")[0])}</button>`).join("")}</div>
         <div id="pr-body"></div>`;
       $$("#pr-tabs .tab").forEach((b) => b.addEventListener("click", () => { location.hash = "/prototipo/" + b.dataset.t; }));
@@ -691,7 +698,7 @@
     setCrumbs([{ t: "Início", href: "#/" }, { t: "Galeria do protótipo", href: "#/prototipo" }, { t: prState.tab === "base" ? "Telas base" : prState.tab }]);
     const body = $("#pr-body");
     let items, head = "";
-    if (prState.tab === "base") { items = PR.base; head = `<div class="proto-j"><p class="note" style="margin:0">Telas T01–T17 da versão candidata. Selecione uma tela para ampliar e ver as US e os casos de uso associados (seção 22.5).</p></div>`; }
+    if (prState.tab === "base") { items = PR.base; head = `<div class="proto-j"><p class="note" style="margin:0">Telas T01–T17 nas exportações históricas da Rodada 4P.4. Selecione uma tela para ampliar e ver as US e os casos de uso associados (seção 22.5).</p></div>`; }
     else {
       const j = PR.jornadas.find((x) => x.id === prState.tab);
       items = j.estados.length ? j.estados : PR.base.filter((b) => ["T01", "T02", "T03"].includes(b.cod));
@@ -719,11 +726,11 @@
     if (built.mx) return; built.mx = true;
     const M = DATA.metrics; const S = M.por_ms.Semestre; const fmtH = (x) => (x >= 48 ? (x / 24).toFixed(1).replace(".", ",") + " d" : x.toFixed(1).replace(".", ",") + " h");
     const ms = ["Milestone 1", "Milestone 2", "Milestone 3 (Final)", "Semestre"];
-    v.innerHTML = `<div class="page-head"><h1>Métricas do processo Kanban</h1><p>Dados consolidados de <code>METRICAS_CONSOLIDADAS_SEMESTRE.json</code>, coleta de ${esc(M.coleta.executada_em.slice(0, 16).replace("T", " "))} (${esc(M.coleta.fuso)}), ${M.coleta.issues} issues. Nada foi recalculado nem consultado de novo no GitLab. Detalhes e limitações no <a href="#23-processos-e-métricas">capítulo 23</a>.</p></div>
-      <h2 style="font-size:18px;margin:8px 0 10px">Métricas oficiais (fechamento nativo)</h2>
-      <div class="stats"><div class="stat"><b>${S.oficial.throughput_fechamento_nativo}</b><span>Throughput por fechamentos definitivos (semestre)</span></div><div class="stat"><b style="font-size:18px">indisponível</b><span>Lead Time oficial</span></div><div class="stat"><b style="font-size:18px">indisponível</b><span>Cycle Time oficial</span></div><div class="stat"><b>${M.wip.atual}</b><span>WIP no momento da coleta</span></div><div class="stat"><b>${M.wip.maximo_semestre}</b><span>WIP máximo do semestre</span></div></div>
+    v.innerHTML = `<div class="page-head"><h1>Métricas do processo Kanban</h1><p>Dados consolidados de <code>METRICAS_CONSOLIDADAS_SEMESTRE.json</code>, coleta de ${esc(M.coleta.executada_em.slice(0, 16).replace("T", " "))} (${esc(M.coleta.fuso)}), ${M.coleta.issues} issues. A coleta abaixo é histórica. Consulte <a href="#indicadores-da-defesa-final--fsboard">os indicadores apresentados na defesa no FSBoard</a>.</p></div>
+      <h2 style="font-size:18px;margin:8px 0 10px">Coleta histórica por encerramento nativo</h2>
+      <div class="stats"><div class="stat"><b>${S.oficial.throughput_fechamento_nativo}</b><span>Throughput por fechamentos definitivos (semestre)</span></div><div class="stat"><b style="font-size:18px">indisponível</b><span>Lead Time por encerramento nativo</span></div><div class="stat"><b style="font-size:18px">indisponível</b><span>Cycle Time por encerramento nativo</span></div><div class="stat"><b>${M.wip.atual}</b><span>WIP no momento da coleta</span></div><div class="stat"><b>${M.wip.maximo_semestre}</b><span>WIP máximo do semestre</span></div></div>
       <p class="note">Lead Time e Cycle Time oficiais: ${esc(S.oficial.lead_time)}. ${esc(M.convencao)}</p>
-      <h2 style="font-size:18px;margin:22px 0 10px">Indicadores auxiliares (label <code>workflow::Closed</code>) <span class="badge warn">não substituem as oficiais</span></h2>
+      <h2 style="font-size:18px;margin:22px 0 10px">Indicadores auxiliares (label <code>workflow::Closed</code>) <span class="badge warn">coleta histórica</span></h2>
       <div class="table-wrap"><table class="mx-table"><thead><tr><th>Indicador</th>${ms.map((m) => `<th class="num">${esc(m.replace(" (Final)", ""))}</th>`).join("")}</tr></thead><tbody>
         <tr><td>Issues</td>${ms.map((m) => `<td class="num">${M.por_ms[m].issues}</td>`).join("")}</tr>
         <tr><td>Com label Closed</td>${ms.map((m) => `<td class="num">${M.por_ms[m].closed}</td>`).join("")}</tr>

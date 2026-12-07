@@ -25,7 +25,7 @@ stories:
   US-001:
     issue: 37
     title: "Cadastrar conta"
-    owner: David
+    owner: D.B.
     actor: "usuário autorizado"
     statement: "Como usuário autorizado, quero cadastrar uma conta de acesso para utilizar o aplicativo conforme minhas permissões."
     origin_requirement: RF01
@@ -37,7 +37,7 @@ stories:
   US-002:
     issue: 38
     title: "Entrar"
-    owner: David
+    owner: D.B.
     actor: "usuário cadastrado"
     statement: "Como usuário cadastrado, quero entrar no aplicativo para acessar os recursos permitidos da rede de cuidado."
     origin_requirement: RF02
@@ -49,7 +49,7 @@ stories:
   US-003:
     issue: 39
     title: "Cadastrar pessoa idosa"
-    owner: David
+    owner: D.B.
     actor: "Familiar Principal"
     statement: "Como Familiar Principal, quero cadastrar a pessoa idosa para criar o contexto de cuidado da rede."
     origin_requirement: RF03
@@ -61,7 +61,7 @@ stories:
   US-004:
     issue: 40
     title: "Atualizar perfil"
-    owner: David
+    owner: D.B.
     actor: "Familiar Principal"
     statement: "Como Familiar Principal, quero atualizar o perfil da pessoa idosa para manter seus dados atuais."
     origin_requirement: RF03
@@ -73,7 +73,7 @@ stories:
   US-005:
     issue: 41
     title: "Vincular membro"
-    owner: David
+    owner: D.B.
     actor: "Familiar Principal"
     statement: "Como Familiar Principal, quero vincular um membro à rede para que ele participe do cuidado conforme suas permissões."
     origin_requirement: RF04
@@ -85,7 +85,7 @@ stories:
   US-006:
     issue: 42
     title: "Desvincular membro"
-    owner: David
+    owner: D.B.
     actor: "Familiar Principal"
     statement: "Como Familiar Principal, quero desvincular um membro para retirar seu acesso futuro sem apagar seu histórico anterior."
     origin_requirement: RF04
@@ -97,7 +97,7 @@ stories:
   US-007:
     issue: 43
     title: "Gerenciar papéis acumuláveis"
-    owner: David
+    owner: D.B.
     actor: "Familiar Principal"
     statement: "Como Familiar Principal, quero gerenciar os papéis familiares para controlar responsabilidades e permissões."
     origin_requirement: RF05
@@ -109,7 +109,7 @@ stories:
   US-008:
     issue: 44
     title: "Criar/alterar/cancelar plantão"
-    owner: Rhuan
+    owner: R.N.
     actor: "usuário autorizado"
     statement: "Como usuário autorizado, quero criar, alterar ou cancelar um plantão para manter a escala atualizada."
     origin_requirement: RF06
@@ -121,7 +121,7 @@ stories:
   US-009:
     issue: 45
     title: "Consultar escala calendário"
-    owner: Rhuan
+    owner: R.N.
     actor: "usuário autorizado"
     statement: "Como usuário autorizado, quero consultar a escala por calendário para visualizar os responsáveis por período."
     origin_requirement: RF07
@@ -133,7 +133,7 @@ stories:
   US-010:
     issue: 46
     title: "Consultar detalhes/histórico de um dia"
-    owner: Henrique
+    owner: H.B.
     actor: "usuário autorizado"
     statement: "Como usuário autorizado, quero consultar os detalhes de um dia para verificar plantões, cuidados planejados e execuções."
     origin_requirement: RF07
@@ -145,7 +145,7 @@ stories:
   US-011:
     issue: 47
     title: "Atribuir plantonista"
-    owner: Rhuan
+    owner: R.N.
     actor: "usuário autorizado"
     statement: "Como usuário autorizado, quero atribuir um responsável a um plantão para definir quem ficará responsável naquele intervalo."
     origin_requirement: RF08
@@ -158,7 +158,7 @@ stories:
   US-012:
     issue: 48
     title: "Solicitar troca"
-    owner: Rhuan
+    owner: R.N.
     actor: "usuário vinculado"
     statement: "Como usuário vinculado, quero solicitar uma troca de plantão para reorganizar uma responsabilidade atribuída."
     origin_requirement: RF09
@@ -170,7 +170,7 @@ stories:
   US-013:
     issue: 49
     title: "Responder troca"
-    owner: Rhuan
+    owner: R.N.
     actor: "usuário envolvido"
     statement: "Como usuário envolvido, quero aceitar ou recusar uma troca para confirmar a nova organização do plantão."
     origin_requirement: RF09
@@ -182,7 +182,7 @@ stories:
   US-014:
     issue: 50
     title: "Receber avisos de mudanças no plantão"
-    owner: Rhuan
+    owner: R.N.
     actor: "usuário afetado"
     statement: "Como usuário afetado, quero ser avisado de mudanças no plantão para saber que minha escala foi alterada."
     origin_requirement: RF10
@@ -195,7 +195,7 @@ stories:
   US-015:
     issue: 51
     title: "Registrar ocorrência no diário"
-    owner: Kauã
+    owner: K.F.
     actor: "usuário autorizado"
     statement: "Como usuário autorizado, quero registrar uma ocorrência no Diário de Cuidados para compartilhar informação relevante com a rede."
     origin_requirement: RF11
@@ -207,7 +207,7 @@ stories:
   US-016:
     issue: 52
     title: "Consultar histórico"
-    owner: Henrique
+    owner: H.B.
     actor: "usuário autorizado"
     statement: "Como usuário autorizado, quero consultar o histórico de cuidados para acompanhar os registros ao longo do tempo."
     origin_requirement: RF12
@@ -219,7 +219,7 @@ stories:
   US-017:
     issue: 53
     title: "Cadastrar medicamento"
-    owner: Henrique
+    owner: H.B.
     actor: "usuário autorizado"
     statement: "Como usuário autorizado, quero cadastrar um medicamento para incluí-lo na rotina de cuidado."
     origin_requirement: RF14
@@ -231,7 +231,7 @@ stories:
   US-018:
     issue: 54
     title: "Registrar posologia/horários"
-    owner: Henrique
+    owner: H.B.
     actor: "usuário autorizado"
     statement: "Como usuário autorizado, quero registrar posologia e horários para planejar corretamente a administração do medicamento."
     origin_requirement: RF15
@@ -243,7 +243,7 @@ stories:
   US-019:
     issue: 55
     title: "Registrar administração de medicamento"
-    owner: Henrique
+    owner: H.B.
     actor: "usuário autorizado"
     statement: "Como usuário autorizado, quero registrar uma administração de medicamento para manter o histórico real do cuidado."
     origin_requirement: RF16
@@ -256,7 +256,7 @@ stories:
   US-020:
     issue: 56
     title: "Receber lembrete obrigatório"
-    owner: Henrique
+    owner: H.B.
     actor: "usuário que ocupa a condição de Plantonista Atual"
     statement: "Como usuário que ocupa a condição de Plantonista Atual, quero receber lembrete de cuidado programado para realizá-lo no horário previsto."
     origin_requirement: RF17
@@ -269,7 +269,7 @@ stories:
   US-021:
     issue: 57
     title: "Registrar sintoma/intercorrência"
-    owner: Henrique
+    owner: H.B.
     actor: "usuário autorizado"
     statement: "Como usuário autorizado, quero registrar sintoma/intercorrência para manter a rede informada."
     origin_requirement: RF18
@@ -281,7 +281,7 @@ stories:
   US-022:
     issue: 58
     title: "Registrar consulta/recomendação"
-    owner: Henrique
+    owner: H.B.
     actor: "usuário autorizado"
     statement: "Como usuário autorizado, quero registrar consultas e recomendações para preservar orientações relevantes."
     origin_requirement: RF19
@@ -294,7 +294,7 @@ stories:
   US-023:
     issue: 59
     title: "Registrar compromisso"
-    owner: Rhuan
+    owner: R.N.
     actor: "usuário autorizado"
     statement: "Como usuário autorizado, quero registrar um compromisso para mantê-lo visível na rotina."
     origin_requirement: RF20
@@ -306,7 +306,7 @@ stories:
   US-024:
     issue: 60
     title: "Criar/atribuir tarefa"
-    owner: Rhuan
+    owner: R.N.
     actor: "usuário autorizado"
     statement: "Como usuário autorizado, quero criar e atribuir uma tarefa para organizar ações de cuidado."
     origin_requirement: RF21
@@ -319,7 +319,7 @@ stories:
   US-025:
     issue: 61
     title: "Concluir tarefa"
-    owner: Rhuan
+    owner: R.N.
     actor: "usuário responsável"
     statement: "Como usuário responsável, quero registrar uma tarefa como concluída para atualizar o histórico."
     origin_requirement: RF21
@@ -332,7 +332,7 @@ stories:
   US-026:
     issue: 62
     title: "Manter contatos importantes"
-    owner: David
+    owner: D.B.
     actor: "usuário autorizado"
     statement: "Como usuário autorizado, quero consultar e manter contatos importantes para encontrá-los rapidamente."
     origin_requirement: RF22
@@ -345,7 +345,7 @@ stories:
   US-027:
     issue: 63
     title: "Anexar documento/imagem"
-    owner: Henrique
+    owner: H.B.
     actor: "usuário autorizado"
     statement: "Como usuário autorizado, quero anexar documento/imagem a um registro compatível para preservar informação contextual."
     origin_requirement: RF23
@@ -358,7 +358,7 @@ stories:
   US-028:
     issue: 64
     title: "Consultar informações de emergência"
-    owner: David
+    owner: D.B.
     actor: "usuário autorizado"
     statement: "Como usuário autorizado, quero consultar informações de emergência para agir rapidamente quando necessário."
     origin_requirement: RF24
@@ -370,7 +370,7 @@ stories:
   US-029:
     issue: 65
     title: "Receber notificação de cuidado realizado"
-    owner: Kauã
+    owner: K.F.
     actor: "membro elegível"
     statement: "Como membro elegível, quero ser avisado quando um cuidado for registrado para acompanhar a execução da rotina."
     origin_requirement: RF25
@@ -383,7 +383,7 @@ stories:
   US-030:
     issue: 66
     title: "Receber alerta de atraso após 15 min"
-    owner: Kauã
+    owner: K.F.
     actor: "membro elegível"
     statement: "Como membro elegível, quero receber alerta quando um cuidado programado permanecer sem registro após 15 minutos para verificar a situação."
     origin_requirement: RF26
@@ -396,7 +396,7 @@ stories:
   US-031:
     issue: 67
     title: "Configurar notificações opcionais"
-    owner: Kauã
+    owner: K.F.
     actor: "usuário autorizado"
     statement: "Como usuário autorizado, quero configurar notificações opcionais para controlar alertas não obrigatórios."
     origin_requirement: RF27
@@ -408,7 +408,7 @@ stories:
   US-032:
     issue: 68
     title: "Exportar históricos CSV"
-    owner: Kauã
+    owner: K.F.
     actor: "Familiar Principal"
     statement: "Como Familiar Principal, quero exportar um histórico autorizado em CSV para utilizar os dados permitidos fora do aplicativo."
     origin_requirement: RF28
@@ -421,7 +421,7 @@ stories:
   US-033:
     issue: 69
     title: "Consultar log de auditoria"
-    owner: Kauã
+    owner: K.F.
     actor: "Familiar Principal autorizado"
     statement: "Como Familiar Principal autorizado, quero consultar o log de auditoria para verificar operações realizadas na rede."
     origin_requirement: RF29
@@ -434,7 +434,7 @@ stories:
   US-034:
     issue: 70
     title: "Corrigir registro sem apagar original"
-    owner: Kauã
+    owner: K.F.
     actor: "usuário com permissão efetiva para o tipo de registro"
     statement: "Como usuário com permissão efetiva para o tipo de registro, quero registrar uma correção vinculada para corrigir informação sem apagar o original."
     origin_requirement: RNF02
@@ -447,7 +447,7 @@ stories:
   US-035:
     issue: 71
     title: "Bloquear e registrar acesso não autorizado"
-    owner: Kauã
+    owner: K.F.
     actor: "responsável pela segurança da rede"
     statement: "Como responsável pela segurança da rede, quero que acessos não autorizados sejam bloqueados e registrados para proteger os dados."
     origin_requirement: RNF01
@@ -461,7 +461,7 @@ stories:
   US-036:
     issue: 72
     title: "Acessar informações do próprio cuidado"
-    owner: David
+    owner: D.B.
     actor: "Pessoa Idosa"
     statement: "Como Pessoa Idosa, quero acessar as informações relacionadas ao meu cuidado para acompanhar minha rotina e a rede responsável por mim sem alterar os registros existentes."
     origin_requirement: RF30

@@ -23,6 +23,7 @@ Não acessa a rede.
 from __future__ import annotations
 
 import base64
+import os
 import gzip
 import hashlib
 import html
@@ -51,7 +52,8 @@ WEB = PORTAL / "web"                     # versão para hospedagem (gerada, não
 sys.path.insert(0, str(SRC))
 from catalogo import CATALOGO, CATEGORIAS, DOMINIOS  # noqa: E402
 
-BRANCH = "docs/m3-documentacao-base-20261128"
+PUBLIC_EDITION = True
+BRANCH = "docs/m3-final-publica" if PUBLIC_EDITION else "fd81184da988809c8f9463787d6b0148edcd67c7"
 GH_BLOB = f"https://github.com/webkauadev/rede-de-apoio/blob/{BRANCH}/"
 FIGMA = "https://www.figma.com/design/{key}/?node-id={node}"
 
@@ -59,6 +61,14 @@ FIGMA = "https://www.figma.com/design/{key}/?node-id={node}"
 ASSETS: "OrderedDict[str, dict]" = OrderedDict()
 ASSET_BY_PATH: dict[str, str] = {}
 ASSET_SRC: dict[str, Path] = {}
+DOCUMENT_DOWNLOADS = {
+    "INSTRUMENTOS_M3.md", "CATALOGO_ARTEFATOS.md", "CONFORMIDADE_TEMPLATE.md",
+    "DECISOES_E_REGRAS_CANDIDATAS_M3.md",
+    "CONFORMIDADE_DISCIPLINA.md", "MATRIZ_RASTREABILIDADE_TECNICA.md",
+    "caracteristicas_requisitos.md", "FONTES_ACADEMICAS_AVA_M3.md",
+    "arquivos/sql/v1-1-candidata/01_schema_completo_v1_1_candidata.sql",
+    "arquivos/workbench/v1-1-candidata/rede_de_apoio_v1_1_candidata.mwb",
+}
 EMBED_EXT = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml"}
 
 
@@ -72,13 +82,16 @@ def asset(relpath: str, prefer_svg: bool = True) -> str | None:
     key = str(p)
     if key in ASSET_BY_PATH:
         return ASSET_BY_PATH[key]
-    if not p.exists() or p.suffix.lower() not in EMBED_EXT:
+    is_document = relpath in DOCUMENT_DOWNLOADS and p.is_relative_to(PKG)
+    if PUBLIC_EDITION and p.is_relative_to(PKG / "img/prototipo"):
+        return None
+    if not p.is_file() or (p.suffix.lower() not in EMBED_EXT and not is_document):
         return None
     raw = p.read_bytes()
     if p.suffix.lower() == ".svg":
         assert_safe_svg(p, raw)
-    aid = "a" + hashlib.sha1(key.encode()).hexdigest()[:10]
-    mime = EMBED_EXT[p.suffix.lower()]
+    aid = "a" + hashlib.sha1(p.relative_to(PKG).as_posix().encode()).hexdigest()[:10]
+    mime = "application/octet-stream" if is_document else EMBED_EXT[p.suffix.lower()]
     meta = {"m": mime, "n": p.name, "s": len(raw)}
     if mime == "image/svg+xml":
         meta["z"] = 1
@@ -86,10 +99,10 @@ def asset(relpath: str, prefer_svg: bool = True) -> str | None:
     else:
         meta["z"] = 0
         meta["d"] = base64.b64encode(raw).decode()
-    if mime != "image/svg+xml":
+    if mime.startswith("image/") and mime != "image/svg+xml":
         with Image.open(p) as im:
             meta["w"], meta["h"] = im.size
-    else:
+    elif mime == "image/svg+xml":
         m = re.search(rb'<svg[^>]*\bwidth="([\d.]+)"[^>]*\bheight="([\d.]+)"', raw[:600])
         if m:
             meta["w"], meta["h"] = float(m.group(1)), float(m.group(2))
@@ -128,7 +141,7 @@ def gh_url(relpath: str) -> str:
         rel = p.relative_to(REPO)
     except ValueError:
         return relpath
-    return GH_BLOB + str(rel).replace(" ", "%20")
+    return GH_BLOB + rel.as_posix().replace(" ", "%20")
 
 
 # ----------------------------------------------------------------------------- slugs (GitHub)
@@ -201,7 +214,7 @@ def rewrite_href(href: str) -> dict:
     if re.match(r"^[a-z]+:", href):
         return {"href": href, "target": "_blank", "rel": "noopener", "class": "ext"}
     path, _, anchor = href.partition("#")
-    if path.startswith(("img/", "arquivos/")) or path.startswith("../"):
+    if path in DOCUMENT_DOWNLOADS or path.startswith(("img/", "arquivos/", "../")):
         aid = asset(path)
         if aid:
             return {"href": "#", "data-asset-link": aid, "data-name": Path(path).name, "class": "asset-link"}
@@ -332,7 +345,7 @@ def strip_md(s: str) -> str:
 
 # ----------------------------------------------------------------------------- dados: banco
 def build_db():
-    E = json.loads((REPO / "entrega/sql-eer/v1-1-candidata-mig01/estrutura_fisica_v1_1.json").read_text())
+    E = json.loads((REPO / "entrega/sql-eer/v1-1-candidata-mig01/estrutura_fisica_v1_1.json").read_text(encoding="utf-8"))
     tables: "OrderedDict[str, dict]" = OrderedDict()
     for c in sorted(E["columns"], key=lambda c: (c["table"], c["position"])):
         t = tables.setdefault(c["table"], {"name": c["table"], "cols": [], "fks": [], "checks": [], "idx": []})
@@ -374,7 +387,7 @@ def build_db():
               "checks": len(E["checks"]), "indices": len(idx)}
     assert counts == {"tabelas": 34, "colunas": 310, "fks": 81, "checks": 56, "indices": 156}, counts
     # domínios: vistas temáticas do Workbench (projeto.md 16.2)
-    proj = (PKG / "projeto.md").read_text()
+    proj = (PKG / "projeto.md").read_text(encoding="utf-8")
     views = []
     for m in re.finditer(r"^\*\*([^*]+)\*\* \((\d+) tabelas / \d+ conexões\): (`.+)$", proj, re.M):
         views.append((m.group(1), re.findall(r"`([a-z_]+)`", m.group(3))))
@@ -383,13 +396,13 @@ def build_db():
         t["views"] = [v for v, ts in views if t["name"] in ts]
         t["dom"] = "Núcleo compartilhado" if t["name"] in nucleo else (t["views"][0] if t["views"] else "Outros")
     # regras com garantia estrutural parcial (MATRIZ §6, ANALÍTICA)
-    mat = (PKG / "MATRIZ_RASTREABILIDADE_TECNICA.md").read_text()
+    mat = (PKG / "MATRIZ_RASTREABILIDADE_TECNICA.md").read_text(encoding="utf-8")
     head, rows = md_table(mat, "| Regra | Tabelas |")
     rules = []
     for r in rows:
         rules.append({"id": r[0], "tables": re.findall(r"`([a-z_]+)`", r[1]), "cons": strip_md(r[2]), "nat": strip_md(r[3])})
     # DDL por tabela (CREATE TABLE e ALTER TABLE do SQL V1.1 candidato), destacado na geração
-    sql = (REPO / "entrega/sql-eer/v1-1-candidata-mig01/01_schema_completo_v1_1_candidata.sql").read_text()
+    sql = (REPO / "entrega/sql-eer/v1-1-candidata-mig01/01_schema_completo_v1_1_candidata.sql").read_text(encoding="utf-8")
     lexer = get_lexer_by_name("mysql")
     for m in re.finditer(r"^CREATE TABLE (?:IF NOT EXISTS )?(\w+) \(.*?^\)[^;]*;", sql, re.M | re.S):
         if m.group(1) in tables:
@@ -407,10 +420,10 @@ def build_db():
 
 # ----------------------------------------------------------------------------- dados: rastreabilidade
 def build_trace():
-    R = yaml.safe_load((REPO / "docs/01_REQUIREMENTS/REQUIREMENTS_INDEX.yaml").read_text())
-    U = yaml.safe_load((REPO / "docs/01_REQUIREMENTS/USER_STORIES_INDEX.yaml").read_text())
-    C = yaml.safe_load((REPO / "docs/01_REQUIREMENTS/ACCEPTANCE_CRITERIA_DRAFT.yaml").read_text())
-    A = yaml.safe_load((REPO / "docs/01_REQUIREMENTS/ACCEPTANCE_CRITERIA.yaml").read_text())
+    R = yaml.safe_load((REPO / "docs/01_REQUIREMENTS/REQUIREMENTS_INDEX.yaml").read_text(encoding="utf-8"))
+    U = yaml.safe_load((REPO / "docs/01_REQUIREMENTS/USER_STORIES_INDEX.yaml").read_text(encoding="utf-8"))
+    C = yaml.safe_load((REPO / "docs/01_REQUIREMENTS/ACCEPTANCE_CRITERIA_DRAFT.yaml").read_text(encoding="utf-8"))
+    A = yaml.safe_load((REPO / "docs/01_REQUIREMENTS/ACCEPTANCE_CRITERIA.yaml").read_text(encoding="utf-8"))
     reqs = {}
     for k, v in R["functional_requirements"].items():
         reqs[k] = {"id": k, "tipo": "RF", "titulo": v.get("title", ""), "desc": v.get("description", "")}
@@ -420,9 +433,9 @@ def build_trace():
                    "telas": v.get("screens", [])} for k, v in U["stories"].items()}
     crit = {k: v["criteria"] for k, v in C["stories"].items()}
     comp = {cid: {"id": cid, "us": c["story"], "regra": c["rule"], "texto": c["text"]} for cid, c in A["complementary_criteria"]["criteria"].items()}
-    mat = (PKG / "MATRIZ_RASTREABILIDADE_TECNICA.md").read_text()
+    mat = (PKG / "MATRIZ_RASTREABILIDADE_TECNICA.md").read_text(encoding="utf-8")
     _, rows = md_table(mat, "| US | Origem | Telas |")
-    proj = (PKG / "projeto.md").read_text()
+    proj = (PKG / "projeto.md").read_text(encoding="utf-8")
     _, ucrows = md_table(proj, "| Caso | Diagrama | RF/RNF | US |")
     uc_diag = {}
     uc_names = {}
@@ -477,9 +490,15 @@ TELAS = {"T01": "Login", "T02": "Cadastro de Conta", "T03": "Home / Visão Geral
 
 
 def build_proto():
-    proj = (PKG / "projeto.md").read_text()
+    proj = (PKG / "projeto.md").read_text(encoding="utf-8")
     _, rows = md_table(proj, "| Tela | US (índice, APROVADO) |")
     tela_us = {strip_md(r[0]): {"us": strip_md(r[1]), "casos": strip_md(r[3]), "notif": strip_md(r[4])} for r in rows}
+    if PUBLIC_EDITION:
+        return {
+            "publico": True,
+            "base": [{"cod": cod, "titulo": titulo, **tela_us.get(cod, {})} for cod, titulo in TELAS.items()],
+            "jornadas": [{"id": jid, "nome": name, "node": node} for jid, name, node, _ in JORNADAS],
+        }
     d = PKG / "img/prototipo/candidato-4p4"
     base, estados = [], defaultdict(list)
     for f in sorted(d.glob("*.png")):
@@ -487,7 +506,7 @@ def build_proto():
         name, node = stem.rsplit("_", 1)
         node = node.replace("-", ":")
         item = {"a": asset(str(f.relative_to(PKG)), prefer_svg=False), "arquivo": f.name, "node": node,
-                "figma": FIGMA.format(key="ljFSoPfNcvDgZtdR2sHmti", node=node.replace(":", "-"))}
+                "figma": FIGMA.format(key="", node=node.replace(":", "-"))}
         if re.match(r"^T\d\d$", name):
             item.update({"cod": name, "titulo": f"{name} — {TELAS[name]}", **tela_us.get(name, {})})
             base.append(item)
@@ -502,14 +521,14 @@ def build_proto():
     jornadas = []
     for jid, nome, node, ponto in JORNADAS:
         jornadas.append({"id": jid, "nome": nome, "ponto": ponto, "node": node,
-                         "figma": FIGMA.format(key="ljFSoPfNcvDgZtdR2sHmti", node=node.replace(":", "-")) + "&starting-point-node-id=" + node.replace(":", "%3A"),
+                         "figma": FIGMA.format(key="", node=node.replace(":", "-")) + "&starting-point-node-id=" + node.replace(":", "%3A"),
                          "estados": estados.get(jid, [])})
     return {"base": base, "jornadas": jornadas}
 
 
 # ----------------------------------------------------------------------------- dados: métricas
 def build_metrics():
-    M = json.loads((REPO / "acervo/08-metricas/METRICAS_CONSOLIDADAS_SEMESTRE.json").read_text())
+    M = json.loads((REPO / "acervo/08-metricas/METRICAS_CONSOLIDADAS_SEMESTRE.json").read_text(encoding="utf-8"))
     keep = {}
     keep["coleta"] = M["coleta"]
     keep["milestones"] = M["milestones"]
@@ -532,7 +551,7 @@ def build_metrics():
 
 # ----------------------------------------------------------------------------- CL-G interativo (reconstrução)
 def build_clg_svg():
-    D = json.loads((SRC / "data/clg_c_extraido.json").read_text())
+    D = json.loads((SRC / "data/clg_c_extraido.json").read_text(encoding="utf-8"))
     raw = D["multiplicidades_brutas"]
     # conferência semântica: multiplicidades iguais às do frame candidato
     m_ok = {"R01": ("UML R01 lado A", "UML R01 lado B"), "R02": ("UML R02 lado A", "UML R02 lado B"), "R03": ("UML R03 lado A", "UML R03 lado B"),
@@ -703,7 +722,7 @@ def build_catalog(spec_slugs):
                 aid = asset(ref)
                 hist.append({"label": label, "a": aid, "url": gh_url(ref), "name": Path(ref).name})
         it["historico"] = hist
-        if e.get("figma"):
+        if e.get("figma") and not PUBLIC_EDITION:
             it["figma_url"] = FIGMA.format(key=e["figma"][0], node=e["figma"][1].replace(":", "-"))
         sp = e.get("spec")
         it["spec_id"] = spec_slugs.get(sp)
@@ -716,7 +735,7 @@ def build_catalog(spec_slugs):
 
 # ----------------------------------------------------------------------------- montagem
 def main():
-    text = (PKG / "projeto.md").read_text()
+    text = (PKG / "projeto.md").read_text(encoding="utf-8")
     front, chapters = split_chapters(text)
     assert len(chapters) == 25 and [c["n"] for c in chapters] == list(range(1, 26)), [c["n"] for c in chapters]
     # identificação (antes do capítulo 1), sem o sumário (o portal tem navegação própria)
@@ -770,12 +789,12 @@ def main():
     chapters_html = "".join(
         f'<article class="chapter" id="cap-{c["n"]}" data-chapter="{c["n"]}" hidden>{c["html"]}'
         f'<nav class="pager" aria-label="Capítulos vizinhos"></nav></article>' for c in chapters)
-    tpl = (SRC / "template.html").read_text()
-    css = (SRC / "portal.css").read_text() + "\n" + HtmlFormatter(classprefix="hl-").get_style_defs(".hl") + "\n" + DARK_HL
+    tpl = (SRC / "template.html").read_text(encoding="utf-8")
+    css = (SRC / "portal.css").read_text(encoding="utf-8") + "\n" + HtmlFormatter(classprefix="hl-").get_style_defs(".hl") + "\n" + DARK_HL
     fonts = {n: base64.b64encode((SRC / "fonts" / f).read_bytes()).decode() for n, f in
              [("sans", "Geist-Variable.woff2"), ("mono", "GeistMono-Variable.woff2")]}
     css = css.replace("__FONT_SANS__", fonts["sans"]).replace("__FONT_MONO__", fonts["mono"])
-    js = (SRC / "portal.js").read_text()
+    js = (SRC / "portal.js").read_text(encoding="utf-8")
 
     def j(o):
         return json_embed(o)
@@ -790,7 +809,7 @@ def main():
     assert "https://fonts.googleapis" not in out
     DIST.mkdir(parents=True, exist_ok=True)
     dst = DIST / "rede-de-apoio-portal.html"
-    dst.write_text(out)
+    dst.write_text(out, encoding="utf-8", newline="\n")
     build_web(tpl, css, js, front_html, chapters_html, clg_svg, j(payload), j(search))
     n_svg = sum(1 for a in ASSETS.values() if a["z"])
     print(f"{dst} · {dst.stat().st_size/1e6:.1f} MB · capítulos {len(chapters)} · artefatos {len(catalog)} · "
@@ -826,6 +845,8 @@ def build_web(tpl, css, js, front_html, chapters_html, clg_svg, data_json, searc
     Os nomes dos arquivos levam o hash do conteúdo, o que permite cache imutável."""
     import shutil
     if WEB.exists():
+        if WEB.resolve() != PORTAL.resolve() / "web":
+            raise ValueError(f"Diretório gerado fora da pasta do portal: {WEB}")
         shutil.rmtree(WEB)
     (WEB / "assets").mkdir(parents=True)
     web_assets = {}
@@ -839,7 +860,7 @@ def build_web(tpl, css, js, front_html, chapters_html, clg_svg, data_json, searc
         m["u"] = "assets/" + name
         web_assets[aid] = m
     js_name = "app." + hashlib.sha256(js.encode()).hexdigest() + ".js"
-    (WEB / "assets" / js_name).write_text(js)
+    (WEB / "assets" / js_name).write_text(js, encoding="utf-8", newline="\n")
     assert tpl.count("<script>/*__JS__*/</script>") == 1
     out = (tpl.replace("/*__CSS__*/", css)
               .replace("<!--__FRONT__-->", front_html)
@@ -852,21 +873,21 @@ def build_web(tpl, css, js, front_html, chapters_html, clg_svg, data_json, searc
     # nenhum script executável inline na versão web (só blocos de dados JSON)
     for m in re.finditer(r"<script(?![^>]*\bsrc=)([^>]*)>", out):
         assert 'type="application/json"' in m.group(1), "script inline executável na versão web"
-    (WEB / "index.html").write_text(out)
+    (WEB / "index.html").write_text(out, encoding="utf-8", newline="\n")
     (WEB / "vercel.json").write_text(json.dumps(VERCEL_JSON, indent=2) + "\n")
     total = sum(f.stat().st_size for f in WEB.rglob("*") if f.is_file())
     print(f"{WEB} · index.html {(WEB / 'index.html').stat().st_size/1e6:.1f} MB · {len(web_assets)} arquivos em assets/ · total {total/1e6:.1f} MB")
 
 
 def _git_head() -> str:
-    head = (REPO / ".git/HEAD").read_text().strip()
+    head = (REPO / ".git/HEAD").read_text(encoding="utf-8").strip()
     if head.startswith("ref: "):
         ref = REPO / ".git" / head[5:]
         if ref.exists():
-            return ref.read_text().strip()[:12]
+            return ref.read_text(encoding="utf-8").strip()[:12]
         packed = (REPO / ".git/packed-refs")
         if packed.exists():
-            for l in packed.read_text().splitlines():
+            for l in packed.read_text(encoding="utf-8").splitlines():
                 if l.endswith(head[5:]):
                     return l.split()[0][:12]
     return head[:12]

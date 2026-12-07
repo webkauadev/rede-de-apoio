@@ -62,8 +62,8 @@ coverage:
 # Rodada 4P.2 (2026-11-30): critérios complementares CANDIDATOS, separados da baseline aprovada.
 # A baseline acima (125 critérios aprovados em US-001–US-036, P01/#73) não foi alterada.
 complementary_criteria:
-  status: candidate_user_authorized
-  authorization: "Autorização individual do usuário (Kauã Fernandes) em 2026-11-29 (D-02, D-08) e 2026-11-30 (DC-01); não é aprovação coletiva, validação da cliente nem homologação docente."
+  status: approved_by_team_for_m3
+  authorization: "A aprovação das decisões técnicas e funcionais da especificação final foi confirmada pelo responsável pelo projeto em nome da equipe."
   source: entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md
   baseline_unchanged: true
   criteria:

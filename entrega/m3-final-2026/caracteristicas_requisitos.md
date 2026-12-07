@@ -1,8 +1,8 @@
 # Características dos Requisitos — Rede de Apoio a Cuidadores de Idosos
 
 **Disciplina:** Fábrica de Software I — IFRO · **Entrega:** Milestone 3 (Final), 2026
-**Equipe:** David, Ruan, Henrique e Kauã Fernandes
-**Versão:** em elaboração, 2026-11-28 (Rodada 3B, reconciliada na Rodada 3B.1)
+**Equipe:** D.B., R.N., H.B. e K.F.
+**Versão:** análise de qualidade consolidada da Milestone 3. A matriz de entrada da Rodada 3B é preservada como fonte histórica.
 
 > **Análise documental, não homologação.** Este documento avalia como os requisitos canônicos estão **escritos e vinculados** nas fontes do repositório. Ele não testa o produto, não aprova requisitos e não substitui a validação da cliente ou do professor. Nenhum requisito, User Story ou critério de aceite foi alterado.
 
@@ -15,7 +15,7 @@
 5. [Matriz de qualidade dos 30 RF e 3 RNF](#5-matriz-de-qualidade-dos-30-rf-e-3-rnf)
 6. [Relação das 36 US com rastreabilidade e verificabilidade](#6-relação-das-36-us-com-rastreabilidade-e-verificabilidade)
 7. [Ressalvas e ambiguidades identificadas](#7-ressalvas-e-ambiguidades-identificadas)
-8. [Pendências de priorização e estabilidade](#8-pendências-de-priorização-e-estabilidade)
+8. [Prioridade e estabilidade](#8-prioridade-e-estabilidade)
 9. [Recomendações de revisão humana](#9-recomendações-de-revisão-humana)
 10. [Conclusão limitada às evidências](#10-conclusão-limitada-às-evidências)
 
@@ -37,7 +37,7 @@ Avaliar a qualidade documental dos requisitos do projeto segundo as oito caracte
 - [ACCEPTANCE_CRITERIA_DRAFT.yaml](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/01_REQUIREMENTS/ACCEPTANCE_CRITERIA_DRAFT.yaml): textos dos critérios. É o snapshot `8cdb03f` apontado pela aprovação; o conteúdo atual é idêntico.
 - Na reconciliação da Rodada 3B.1, para conferir ressalvas já decididas: [NOTIFICATIONS_RULES.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/02_BUSINESS_RULES/NOTIFICATIONS_RULES.md#deliberação-homologada-v1--n02-com-plantões-simultâneos-db-030), [BUSINESS_RULES.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/02_BUSINESS_RULES/BUSINESS_RULES.md#ratificação-operacional-da-v1--2026-10-09) e [DECISOES_V1_HOMOLOGADAS.md](https://github.com/webkauadev/rede-de-apoio/blob/51bb001d925aa1962a56772caf6618a6a05d48f1/docs/10_IMPLEMENTACAO/DECISOES_V1_HOMOLOGADAS.md). As decisões V1 foram homologadas pelo solicitante em 2026-10-09; isso é autorização interna, não homologação acadêmica.
 
-**Referência conceitual:** as oito características seguem o modelo de documentação fornecido pela equipe, que adota as boas práticas da IEEE 830-1998 para especificação de requisitos. O modelo não está versionado neste repositório.
+**Referência conceitual:** as oito características seguem o modelo de documentação fornecido pela equipe, que adota as boas práticas da IEEE 830-1998 para especificação de requisitos. A referência foi conferida na reprodução textual publicada em ca398d5.
 
 **Método:**
 
@@ -49,7 +49,7 @@ Avaliar a qualidade documental dos requisitos do projeto segundo as oito caracte
 |---|---|---|
 | VD | `VERIFICADO DOCUMENTALMENTE` | A propriedade pode ser constatada nas fontes versionadas. Não significa teste nem aprovação. |
 | RI | `RESSALVA IDENTIFICADA` | Há um ponto concreto de dúvida, descrito na [seção 7](#7-ressalvas-e-ambiguidades-identificadas). |
-| PE | `PENDENTE DE EVIDÊNCIA` | A propriedade depende de evidência ou decisão humana inexistente nas fontes. |
+| PE | Evidência não localizada na avaliação histórica | Código preservado para interpretar a matriz de entrada. O tratamento posterior está na seção 9. |
 | NA | `NÃO APLICÁVEL — JUSTIFICADO` | A característica não se aplica ao item, com justificativa. |
 
 **Limite:** critérios de aceite existentes são evidência de **especificação** verificável, não de testes executados.
@@ -58,11 +58,11 @@ Avaliar a qualidade documental dos requisitos do projeto segundo as oito caracte
 
 | Característica | Definição adotada | Como foi avaliada aqui |
 |---|---|---|
-| Correção | O requisito expressa uma necessidade real da cliente e dos usuários. | Não pode ser constatada só por documentos: depende da validação com a cliente. Por isso é **PE** em todos os itens. |
+| Correção | O requisito expressa uma necessidade real da cliente e dos usuários. | A conversa de validação foi declarada pelo solicitante no capítulo 11. A matriz histórica usa PE para a falta de evidência individual por requisito. |
 | Precisão | O texto tem uma única interpretação. | Leitura dirigida em busca de termos amplos sem definição no próprio requisito ou nos critérios. |
 | Completude | O item tem as informações necessárias para ser entendido e verificado. | Presença de descrição, issue, responsável, status e US com critérios (ou transversalidade justificada); cobertura dos elementos da descrição pelos critérios. |
 | Consistência | O item não contradiz outros requisitos, histórias ou decisões registradas. | Comparação entre descrição, enunciados e critérios das US vinculadas, e com as decisões V1 citadas no [capítulo 4 do projeto](projeto.md#4-concepção-do-sistema). |
-| Priorização | O item tem importância relativa definida. | As fontes não registram prioridade. Por isso é **PE** em todos os itens (D8). |
+| Priorização | O item tem importância relativa definida. | Os índices canônicos não fixam prioridade e estabilidade. A classificação técnica existente, autorizada para preparação por D-12, está na seção 8.1 e nas tabelas dos capítulos 11–12. |
 | Verificabilidade | Existe forma objetiva de confirmar o atendimento. | Comportamento observável e critérios de aceite aprovados associados. |
 | Modificabilidade | O item pode ser alterado de forma localizada, sem ambiguidade de versão. | Identificador único, uma entrada canônica no YAML e uma issue própria. |
 | Rastreabilidade | Há vínculos nos dois sentidos com a origem e com os artefatos derivados. | Verificação automática requisito ↔ US ↔ critérios ↔ telas. |
@@ -86,7 +86,9 @@ Resultado das verificações automáticas sobre as fontes canônicas:
 
 ## 5. Matriz de qualidade dos 30 RF e 3 RNF
 
-Legenda: **VD** verificado documentalmente · **RI** ressalva identificada (código da [seção 7](#7-ressalvas-e-ambiguidades-identificadas)) · **PE** pendente de evidência · **NA** não aplicável — justificado. Critérios contados pelas US vinculadas.
+A tabela preserva a avaliação de entrada. As interpretações e deliberações posteriores constam da seção 7.3 e da síntese atual da seção 9. Um código RI ou PE no registro histórico não reabre uma decisão tratada depois.
+
+Legenda: **VD** verificado documentalmente · **RI** ressalva identificada (código da [seção 7](#7-ressalvas-e-ambiguidades-identificadas)) · **PE** evidência não localizada na avaliação histórica · **NA** não aplicável — justificado. Critérios contados pelas US vinculadas.
 
 | Req. | Correção | Precisão | Completude | Consistência | Priorização | Verificabilidade | Modificabilidade | Rastreabilidade | US / critérios |
 |---|---|---|---|---|---|---|---|---|---|
@@ -126,8 +128,8 @@ Legenda: **VD** verificado documentalmente · **RI** ressalva identificada (cód
 
 **Justificativas comuns:**
 
-- **Correção — PE (todos):** o status canônico registra a aceitação do requisito no GitHub, mas não comprova que ele corresponde à necessidade da cliente. Isso exige validação com a cliente Giulia, ainda não registrada.
-- **Priorização — PE (todos):** nenhuma prioridade está registrada nas fontes ([seção 8](#8-pendências-de-priorização-e-estabilidade), D8).
+- **Correção — registro histórico:** PE indicava ausência de evidência individual na Rodada 3B. O solicitante declarou a validação do conjunto em conversa com a cliente, registrada no capítulo 11. A declaração não atribui concordância individual a cada requisito.
+- **Priorização — registro histórico:** PE descrevia a situação anterior a D-12. A seção 8.1 registra as 33 classificações técnicas de prioridade e estabilidade.
 - **Completude — VD:** cada item tem descrição, issue, responsável e status. Os não transversais têm US com critérios aprovados; RF13 e RNF03 justificam a ausência de US própria pela transversalidade declarada no próprio texto.
 - **Modificabilidade — VD (todos):** identificador único, entrada própria no YAML e issue própria. Há cópias derivadas (issues, `projeto.md`), o que exige propagar qualquer alteração futura a partir do YAML canônico.
 - **Rastreabilidade — VD (todos):** vínculos bidirecionais confirmados; os transversais são rastreados pelas referências do snapshot dos critérios, sem virar origem.
@@ -182,15 +184,17 @@ Rastreabilidade: origem única válida, issue e critérios aprovados. Telas: cam
 
 - 36/36 US com origem única e critérios aprovados.
 - 34/36 US com tela registrada.
-- Vínculos pendentes: US-012 e US-013, sem tela no índice. **Nenhum vínculo foi inferido.**
+- As US-012 e US-013 ficam sem tela no índice original. O vínculo documentado a T04 e às ações E06/E07 vem da matriz de rastreabilidade, com a procedência indicada no [capítulo 22](projeto.md#22-matrizes-de-rastreabilidade).
 
 ## 7. Ressalvas e ambiguidades identificadas
 
-Cada ressalva cita o texto que a motiva, explica a dúvida e sugere o que esclarecer. **Nenhum requisito ou critério foi modificado.** As ressalvas são pontos de revisão, não defeitos confirmados.
+A seção 7.1 preserva as perguntas levantadas na análise original. As seções 7.2 e 7.3 registram as decisões e interpretações aplicáveis, mantendo os enunciados aprovados.
 
-### 7.1 Ressalvas em aberto
+<a id="71-ressalvas-em-aberto"></a>
 
-| Código | Itens | Base textual | Dúvida concreta | O que esclarecer |
+### 7.1 Registro histórico das ressalvas
+
+| Código | Itens | Base textual | Dúvida na rodada | Esclarecimento buscado na rodada |
 |---|---|---|---|---|
 | Q01 | RF01 | RF01 permite o cadastro de conta "para usuários autorizados", e os critérios de US-001 repetem "usuário autorizado". | O requisito não diz quem ou o que autoriza um usuário a se cadastrar antes de existir conta. | Indicar a fonte da autorização (por exemplo, a decisão V1 sobre convites, se aplicável) por referência explícita. |
 | Q02 | RF09 | RF09 fala em troca "entre usuários elegíveis"; US-012 tem como ator "usuário vinculado" e US-013 "usuário envolvido". A natureza da troca já está decidida (ver Q02-N abaixo). | Os critérios de elegibilidade não estão definidos no requisito nem nas fontes consultadas nesta rodada: quem pode solicitar a troca e quem pode assumir a responsabilidade do plantão. DB-006 decide a natureza e o controle de versão, não a elegibilidade. A matriz de permissões não foi consultada. | Indicar, por referência à matriz de permissões ou a uma decisão registrada, quem pode solicitar a troca e quem pode ser o novo responsável. |
@@ -203,7 +207,7 @@ Cada ressalva cita o texto que a motiva, explica a dúvida e sugere o que esclar
 
 ### 7.2 Dúvidas esclarecidas por decisões técnicas já registradas
 
-Os pontos abaixo foram levantados na Rodada 3B e reconciliados na Rodada 3B.1 com decisões V1 já registradas no repositório. Os identificadores ficam como **referência histórica** e não são pendências em aberto. Os textos de RF, US e critérios continuam inalterados.
+Os pontos abaixo foram levantados na Rodada 3B e reconciliados na Rodada 3B.1 com decisões V1 já registradas no repositório. Os identificadores preservam a referência histórica às dúvidas esclarecidas pelas decisões citadas. Os textos de RF, US e critérios continuam inalterados.
 
 | Código | Itens | Dúvida original (Rodada 3B) | Decisão registrada | Efeito na classificação |
 |---|---|---|---|---|
@@ -212,20 +216,20 @@ Os pontos abaixo foram levantados na Rodada 3B e reconciliados na Rodada 3B.1 co
 
 **Observação (não é ressalva de qualidade):** quatro US têm responsável diferente do responsável pelo seu requisito de origem:
 
-- RF07 (Ruan) → US-010 (Henrique)
-- RF11 (David) → US-015 (Kauã)
-- RF12 (David) → US-016 (Henrique)
-- RF19 (Ruan) → US-022 (Henrique)
+- RF07 (R.N.) → US-010 (H.B.)
+- RF11 (D.B.) → US-015 (K.F.)
+- RF12 (D.B.) → US-016 (H.B.)
+- RF19 (R.N.) → US-022 (H.B.)
 
-As duas atribuições estão registradas separadamente nas fontes e foram mantidas. Cabe à equipe confirmar se a divisão é intencional.
+As fontes registram cada atribuição separadamente. A diferença, por si só, não indica conflito de responsabilidade.
 
 ### 7.3 Interpretações registradas (decisão D-10, Rodada 4P)
 
-O usuário autorizou **manter os enunciados aprovados** e registrar as interpretações abaixo ([DECISOES_E_REGRAS_CANDIDATAS_M3.md](DECISOES_E_REGRAS_CANDIDATAS_M3.md#2-decisões-d-01d-19)). Nenhum texto canônico foi alterado. Q02 (elegibilidade da troca) foi decidida por D-08 (regra candidata RC-07).
+O usuário autorizou **manter os enunciados aprovados** e registrar as interpretações abaixo ([DECISOES_E_REGRAS_CANDIDATAS_M3.md](DECISOES_E_REGRAS_CANDIDATAS_M3.md#2-decisões-d-01d-19)). Nenhum texto canônico foi alterado. Q02 (elegibilidade da troca) foi decidida por D-08 (regra aprovada RC-07).
 
 | Ressalva | Interpretação registrada | Fundamento |
 |---|---|---|
-| Q01 (RF01) | A autorização para o cadastro vem dos fluxos de convite e habilitação definidos nas decisões V1 (DB-016, DB-017); RF01 não cria cadastro aberto | DB-016, DB-017; tabelas `convite_cadastro_cuidador` e `habilitacao_acesso_idoso` |
+| Q01 (RF01) | Convite individual para o cuidador conforme DEC-AUTH-001. Para a Pessoa Idosa, habilitação conforme DB-017 | [DEC-AUTH-001](https://github.com/webkauadev/rede-de-apoio/issues/37#issuecomment-6092864135), DB-016 e DB-017; tabelas `convite_cadastro_cuidador` e `habilitacao_acesso_idoso` |
 | Q03 (RF13, RNF03) | "Relevante" corresponde às operações listadas nas regras de auditoria (RN-008) e às operações das US que citam RF13 e RNF03 | RN-008; `AUDIT_RULES.md`; DB-024, DB-038 |
 | Q04 (RF16) | O executor da administração é opcional (aplica-se quando quem administrou difere de quem registrou), e o horário real é `realizadaEm`, distinto de `registradaEm` | `fk_administracao_executor` anulável; CL-03 C-C07; DB-011 |
 | Q06 (RF24) | "Rapidamente" é diretriz de design (acesso direto a T15), não critério mensurável | US-028; T15 |
@@ -233,9 +237,11 @@ O usuário autorizou **manter os enunciados aprovados** e registrar as interpret
 | Q08 (RF29) | Na V1, só o Familiar Principal consulta T17; "conforme permissão" não amplia o acesso | US-033 (ator); matriz de permissões (T17); O-28 |
 | Q09 (US-020, US-029) | O campo `screens` lista as superfícies onde a história ocorre, não os destinos de navegação | Índice de US; regra de N03 |
 
-## 8. Pendências de priorização e estabilidade
+<a id="8-pendências-de-priorização-e-estabilidade"></a>
 
-**Pendência D8:** os requisitos canônicos não têm prioridade nem estabilidade atribuídas. A decisão de preparar a classificação (MoSCoW e estabilidade em dimensões separadas) foi tomada por Kauã na Rodada 4P (D-12). A classificação técnica preliminar está na [seção 8.1](#81-classificação-técnica-preliminar-decisão-d-12-rodada-4p); a validação continua pendente.
+## 8. Prioridade e estabilidade
+
+**Registro D8:** K.F. autorizou na Rodada 4P a classificação D-12, que registra prioridade MoSCoW e estabilidade dos 33 requisitos em dimensões separadas. A [seção 8.1](#81-classificação-técnica-decisão-d-12-rodada-4p) contém a classificação técnica. Os índices canônicos preservam seus campos originais.
 
 **Escalas recomendadas pelo modelo acadêmico:**
 
@@ -251,17 +257,11 @@ O usuário autorizou **manter os enunciados aprovados** e registrar as interpret
 | Média | Pode mudar com o refinamento do projeto. |
 | Baixa | Depende de decisões ainda abertas ou de validação externa. |
 
-**Método proposto para futura classificação pela equipe:**
+<a id="81-classificação-técnica-preliminar-decisão-d-12-rodada-4p"></a>
 
-1. Validar o conjunto RF/RNF com a cliente (Giulia), registrando a data e a forma da validação.
-2. Classificar a prioridade usando critérios explícitos: dependência funcional (por exemplo, autenticação e rede como pré-requisitos), risco de segurança e privacidade (RNF01–RNF03) e valor declarado pela cliente.
-3. Classificar a estabilidade usando as ressalvas da [seção 7](#7-ressalvas-e-ambiguidades-identificadas) e as decisões ainda abertas: itens com ressalva tendem a ter estabilidade menor até serem esclarecidos.
-4. Registrar a decisão em issue do GitHub e, só depois, acrescentar os campos ao `REQUIREMENTS_INDEX.yaml` por PR próprio, com revisão humana.
-5. Propagar a classificação para o `projeto.md` a partir da fonte canônica.
+### 8.1 Classificação técnica (decisão D-12, Rodada 4P)
 
-### 8.1 Classificação técnica preliminar (decisão D-12, Rodada 4P)
-
-> **Proposta técnica dos agentes, não acordada.** O usuário autorizou preparar a classificação (D-12). Ela **não** representa prioridade acordada pela equipe nem pela cliente, e a validação continua pendente (L11). Os índices canônicos não foram alterados.
+> **Classificação técnica D-12.** O solicitante autorizou a classificação dos 33 requisitos em prioridade e estabilidade. A validação do conjunto de requisitos com a cliente está relatada no capítulo 11. A classificação é uma referência técnica com autoridade distinta dos índices canônicos.
 
 **Critérios:**
 - **Prioridade (MoSCoW):**
@@ -272,20 +272,20 @@ O usuário autorizou **manter os enunciados aprovados** e registrar as interpret
   - Correspondência com a escala acima: Must ≈ Essencial, Should ≈ Condicional, Could ≈ Opcional.
 - **Estabilidade:**
   - **Alta** = sem ressalva aberta e sustentada por decisão homologada;
-  - **Média** = interpretação registrada ou permissão pendente;
-  - **Baixa** = regras ou critérios candidatos ainda sem aprovação coletiva (integrados só na branch do PR #140).
+  - **Média** = interpretação registrada ou dependência de decisão sobre permissão na análise da Rodada 4P;
+  - **Baixa** = grau atribuído pela análise D-12 na Rodada 4P quando o item dependia de deliberação ou de regras complementares.
 
-| ID | Requisito | Prioridade proposta | Justificativa | Estabilidade proposta | Justificativa |
+| ID | Requisito | Prioridade técnica | Justificativa | Estabilidade técnica | Justificativa |
 |---|---|---|---|---|---|
 | RF01 | Cadastrar conta de acesso | Must | Pré-requisito de qualquer uso autenticado | Média | Q01 (interpretação registrada) |
 | RF02 | Autenticar-se | Must | Pré-requisito de acesso e de RNF01 | Alta | Sem ressalva; DB-016 |
 | RF03 | Manter perfil da pessoa idosa | Must | A rede existe em torno do perfil (DB-001, DB-002) | Alta | Decisões homologadas |
 | RF04 | Vincular/desvincular membros | Must | Núcleo do cuidado compartilhado | Alta | DB-003, DB-027, DB-028 |
 | RF05 | Gerenciar papéis acumuláveis e permissões | Must | Define o acesso efetivo (RN-001, RN-002) | Média | Matriz por operação candidata (D-07; DC-02, DC-03) |
-| RF06 | Gerenciar plantões | Must | Núcleo da organização do cuidado | Média | DC-01 (operações sobre plantão encerrado) pendente |
+| RF06 | Gerenciar plantões | Must | Núcleo da organização do cuidado | Média | DC-01 decidida: bloqueio temporal e invalidação da troca pendente |
 | RF07 | Consultar calendário e histórico diário | Must | Superfície principal de acompanhamento (T04, T05) | Alta | Sem ressalva |
 | RF08 | Atribuir plantonista | Must | Define o Plantonista Atual | Alta | US-011 CA3–CA4 |
-| RF09 | Solicitar/registrar troca de plantão | Should | Há alternativa (reatribuição pelo Principal, RF08) | Baixa | Critérios candidatos CC-01 a CC-03 e V1.1 (MIG-01) integrados na branch, sem aprovação coletiva |
+| RF09 | Solicitar/registrar troca de plantão | Should | Há alternativa (reatribuição pelo Principal, RF08) | Baixa | CC-01 a CC-03 e MIG-01 integram a especificação aprovada. A classificação D-12 conserva o grau de estabilidade atribuído na Rodada 4P |
 | RF10 | Notificar eventos de plantão | Should | Complementa RF06/RF08; feedback transitório | Alta | DB-014 |
 | RF11 | Registrar diário | Must | Registro central do cuidado | Média | DC-02 (Profissional e DIARIO) |
 | RF12 | Consultar histórico | Must | Acompanhamento e continuidade do cuidado | Alta | Sem ressalva |
@@ -315,20 +315,24 @@ O usuário autorizou **manter os enunciados aprovados** e registrar as interpret
 - **Prioridade:** Must 16 · Should 12 · Could 5 · Won't 0.
 - **Estabilidade:** Alta 18 · Média 14 · Baixa 1.
 
-## 9. Recomendações de revisão humana
+<a id="9-recomendações-de-revisão-humana"></a>
 
-| # | Recomendação | Responsável sugerido |
-|---|---|---|
-| 1 | Validar o conjunto de requisitos com a cliente (correção). | Equipe, com a cliente Giulia |
-| 2 | Decidir sobre prioridade e estabilidade (D8). | Kauã |
-| 3 | Responder às ressalvas em aberto Q01, Q02 (elegibilidade), Q03, Q04, Q06, Q07 e Q08, mantendo o texto aprovado ou abrindo decisão explícita no GitHub para alterá-lo. Q05 e Q02-N já foram esclarecidas por DB-030 e DB-006 e não exigem nova decisão. | Responsáveis pelos requisitos |
-| 4 | Definir a semântica do campo `screens` (Q09) e decidir como registrar US-012/US-013 (que têm `E06`/`E07`). | Equipe |
-| 5 | Confirmar a divisão de responsáveis entre RF e US nos quatro casos listados na [seção 7](#7-ressalvas-e-ambiguidades-identificadas). | Equipe |
-| 6 | Revisar esta análise antes de usá-la como base da apresentação. | Revisor indicado pela equipe |
+## 9. Conferência final das oito características
+
+| Característica | Evidência e resultado |
+|---|---|
+| Correção | RFP e escopo canônico rastreados. A declaração de validação do conjunto está no capítulo 11. Aceite individual e avaliação institucional não foram inferidos. |
+| Precisão | Q01 e Q05 referenciam DEC-AUTH-001 e DB-030. D-08, DB-006 e D-10 resolvem ou delimitam as interpretações registradas. Em RF24, acesso direto a T15 é diretriz de design sem tempo máximo aprovado. |
+| Completude | 30 RF, 3 RNF, 36 US e 125 critérios aprovados. Três complementares têm classificação própria. RF13 e RNF03 têm tratamento transversal. |
+| Consistência | Autor e executor permanecem distintos. N02, acesso de Pessoa Idosa, plantões, auditoria e correções seguem as decisões identificadas no documento. |
+| Priorização | Todos os 33 itens remetem à classificação técnica D-12, com MoSCoW e estabilidade explicitados nas tabelas dos capítulos 11–12. A classificação não foi promovida aos índices canônicos. |
+| Verificabilidade | Critérios aprovados e regras fornecem condições observáveis. Para requisitos transversais, a evidência vem das operações relacionadas. A existência de critérios não comprova execução de testes do produto. |
+| Modificabilidade | Um identificador e registro canônico por requisito, especificação localizada e matriz com referências cruzadas. A nomenclatura do exemplo DoaÍ não foi aplicada aos IDs do projeto. |
+| Rastreabilidade | Origem única das 36 histórias, ligação com critérios e associação com casos, notas, telas, regras e modelagem quando pertinente. E06/E07 documentam o contexto T04 de US-012/013 sem alterar o índice canônico. |
 
 ## 10. Conclusão limitada às evidências
 
 - **Estrutura documental:** os 33 requisitos e as 36 User Stories têm identificadores únicos, issue própria e status registrado. A rastreabilidade requisito ↔ US é bidirecional e sem divergência. Cada US tem exatamente uma origem e critérios de aceite aprovados (125 no total).
-- **Ressalvas:** 8 requisitos têm ressalvas **em aberto** de precisão, completude, consistência (somente RF29, Q08) ou verificabilidade (Q01–Q04 e Q06–Q08), e as US-020 e US-029 têm uma ressalva sobre o campo `screens` (Q09). Duas dúvidas da Rodada 3B (Q05 e a natureza da troca em Q02) já tinham **decisões técnicas registradas** (DB-030 e DB-006) e foram reconciliadas na Rodada 3B.1. Nenhuma foi tratada como defeito confirmado, e nenhuma justifica alterar o texto aprovado sem decisão da equipe.
-- **Fora do que os documentos podem demonstrar:** a correção (validação com a cliente), a priorização e a estabilidade (D8) e qualquer resultado de teste.
+- **Ressalvas:** o histórico da seção 7 e a síntese da seção 9 identificam os pontos tratados e a autoridade de cada deliberação.
+- **Fora do que os documentos podem demonstrar:** a validação independente de cada requisito, a homologação da classificação D-12 e a execução de testes do produto.
 - **Limite:** esta análise **não** é aprovação, teste nem homologação dos requisitos ou do produto.

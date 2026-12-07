@@ -116,7 +116,7 @@ Regras:
 
 ## Ratificação operacional da V1 — 2026-10-09
 
-**Autorização explícita do solicitante para decidir e homologar as alternativas pendentes.** Registro completo com 38 ADRs: [DECISOES_V1_HOMOLOGADAS.md](../10_IMPLEMENTACAO/DECISOES_V1_HOMOLOGADAS.md). Este adendo não remove nem altera os critérios aprovados P01/#73.
+**Autorização explícita do solicitante para decidir e homologar as alternativas pendentes.** Registro completo com 38 ADRs: DECISOES_V1_HOMOLOGADAS.md. Este adendo não remove nem altera os critérios aprovados P01/#73.
 
 - **Pessoa Idosa ↔ Rede:** uma rede por perfil na V1; perfil pode existir antes da rede. A constituição da rede com **um Familiar Principal e ao menos um Profissional** ocorre de modo **atômico**, sem estado operacional incompleto; se falhar, rollback.
 - **Participação:** desvínculo revoga futuro acesso e papéis; reingresso exige novo episódio/concessão, preservando histórico. Não desvincular último Principal/Profissional sem substituição atômica. Pendências futuras de plantões/tarefas são resolvidas expressamente antes da saída; sem atribuição silenciosa.
@@ -132,11 +132,13 @@ Regras:
 
 ## Exceção controlada de constituição inicial — US-003/RN-001
 
-O cadastro T12 no **bootstrap** pode ser iniciado por cuidador autenticado que será o primeiro Principal, mesmo antes do vínculo operacional existir. Esse cadastro não concede papel nem leitura de cuidado; o Principal efetivo só surge na transação que cria a rede juntamente com ao menos um Profissional. Perfil sem rede não é rede operacional. Ver [decisão B3](../10_IMPLEMENTACAO/DECISOES_V1_HOMOLOGADAS.md).
+O cadastro T12 no **bootstrap** pode ser iniciado por cuidador autenticado que será o primeiro Principal, mesmo antes do vínculo operacional existir. Esse cadastro não concede papel nem leitura de cuidado; o Principal efetivo só surge na transação que cria a rede juntamente com ao menos um Profissional. Perfil sem rede não é rede operacional. Ver decisão B3.
 
-## Regras candidatas integradas — trocas, plantões, tarefas e idempotência (Rodada 4P.2)
+<a id="regras-candidatas-integradas--trocas-plantões-tarefas-e-idempotência-rodada-4p2"></a>
 
-> **Integração candidata — Rodada 4P.2 (2026-11-30).** Conteúdo integrado na branch `docs/m3-documentacao-base-20261128` (PR #140, Draft) a partir das decisões D-01–D-19 e DC-01–DC-03 e das regras RC-01–RC-07, **autorizadas individualmente pelo usuário (Kauã Fernandes)**. **Não** é aprovação coletiva da equipe, validação da cliente nem homologação docente; a baseline aprovada acima permanece inalterada. Origem e justificativa: [`entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md`](../../entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md).
+## Regras aprovadas — trocas, plantões, tarefas e idempotência (Rodada 4P.2)
+
+> **Especificação acadêmica da M3.** A aprovação das decisões técnicas e funcionais da especificação final foi confirmada pelo responsável pelo projeto em nome da equipe. A homologação docente, a avaliação institucional da cliente e a situação do PR #140 têm registros próprios. A baseline anterior conserva seu conteúdo. Origem e justificativa: [`entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md`](../../entrega/m3-final-2026/DECISOES_E_REGRAS_CANDIDATAS_M3.md).
 
 | ID | Regra integrada (candidata) | Origem |
 |---|---|---|

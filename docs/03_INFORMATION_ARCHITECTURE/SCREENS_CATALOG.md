@@ -2,7 +2,7 @@
 
 Última auditoria conjunta GitHub + Figma: **2026-09-16** (reauditoria completa; a versão anterior deste arquivo, de 2026-09-13, ficou defasada em relação à consolidação do `Fluxo Final`, ao padrão de Bottom Sheet e às decisões P01–P06/RF30/US-036 aprovadas em 2026-09-14/15).
 
-Este catálogo explica **o que cada T## significa, como a tela se comporta hoje, quais estados existem no Figma canônico e o que já foi resolvido**. A fonte de comportamento funcional é RF/RNF/US e as regras de negócio do GitHub. O Figma documenta o visual/wiring vigente na página `Fluxo Final` (`5926:1014`, file `tcyj2fkTXei2CJbqaRxqCp`); owner pages (`david`, `rhuan`, `henrique`, `kaua`) permanecem como histórico/fonte de migração e não são mais base de implementação.
+Este catálogo explica **o que cada T## significa, como a tela se comporta hoje, quais estados existem no Figma canônico e o que já foi resolvido**. A fonte de comportamento funcional é RF/RNF/US e as regras de negócio do GitHub. O Figma documenta o visual/wiring vigente na página `Fluxo Final` (`5926:1014`, file `arquivo institucional`); owner pages (`D.B.`, `R.N.`, `H.B.`, `K.F.`) permanecem como histórico/fonte de migração e não são mais base de implementação.
 
 ## Regras de leitura
 
@@ -14,7 +14,7 @@ Este catálogo explica **o que cada T## significa, como a tela se comporta hoje,
 - FI-001–FI-008 (Issue #84) estão **resolvidos/superados** no `Fluxo Final`; preservados apenas como histórico em `docs/05_FIGMA/PROTOTYPE_INTEGRITY.yaml`.
 
 ## T01 — Login
-**Responsável:** David · **US:** US-002 (+ autenticação compartilhada com US-036) · **Origem:** RF02
+**Responsável:** D.B. · **US:** US-002 (+ autenticação compartilhada com US-036) · **Origem:** RF02
 
 Autentica uma conta válida, incluindo a Pessoa Idosa com conta própria (RF30/US-036).
 
@@ -23,7 +23,7 @@ Autentica uma conta válida, incluindo a Pessoa Idosa com conta própria (RF30/U
 **Wiring:** Entrar → Loading → T03; Criar conta → T02.
 
 ## T02 — Cadastro de Conta
-**Responsável:** David · **US:** US-001 (+ ativação compartilhada com US-036) · **Origem:** RF01
+**Responsável:** D.B. · **US:** US-001 (+ ativação compartilhada com US-036) · **Origem:** RF01
 
 Cria a conta de acesso. Para a Pessoa Idosa, a senha é definida pelo próprio titular e a conta é vinculada ao próprio perfil (RF30).
 
@@ -32,7 +32,7 @@ Cria a conta de acesso. Para a Pessoa Idosa, a senha é definida pelo próprio t
 **Wiring:** ação primária → Loading; "Entrar" retorna a T01.
 
 ## T03 — Home / Visão Geral do Cuidado
-**Responsável:** Rhuan · **US:** US-009, US-020, US-029, US-030 · **Origens:** RF07, RF17, RF25, RF26
+**Responsável:** R.N. · **US:** US-009, US-020, US-029, US-030 · **Origens:** RF07, RF17, RF25, RF26
 
 Resumo operacional pós-autenticação.
 
@@ -43,7 +43,7 @@ Resumo operacional pós-autenticação.
 **P04/#76 (resolvido):** N02/N03/N04 usam feedback transitório global (Snackbar/Sonner) no AppShell, não uma Central de Notificações. N02 → T05; N03 → T05/T07; N04 → T05, com resumo possível em T03; N01 → T04.
 
 ## T04 — Calendário de Cuidados
-**Responsável:** Rhuan · **US:** US-008, US-009, US-011, US-012, US-013, US-014 · **RF:** RF06–RF10
+**Responsável:** R.N. · **US:** US-008, US-009, US-011, US-012, US-013, US-014 · **RF:** RF06–RF10
 
 Organiza e consulta a escala de cuidado/plantões. "Plantonista Atual" é condição temporária, nunca perfil.
 
@@ -54,7 +54,7 @@ Organiza e consulta a escala de cuidado/plantões. "Plantonista Atual" é condi�
 **Correção estrutural aplicada (2026-09-15):** viewport `5926:1263` com `clipsContent=true` e `overflowDirection=VERTICAL` — o bug de conteúdo invadindo o header foi corrigido.
 
 ## T05 — Detalhamento do Dia
-**Responsável:** Henrique · **US principal:** US-010 · **Contexto:** US-019, US-020, US-021, US-023, US-025, US-030, US-034
+**Responsável:** H.B. · **US principal:** US-010 · **Contexto:** US-019, US-020, US-021, US-023, US-025, US-030, US-034
 
 Consolida o planejado e o registrado em um dia.
 
@@ -63,7 +63,7 @@ Consolida o planejado e o registrado em um dia.
 "Atrasado" só se aplica a ação programada após 15 min sem registro. "Corrigido" preserva o original (RN-006/P03).
 
 ## T06 — Diário de Cuidados
-**Responsável:** Kauã · **US:** US-015, US-021, US-027 · **RF:** RF11, RF18, RF23
+**Responsável:** K.F. · **US:** US-015, US-021, US-027 · **RF:** RF11, RF18, RF23
 
 Linha cronológica de ocorrências/registros de cuidado. Novo registro preserva autoria e data/hora; correções não sobrescrevem o original.
 
@@ -81,7 +81,7 @@ Linha cronológica de ocorrências/registros de cuidado. Novo registro preserva 
 **Correção permitida (P03):** pode corrigir quem possuir permissão efetiva para produzir o mesmo tipo de registro.
 
 ## T07 — Histórico de Cuidados
-**Responsável:** Henrique · **US:** US-016, US-032, US-034 · **Origem:** RF12, RF28, RNF02
+**Responsável:** H.B. · **US:** US-016, US-032, US-034 · **Origem:** RF12, RF28, RNF02
 
 Consulta o histórico preservado, abre detalhes, permite correção vinculada e exportação CSV contextual.
 
@@ -90,7 +90,7 @@ Consulta o histórico preservado, abre detalhes, permite correção vinculada e 
 **P03/#75 (resolvido):** correção exige permissão efetiva para produzir o mesmo tipo de registro. **P05/#77 (resolvido):** exportação CSV é exclusiva do Familiar Principal na primeira versão, contextual em T07 e auditada.
 
 ## T08 — Medicamentos
-**Responsável:** Henrique · **US:** US-017–US-020 · **RF:** RF14–RF17
+**Responsável:** H.B. · **US:** US-017–US-020 · **RF:** RF14–RF17
 
 Consulta e cadastra medicamentos/rotina.
 
@@ -103,10 +103,10 @@ Consulta e cadastra medicamentos/rotina.
 
 **Legado preservado:** `5926:34250`, `5926:34279`, `5926:34309`, `5926:34339` (cadastro e três variações de erro full-page), renomeados `[LEGACY PROTO STATE] ... SUPERSEDED BY BOTTOM SHEET`.
 
-**FI-001 (histórico, #84 — resolvido):** o antigo hotspot do Empty que apontava para o frame `LEGADO — [Henrique] T08 — Medicamentos (Lista)` (`5048:644`) não existe mais como destino no `Fluxo Final`.
+**FI-001 (histórico, #84 — resolvido):** o antigo hotspot do Empty que apontava para o frame `LEGADO — [H.B.] T08 — Medicamentos (Lista)` (`5048:644`) não existe mais como destino no `Fluxo Final`.
 
 ## T09 — Tarefas
-**Responsável:** Rhuan · **US:** US-024, US-025 · **Contexto:** US-020, US-030 · **RF:** RF21
+**Responsável:** R.N. · **US:** US-024, US-025 · **Contexto:** US-020, US-030 · **RF:** RF21
 
 Organiza tarefas de cuidado, criação/atribuição e conclusão.
 
@@ -117,7 +117,7 @@ Organiza tarefas de cuidado, criação/atribuição e conclusão.
 **Legado preservado:** `5926:34568` (nova tarefa full-page), `5926:34646` (validação full-page).
 
 ## T10 — Consultas e Recomendações
-**Responsável:** Henrique · **US:** US-022, US-027 · **RF:** RF19, RF23
+**Responsável:** H.B. · **US:** US-022, US-027 · **RF:** RF19, RF23
 
 Registra consultas realizadas, recomendações de saúde e anexos contextuais (E10).
 
@@ -130,7 +130,7 @@ Registra consultas realizadas, recomendações de saúde e anexos contextuais (E
 **FI-002/FI-003/FI-004 (histórico, #84 — resolvido):** os antigos hotspots de Empty/Loading/Success que abriam por engano T08/Cadastrar medicamento não existem no `Fluxo Final`; T10 permanece dentro do próprio fluxo.
 
 ## T11 — Compromissos
-**Responsável:** Rhuan · **US:** US-023 · **RF:** RF20
+**Responsável:** R.N. · **US:** US-023 · **RF:** RF20
 
 Consulta e registra compromissos planejados relacionados ao cuidado.
 
@@ -141,7 +141,7 @@ Consulta e registra compromissos planejados relacionados ao cuidado.
 **Legado preservado:** `5926:35306` (novo compromisso), `5926:35398` (validação) — full-page.
 
 ## T12 — Perfil da Pessoa Idosa
-**Responsável:** David · **US:** US-003, US-004, US-036 · **RF:** RF03, RF30
+**Responsável:** D.B. · **US:** US-003, US-004, US-036 · **RF:** RF03, RF30
 
 Cadastra, visualiza e edita o perfil da pessoa idosa; entrada do `Settings / Management Sheet` para Rede de Cuidado, Contatos e Emergência; e ponto de configuração do acesso próprio da Pessoa Idosa (RF30/US-036).
 
@@ -154,7 +154,7 @@ Cadastra, visualiza e edita o perfil da pessoa idosa; entrada do `Settings / Man
 **FI-006/FI-007 (histórico, #84 — resolvido):** a navegação de Preferências/Auditoria por `Mais` foi substituída pela arquitetura `Settings / Management Sheet`, que já resolve o problema original.
 
 ## T13 — Rede de Cuidado
-**Responsável:** David · **US:** US-005, US-006, US-007 · **Contexto:** US-011 · **RF:** RF04, RF05
+**Responsável:** D.B. · **US:** US-005, US-006, US-007 · **Contexto:** US-011 · **RF:** RF04, RF05
 
 Gerencia membros, papéis familiares acumuláveis (P06) e transferência do Familiar Principal (único ativo por rede).
 
@@ -163,19 +163,19 @@ Gerencia membros, papéis familiares acumuláveis (P06) e transferência do Fami
 **FI-008 (histórico, #84 — resolvido):** os layers foram renomeados semanticamente para E22–E25 no `Fluxo Final` (`5926:35799`, `5926:35845`, `5926:35968`, `5926:36130`, `5926:36301`), sem alterar reactions ou escopo.
 
 ## T14 — Contatos Importantes
-**Responsável:** David · **US:** US-026 · **RF:** RF22
+**Responsável:** D.B. · **US:** US-026 · **RF:** RF22
 
 **Figma canônico:** Default `5926:2229`; Empty `5926:36406`; Loading `5926:36437`; Success `5926:36462`; Adicionar `5926:36528`; Validation Error `5926:36591`; Editar `5926:36657`; Alteração salva `5926:36720`.
 
 ## T15 — Informações de Emergência
-**Responsável:** David · **US:** US-028 · **RF:** RF24
+**Responsável:** D.B. · **US:** US-028 · **RF:** RF24
 
 Consulta rápida, não é área de edição livre.
 
 **Figma canônico:** Default `5926:2278`; Loading `5926:36772`; Empty `5926:36792`.
 
 ## T16 — Preferências de Notificações
-**Responsável:** Kauã · **US:** US-031 · **RF:** RF27
+**Responsável:** K.F. · **US:** US-031 · **RF:** RF27
 
 Configura **somente notificações opcionais**; eventos obrigatórios não podem ser desligados; papéis acumulados não duplicam notificações (P06).
 
@@ -184,7 +184,7 @@ Configura **somente notificações opcionais**; eventos obrigatórios não podem
 **FI-005 (histórico, #84 — resolvido):** o salto indevido de "Salvar preferências" para T06/Novo Registro não existe no `Fluxo Final`; o fluxo permanece dentro de T16.
 
 ## T17 — Auditoria
-**Responsável:** Kauã · **US:** US-033, US-035 · **RF/RNF:** RF29, RNF01; RNF03 transversal
+**Responsável:** K.F. · **US:** US-033, US-035 · **RF/RNF:** RF29, RNF01; RNF03 transversal
 
 Exibe trilha de auditoria autorizada e representa bloqueio de acesso não autorizado.
 
@@ -196,20 +196,22 @@ T03–T15 compõem a experiência read-only autorizada da Pessoa Idosa (whitelis
 
 ## Fluxos conceituais por responsável
 
-- **David:** T01, T02, T12, T13, T14, T15 — autenticação e Rede/Apoio, incluindo RF30/US-036 (T12).
-- **Rhuan:** T03, T04, T09, T11 — organização operacional.
-- **Henrique:** T05, T07, T08, T10 — registros e saúde, com E10.
-- **Kauã:** T06, T16, T17 — diário, notificações e governança, com E12/E13 e auditoria.
+- **D.B.:** T01, T02, T12, T13, T14, T15 — autenticação e Rede/Apoio, incluindo RF30/US-036 (T12).
+- **R.N.:** T03, T04, T09, T11 — organização operacional.
+- **H.B.:** T05, T07, T08, T10 — registros e saúde, com E10.
+- **K.F.:** T06, T16, T17 — diário, notificações e governança, com E12/E13 e auditoria.
 
 ## Distribuição de User Stories (36 US oficiais — `docs/06_GITHUB/ISSUE_REGISTRY.yaml`)
 
-- **David: 10** — US-001–US-007, US-026, US-028, **US-036**.
-- **Rhuan: 9** — US-008, US-009, US-011–US-014, US-023–US-025.
-- **Henrique: 9** — US-010, US-016–US-022, US-027.
-- **Kauã: 8** — US-015, US-029–US-035.
+- **D.B.: 10** — US-001–US-007, US-026, US-028, **US-036**.
+- **R.N.: 9** — US-008, US-009, US-011–US-014, US-023–US-025.
+- **H.B.: 9** — US-010, US-016–US-022, US-027.
+- **K.F.: 8** — US-015, US-029–US-035.
 
-A distribuição anterior deste arquivo (9/9/9/8 = 35) não incluía US-036, aprovada em 2026-09-14 e atribuída a David.
+A distribuição anterior deste arquivo (9/9/9/8 = 35) não incluía US-036, aprovada em 2026-09-14 e atribuída a D.B..
 
-## Telas base no protótipo candidato (Rodada 4P.4)
+<a id="telas-base-no-protótipo-candidato-rodada-4p4"></a>
 
-As 17 telas (T01–T17) continuam as mesmas do catálogo canônico; no protótipo candidato (Figma de trabalho, página `8098:3326`) elas têm os frames registrados em `docs/07_AI_CONTEXT/SCREEN_REGISTRY.yaml` (`candidate_prototype_4p4.base_frames`) e exportados em `entrega/m3-final-2026/img/prototipo/candidato-4p4/T01_…png` a `T17_…png`. Nenhuma tela nova foi criada; os estados candidatos (cancelamento, invalidação, 409, N01, administração, correção versionada, posologia, Pessoa Idosa) são deltas das telas base. **Situação:** candidato, sem aprovação coletiva.
+## Telas base na página de demonstração
+
+As 17 telas (T01–T17) continuam as mesmas do catálogo canônico; na página de demonstração (Figma de trabalho, página `8098:3326`) elas têm os frames registrados em `docs/07_AI_CONTEXT/SCREEN_REGISTRY.yaml` (`candidate_prototype_4p4.base_frames`) e exportados em `entrega/m3-final-2026/img/prototipo/candidato-4p4/T01_…png` a `T17_…png`. Nenhuma tela nova foi criada; os estados de demonstração (cancelamento, invalidação, 409, N01, administração, correção versionada, posologia, Pessoa Idosa) são deltas das telas base. A aprovação das decisões técnicas e funcionais da especificação final foi confirmada pelo responsável pelo projeto em nome da equipe.

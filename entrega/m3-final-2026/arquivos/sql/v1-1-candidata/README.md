@@ -1,6 +1,6 @@
-# Versão física candidata V1.1 — MIG-01 (Rodadas 4P.2 e 4P.3)
+# Versão física da M3 — V1.1 MIG-01
 
-> **Natureza:** versão física **candidata à entrega**, sujeita à aprovação coletiva da equipe. Está isolada da V1 histórica: `../01_schema_completo_v1.sql`, `../rede_de_apoio_v1.mwb`, `../estrutura_fisica.json` e os seis diagramas `../diagrama_*` **não foram alterados**. As regras de origem (RC-01, RC-02, DC-01) foram autorizadas individualmente pelo usuário e integradas na branch do PR #140. Isso não é aprovação coletiva, validação da cliente nem homologação docente.
+> **Adoção acadêmica.** A V1.1 MIG-01 é a versão física executável adotada pelo solicitante para a M3. As rodadas 4P.2 e 4P.3 registram sua origem e validação física. Os nomes com “candidata” preservam a procedência dos artefatos. A V1 constitui a base histórica preservada. A integração administrativa no PR #140, a autoridade das regras aprovadas, a homologação docente e a projeção da monitoria têm registros distintos.
 
 ## Arquivos
 
@@ -19,7 +19,7 @@
 
 ## Estrutura
 
-| Medida | V1 histórica | V1.1 candidata |
+| Medida | V1 histórica | V1.1 MIG-01 adotada |
 |---|---:|---:|
 | Tabelas | 34 | 34 |
 | Colunas | 305 | 310 |
@@ -103,6 +103,6 @@ O banco acadêmico usa só dados fictícios, e o SQL entregue não traz DML. Mes
 
 ## Limites
 
-- **Recorte DB-B (Figma protegido):** continua sendo o recorte V1 histórico. O arquivo protegido não é editável por agente, então a menção à MIG-01 fica para a apresentação (PENDENCIAS, G.6).
+- **Recorte DB-B (Figma protegido):** continua sendo o recorte V1 histórico. A apresentação e o capítulo 16 registram a MIG-01. A vista EER nativa da V1.1 consta dos artefatos desta pasta.
 - **Aplicação:** não alterada. A efetivação física da invalidação temporal (varredura agendada) continua proposta técnica, sem frequência definida.
-- **Adoção:** a substituição da V1 pela V1.1 como versão oficial depende da aprovação coletiva (merge do PR #140 após revisão).
+- **Adoção acadêmica:** o solicitante adotou a V1.1 MIG-01 como versão executável da entrega. O PR #140 é o registro administrativo da integração. A revisão apresentada na monitoria permanece uma projeção, conforme o [capítulo 16](../../../projeto.md#16-modelo-lógico-e-físico-do-banco-de-dados).

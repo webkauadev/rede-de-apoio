@@ -124,9 +124,9 @@ A UML desta disciplina é esboço seletivo para comunicação (material "UML —
 | `idempotencia_comando` | NÃO APLICÁVEL | CL-02 não mostra idempotência |
 | `login_rate_limit` | NÃO APLICÁVEL | rate limit fora do CL-01 |
 | `preferencia_notificacao` | LACUNA | Preferências N03/N04 (US-031); nenhuma classe a cita |
+| `sessao_usuario` | NÃO APLICÁVEL | CL-01 não reproduz sessão |
 
 **Situação (D-15, Rodada 4P):** as quatro lacunas acima são **aceitas como omissões do esboço seletivo**, com a justificativa individual da coluna "Motivo". Nenhuma classe foi criada para cobrir o SQL.
-| `sessao_usuario` | NÃO APLICÁVEL | CL-01 não reproduz sessão |
 
 ## 5. Tabela → requisitos (reversa, ANALÍTICA)
 
@@ -212,41 +212,42 @@ A coluna "Constraints citadas" lista os nomes que o PR #126 cita como garantia; 
 | Elo | Cobertura | Classificação |
 |---|---|---|
 | US → requisito de origem | 36/36 | Canônica |
+| Caso → requisito (RF/RNF) | 32/32, incluindo U-08 → US-007 → RF05 | DOCUMENTADA, com D-11 para U-08 |
 | US → caso de uso ou nota sistêmica | 36/36: **31 com caso de uso** e **5 só com nota sistêmica** (US-014, US-020, US-029, US-030, US-035) | DOCUMENTADA (seção 22.2); ver [9.3](#93-cobertura-de-casos-de-uso-linguagem-corrigida) |
 | US → classe | 36/36 por grupo | DOCUMENTADA POR GRUPO; não há vínculo item a item |
 | Classe → tabela | 23/24 entradas de classe (23 classes distintas; `MembroRede` aparece em CL-01 e CL-02) | DOCUMENTADA |
-| Tabela → classe | 23/34 com classe; 7 não aplicáveis; 4 lacunas | DOCUMENTADA / NÃO APLICÁVEL / LACUNA |
+| Tabela → classe | 23/34 com classe; 7 não aplicáveis; 4 omissões justificadas | DOCUMENTADA / NÃO APLICÁVEL / OMISSÃO ACEITA (D-15) |
 | Requisito/US → tabela | 33/33 requisitos com tabela (RF13 e RNF03 como transversais); 36/36 US pelo requisito de origem | ANALÍTICA |
 | Tela → componente | 17/17 telas | DOCUMENTADA (semântica) |
-| Caso de uso → classe item a item | — | LACUNA: a fonte só agrupa |
-| Tela → atributo | 17/17 telas; 49 informações: 33 correspondem, 2 omissões didáticas, 2 lacunas registradas, 6 parciais, 4 divergências, 1 sem correspondência e 1 sem tela | TÉCNICA (Rodada 4O, [seção 9](#9-tela--atributo-rodada-4o)); sem validação humana |
-| Componente → classe ou tabela | — | LACUNA: nenhuma fonte liga componentes de interface a classes ou tabelas; a FS I não avalia implementação |
+| Caso de uso → classe | Relação por agrupamento, conforme a especificação UML | DOCUMENTADA POR GRUPO (D-15) |
+| Tela → atributo | 17/17 telas; 49 informações: 33 correspondem, 2 omissões didáticas, 2 lacunas registradas, 6 parciais, 4 divergências, 1 sem correspondência e 1 sem tela | DIAGNÓSTICO HISTÓRICO (4O), com tratamento por achado na seção 9.4 |
+| Componente → classe ou tabela | — | FORA DA GRANULARIDADE ACORDADA: a fonte documenta tela → componente semântico |
 
-**O que continua dependendo de decisão humana:** aprovar ou não a matriz analítica do PR #126 como fonte (L22, L24); decidir se os vínculos por grupo bastam ou se haverá vínculo item a item; decidir as quatro tabelas sem classe (lacunas acima). Nenhum desses vínculos foi promovido nesta rodada.
+**Cobertura documental e granularidade.** D-14 estabelece a procedência das fontes físicas e o caráter analítico das relações do PR #126. D-15 aceita vínculos caso → classe por agrupamento. Das 34 tabelas, 23 têm classe documentada, 7 são não aplicáveis à modelagem de domínio e 4 têm omissão individualmente justificada no esboço seletivo. A tabela preserva a classificação de cada vínculo e o alcance da sua evidência.
 
 **Decisões da Rodada 4P (autorizadas pelo usuário):**
 - **D-14:** o PR #126 é usado como **fonte analítica**, sem merge.
-- **D-15:** a estrutura por grupo está aceita, com a justificativa individual das 4 tabelas sem classe da seção 4 (`correcao_administracao_medicamento`, `correcao_consulta`, `habilitacao_acesso_idoso`, `preferencia_notificacao`, mantidas como lacunas aceitas do esboço seletivo) e sem vínculo caso → classe item a item.
+- **D-15:** a estrutura por grupo está aceita, com a justificativa individual das 4 tabelas sem classe da seção 4 (`correcao_administracao_medicamento`, `correcao_consulta`, `habilitacao_acesso_idoso`, `preferencia_notificacao`, aceitas como omissões do esboço seletivo) e sem vínculo caso → classe item a item.
 - **Rodada 4P.1:** DC-01 a DC-03 decididas (permissões e encerramento temporal) e refletidas na seção 22.11 do `projeto.md`; o protótipo candidato recuperou a cobertura funcional da versão B (984/984 arestas).
-- **Limites:** a aceitação da estrutura **não** homologa cada vínculo e não é aprovação coletiva. Rastreabilidade dos artefatos da 4P: [`projeto.md`, seção 22.11](projeto.md#2211-rastreabilidade-dos-artefatos-da-rodada-4p).
+- **Limites:** a aceitação da estrutura **não** homologa cada vínculo e preserva a classificação de cada vínculo após a aprovação da equipe. Rastreabilidade dos artefatos da 4P: [`projeto.md`, seção 22.11](projeto.md#2211-rastreabilidade-dos-artefatos-da-rodada-4p).
 
 ## 9. Tela → atributo (Rodada 4O)
 
-Responde à pergunta 2 da revisão cruzada do material de aula ("todo dado do wireframe existe como atributo de alguma classe?") e resolve tecnicamente o achado R4N-08 da [revisão técnica](REVISAO_TECNICA_UML_E_BANCO_M3.md#6-achados).
+Responde à pergunta 2 da revisão cruzada do material de aula ("todo dado do wireframe existe como atributo de alguma classe?") e resolve tecnicamente o achado R4N-08 da revisão técnica.
 
 **Fontes:**
 
-- **Telas:** os 17 frames base do Figma `Fluxo Final` (`5926:1014`), lidos em 29/11/2026, sem edição, e conferidos com as exportações do pacote. 13 telas estão em [`img/prototipo/atual-2026-11-28/`](img/prototipo/atual-2026-11-28/T03.png); T01, T02, T05 e T16 não mudaram desde o snapshot de [`img/prototipo/`](img/prototipo/T01.png).
+- **Telas:** os 17 frames base do Figma `Fluxo Final` (`5926:1014`), lidos em 29/11/2026, sem edição, e conferidos com as exportações do pacote. 13 telas estão em `img/prototipo/atual-2026-11-28/`; T01, T02, T05 e T16 não mudaram desde o snapshot de `img/prototipo/`.
 - **Formulários:** os estados de formulário T06, T08, T09, T10 e T11 do snapshot.
 - **Fluxos de troca e administração:** os estados E06/E07/E16 da página de correções (versão B).
 - **Classes:** catálogos de classes do CL-01, CL-02, CL-03 e do CL-G. As colunas SQL são citadas só como evidência complementar.
 - **Requisitos e US:** campo `screens` do índice canônico de User Stories.
 
-**Natureza da informação.** Só o atributo persistido exige atributo de classe:
+**Natureza da informação.** A classificação usa o conceito persistido, a associação ou a coluna pertinente. O esboço seletivo pode omitir atributos cuja persistência está sustentada pelo SQL:
 
 | Natureza | Significado | Exige atributo? |
 |---|---|---|
-| Persistido | Valor gravado e exibido | Sim |
+| Persistido | Valor gravado e exibido | Requer base de persistência. Classe ou atributo podem ser omitidos do recorte didático conforme a seção 4 |
 | Derivado | Calculado a partir de atributos ou associações (contagem, rótulo temporal, condição) | Não; exige os atributos de origem |
 | Contextual | Identifica o contexto (pessoa idosa, rede, usuário) | Não; vem de associação |
 | Interface | Navegação, ação, ajuda, rótulo fixo, credencial digitada | Não |
@@ -284,7 +285,7 @@ Responde à pergunta 2 da revisão cruzada do material de aula ("todo dado do wi
 | T07 (US-016, US-032, US-034) | Categoria "Medicação" num registro do diário | Persistido (esperado) | `RegistroCuidado.tipo` | `ck_registro_tipo`; DB-011 (administração é `AdministracaoMedicamento`) | **Divergência** (R4O-01) |
 | T07 | "Corrigido", "Ver correção das 11:20" | Derivado | Existência de `CorrecaoRegistro` (CL03-R05) | CL-03 C-C02 | Corresponde |
 | T07 | Texto e hora da correção | Persistido | `CorrecaoRegistro.descricaoCorrigida`, `corrigidoEm` | CL-03 C-C02 | Corresponde |
-| T07 | "Exportar histórico em CSV" | Interface (ação) | — (exportação auditada → `Auditoria`) | RF26/US-032; regra do CSV | Corresponde |
+| T07 | "Exportar histórico em CSV" | Interface (ação) | — (exportação auditada → `Auditoria`) | RF28/US-032; RN-011 | Corresponde |
 | T08 (US-017, US-018, US-019, US-020) | "Medicamento A/B/C" | Persistido · fictício | `Medicamento.nome` | CL-03 C-C03 | Corresponde |
 | T08 | "Comprimido", "Cápsula"; no formulário, "Concentração 50 mg" e "Forma" | Persistido | `Medicamento.apresentacao` (um único atributo) | CL-03 C-C03; `medicamento.apresentacao` | Parcial (R4O-02): dois campos de tela para um atributo |
 | T08 | "Uso contínuo" (campo "Observação" do formulário) | Persistido (esperado) | — | CL-03 C-C03 e SQL `medicamento` sem observação | **Sem correspondência** (R4O-02) |
@@ -319,26 +320,26 @@ Responde à pergunta 2 da revisão cruzada do material de aula ("todo dado do wi
 - 1 Sem correspondência;
 - 1 Sem tela.
 
-As 17 telas foram conferidas. Os achados R4O-01 a R4O-09 estão na [revisão técnica](REVISAO_TECNICA_UML_E_BANCO_M3.md#13-achados-da-rodada-4o).
+As 17 telas foram conferidas. Os achados R4O-01 a R4O-09 estão na revisão técnica.
 
 ### 9.4 Situação atual dos achados (Rodada 4P.4)
 
-> As resoluções estão no **protótipo candidato** (Figma de trabalho, página `8098:3326`), não no `Fluxo Final` canônico, que mantém o diagnóstico da seção 9.1 até a oficialização (teste humano, L17, e aprovação coletiva).
+> A tabela registra a disposição de cada achado com capturas da Rodada 4P.4, na página de trabalho 8098:3326, vigente para a demonstração. A seção 9.1 conserva o diagnóstico da baseline de novembro. A seção 15.8 do projeto registra o alcance da inspeção posterior.
 
 | Achado | Diagnóstico (4O) | Situação atual | Evidência exportada |
 |---|---|---|---|
-| R4O-01 | Categorias do diário fora do domínio de `tipo` | Resolvido no protótipo candidato (D-09 a): tipo Diário, Sintoma ou Intercorrência; "Medicação" deixou de ser registro de diário | [J5-01](img/prototipo/candidato-4p4/J5-01-form-diario-tipos_8098-5055.png) · [T06_](img/prototipo/candidato-4p4/T06_8098-4621.png) · [T07_](img/prototipo/candidato-4p4/T07_8098-5162.png) |
-| R4O-02 | Observação do medicamento sem atributo; dois campos para `apresentacao` | Resolvido (D-09 c, ajustado): campo "Observação" e selo "Uso contínuo" removidos; os dois campos formam o único atributo `apresentacao` | [J4-08](img/prototipo/candidato-4p4/J4-08-form-medicamento-apresentacao_8098-5501.png) · [T08_](img/prototipo/candidato-4p4/T08_8098-5329.png) |
-| R4O-03 | Posologia e horários sem tela | Sem divergência real: os estados E15 já existiam na versão B e agora estão exportados | [J4-01](img/prototipo/candidato-4p4/J4-01-E15-posologia-horario_8103-20598.png) |
-| R4O-04 | Formulários sem data prevista e sem local | Resolvido: "Data prevista (opcional)" na tarefa e "Local (opcional)" no compromisso | [J6-01](img/prototipo/candidato-4p4/J6-01-form-nova-tarefa-responsavel-opcional_8098-5794.png) · [J6-02](img/prototipo/candidato-4p4/J6-02-form-novo-compromisso_8098-6064.png) |
-| R4O-05 | Responsável obrigatório na tarefa | Resolvido (D-09 a): "Responsável (opcional)" | [J6-01](img/prototipo/candidato-4p4/J6-01-form-nova-tarefa-responsavel-opcional_8098-5794.png) |
-| R4O-06 | Consulta e recomendação indistintas | Resolvido (D-09 a): formulários separados; consulta com data e hora | [J7-01](img/prototipo/candidato-4p4/J7-01-form-registrar-consulta_8098-6266.png) · [J7-02](img/prototipo/candidato-4p4/J7-02-form-registrar-recomendacao_8098-6299.png) |
-| R4O-07 | Ficha de emergência estruturada × modelo textual | Resolvido (D-09 c): "Orientações" e "Observações" em texto | [T15_](img/prototipo/candidato-4p4/T15_8098-6332.png) |
-| R4O-08 | Categoria e papéis do ator ausentes na auditoria | Resolvido: categoria e papel em cada evento (snapshot, DB-024) | [T17_](img/prototipo/candidato-4p4/T17_8098-6381.png) · [J8-01](img/prototipo/candidato-4p4/J8-01-T17-auditoria-detalhe_8103-19404.png) |
-| R4O-09 | Justificativa omitida; 409 como estado | Resolvido: "Justificativa (opcional)"; 409 só como resultado da operação | [J2-01](img/prototipo/candidato-4p4/J2-01-E06-solicitar-troca_8098-3592.png) · [J3-07](img/prototipo/candidato-4p4/J3-07-E07-409-conflito_8106-12570.png) |
-| R4O-10 | Cancelamento e invalidação sem tela | Resolvido (RC-01, RC-02): estados "cancelada pelo solicitante" e "resposta rejeitada: invalidada" | [J2-03](img/prototipo/candidato-4p4/J2-03-troca-cancelada-solicitante_8099-4437.png) · [J3-06](img/prototipo/candidato-4p4/J3-06-resposta-rejeitada-invalidada_8099-4571.png) |
+| R4O-01 | Categorias do diário fora do domínio de `tipo` | Resolvido no protótipo candidato (D-09 a): tipo Diário, Sintoma ou Intercorrência; "Medicação" deixou de ser registro de diário | J5-01 · T06_ · T07_ |
+| R4O-02 | Observação do medicamento sem atributo; dois campos para `apresentacao` | Resolvido (D-09 c, ajustado): campo "Observação" e selo "Uso contínuo" removidos; os dois campos formam o único atributo `apresentacao` | J4-08 · T08_ |
+| R4O-03 | Posologia e horários sem tela | Sem divergência real: os estados E15 já existiam na versão B e agora estão exportados | J4-01 |
+| R4O-04 | Formulários sem data prevista e sem local | Resolvido: "Data prevista (opcional)" na tarefa e "Local (opcional)" no compromisso | J6-01 · J6-02 |
+| R4O-05 | Responsável obrigatório na tarefa | Resolvido (D-09 a): "Responsável (opcional)" | J6-01 |
+| R4O-06 | Consulta e recomendação indistintas | Resolvido (D-09 a): formulários separados; consulta com data e hora | J7-01 · J7-02 |
+| R4O-07 | Ficha de emergência estruturada × modelo textual | Resolvido (D-09 c): "Orientações" e "Observações" em texto | T15_ |
+| R4O-08 | Categoria e papéis do ator ausentes na auditoria | Resolvido: categoria e papel em cada evento (snapshot, DB-024) | T17_ · J8-01 |
+| R4O-09 | Justificativa omitida; 409 como estado | Resolvido: "Justificativa (opcional)"; 409 só como resultado da operação | J2-01 · J3-07 |
+| R4O-10 | Cancelamento e invalidação sem tela | Resolvido (RC-01, RC-02): estados "cancelada pelo solicitante" e "resposta rejeitada: invalidada" | J2-03 · J3-06 |
 
-**Correspondência inversa atualizada (seção 9.2):** `SolicitacaoTrocaPlantao` passa a aparecer nas telas candidatas T04/E06/E07 e nos estados de cancelamento, invalidação e 409; `RegimeMedicamento` e `HorarioRegime` aparecem no E15 (posologia e horário). **Totais atuais das 49 linhas da 9.1, no protótipo candidato:** as 12 linhas com divergência, correspondência parcial, ausência ou falta de tela foram resolvidas ou reclassificadas (R4O-03); restam as 2 omissões didáticas e as 2 lacunas de modelagem já registradas.
+**Disposição das 49 linhas históricas.** Das 12 com divergência, correspondência parcial, ausência de campo ou de tela, as capturas 4P.4 evidenciam os ajustes de categorias, apresentação, formulários, ficha de emergência, auditoria e resultado 409. R4O-03 nasceu da ausência de exportação do E15, que já existia na versão B. As duas omissões didáticas (autoria e justificativa) têm suporte físico. As duas linhas T12 e T16 representam habilitação e preferências persistidas sem classe no esboço seletivo, omissões aceitas em D-15. A inspeção posterior verificou ligações selecionadas de troca e medicação e mudanças pontuais da UX-02. Ela não revalidou interativamente as 49 linhas.
 
 ### 9.2 Correspondência inversa: classes × telas e sequências
 
@@ -349,21 +350,21 @@ As 17 telas foram conferidas. Os achados R4O-01 a R4O-09 estão na [revisão té
 | `RedeCuidado` | T13 (contexto); `situacao` e `versao` não exibidos | — | Exibida como contexto; atributos de controle internos (justificado) |
 | `MembroRede`, `AtribuicaoPapelFamiliar` | T13, T04 | SQ-02 (vínculo) | Exibidas |
 | `ContatoImportante` | T14 | — | Exibida |
-| `InformacaoEmergencia` | T15 | — | Exibida (parcial, R4O-07) |
+| `InformacaoEmergencia` | T15 | — | Orientações e observações textuais, conforme evidência R4O-07 da 4P.4 |
 | `Plantao` | T03, T04, T05 | SQ-02 | Exibida |
-| `SolicitacaoTrocaPlantao` | Fora das 17 telas base; E06/E07 (versão B) | SQ-02 | Exibida só na versão B (L17) |
+| `SolicitacaoTrocaPlantao` | T04/E06/E07 e estados de cancelamento, invalidação e 409, na página de trabalho | SQ-02 | Exibida por estado, sem tela base própria |
 | `Tarefa`, `ConclusaoTarefa` | T03, T05, T09 | — | Exibidas |
 | `Compromisso` | T03, T05, T11 | — | Exibida |
 | `RegistroCuidado`, `CorrecaoRegistro` | T03, T05, T06, T07 | — | Exibidas |
 | `Medicamento` | T05, T08, E16 | SQ-03 | Exibida |
-| `RegimeMedicamento`, `HorarioRegime` | **Nenhuma** | SQ-03 as abstrai deliberadamente ("não recebem linhas de vida") | Não é estrutura interna: a US-018 prevê posologia e horários em T08. Lacuna de tela (R4O-03) |
+| `RegimeMedicamento`, `HorarioRegime` | T08/E15, posologia e horários | SQ-03 abstrai as duas linhas de vida | Exibidas nos estados da versão B e da página de trabalho. R4O-03 era lacuna de exportação |
 | `OcorrenciaProgramada` | T03, T05, E16 (como "programado"/"previsto") | SQ-G (`obterDia`); abstraída no SQ-03 | Exibida (derivada); gerada pelo sistema (DB-029) |
 | `AdministracaoMedicamento` | T05, E16 | SQ-03, SQ-G | Exibida |
-| `Consulta`, `Recomendacao` | T10 (genérico) | — | Exibidas sem distinção (R4O-06) |
+| `Consulta`, `Recomendacao` | T10, formulários separados | — | Exibidas em fluxos distintos, conforme evidência R4O-06 da 4P.4 |
 | `Anexo` | T10 | — | Exibida; `estadoTecnico` interno (justificado) |
 | `Auditoria` | T17 | SQ-G | Exibida |
 
-**Conclusão:** nenhuma classe dos CL é puramente interna sem justificativa. A exceção é o par `RegimeMedicamento`/`HorarioRegime`, que tem US própria (US-018), mas não aparece em nenhuma tela exportada.
+A evidência por tela abrange os estados de posologia e horários. Elementos de controle internos e abstrações do SQ-03 permanecem justificados pelas fontes de modelagem.
 
 ### 9.3 Cobertura de casos de uso: linguagem corrigida
 
@@ -374,13 +375,15 @@ As 17 telas foram conferidas. Os achados R4O-01 a R4O-09 estão na [revisão té
 
 A forma "36/36 com caso de uso ou nota sistêmica" está correta, mas **não** responde "sim" à pergunta "toda US tem caso de uso?". As 5 US cobertas por nota descrevem consequências ou restrições do sistema, sem objetivo iniciado por ator (lacuna 4 da [seção 21.5](projeto.md#215-lacunas-a-esclarecer-antes-da-especificação-completa)). Nenhum caso de uso foi criado.
 
-## 10. Fontes candidatas: requisito → interface (Rodada 4P.4)
+<a id="10-fontes-candidatas-requisito--interface-rodada-4p4"></a>
 
-> Regras e decisões autorizadas individualmente pelo usuário, integradas na branch do PR #140; **sem** aprovação coletiva, validação da cliente ou homologação docente. Baseline preservada: 30 RF, 3 RNF, 36 US, 125 critérios aprovados; CC-01 a CC-03 são complementares candidatos, contados à parte.
+## 10. Decisões aprovadas: requisito → interface
+
+> Regras e decisões aprovadas pela equipe, conforme declaração do responsável, integradas na branch do PR #140. A avaliação institucional e a homologação docente têm registros próprios. Baseline preservada: 30 RF, 3 RNF, 36 US, 125 critérios aprovados; CC-01 a CC-03 são complementares aprovados pela equipe, contados à parte.
 
 | Fonte | Requisito · US · critério | Caso de uso | Classe e comportamento | Persistência (V1.1) | Interface (protótipo candidato) |
 |---|---|---|---|---|---|
-| RC-01 · cancelamento pelo solicitante | RF09 · US-012 · CC-01 | U-16 (A-C1); UC-02 candidato | CL-02 candidato `cancelar()`; MT-01; SQ-02 candidato (nota ref) | `encerramento_motivo = CANCELADA_SOLICITANTE`, `ck_troca_enc_solicitante`, `fk_troca_encerrada_membro` | J2-03  |
+| RC-01 · cancelamento pelo solicitante | RF09 · US-012 · CC-01 | U-16 (A-C1); revisão 4P.4 de UC-02 | revisão 4P.4 de CL-02 `cancelar()`; MT-01; revisão 4P.4 de SQ-02 (nota ref) | `encerramento_motivo = CANCELADA_SOLICITANTE`, `ck_troca_enc_solicitante`, `fk_troca_encerrada_membro` | J2-03  |
 | RC-02 · invalidação por alteração ou cancelamento do plantão | RF09, RF10 · US-013 · CC-02 | U-17 (X-C2); NT-02 | `invalidar(motivo)`; MT-01 TR-5; MT-03 | `INVALIDADA_ALTERACAO/CANCELAMENTO`, `ck_troca_enc_comando`, `fk_troca_encerrada_usuario` | J3-06  |
 | DC-01 · encerramento temporal | RF09 · US-013 · CC-02 | NT-02 | MT-01 TR-5; MT-03 (condição derivada) | `INVALIDADA_ENCERRAMENTO`, `ck_troca_enc_temporal`; varredura testada só em SQL | — (bloqueio lógico; sem tela própria) |
 | RC-03 · plantão encerrado é condição derivada | RF06, RF08 · US-008, US-011 | U-12, U-15 | MT-03 | `plantao.fim_em`, `ck_plantao_situacao` (CONCLUIDO reservado) | T04 ("Encerrado") |
@@ -389,6 +392,16 @@ A forma "36/36 com caso de uso ou nota sistêmica" está correta, mas **não** r
 | RC-06 · ordem dos comandos idempotentes | RF21 · US-025 | U-21 | SQ-IDEM | `idempotencia_comando`, `uq_conclusao_comando` | T09 |
 | RC-07 · elegibilidade do solicitante | RF09 · US-012 · CC-03 | U-16 (pré-condição) | MT-01 (nota de pré-condição) | FKs compostas com `rede_id` | J2-01  |
 | DC-02, DC-03 e matriz O-01 a O-29 | RF05 e US das operações | rótulos de ator dos casos | — | — | superfícies da matriz canônica |
-| MIG-01 | RF09, RF10 | U-16, U-17 | CL-02, CL-G e DB-B candidatos | 5 colunas, 2 índices, 6 CHECKs, 2 FKs; Workbench V1.1 com 0 diferenças | — |
+| MIG-01 | RF09, RF10 | U-16, U-17 | revisões 4P.4 de CL-02, CL-G e DB-B | 5 colunas, 2 índices, 6 CHECKs, 2 FKs; Workbench V1.1 com 0 diferenças | — |
 
-**Cobertura:** 31 US vinculadas a casos de uso e 5 cobertas por notas sistêmicas (as fontes candidatas não alteram essa contagem). Diagramas candidatos: CL-02, UC-02, SQ-02, DB-B, CL-G, DB-G, EER-G (`img/uml/m3-4p4/`) e MT-01 a MT-04, SQ-IDEM (`img/uml/m3-4p/`). Persistência: V1.1 candidata (`arquivos/sql/v1-1-candidata/`).
+**Cobertura:** 31 US vinculadas a casos de uso e 5 cobertas por notas sistêmicas (os complementos aprovados pela equipe preservam a contagem). Diagramas adotados: CL-02, UC-02, SQ-02, DB-B, CL-G, DB-G, EER-G (`img/uml/m3-4p4/`) e MT-01 a MT-04, SQ-IDEM (`img/uml/m3-4p/`). Persistência: V1.1 MIG-01 adotada para a M3 (`arquivos/sql/v1-1-candidata/`).
+
+
+A [matriz de conformidade com o DoaÍ](CONFORMIDADE_TEMPLATE.md) registra a estrutura conferida diretamente. As tabelas de RF e RNF no documento principal exibem a classificação técnica D-12, sem modificar requisitos ou vínculos canônicos.
+
+## 11. Leitura ponta a ponta na entrega
+
+1. A [RFP e o acervo acadêmico](FONTES_ACADEMICAS_AVA_M3.md) estabelecem o contexto do problema. Os capítulos [11](projeto.md#11-requisitos-funcionais) e [12](projeto.md#12-requisitos-não-funcionais) registram o escopo formal e a procedência dos 30 RF e 3 RNF. RF30 segue sua aprovação específica no GitHub.
+2. A tabela por User Story desta matriz liga cada uma das 36 histórias ao requisito do índice. O [capítulo 13](projeto.md#13-user-stories) apresenta os 125 critérios promovidos, com os três critérios complementares aprovados pela equipe em seção própria.
+3. O [capítulo 21](projeto.md#21-especificação-dos-casos-de-uso) liga os 32 casos a critérios, regras, atores e tela, conforme aplicável. As autorizações O-24, O-02, O-03, O-08, O-09 e O-17 estão nas especificações e sínteses, com origem na matriz aprovada pela equipe. U-16 documenta A-C1 como fluxo de RC-01 e CC-01, sem contá-lo como novo caso de uso. O [capítulo 22](projeto.md#22-matrizes-de-rastreabilidade) registra os vínculos transversais.
+4. Nas matrizes de classes, tabelas e regras, o tipo de vínculo identifica a diferença entre origem documentada, associação analítica e proposta candidata. A modelagem confirma o suporte estrutural nas versões indicadas. O [capítulo 16](projeto.md#16-modelo-lógico-e-físico-do-banco-de-dados) identifica o DDL executável V1.1 e a projeção da revisão discutida na monitoria.
